@@ -11,6 +11,7 @@ import 'package:nour/src/core/utils/state_management/single_events.dart';
 import 'package:nour/src/core/utils/talker/talker.dart';
 import 'package:nour/src/core/utils/typedefs.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
+import 'package:nour/src/core/routing/deep_links_services.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/mosque_onboarding/data/datasources/mosque_onboarding_local_datasource.dart';
 import 'package:nour/src/features/mosque_onboarding/data/models/mosque_onboarding_draft.dart';
@@ -18,6 +19,7 @@ import 'package:nour/src/features/mosques/data/mosque_repo.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
 import 'package:nour/src/features/notifications/ui/state_management/push_provider.dart';
 import 'package:nour/src/features/onboarding/domain/onboarding_step.dart';
+import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 
@@ -216,6 +218,8 @@ class AuthPresenter extends Presenter<AuthState> {
   /// Does NOT touch [AuthState.isLoading].
   Future<bool> _endSession({required bool delete}) async {
     await ref.read(pushProvider.notifier).revoke();
+    // Premium: clear the previous user's cached status + RevenueCat logOut (R4.2).
+    await ref.read(premiumProvider.notifier).reset();
     final response = delete ? await repo.deleteUser() : await repo.logout();
 
     return response.when(
@@ -244,6 +248,9 @@ class AuthPresenter extends Presenter<AuthState> {
 
   void _identify() {
     unawaited(ref.read(appConfigProvider.notifier).load());
+    // RevenueCat is configured only now that the Supabase session exists,
+    // with appUserID = auth.uid() (D3 / R4.2). Mosque accounts never buy.
+    _startPremium();
     final isAnon = repo.isAnonymousSession();
     ref.read(analyticsRepoProvider).identifyUser(
           userId: supabaseClient.auth.currentUser?.id,
@@ -252,6 +259,12 @@ class AuthPresenter extends Presenter<AuthState> {
     ref.read(analyticsRepoProvider).trackLogin(
           method: isAnon ? 'anonymous' : 'email',
         );
+  }
+
+  void _startPremium() {
+    final profile = ref.read(profileProvider).profile;
+    if (profile?.isMosqueAccount ?? false) return;
+    unawaited(ref.read(premiumProvider.notifier).start());
   }
 
   /// Post-login routing (§3.1). Called after every successful sign-in / link.
@@ -265,6 +278,9 @@ class AuthPresenter extends Presenter<AuthState> {
     if (!ok) return false;
     unawaited(ref.read(pushProvider.notifier).syncToken());
     unawaited(ref.read(appConfigProvider.notifier).load());
+    // Same uid after an anonymous → linked upgrade; a different uid after an
+    // OTP sign-in into an existing account → RevenueCat logIn + fresh status.
+    _startPremium();
 
     final profile = ref.read(profileProvider).profile!;
     final draftStore = ref.read(mosqueOnboardingLocalDataProvider);
@@ -315,6 +331,9 @@ class AuthPresenter extends Presenter<AuthState> {
     }
 
     state = state.copyWith(isAuthenticated: true);
+    // Links queued while anonymous / before the session existed (06 §2.3).
+    // The pending family invite is resumed by the join page itself.
+    unawaited(ref.read(deepLinksServicesProvider).flushPending());
     return true;
   }
 

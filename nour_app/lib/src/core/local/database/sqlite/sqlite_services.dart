@@ -15,7 +15,7 @@ final sqliteServicesProvider = Provider<SQLiteServices>((ref) {
   );
 });
 
-const int _dbVersion = 5;
+const int _dbVersion = 6;
 
 abstract class SQLiteServices {
   String dayKey(DateTime date);
@@ -79,7 +79,10 @@ class SQLiteServicesImpl implements SQLiteServices {
               ${SQLiteConfig.notifEveningAdhkarKey} INTEGER NOT NULL DEFAULT 0,
               ${SQLiteConfig.notifDailyAyahKey} INTEGER NOT NULL DEFAULT 0,
               ${SQLiteConfig.favoriteReciterKey} TEXT,
-              ${SQLiteConfig.prayerSettingsKey} TEXT
+              ${SQLiteConfig.prayerSettingsKey} TEXT,
+              ${SQLiteConfig.premiumCacheKey} TEXT,
+              ${SQLiteConfig.premiumBannerDismissedAtKey} TEXT,
+              ${SQLiteConfig.premiumNoticesKey} TEXT
             );
           ''');
 
@@ -140,6 +143,18 @@ class SQLiteServicesImpl implements SQLiteServices {
               '${SQLiteConfig.notifPrayerMaghribKey} = ${SQLiteConfig.notifPrayersKey}, '
               '${SQLiteConfig.notifPrayerIshaKey} = ${SQLiteConfig.notifPrayersKey};',
             );
+          }
+          if (oldVersion < 6) {
+            // Premium: display cache, home banner dismissal, one-time notices.
+            for (final column in [
+              SQLiteConfig.premiumCacheKey,
+              SQLiteConfig.premiumBannerDismissedAtKey,
+              SQLiteConfig.premiumNoticesKey,
+            ]) {
+              await db.execute(
+                'ALTER TABLE ${SQLiteConfig.settingsTableName} ADD COLUMN $column TEXT;',
+              );
+            }
           }
         },
         onOpen: (db) async {

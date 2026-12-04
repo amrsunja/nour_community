@@ -310,6 +310,68 @@ class ServerFailure extends Failure {
         return l.error_api_mosque_stripe_failed;
       case ApiErrorKey.mosqueDonationsNotVerified:
         return l.error_api_mosque_donations_not_verified;
+      // Premium (docs/v2_premium/03 §7.2)
+      case ApiErrorKey.purchasePending:
+        return l.error_api_purchase_pending;
+      case ApiErrorKey.alreadySubscribed:
+        return l.error_api_already_subscribed;
+      case ApiErrorKey.purchaseOwnedByOtherAccount:
+        return l.error_api_purchase_owned_by_other_account;
+      case ApiErrorKey.storeUnavailable:
+        return l.error_api_store_unavailable;
+      case ApiErrorKey.purchasesNotAllowed:
+        return l.error_api_purchases_not_allowed;
+      case ApiErrorKey.purchaseFailed:
+        return l.error_api_purchase_failed;
+      case ApiErrorKey.accountRequired:
+        return l.error_api_account_required;
+      case ApiErrorKey.storeSyncFailed:
+        return l.error_api_store_sync_failed;
+      case ApiErrorKey.premiumStatusLoadFailed:
+        return l.error_api_premium_status_load_failed;
+      case ApiErrorKey.offeringsLoadFailed:
+        return l.error_api_offerings_load_failed;
+      // Family (docs/v2_premium/05 §12)
+      case ApiErrorKey.inviteInvalid:
+        return l.error_api_invite_invalid;
+      case ApiErrorKey.inviteExpired:
+        return l.error_api_invite_expired;
+      case ApiErrorKey.familyFull:
+        return l.error_api_family_full;
+      case ApiErrorKey.familyInactive:
+        return l.error_api_family_inactive;
+      case ApiErrorKey.alreadyInFamily:
+        return l.error_api_already_in_family;
+      case ApiErrorKey.alreadyMember:
+        return l.error_api_already_member;
+      case ApiErrorKey.cannotJoinOwnFamily:
+        return l.error_api_cannot_join_own_family;
+      case ApiErrorKey.familyJoinLimit:
+        return l.error_api_family_join_limit;
+      case ApiErrorKey.tooManyAttempts:
+        return l.error_api_too_many_attempts;
+      case ApiErrorKey.tooManyInvites:
+        return l.error_api_too_many_invites;
+      case ApiErrorKey.notFamilyOwner:
+        return l.error_api_not_family_owner;
+      case ApiErrorKey.notFamilyMember:
+        return l.error_api_not_family_member;
+      case ApiErrorKey.ownerCannotLeave:
+        return l.error_api_owner_cannot_leave;
+      case ApiErrorKey.familyGoalLimit:
+        return l.error_api_family_goal_limit;
+      case ApiErrorKey.familyGoalDuplicate:
+        return l.error_api_family_goal_duplicate;
+      case ApiErrorKey.familyGoalInvalid:
+        return l.error_api_family_goal_invalid;
+      case ApiErrorKey.ramadanNotActive:
+        return l.error_api_ramadan_not_active;
+      case ApiErrorKey.familyInvalidName:
+        return l.error_api_family_invalid_name;
+      case ApiErrorKey.familyLoadFailed:
+        return l.error_api_family_load_failed;
+      case ApiErrorKey.familyActionFailed:
+        return l.error_api_family_action_failed;
     }
   }
 }

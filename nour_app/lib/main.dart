@@ -11,6 +11,7 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:nour/config/app_runner.dart';
 import 'package:nour/src/core/utils/talker/talker.dart';
+import 'package:nour/src/features/premium/data/datasources/revenuecat_datasource.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config/app_config.dart';
@@ -90,6 +91,10 @@ void main() {
         FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
         return true;
       };
+
+			// RevenueCat: log level only. It is configured later, once the
+			// Supabase session exists (appUserID = auth.uid(), docs/v2_premium/03 §7.3).
+			await RevenueCatDatasource.setupLogging();
 
 			// Lock screen rotation
 			ScreenRotation.toPortrait();

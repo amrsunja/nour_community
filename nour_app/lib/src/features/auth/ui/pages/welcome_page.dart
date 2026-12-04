@@ -34,7 +34,7 @@ class WelcomePage extends HookConsumerWidget {
       // A draft left by an aborted mosque onboarding must not register a mosque
       // when the user signs in from here.
       ref.read(authProvider.notifier).setPendingMosqueDraft(null);
-      context.router.push(const SignInRoute());
+      context.router.push(SignInRoute());
     }
 
     return UIGradientLinedScaffold(

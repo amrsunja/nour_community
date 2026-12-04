@@ -141,6 +141,18 @@ abstract class RoutePaths {
   static const qiblaFinder = 'qibla-finder';
   static const zakatCalculator = 'zakat-calculator';
 
+  // Premium (docs/v2_premium/04). `premium?ctx=` = paywall (also the deep link).
+  static const paywall = 'premium';
+  /// `premium-welcome?plan=` — shown once after a server-confirmed purchase.
+  static const premiumWelcome = 'premium-welcome';
+  static const manageSubscription = 'settings/subscription';
+
+  // Family Pack (docs/v2_premium/05 §6.2)
+  static const familyHub = 'family';
+  /// `family/join?code=K7Q2MX&entry=link`
+  static const familyJoin = 'family/join';
+  static const familyScan = 'family/scan';
+
   // Rewards (full-screen celebratory pages over the navbar)
   static const rewardStreak = 'reward-streak';
   static const rewardDailyDhikr = 'reward-daily-dhikr';

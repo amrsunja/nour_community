@@ -64,6 +64,8 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>
@@ -86,15 +88,15 @@
 	<key>NSAppleMusicUsageDescription</key>
 	<string>Giving us permission to Media Library alows you to select media elements into our app</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Give us permission to the camera will allow you to add your avatar</string>
+	<string>Nour uses the camera to take your avatar photo and to scan family invitation QR codes.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Giving us permission to Location will allow you to create a quick way to mark your location when calculating prayer times and finding qibla</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Giving us permission to Location will allow you to create a quick way to mark your location when calculating prayer times and finding qibla</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Give us permission to the camera will allow you to add your avatar</string>
+	<string>Nour uses the camera to take your avatar photo and to scan family invitation QR codes.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Give us permission to the camera will allow you to add your avatar</string>
+	<string>Nour uses the camera to take your avatar photo and to scan family invitation QR codes.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

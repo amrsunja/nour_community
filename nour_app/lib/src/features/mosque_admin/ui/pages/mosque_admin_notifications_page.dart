@@ -37,7 +37,7 @@ class MosqueAdminNotificationsPage extends HookConsumerWidget {
                     final link = (n['data'] as Map?)?['link']?.toString();
                     return UICard(
                       padding: const EdgeInsets.all(14),
-                      onTap: link == null || link.isEmpty ? null : () => ref.read(deepLinksServicesProvider).open(link),
+                      onTap: link == null || link.isEmpty ? null : () => ref.read(deepLinksServicesProvider).openString(link),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

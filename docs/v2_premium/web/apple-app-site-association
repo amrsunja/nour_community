@@ -1,0 +1,41 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["<TEAM_ID>.com.nourcommunity.nour"],
+        "components": [
+          { "/": "/f/*", "comment": "family invite (web fallback page when the app is not installed)" },
+          { "/": "/family", "comment": "family hub" },
+          { "/": "/family/join", "comment": "family join preview (?code=)" },
+          { "/": "/premium", "comment": "paywall (?ctx=)" },
+          { "/": "/mosque/*", "comment": "mosque profile / post / campaign" },
+          { "/": "/mosque-admin", "comment": "mosque admin" },
+          { "/": "/mosque-admin/*", "comment": "mosque admin (e.g. stripe/return)" },
+          { "/": "/surah/*", "comment": "ShareServices.ayahLink / surah" },
+          { "/": "/hadith/*", "comment": "ShareServices.hadithLink" },
+          { "/": "/hadith-collection/*", "comment": "hadith collection" },
+          { "/": "/dua/*", "comment": "ShareServices.duaLink" },
+          { "/": "/adhkar/*", "comment": "ShareServices.adhkarLink (?adhkarId=)" },
+          { "/": "/project/*", "comment": "ShareServices.projectLink" },
+          { "/": "/adhkars-list", "comment": "adhkar list (adhkar reminders)" },
+          { "/": "/dhikrs", "comment": "dhikr list" },
+          { "/": "/dhikr", "comment": "dhikr list (alias)" },
+          { "/": "/dhikr/*", "comment": "dhikr counter" },
+          { "/": "/prayer-times", "comment": "tool (prayer reminders)" },
+          { "/": "/qibla", "comment": "tool (alias)" },
+          { "/": "/qibla-finder", "comment": "tool" },
+          { "/": "/hijri-calendar", "comment": "tool" },
+          { "/": "/zakat-calculator", "comment": "tool" },
+          { "/": "/quiz", "comment": "daily quiz" },
+          { "/": "/daily-ayah", "comment": "daily ayah (reminder)" },
+          { "/": "/daily-dua", "comment": "daily dua" },
+          { "/": "/dua-library", "comment": "tool" },
+          { "/": "/widget/*", "comment": "reserved for native home-screen widgets" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["<TEAM_ID>.com.nourcommunity.nour"]
+  }
+}

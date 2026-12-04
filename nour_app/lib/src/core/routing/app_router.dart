@@ -355,6 +355,40 @@ class AppRouter extends RootStackRouter {
               page: ZakatCalculatorRoute.page,
             ),
 
+            /// Premium (paywall = slide-up modal, welcome = fade celebration)
+            customRoute(
+              path: RoutePaths.paywall,
+              page: PaywallRoute.page,
+              transitionsBuilder: TransitionsBuilders.slideBottom,
+              durationInMilliseconds: 350,
+            ),
+            customRoute(
+              path: RoutePaths.premiumWelcome,
+              page: PremiumWelcomeRoute.page,
+              transitionsBuilder: TransitionsBuilders.fadeIn,
+              durationInMilliseconds: 400,
+            ),
+            AutoRoute(
+              path: RoutePaths.manageSubscription,
+              page: ManageSubscriptionRoute.page,
+            ),
+
+            /// Family Pack
+            AutoRoute(
+              path: RoutePaths.familyHub,
+              page: FamilyHubRoute.page,
+            ),
+            customRoute(
+              path: RoutePaths.familyJoin,
+              page: FamilyJoinRoute.page,
+              transitionsBuilder: TransitionsBuilders.slideBottom,
+              durationInMilliseconds: 350,
+            ),
+            AutoRoute(
+              path: RoutePaths.familyScan,
+              page: FamilyScanRoute.page,
+            ),
+
             /// Rewards (full-screen over the bottom navbar, fade-in pop)
             customRoute(
               path: RoutePaths.rewardStreak,

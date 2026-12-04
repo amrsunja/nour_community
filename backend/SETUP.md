@@ -101,3 +101,39 @@ final res = await supabase.functions.invoke('getQuiz');
 final res = await supabase.functions.invoke('submitQuiz',
     body: {'answers': [{'question_id': 1, 'selected_option_index': 3}]});
 ```
+
+## 8. Premium & Family (docs/v2_premium)
+
+Deploy in this order (07 §5). Flags `premium_enabled` / `family_enabled` stay **false** until testers have the new build.
+
+1. Secrets (never in git or the app):
+   ```bash
+   supabase secrets set REVENUECAT_SECRET_API_KEY=sk_xxx REVENUECAT_WEBHOOK_AUTH=$(openssl rand -hex 32)
+   # INTERNAL_FUNCTIONS_KEY and FCM_* already exist (send-push).
+   ```
+2. Migrations (P0 first, they are timestamp-ordered): `supabase db push`
+3. Functions:
+   ```bash
+   supabase functions deploy revenuecat-webhook --no-verify-jwt
+   supabase functions deploy subscription-sync
+   supabase functions deploy process-push-outbox --no-verify-jwt
+   supabase functions deploy send-push --no-verify-jwt   # new family kinds + preferences
+   ```
+4. Vault secrets used by the `push-outbox-dispatch` cron (SQL editor, per environment):
+   ```sql
+   select vault.create_secret('https://<project-ref>.supabase.co/functions/v1', 'project_functions_url');
+   select vault.create_secret('<INTERNAL_FUNCTIONS_KEY value>', 'internal_functions_key');
+   ```
+   Enable `pg_cron` and `pg_net` (Dashboard → Database → Extensions) before pushing the migrations,
+   otherwise schedule the jobs manually (see the notices printed by the migrations):
+   `push-outbox-dispatch` (every minute), `push-outbox-cleanup`, `premium-refresh-expired` (*/15),
+   `revenuecat-events-retention`, `family-goals-expire` (*/30).
+5. RevenueCat dashboard → Integrations → Webhooks: URL `https://<ref>.supabase.co/functions/v1/revenuecat-webhook`,
+   Authorization header = the `REVENUECAT_WEBHOOK_AUTH` value, sandbox + production events.
+   "Send test event" must return 200. Restore behavior: **Keep with original App User ID**.
+6. Before go-live, log ONE sandbox `GET /v1/subscribers/{uid}` response (no PII) and compare it with
+   `functions/_shared/revenuecat.ts` `normalize()` (03 §4).
+
+Tests: `supabase test db` (pgTAP files in `supabase/tests/`), `deno test supabase/functions/_shared/`,
+and the concurrency script `supabase/tests/concurrency/family_join_race.ts` (usage in its header).
+Monitoring queries: `docs/v2_premium/ops_queries.sql`.

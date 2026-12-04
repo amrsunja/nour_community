@@ -25,4 +25,12 @@ abstract class SQLiteConfig {
   // (calculation method only; per-prayer notifications now live in their
   // own columns above and are owned by the notifications feature).
   static const String prayerSettingsKey = 'prayer_settings';
+
+  // Premium (docs/v2_premium/03 §7.4, 04 §6). Display-only cache — never
+  // authoritative: {userId, isPremium, source, expiresAt, fetchedAt} (R4.8).
+  static const String premiumCacheKey = 'premium_cache';
+  // ISO timestamp of the last home-banner dismissal (hidden for 7 days).
+  static const String premiumBannerDismissedAtKey = 'premium_banner_dismissed_at';
+  // JSON map of one-time notices already shown (reciter fallback, family ended…).
+  static const String premiumNoticesKey = 'premium_notices';
 }

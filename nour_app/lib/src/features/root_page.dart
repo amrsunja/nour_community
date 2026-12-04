@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/widgets/splash_widget.dart';
 
+import 'package:nour/src/core/routing/deep_link_listener.dart';
 import 'package:nour/src/core/routing/deep_links_services.dart';
 
 import 'auth/ui/state_management/auth_provider.dart';
@@ -25,8 +26,13 @@ class RootPage extends HookConsumerWidget {
       final push = ref.read(pushProvider.notifier);
       await push.initialize();
       WidgetsBinding.instance.addPostFrameCallback((_) async {
+        final deepLinks = ref.read(deepLinksServicesProvider);
         await push.consumeInitialMessage();
-        await ref.read(deepLinksServicesProvider).flushPending();
+        // OS links (cold + warm) and local notification taps → deepLinks.open.
+        await ref.read(deepLinkListenerProvider).start();
+        await deepLinks.flushPending();
+        // `/f/{code}` saved before the session was ready (05 §6.4).
+        await deepLinks.resumePendingFamilyInvite();
       });
     });
 

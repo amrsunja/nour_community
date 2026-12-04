@@ -143,3 +143,15 @@ verify_jwt = false
 
 [functions.generate-mosque-receipt]
 verify_jwt = true
+
+# Premium / Family (docs/v2_premium). The webhook and the outbox dispatcher
+# authenticate with their own secrets (REVENUECAT_WEBHOOK_AUTH /
+# INTERNAL_FUNCTIONS_KEY), never with a Supabase JWT.
+[functions.revenuecat-webhook]
+verify_jwt = false
+
+[functions.subscription-sync]
+verify_jwt = true
+
+[functions.process-push-outbox]
+verify_jwt = false

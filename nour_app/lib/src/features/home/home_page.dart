@@ -11,6 +11,8 @@ import 'package:nour/src/core/utils/app_vibrations.dart';
 import 'package:nour/src/features/dhikr/ui/state_management/dhikr_provider.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 import 'package:nour/src/features/profile/ui/state_management/reward_provider.dart';
+import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
+import 'package:nour/src/features/premium/ui/widgets/premium_notices_listener.dart';
 
 @RoutePage()
 class HomePage extends HookConsumerWidget {
@@ -24,6 +26,15 @@ class HomePage extends HookConsumerWidget {
     // Reward coordinator: pushes the streak / daily-dhikr reward pages off the
     // realtime daily_activity stream (once per day, claimed server-side).
     ref.watch(rewardListenerProvider);
+
+    // Premium: refresh the server status on resume (+ 24 h store sync), and
+    // show one-time notices (family pack ended, …).
+    useOnAppLifecycleStateChange((_, current) {
+      if (current == AppLifecycleState.resumed) {
+        ref.read(premiumProvider.notifier).refresh();
+      }
+    });
+    usePremiumNotices(context, ref);
 
     useEffect(() {
       WidgetsBinding.instance.addPostFrameCallback(

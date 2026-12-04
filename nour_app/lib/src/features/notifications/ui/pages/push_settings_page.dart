@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
@@ -24,12 +25,17 @@ class PushSettingsPage extends ConsumerWidget {
     final services = ref.read(pushNotificationsServicesProvider);
 
     final isMosque = profile?.isMosqueAccount ?? false;
+    final familyOn = ref.watch(familyEnabledProvider);
     final kinds = <(String, String, String)>[
       if (!isMosque) ('mosque_post', l10n.push_kind_mosque_post, l10n.push_kind_mosque_post_hint),
       if (!isMosque) ('mosque_event', l10n.push_kind_mosque_event, l10n.push_kind_mosque_event_hint),
       if (!isMosque) ('mosque_campaign', l10n.push_kind_mosque_campaign, l10n.push_kind_mosque_campaign_hint),
       if (!isMosque) ('mosque_broadcast', l10n.push_kind_mosque_broadcast, l10n.push_kind_mosque_broadcast_hint),
       if (isMosque) ('mosque_status', l10n.push_kind_mosque_status, l10n.push_kind_mosque_status_hint),
+      // Family (05 §10.3). Removals, dissolution, end of the pack and billing
+      // issues are transactional and always on — not toggleable.
+      if (!isMosque && familyOn) ('family_updates', l10n.push_kind_family_updates, l10n.push_kind_family_updates_hint),
+      if (!isMosque && familyOn) ('family_milestone', l10n.push_kind_family_goals, l10n.push_kind_family_goals_hint),
       ('system', l10n.push_kind_system, l10n.push_kind_system_hint),
     ];
 

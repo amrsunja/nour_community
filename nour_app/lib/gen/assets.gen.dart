@@ -430,6 +430,22 @@ class $AssetsImagesGen {
   AssetGenImage get prayerTimeMaghrib =>
       const AssetGenImage('assets/images/prayer_time_maghrib.png');
 
+  /// File path: assets/images/premium_crown.png
+  AssetGenImage get premiumCrown =>
+      const AssetGenImage('assets/images/premium_crown.png');
+
+  /// File path: assets/images/premium_lantern.png
+  AssetGenImage get premiumLantern =>
+      const AssetGenImage('assets/images/premium_lantern.png');
+
+  /// File path: assets/images/premium_reciters.png
+  AssetGenImage get premiumReciters =>
+      const AssetGenImage('assets/images/premium_reciters.png');
+
+  /// File path: assets/images/premium_star.png
+  AssetGenImage get premiumStar =>
+      const AssetGenImage('assets/images/premium_star.png');
+
   /// File path: assets/images/star.png
   AssetGenImage get star => const AssetGenImage('assets/images/star.png');
 
@@ -496,6 +512,10 @@ class $AssetsImagesGen {
     prayerTimeFajr,
     prayerTimeIsha,
     prayerTimeMaghrib,
+    premiumCrown,
+    premiumLantern,
+    premiumReciters,
+    premiumStar,
     star,
   ];
 }

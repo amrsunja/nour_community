@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nour/src/features/premium/ui/widgets/premium_home_banner.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -170,6 +171,8 @@ class DashboardPage extends HookConsumerWidget {
                   l10n.common_sunday_tag
                 ],
               ),
+              // Premium upsell (04 §6) — collapses to nothing when hidden.
+              const PremiumHomeBanner(padding: EdgeInsets.only(top: 16)),
               const UISpace.vert(16),
               UIAppearAnimation(
                 child: UiRepeatShimerAnimation(

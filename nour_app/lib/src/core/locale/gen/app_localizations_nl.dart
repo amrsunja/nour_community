@@ -4189,4 +4189,904 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get error_api_mosque_donations_not_verified =>
       'Je moskee moet geverifieerd zijn voordat je donaties kunt instellen.';
+
+  @override
+  String get auth_connect_subtitle_premium =>
+      'Maak je gratis account aan om je proefperiode te starten. Je voortgang blijft bewaard.';
+
+  @override
+  String get auth_connect_subtitle_family =>
+      'Maak je gratis account aan om je bij de familie aan te sluiten. Je voortgang blijft bewaard.';
+
+  @override
+  String get common_close => 'Sluiten';
+
+  @override
+  String get deeplink_invite_invalid => 'Deze uitnodigingslink is niet geldig';
+
+  @override
+  String get error_api_purchase_pending =>
+      'Betaling wacht op goedkeuring. Premium wordt ontgrendeld zodra deze is bevestigd.';
+
+  @override
+  String get error_api_already_subscribed =>
+      'Je hebt dit abonnement al. Je aankoop wordt hersteld…';
+
+  @override
+  String get error_api_purchase_owned_by_other_account =>
+      'Deze aankoop hoort bij een ander Nour-account. Log in met dat account.';
+
+  @override
+  String get error_api_store_unavailable =>
+      'De store is nu niet beschikbaar. Probeer het opnieuw.';
+
+  @override
+  String get error_api_purchases_not_allowed =>
+      'Aankopen zijn uitgeschakeld op dit apparaat.';
+
+  @override
+  String get error_api_purchase_failed =>
+      'De aankoop kon niet worden voltooid. Er is niets in rekening gebracht.';
+
+  @override
+  String get error_api_account_required => 'Maak eerst een account aan.';
+
+  @override
+  String get error_api_store_sync_failed =>
+      'We konden je abonnement niet controleren. Probeer het opnieuw.';
+
+  @override
+  String get error_api_premium_status_load_failed =>
+      'We konden je Premium-status niet laden.';
+
+  @override
+  String get error_api_offerings_load_failed =>
+      'De abonnementen zijn nu niet beschikbaar.';
+
+  @override
+  String get error_api_invite_invalid =>
+      'Deze code is niet geldig. Controleer hem en probeer het opnieuw.';
+
+  @override
+  String get error_api_invite_expired =>
+      'Deze uitnodiging is verlopen. Vraag om een nieuwe code.';
+
+  @override
+  String get error_api_family_full => 'Deze familie is vol (5 personen).';
+
+  @override
+  String get error_api_family_inactive =>
+      'Dit Family Pack is momenteel niet actief.';
+
+  @override
+  String get error_api_already_in_family =>
+      'Je zit al in een familie. Verlaat die eerst om je bij een andere aan te sluiten.';
+
+  @override
+  String get error_api_already_member => 'Je bent al lid van deze familie.';
+
+  @override
+  String get error_api_cannot_join_own_family =>
+      'Dit is de code van je eigen familie.';
+
+  @override
+  String get error_api_family_join_limit =>
+      'Deze familie heeft het jaarlijkse maximum aan nieuwe leden bereikt.';
+
+  @override
+  String get error_api_too_many_attempts =>
+      'Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.';
+
+  @override
+  String get error_api_too_many_invites =>
+      'Te veel uitnodigingen vandaag. Probeer het morgen opnieuw.';
+
+  @override
+  String get error_api_not_family_owner =>
+      'Alleen de eigenaar van de familie kan dit doen.';
+
+  @override
+  String get error_api_not_family_member =>
+      'Je bent geen lid van deze familie.';
+
+  @override
+  String get error_api_owner_cannot_leave =>
+      'Als eigenaar kun je de familie sluiten in plaats van haar te verlaten.';
+
+  @override
+  String get error_api_family_goal_limit =>
+      'Je familie heeft al 3 actieve doelen.';
+
+  @override
+  String get error_api_family_goal_duplicate => 'Dit doel loopt al.';
+
+  @override
+  String get error_api_family_goal_invalid => 'Dit doel is niet beschikbaar.';
+
+  @override
+  String get error_api_ramadan_not_active =>
+      'Ramadan-doelen zijn beschikbaar tijdens de Ramadan.';
+
+  @override
+  String get error_api_family_invalid_name =>
+      'De familienaam mag maximaal 40 tekens bevatten.';
+
+  @override
+  String get error_api_family_load_failed => 'We konden je familie niet laden.';
+
+  @override
+  String get error_api_family_action_failed =>
+      'Er ging iets mis. Probeer het opnieuw.';
+
+  @override
+  String get paywall_title_default => 'Je praktijk, zonder grenzen.';
+
+  @override
+  String get paywall_subtitle_default =>
+      'Ontgrendel de volledige Nour-ervaring en verdiep elke dag je deen.';
+
+  @override
+  String get paywall_title_dua_wall => 'Deel je dua met de community';
+
+  @override
+  String get paywall_subtitle_dua_wall =>
+      'Plaats je dua\'s en ontvang de Ameen van de hele community.';
+
+  @override
+  String get paywall_title_reciter => 'Ontgrendel je favoriete recitatoren';
+
+  @override
+  String get paywall_subtitle_reciter =>
+      'Luister naar de Koran met de stem die je hart raakt.';
+
+  @override
+  String get paywall_title_family => 'Nour Premium voor je hele familie';
+
+  @override
+  String get paywall_subtitle_family =>
+      'Tot 5 personen, één abonnement en een familieruimte om samen te groeien.';
+
+  @override
+  String get paywall_title_widget => 'Nour op je startscherm';
+
+  @override
+  String get paywall_subtitle_widget =>
+      'Adhkar en gebedstijden in één oogopslag met Premium-widgets.';
+
+  @override
+  String get paywall_benefit_dua_wall => 'Dua-muur';
+
+  @override
+  String get paywall_benefit_dua_wall_desc =>
+      'Vraag om dua\'s en doe dua\'s met de community';
+
+  @override
+  String get paywall_benefit_reciters => 'Premium-recitatoren';
+
+  @override
+  String get paywall_benefit_reciters_desc => 'Volledige audio-personalisatie';
+
+  @override
+  String get paywall_benefit_widgets => 'Premium-widgets';
+
+  @override
+  String get paywall_benefit_widgets_desc =>
+      'Adhkar en gebeden op je startscherm';
+
+  @override
+  String get paywall_benefit_family => 'Family Pack';
+
+  @override
+  String get paywall_benefit_family_desc =>
+      'Deel Premium en voortgang met maximaal 4 dierbaren';
+
+  @override
+  String get paywall_select_plan => 'Kies je abonnement';
+
+  @override
+  String get paywall_select_plan_trial =>
+      'Kies een abonnement voor je gratis proefperiode';
+
+  @override
+  String get paywall_offer_annual => 'Jaarlijks';
+
+  @override
+  String get paywall_offer_monthly => 'Maandelijks';
+
+  @override
+  String get paywall_offer_family => 'Familie';
+
+  @override
+  String get paywall_per_year => '/jaar';
+
+  @override
+  String get paywall_per_month => '/maand';
+
+  @override
+  String get paywall_per_week => '/week';
+
+  @override
+  String get paywall_badge_best_value => 'Voordeligst';
+
+  @override
+  String paywall_badge_save(int percent) {
+    return 'Bespaar $percent%';
+  }
+
+  @override
+  String paywall_badge_family_people(int count) {
+    return '$count leden';
+  }
+
+  @override
+  String paywall_annual_per_month(String price) {
+    return 'Slechts $price/maand, jaarlijks gefactureerd';
+  }
+
+  @override
+  String paywall_trial_then(int days, String price) {
+    return '$days dagen gratis, daarna $price';
+  }
+
+  @override
+  String paywall_intro_then(String introPrice, String price) {
+    return '$introPrice het eerste jaar, daarna $price';
+  }
+
+  @override
+  String paywall_billed(String price) {
+    return 'Gefactureerd: $price';
+  }
+
+  @override
+  String paywall_cta_start_trial(int days) {
+    return 'Start mijn gratis proefperiode van $days dagen';
+  }
+
+  @override
+  String get paywall_cta_continue => 'Doorgaan';
+
+  @override
+  String get paywall_cancel_anytime => 'Altijd opzegbaar.';
+
+  @override
+  String get paywall_trial_reminder =>
+      'We herinneren je 2 dagen voordat je proefperiode afloopt.';
+
+  @override
+  String get paywall_restore => 'Aankopen herstellen';
+
+  @override
+  String get paywall_terms => 'Gebruiksvoorwaarden';
+
+  @override
+  String get paywall_privacy => 'Privacybeleid';
+
+  @override
+  String get paywall_close => 'Sluiten';
+
+  @override
+  String paywall_legal_autorenew(String name, String price) {
+    return '$name: $price. De betaling wordt in rekening gebracht via je App Store- of Google Play-account. Het abonnement wordt automatisch verlengd, tenzij het ten minste 24 uur voor het einde van de huidige periode wordt opgezegd. Beheer of annuleer het op elk moment in de accountinstellingen van je store.';
+  }
+
+  @override
+  String get paywall_activating => 'Je Premium wordt geactiveerd…';
+
+  @override
+  String get paywall_activation_delayed =>
+      'Aankoop ontvangen. De activering is bezig, we laten het je weten zodra het klaar is.';
+
+  @override
+  String get paywall_offers_error =>
+      'De abonnementen konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.';
+
+  @override
+  String get paywall_restore_none =>
+      'Er is geen actief abonnement gevonden voor dit Apple- / Google-account.';
+
+  @override
+  String paywall_leave_family_title(String owner) {
+    return 'Eerst de familie van $owner verlaten?';
+  }
+
+  @override
+  String get paywall_leave_family_desc =>
+      'Je kunt maar in één familie zitten. Verlaat je huidige familie om je eigen Family Pack te starten.';
+
+  @override
+  String get paywall_leave_family_cta => 'Verlaten en doorgaan';
+
+  @override
+  String get paywall_teaser_cta_trial => 'Ontgrendel mijn gratis proefperiode';
+
+  @override
+  String get paywall_teaser_cta_plans => 'Bekijk Premium-abonnementen';
+
+  @override
+  String get paywall_teaser_dua_title => 'Deel je dua met de community';
+
+  @override
+  String get paywall_teaser_dua_1 => 'Plaats één dua per dag';
+
+  @override
+  String get paywall_teaser_dua_1_desc =>
+      'Deel een dagelijkse intentie met de community';
+
+  @override
+  String get paywall_teaser_dua_2 => 'Ontvang Ameen-meldingen';
+
+  @override
+  String get paywall_teaser_dua_2_desc =>
+      'Krijg een melding wanneer anderen voor je bidden';
+
+  @override
+  String get paywall_teaser_dua_3 => 'Bekijk je dua-geschiedenis';
+
+  @override
+  String get paywall_teaser_dua_3_desc =>
+      'Houd elke dua bij die je hebt gedeeld';
+
+  @override
+  String get paywall_teaser_reciter_title =>
+      'Ontgrendel je favoriete recitatoren';
+
+  @override
+  String get paywall_teaser_reciter_1 => 'Premium-stemmen';
+
+  @override
+  String get paywall_teaser_reciter_1_desc =>
+      'Ontdek een grotere selectie Koran-recitatoren';
+
+  @override
+  String get paywall_teaser_reciter_2 => 'Vind je favoriete stijl';
+
+  @override
+  String get paywall_teaser_reciter_2_desc =>
+      'Kies de toon en het ritme die je voorkeur hebben';
+
+  @override
+  String get paywall_teaser_reciter_3 => 'Eerst beluisteren, dan kiezen';
+
+  @override
+  String get paywall_teaser_reciter_3_desc =>
+      'Luister eerst en kies dan je recitator';
+
+  @override
+  String get premium_badge => 'Premium';
+
+  @override
+  String get premium_got_it => 'Begrepen';
+
+  @override
+  String get premium_see_premium => 'Bekijk Premium';
+
+  @override
+  String get premium_get_premium => 'Neem Premium';
+
+  @override
+  String get premium_coming_soon => 'Binnenkort';
+
+  @override
+  String get premium_coming_soon_desc =>
+      'Nour Premium is binnenkort beschikbaar, inshaAllah.';
+
+  @override
+  String get premium_banner_title => 'Ontgrendel Nour Premium';
+
+  @override
+  String get premium_banner_subtitle =>
+      'Dua-muur, Premium-recitatoren en een familieruimte voor je dagelijkse praktijk.';
+
+  @override
+  String get premium_banner_cta => 'Ontgrendel Premium';
+
+  @override
+  String get premium_banner_dismiss => 'Nu verbergen';
+
+  @override
+  String get premium_billing_issue =>
+      'Betalingsprobleem: werk je betaalmethode bij om Premium te behouden.';
+
+  @override
+  String premium_ended_title(String owner) {
+    return 'Het Family Pack van $owner is beëindigd';
+  }
+
+  @override
+  String get premium_ended_desc =>
+      'Premium-functies zijn gepauzeerd. Je kunt je eigen Premium nemen of de familie verlaten.';
+
+  @override
+  String premium_reciter_fallback(String reciter, String fallback) {
+    return '$reciter is een Premium-recitator. In plaats daarvan wordt $fallback afgespeeld.';
+  }
+
+  @override
+  String get premium_welcome_title_solo => 'Welkom bij Nour Premium';
+
+  @override
+  String get premium_welcome_subtitle_solo =>
+      'Moge Allah je reis zegenen en je ajr vermenigvuldigen.';
+
+  @override
+  String get premium_welcome_subtitle_trial =>
+      'Je gratis proefperiode is gestart. Moge Allah je reis zegenen en je ajr vermenigvuldigen.';
+
+  @override
+  String get premium_welcome_title_family =>
+      'Alhamdulillah! Je familieabonnement is actief';
+
+  @override
+  String get premium_welcome_subtitle_family =>
+      'Nodig maximaal 4 personen uit om je Nour Premium te delen.';
+
+  @override
+  String get premium_welcome_cta_explore => 'Alhamdulillah';
+
+  @override
+  String get premium_welcome_cta_invite => 'Uitnodigingslink delen';
+
+  @override
+  String get premium_trial_reminder_title =>
+      'Je gratis proefperiode eindigt over 2 dagen';
+
+  @override
+  String get premium_trial_reminder_body =>
+      'Je abonnement start na de proefperiode. Beheer het op elk moment in Instellingen.';
+
+  @override
+  String get settings_subscription_title => 'Abonnement';
+
+  @override
+  String get settings_subscription_free => 'Nour Gratis';
+
+  @override
+  String settings_subscription_renews_on(String date) {
+    return 'Wordt verlengd op $date';
+  }
+
+  @override
+  String settings_subscription_ends_on(String date) {
+    return 'Eindigt op $date';
+  }
+
+  @override
+  String settings_subscription_trial_ends(String date) {
+    return 'Gratis proefperiode eindigt op $date';
+  }
+
+  @override
+  String settings_subscription_family_source(String owner) {
+    return 'Inbegrepen in het Family Pack van $owner';
+  }
+
+  @override
+  String get settings_subscription_offline =>
+      'Offline: je laatst bekende status wordt getoond';
+
+  @override
+  String get settings_subscription_manage => 'Abonnement beheren';
+
+  @override
+  String get settings_subscription_update_payment => 'Bijwerken';
+
+  @override
+  String get settings_subscription_see_plans => 'Abonnementen bekijken';
+
+  @override
+  String get settings_subscription_upgrade_family => 'Upgraden naar Familie';
+
+  @override
+  String get settings_subscription_double_payment =>
+      'Je betaalt ook voor je eigen Premium. Je kunt dit opzeggen in de instellingen van je store; wij zeggen het nooit voor je op.';
+
+  @override
+  String get settings_subscription_store_note =>
+      'Abonnementen worden gefactureerd en beheerd door de App Store of Google Play.';
+
+  @override
+  String get profile_delete_subscription_warning =>
+      'Je App Store- / Google Play-abonnement wordt niet automatisch opgezegd wanneer je je account verwijdert.';
+
+  @override
+  String get profile_delete_subscription_warning_family =>
+      'Je App Store- / Google Play-abonnement wordt niet automatisch opgezegd en je familie wordt voor alle leden gesloten.';
+
+  @override
+  String get push_kind_family_updates => 'Familie-updates';
+
+  @override
+  String get push_kind_family_updates_hint =>
+      'Wanneer iemand je familie binnenkomt of verlaat';
+
+  @override
+  String get push_kind_family_goals => 'Familiedoelen';
+
+  @override
+  String get push_kind_family_goals_hint =>
+      'Nieuwe doelen en samen bereikte mijlpalen';
+
+  @override
+  String get family_my_family => 'Mijn familie';
+
+  @override
+  String get family_you => 'Jij';
+
+  @override
+  String get family_member_fallback => 'Lid';
+
+  @override
+  String get family_owner_fallback => 'de eigenaar';
+
+  @override
+  String get family_former_member => 'Voormalig lid';
+
+  @override
+  String get family_role_owner => 'Eigenaar';
+
+  @override
+  String get family_seat_pending => 'In afwachting';
+
+  @override
+  String get family_seat_invite => 'Uitnodigen';
+
+  @override
+  String family_seats_used(int used, int total) {
+    return '$used/$total leden';
+  }
+
+  @override
+  String get family_have_code => 'Ik heb een uitnodigingscode voor een familie';
+
+  @override
+  String get family_have_code_desc =>
+      'Voer de code in die je hebt ontvangen. We openen de uitnodiging zodra je account klaar is.';
+
+  @override
+  String get family_join_with_code =>
+      'Sluit je aan bij een familie met een code';
+
+  @override
+  String get family_join_title => 'Sluit je aan bij een familie';
+
+  @override
+  String get family_join_subtitle =>
+      'Voer de code van 6 tekens in die met je is gedeeld.';
+
+  @override
+  String get family_join_scan => 'Scan een QR-code';
+
+  @override
+  String family_join_invites_you(String owner) {
+    return '$owner nodigt je uit om je aan te sluiten';
+  }
+
+  @override
+  String get family_join_plan_name => 'Nour Premium-familieabonnement';
+
+  @override
+  String family_join_members_count(int count, int total) {
+    return '$count/$total leden';
+  }
+
+  @override
+  String get family_join_unlock => 'Wat je ontgrendelt';
+
+  @override
+  String get family_join_cta => 'Aansluiten bij het abonnement';
+
+  @override
+  String get family_join_other_code => 'Een andere code gebruiken';
+
+  @override
+  String get family_join_leave_current => 'Mijn huidige familie verlaten';
+
+  @override
+  String get family_join_in_other_family =>
+      'Je zit al in een andere familie. Verlaat die eerst om je bij deze aan te sluiten.';
+
+  @override
+  String get family_join_already_member =>
+      'Je maakt al deel uit van deze familie.';
+
+  @override
+  String get family_join_own_premium_warning =>
+      'Je betaalt al voor Premium. Na het aansluiten kun je je eigen abonnement opzeggen in de instellingen van je store.';
+
+  @override
+  String family_joined_title(String owner) {
+    return 'Welkom in de familie van $owner';
+  }
+
+  @override
+  String get family_joined_subtitle =>
+      'Premium is nu voor je ontgrendeld. Groei samen, inshaAllah.';
+
+  @override
+  String get family_open_hub => 'Mijn familie openen';
+
+  @override
+  String get family_scan_title => 'Uitnodiging scannen';
+
+  @override
+  String get family_scan_hint =>
+      'Richt je camera op de QR-code van de familie.';
+
+  @override
+  String get family_scan_invalid =>
+      'Deze QR-code is geen Nour-familie-uitnodiging.';
+
+  @override
+  String get family_scan_permission_denied =>
+      'Cameratoegang is nodig om te scannen. Je kunt de code ook typen.';
+
+  @override
+  String get family_scan_unavailable =>
+      'De camera is niet beschikbaar. Je kunt de code in plaats daarvan typen.';
+
+  @override
+  String get family_scan_open_settings => 'Instellingen openen';
+
+  @override
+  String get family_invite_title => 'Uitnodigen voor je familie';
+
+  @override
+  String get family_invite_subtitle =>
+      'Deel deze code. Hij werkt één keer en is 48 uur geldig.';
+
+  @override
+  String get family_invite_code_label => 'Uitnodigingscode';
+
+  @override
+  String family_invite_valid_hours(int hours) {
+    return 'Geldig voor $hours u';
+  }
+
+  @override
+  String family_invite_valid_minutes(int minutes) {
+    return 'Geldig voor $minutes min';
+  }
+
+  @override
+  String get family_invite_expired_label => 'Verlopen';
+
+  @override
+  String get family_invite_show_qr => 'QR-code tonen';
+
+  @override
+  String get family_invite_qr_label => 'QR-code van de uitnodiging';
+
+  @override
+  String get family_invite_share => 'Uitnodigingslink delen';
+
+  @override
+  String get family_invite_copy => 'Code kopiëren';
+
+  @override
+  String get family_invite_copied => 'Code gekopieerd';
+
+  @override
+  String get family_invite_new_code => 'Nieuwe code';
+
+  @override
+  String get family_invite_revoke => 'Intrekken';
+
+  @override
+  String get family_invite_cta => 'Iemand uitnodigen';
+
+  @override
+  String family_invite_share_message(String code, String link) {
+    return 'Sluit je aan bij mijn familie op Nour 🌙 Gebruik code $code (48 u geldig). $link';
+  }
+
+  @override
+  String get family_full_label => 'Familie is vol';
+
+  @override
+  String get family_pending_invites => 'Openstaande uitnodigingen';
+
+  @override
+  String get family_hub_owner_title => 'Je familie';
+
+  @override
+  String family_hub_member_title(String owner) {
+    return 'Familie van $owner';
+  }
+
+  @override
+  String get family_progress_title => 'Voortgang van vandaag';
+
+  @override
+  String family_streak_days(int days) {
+    return '$days d';
+  }
+
+  @override
+  String get family_chip_dhikr => 'Dhikr';
+
+  @override
+  String get family_chip_quick_action => 'Dagelijkse actie';
+
+  @override
+  String get family_ajr_today => 'ajr vandaag';
+
+  @override
+  String family_ajr_points(int ajr) {
+    return '$ajr ajr';
+  }
+
+  @override
+  String get family_leaderboard_title => 'Top 5';
+
+  @override
+  String get family_period_week => 'Week';
+
+  @override
+  String get family_period_month => 'Maand';
+
+  @override
+  String get family_period_all => 'Altijd';
+
+  @override
+  String get family_leaderboard_all_hint =>
+      'Altijd telt de ajr die is verdiend sinds je bij deze familie kwam.';
+
+  @override
+  String get family_leaderboard_empty =>
+      'Nog geen ajr in deze periode. Begin met de dhikr van vandaag.';
+
+  @override
+  String get family_goals_title => 'Familiedoelen';
+
+  @override
+  String get family_goals_empty_owner =>
+      'Start een doel en boek samen vooruitgang, elke activiteit telt.';
+
+  @override
+  String get family_goals_empty_member =>
+      'Nog geen doel. De eigenaar van je familie kan er een starten.';
+
+  @override
+  String get family_goal_new => 'Nieuw doel';
+
+  @override
+  String get family_goal_create_title => 'Kies een familiedoel';
+
+  @override
+  String get family_goal_dhikr => 'Familie-dhikr';
+
+  @override
+  String get family_goal_dhikr_desc => 'Elke voltooide dhikr telt';
+
+  @override
+  String get family_goal_quiz => 'Familiequiz';
+
+  @override
+  String get family_goal_quiz_desc => 'Elke gespeelde quiz telt';
+
+  @override
+  String get family_goal_daily_dua => 'Eén dua per dag';
+
+  @override
+  String get family_goal_daily_dua_desc => 'Elk lid leest de dua van de dag';
+
+  @override
+  String get family_goal_quran => 'Koran lezen';
+
+  @override
+  String get family_goal_quran_desc => 'Elk lid leest de ayah van de dag';
+
+  @override
+  String get family_goal_ramadan => 'Samen door de Ramadan';
+
+  @override
+  String get family_goal_ramadan_desc => 'Elke streakdag tijdens de Ramadan';
+
+  @override
+  String family_goal_target(int target, int days) {
+    return 'Doel: $target in $days dagen';
+  }
+
+  @override
+  String family_goal_target_ramadan(int target) {
+    return 'Doel: $target tijdens de Ramadan';
+  }
+
+  @override
+  String family_goal_progress(int progress, int target) {
+    return '$progress / $target';
+  }
+
+  @override
+  String family_goal_days_left(int days) {
+    return 'Nog $days dagen';
+  }
+
+  @override
+  String get family_goal_last_day => 'Laatste dag';
+
+  @override
+  String get family_goal_completed => 'Voltooid, Alhamdulillah';
+
+  @override
+  String get family_goal_cancel => 'Dit doel stoppen';
+
+  @override
+  String get family_goal_cancel_confirm =>
+      'Dit doel stoppen voor de hele familie?';
+
+  @override
+  String get family_leave => 'Familie verlaten';
+
+  @override
+  String family_leave_confirm_title(String owner) {
+    return 'De familie van $owner verlaten?';
+  }
+
+  @override
+  String get family_leave_confirm_desc =>
+      'Je verliest direct de Premium die bij het Family Pack hoort.';
+
+  @override
+  String get family_left_message => 'Je hebt de familie verlaten.';
+
+  @override
+  String get family_remove => 'Verwijderen';
+
+  @override
+  String family_remove_confirm_title(String name) {
+    return '$name uit de familie verwijderen?';
+  }
+
+  @override
+  String get family_remove_confirm_desc =>
+      'Diegene verliest direct Premium. Je kunt iemand anders uitnodigen.';
+
+  @override
+  String get family_dissolve => 'De familie sluiten';
+
+  @override
+  String get family_dissolve_confirm_title => 'Je familie sluiten?';
+
+  @override
+  String get family_dissolve_confirm_desc =>
+      'Alle leden verliezen direct Premium. Je eigen abonnement wordt niet opgezegd.';
+
+  @override
+  String get family_rename => 'De familie hernoemen';
+
+  @override
+  String get family_rename_hint => 'bijv. Familie Rahmani';
+
+  @override
+  String get family_renew => 'Verlengen';
+
+  @override
+  String get family_owner_inactive =>
+      'Je Family Pack is beëindigd. Verleng het om Premium voor je familie te herstellen.';
+
+  @override
+  String get family_offline_chip => 'Offline';
+
+  @override
+  String get family_discover_title => 'Nour Family Pack';
+
+  @override
+  String get family_discover_desc =>
+      'Eén abonnement voor maximaal 5 personen, en een privéruimte om elkaars voortgang te zien en samen doelen te bereiken.';
+
+  @override
+  String get family_discover_cta => 'Ontdek het Family Pack';
+
+  @override
+  String get family_upgrade_note =>
+      'Upgraden vervangt je huidige abonnement; de store betaalt het ongebruikte deel terug.';
+
+  @override
+  String get family_restart_title => 'Stel je familie in';
+
+  @override
+  String get family_restart_desc =>
+      'Je Family Pack is actief. Nodig maximaal 4 personen uit om het te delen.';
 }
