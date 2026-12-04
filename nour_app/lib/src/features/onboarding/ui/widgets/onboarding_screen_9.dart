@@ -3,10 +3,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
-import 'package:nour/src/core/network/supabase_client.dart';
-import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/core/utils/enums/gender_type.dart';
+import 'package:nour/src/features/premium/ui/state_management/onboarding_paywall_provider.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 
 class OnboardingScreen9 extends HookConsumerWidget {
@@ -15,7 +14,6 @@ class OnboardingScreen9 extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = UITheme.of(context);
-    final navigationServices = ref.read(navigationServicesProvider);
     final l10n = ref.watch(l10nProvider);
     final profilePresenter = ref.read(profileProvider.notifier);
     final profile = ref.watch(profileProvider).profile;
@@ -44,10 +42,8 @@ class OnboardingScreen9 extends HookConsumerWidget {
 
       if (!completed) return ;
 
-      final currentUserEmail = supabaseClient.auth.currentUser?.email;
-      final needToSignIn = currentUserEmail == null || currentUserEmail.isEmpty;
-
-      navigationServices.toHome(openSignIn: needToSignIn);
+      // Pending family invite / once-in-a-lifetime paywall / Home (04 §4).
+      await ref.read(onboardingCompletionProvider).finish();
     }
 
     return Padding(

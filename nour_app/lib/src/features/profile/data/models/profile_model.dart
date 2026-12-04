@@ -23,6 +23,9 @@ class ProfileModel extends Equatable {
   final String? countryCode;
   /// Per-kind push toggles; a missing key means enabled.
   final Map<String, dynamic> pushPrefs;
+  /// Set server-side (fn_mark_onboarding_paywall_shown) — the end-of-
+  /// onboarding paywall is shown once in a lifetime (04 §4).
+  final DateTime? onboardingPaywallShownAt;
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
@@ -42,6 +45,7 @@ class ProfileModel extends Equatable {
     this.accountType = AccountType.user,
     this.countryCode,
     this.pushPrefs = const {},
+    this.onboardingPaywallShownAt,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -66,6 +70,7 @@ class ProfileModel extends Equatable {
     accountType: AccountType.fromString(json['account_type'] as String?),
     countryCode: json['country_code'] as String?,
     pushPrefs: (json['push_prefs'] as Map?)?.cast<String, dynamic>() ?? const {},
+    onboardingPaywallShownAt: DateTime.tryParse(json['onboarding_paywall_shown_at'] as String? ?? ''),
     createdAt: DateTime.tryParse(json['created_at'] ?? ''),
     updatedAt: DateTime.tryParse(json['updated_at'] ?? ''),
   );
@@ -89,6 +94,7 @@ class ProfileModel extends Equatable {
     AccountType? accountType,
     String? countryCode,
     Map<String, dynamic>? pushPrefs,
+    DateTime? onboardingPaywallShownAt,
   }) {
     return ProfileModel(
       id: id,
@@ -106,6 +112,7 @@ class ProfileModel extends Equatable {
       accountType: accountType ?? this.accountType,
       countryCode: countryCode ?? this.countryCode,
       pushPrefs: pushPrefs ?? this.pushPrefs,
+      onboardingPaywallShownAt: onboardingPaywallShownAt ?? this.onboardingPaywallShownAt,
       createdAt: createdAt,
       updatedAt: updatedAt,
     );
@@ -128,6 +135,7 @@ class ProfileModel extends Equatable {
     accountType,
     countryCode,
     pushPrefs,
+    onboardingPaywallShownAt,
     createdAt,
     updatedAt,
   ];

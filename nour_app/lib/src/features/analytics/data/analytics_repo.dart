@@ -164,6 +164,47 @@ class AnalyticsRepo {
         AnalyticsParams.enabled: enabled,
       });
 
+  // ── Premium (04 §11). Revenue comes from RevenueCat, never Firebase. ─────
+  Future<void> trackPremium(String event, [Map<String, Object?> params = const {}]) =>
+      remoteDatasource.logEvent(event, params);
+
+  Future<void> trackPaywallViewed({required String context, String? offeringId}) =>
+      trackPremium(AnalyticsEvents.paywallViewed, {'context': context, 'offering_id': offeringId});
+
+  Future<void> trackPaywallPackageSelected({required String context, required String package}) =>
+      trackPremium(AnalyticsEvents.paywallPackageSelected, {'context': context, 'package': package});
+
+  Future<void> trackPaywallPurchase(
+    String event, {
+    required String context,
+    required String package,
+    bool? isTrial,
+    String? errorCode,
+  }) =>
+      trackPremium(event, {
+        'context': context,
+        'package': package,
+        'is_trial': isTrial,
+        'error_code': errorCode,
+      });
+
+  Future<void> trackPaywallClosed({required String context, required int secondsVisible}) =>
+      trackPremium(AnalyticsEvents.paywallClosed, {'context': context, 'seconds_visible': secondsVisible});
+
+  /// [result] = `restored` | `none` | `other_account` | `error`.
+  Future<void> trackPaywallRestoreResult(String result) =>
+      trackPremium(AnalyticsEvents.paywallRestoreResult, {'result': result});
+
+  Future<void> trackPremiumGateBlocked(String feature) =>
+      trackPremium(AnalyticsEvents.premiumGateBlocked, {'feature': feature});
+
+  Future<void> trackPremiumWelcomeViewed({required String plan, required bool isTrial}) =>
+      trackPremium(AnalyticsEvents.premiumWelcomeViewed, {'plan': plan, 'is_trial': isTrial});
+
+  // ── Family (05 §11). Never codes, names or other members' ids. ──────────
+  Future<void> trackFamily(String event, [Map<String, Object?> params = const {}]) =>
+      remoteDatasource.logEvent(event, params);
+
   // ── Settings ────────────────────────────────────────────────────────────
   Future<void> trackSettingsOpen() =>
       remoteDatasource.logEvent(AnalyticsEvents.settingsOpen);
@@ -175,5 +216,17 @@ class AnalyticsRepo {
       remoteDatasource.logEvent(AnalyticsEvents.settingChanged, {
         AnalyticsParams.settingKey: key,
         AnalyticsParams.settingValue: value,
+      });
+
+  // ── Deep links ──────────────────────────────────────────────────────────
+  /// [target] = `DeepLinkTarget.analyticsName` (e.g. `family_join`, `ayah`),
+  /// [source] = `DeepLinkSource.value` (`os`, `push`, `local_notification`…).
+  Future<void> trackDeepLinkOpened({
+    required String target,
+    required String source,
+  }) =>
+      remoteDatasource.logEvent(AnalyticsEvents.deeplinkOpened, {
+        'target': target,
+        AnalyticsParams.source: source,
       });
 }

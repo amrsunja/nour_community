@@ -57,10 +57,6 @@ dependencies:
   # Navigation
   auto_route: ^11.1.0
 
-  # In app purchase
-  in_app_purchase: ^3.3.0            # -> in_app_purchase_android 0.5.x (Play Billing 8.0.0)
-  in_app_purchase_storekit: ^0.4.8
-
   # Notifications
   flutter_local_notifications: ^19.5.0
   timezone: ^0.10.0
@@ -120,6 +116,15 @@ dependencies:
   geocoding: ^3.0.0
   shared_preferences: ^2.5.5
   share_plus: ^12.0.0
+
+  # Premium subscriptions (RevenueCat — the only place that talks to the stores).
+  # Pinned: see docs/v2_premium/03 §7.1.
+  purchases_flutter: 10.19.0
+  # Family invitations: display + scan QR codes (05 §6.1)
+  qr_flutter: 4.1.0
+  mobile_scanner: 7.5.0
+  # OS universal / app links → DeepLinksServices.open() (06 §2.2)
+  app_links: 7.2.2
 
 
 

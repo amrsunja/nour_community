@@ -4183,4 +4183,901 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get error_api_mosque_donations_not_verified =>
       'Masjid anda mesti disahkan sebelum boleh menyediakan derma.';
+
+  @override
+  String get auth_connect_subtitle_premium =>
+      'Cipta akaun percuma anda untuk memulakan percubaan. Kemajuan anda kekal bersama anda.';
+
+  @override
+  String get auth_connect_subtitle_family =>
+      'Cipta akaun percuma anda untuk menyertai keluarga. Kemajuan anda kekal bersama anda.';
+
+  @override
+  String get common_close => 'Tutup';
+
+  @override
+  String get deeplink_invite_invalid => 'Pautan jemputan ini tidak sah';
+
+  @override
+  String get error_api_purchase_pending =>
+      'Pembayaran menunggu kelulusan. Premium akan dibuka sebaik sahaja ia disahkan.';
+
+  @override
+  String get error_api_already_subscribed =>
+      'Anda sudah mempunyai langganan ini. Memulihkan pembelian anda…';
+
+  @override
+  String get error_api_purchase_owned_by_other_account =>
+      'Pembelian ini milik akaun Nour yang lain. Log masuk dengan akaun tersebut.';
+
+  @override
+  String get error_api_store_unavailable =>
+      'Kedai tidak tersedia buat masa ini. Sila cuba lagi.';
+
+  @override
+  String get error_api_purchases_not_allowed =>
+      'Pembelian dinyahdayakan pada peranti ini.';
+
+  @override
+  String get error_api_purchase_failed =>
+      'Pembelian tidak dapat diselesaikan. Anda tidak dicaj.';
+
+  @override
+  String get error_api_account_required => 'Sila cipta akaun terlebih dahulu.';
+
+  @override
+  String get error_api_store_sync_failed =>
+      'Kami tidak dapat menyemak langganan anda. Sila cuba lagi.';
+
+  @override
+  String get error_api_premium_status_load_failed =>
+      'Kami tidak dapat memuatkan status Premium anda.';
+
+  @override
+  String get error_api_offerings_load_failed =>
+      'Pelan tidak tersedia buat masa ini.';
+
+  @override
+  String get error_api_invite_invalid =>
+      'Kod ini tidak sah. Semak dan cuba lagi.';
+
+  @override
+  String get error_api_invite_expired =>
+      'Jemputan ini telah tamat tempoh. Minta kod baharu.';
+
+  @override
+  String get error_api_family_full => 'Keluarga ini sudah penuh (5 orang).';
+
+  @override
+  String get error_api_family_inactive =>
+      'Family Pack ini tidak aktif buat masa ini.';
+
+  @override
+  String get error_api_already_in_family =>
+      'Anda sudah berada dalam sebuah keluarga. Keluar dahulu untuk menyertai keluarga lain.';
+
+  @override
+  String get error_api_already_member =>
+      'Anda sudah menjadi ahli keluarga ini.';
+
+  @override
+  String get error_api_cannot_join_own_family =>
+      'Ini ialah kod keluarga anda sendiri.';
+
+  @override
+  String get error_api_family_join_limit =>
+      'Keluarga ini telah mencapai had tahunan ahli baharu.';
+
+  @override
+  String get error_api_too_many_attempts =>
+      'Terlalu banyak percubaan. Sila tunggu beberapa minit dan cuba lagi.';
+
+  @override
+  String get error_api_too_many_invites =>
+      'Terlalu banyak jemputan hari ini. Cuba lagi esok.';
+
+  @override
+  String get error_api_not_family_owner =>
+      'Hanya pemilik keluarga boleh melakukan ini.';
+
+  @override
+  String get error_api_not_family_member => 'Anda bukan ahli keluarga ini.';
+
+  @override
+  String get error_api_owner_cannot_leave =>
+      'Sebagai pemilik, anda boleh menutup keluarga dan bukannya keluar.';
+
+  @override
+  String get error_api_family_goal_limit =>
+      'Keluarga anda sudah mempunyai 3 matlamat aktif.';
+
+  @override
+  String get error_api_family_goal_duplicate => 'Matlamat ini sedang berjalan.';
+
+  @override
+  String get error_api_family_goal_invalid => 'Matlamat ini tidak tersedia.';
+
+  @override
+  String get error_api_ramadan_not_active =>
+      'Matlamat Ramadan dibuka sepanjang Ramadan.';
+
+  @override
+  String get error_api_family_invalid_name =>
+      'Nama keluarga mestilah 40 aksara atau kurang.';
+
+  @override
+  String get error_api_family_load_failed =>
+      'Kami tidak dapat memuatkan keluarga anda.';
+
+  @override
+  String get error_api_family_action_failed =>
+      'Sesuatu telah berlaku. Sila cuba lagi.';
+
+  @override
+  String get paywall_title_default => 'Amalan anda, tanpa had.';
+
+  @override
+  String get paywall_subtitle_default =>
+      'Buka pengalaman Nour sepenuhnya dan perdalami agama anda setiap hari.';
+
+  @override
+  String get paywall_title_dua_wall => 'Kongsi doa anda dengan komuniti';
+
+  @override
+  String get paywall_subtitle_dua_wall =>
+      'Siarkan doa anda dan terima Amin daripada seluruh komuniti.';
+
+  @override
+  String get paywall_title_reciter => 'Buka qari kegemaran anda';
+
+  @override
+  String get paywall_subtitle_reciter =>
+      'Dengar Al-Quran dengan suara yang menyentuh hati anda.';
+
+  @override
+  String get paywall_title_family => 'Nour Premium untuk seluruh keluarga anda';
+
+  @override
+  String get paywall_subtitle_family =>
+      'Sehingga 5 orang, satu langganan dan ruang keluarga untuk berkembang bersama.';
+
+  @override
+  String get paywall_title_widget => 'Nour di skrin utama anda';
+
+  @override
+  String get paywall_subtitle_widget =>
+      'Zikir dan waktu solat sepintas lalu dengan widget Premium.';
+
+  @override
+  String get paywall_benefit_dua_wall => 'Dinding Doa';
+
+  @override
+  String get paywall_benefit_dua_wall_desc =>
+      'Minta dan panjatkan doa bersama komuniti';
+
+  @override
+  String get paywall_benefit_reciters => 'Qari Premium';
+
+  @override
+  String get paywall_benefit_reciters_desc => 'Pemperibadian audio sepenuhnya';
+
+  @override
+  String get paywall_benefit_widgets => 'Widget Premium';
+
+  @override
+  String get paywall_benefit_widgets_desc =>
+      'Zikir dan solat di skrin utama anda';
+
+  @override
+  String get paywall_benefit_family => 'Family Pack';
+
+  @override
+  String get paywall_benefit_family_desc =>
+      'Kongsi Premium dan kemajuan dengan sehingga 4 orang tersayang';
+
+  @override
+  String get paywall_select_plan => 'Pilih pelan anda';
+
+  @override
+  String get paywall_select_plan_trial =>
+      'Pilih pelan untuk percubaan percuma anda';
+
+  @override
+  String get paywall_offer_annual => 'Tahunan';
+
+  @override
+  String get paywall_offer_monthly => 'Bulanan';
+
+  @override
+  String get paywall_offer_family => 'Keluarga';
+
+  @override
+  String get paywall_per_year => '/tahun';
+
+  @override
+  String get paywall_per_month => '/bulan';
+
+  @override
+  String get paywall_per_week => '/minggu';
+
+  @override
+  String get paywall_badge_best_value => 'Nilai terbaik';
+
+  @override
+  String paywall_badge_save(int percent) {
+    return 'Jimat $percent%';
+  }
+
+  @override
+  String paywall_badge_family_people(int count) {
+    return '$count ahli';
+  }
+
+  @override
+  String paywall_annual_per_month(String price) {
+    return 'Hanya $price/bulan, dibilkan setahun sekali';
+  }
+
+  @override
+  String paywall_trial_then(int days, String price) {
+    return '$days hari percuma, kemudian $price';
+  }
+
+  @override
+  String paywall_intro_then(String introPrice, String price) {
+    return '$introPrice untuk tahun pertama, kemudian $price';
+  }
+
+  @override
+  String paywall_billed(String price) {
+    return 'Dibilkan $price';
+  }
+
+  @override
+  String paywall_cta_start_trial(int days) {
+    return 'Mulakan percubaan percuma $days hari saya';
+  }
+
+  @override
+  String get paywall_cta_continue => 'Teruskan';
+
+  @override
+  String get paywall_cancel_anytime => 'Batal pada bila-bila masa.';
+
+  @override
+  String get paywall_trial_reminder =>
+      'Kami akan mengingatkan anda 2 hari sebelum percubaan anda tamat.';
+
+  @override
+  String get paywall_restore => 'Pulihkan pembelian';
+
+  @override
+  String get paywall_terms => 'Terma Penggunaan';
+
+  @override
+  String get paywall_privacy => 'Dasar Privasi';
+
+  @override
+  String get paywall_close => 'Tutup';
+
+  @override
+  String paywall_legal_autorenew(String name, String price) {
+    return '$name: $price. Bayaran dicaj ke akaun App Store atau Google Play anda. Langganan diperbaharui secara automatik melainkan ia dibatalkan sekurang-kurangnya 24 jam sebelum tempoh semasa tamat. Urus atau batalkannya pada bila-bila masa dalam tetapan akaun kedai anda.';
+  }
+
+  @override
+  String get paywall_activating => 'Mengaktifkan Premium anda…';
+
+  @override
+  String get paywall_activation_delayed =>
+      'Pembelian diterima. Pengaktifan sedang dijalankan, kami akan memaklumkan anda sebaik sahaja ia sedia.';
+
+  @override
+  String get paywall_offers_error =>
+      'Pelan tidak dapat dimuatkan. Semak sambungan anda dan cuba lagi.';
+
+  @override
+  String get paywall_restore_none =>
+      'Tiada langganan aktif ditemui untuk akaun Apple / Google ini.';
+
+  @override
+  String paywall_leave_family_title(String owner) {
+    return 'Keluar dahulu daripada keluarga $owner?';
+  }
+
+  @override
+  String get paywall_leave_family_desc =>
+      'Anda hanya boleh berada dalam satu keluarga. Keluar daripada keluarga semasa anda untuk memulakan Family Pack anda sendiri.';
+
+  @override
+  String get paywall_leave_family_cta => 'Keluar dan teruskan';
+
+  @override
+  String get paywall_teaser_cta_trial => 'Buka percubaan percuma saya';
+
+  @override
+  String get paywall_teaser_cta_plans => 'Lihat pelan Premium';
+
+  @override
+  String get paywall_teaser_dua_title => 'Kongsi doa anda dengan komuniti';
+
+  @override
+  String get paywall_teaser_dua_1 => 'Siarkan satu doa sehari';
+
+  @override
+  String get paywall_teaser_dua_1_desc => 'Kongsi niat harian dengan komuniti';
+
+  @override
+  String get paywall_teaser_dua_2 => 'Terima pemberitahuan Amin';
+
+  @override
+  String get paywall_teaser_dua_2_desc =>
+      'Dapatkan pemberitahuan apabila orang lain mendoakan anda';
+
+  @override
+  String get paywall_teaser_dua_3 => 'Akses sejarah doa anda';
+
+  @override
+  String get paywall_teaser_dua_3_desc =>
+      'Jejak setiap doa yang telah anda kongsi';
+
+  @override
+  String get paywall_teaser_reciter_title => 'Buka qari kegemaran anda';
+
+  @override
+  String get paywall_teaser_reciter_1 => 'Suara Premium';
+
+  @override
+  String get paywall_teaser_reciter_1_desc =>
+      'Terokai pilihan qari Al-Quran yang lebih luas';
+
+  @override
+  String get paywall_teaser_reciter_2 => 'Cari gaya kegemaran anda';
+
+  @override
+  String get paywall_teaser_reciter_2_desc =>
+      'Pilih nada dan rentak yang anda suka';
+
+  @override
+  String get paywall_teaser_reciter_3 => 'Dengar dahulu sebelum memilih';
+
+  @override
+  String get paywall_teaser_reciter_3_desc =>
+      'Dengar dahulu, kemudian pilih qari anda';
+
+  @override
+  String get premium_badge => 'Premium';
+
+  @override
+  String get premium_got_it => 'Faham';
+
+  @override
+  String get premium_see_premium => 'Lihat Premium';
+
+  @override
+  String get premium_get_premium => 'Dapatkan Premium';
+
+  @override
+  String get premium_coming_soon => 'Akan datang';
+
+  @override
+  String get premium_coming_soon_desc =>
+      'Nour Premium akan tersedia tidak lama lagi, insyaAllah.';
+
+  @override
+  String get premium_banner_title => 'Buka Nour Premium';
+
+  @override
+  String get premium_banner_subtitle =>
+      'Dinding Doa, qari premium dan ruang keluarga untuk amalan harian anda.';
+
+  @override
+  String get premium_banner_cta => 'Buka premium';
+
+  @override
+  String get premium_banner_dismiss => 'Sembunyikan buat masa ini';
+
+  @override
+  String get premium_billing_issue =>
+      'Masalah pengebilan: kemas kini kaedah pembayaran anda untuk mengekalkan Premium.';
+
+  @override
+  String premium_ended_title(String owner) {
+    return 'Family Pack $owner telah tamat';
+  }
+
+  @override
+  String get premium_ended_desc =>
+      'Ciri Premium dijeda. Anda boleh melanggan Premium sendiri atau keluar daripada keluarga.';
+
+  @override
+  String premium_reciter_fallback(String reciter, String fallback) {
+    return '$reciter ialah qari Premium. Dimainkan dengan $fallback sebagai ganti.';
+  }
+
+  @override
+  String get premium_welcome_title_solo => 'Selamat datang ke Nour Premium';
+
+  @override
+  String get premium_welcome_subtitle_solo =>
+      'Semoga Allah memberkati perjalanan anda dan menggandakan ajr anda.';
+
+  @override
+  String get premium_welcome_subtitle_trial =>
+      'Percubaan percuma anda telah bermula. Semoga Allah memberkati perjalanan anda dan menggandakan ajr anda.';
+
+  @override
+  String get premium_welcome_title_family =>
+      'Alhamdulillah! Pelan keluarga anda telah aktif';
+
+  @override
+  String get premium_welcome_subtitle_family =>
+      'Jemput sehingga 4 orang untuk berkongsi Nour Premium anda.';
+
+  @override
+  String get premium_welcome_cta_explore => 'Alhamdulillah';
+
+  @override
+  String get premium_welcome_cta_invite => 'Kongsi pautan jemputan';
+
+  @override
+  String get premium_trial_reminder_title =>
+      'Percubaan percuma anda tamat dalam 2 hari';
+
+  @override
+  String get premium_trial_reminder_body =>
+      'Langganan anda bermula selepas percubaan. Uruskannya pada bila-bila masa dalam Tetapan.';
+
+  @override
+  String get settings_subscription_title => 'Langganan';
+
+  @override
+  String get settings_subscription_free => 'Nour Percuma';
+
+  @override
+  String settings_subscription_renews_on(String date) {
+    return 'Diperbaharui pada $date';
+  }
+
+  @override
+  String settings_subscription_ends_on(String date) {
+    return 'Tamat pada $date';
+  }
+
+  @override
+  String settings_subscription_trial_ends(String date) {
+    return 'Percubaan percuma tamat pada $date';
+  }
+
+  @override
+  String settings_subscription_family_source(String owner) {
+    return 'Termasuk dalam Family Pack $owner';
+  }
+
+  @override
+  String get settings_subscription_offline =>
+      'Luar talian: memaparkan status terakhir yang diketahui';
+
+  @override
+  String get settings_subscription_manage => 'Urus langganan';
+
+  @override
+  String get settings_subscription_update_payment => 'Kemas kini';
+
+  @override
+  String get settings_subscription_see_plans => 'Lihat pelan';
+
+  @override
+  String get settings_subscription_upgrade_family => 'Naik taraf ke Keluarga';
+
+  @override
+  String get settings_subscription_double_payment =>
+      'Anda juga membayar Premium anda sendiri. Anda boleh membatalkannya dalam tetapan kedai; kami tidak akan membatalkannya bagi pihak anda.';
+
+  @override
+  String get settings_subscription_store_note =>
+      'Langganan dibilkan dan diurus oleh App Store atau Google Play.';
+
+  @override
+  String get profile_delete_subscription_warning =>
+      'Langganan App Store / Google Play anda tidak dibatalkan secara automatik apabila anda memadam akaun.';
+
+  @override
+  String get profile_delete_subscription_warning_family =>
+      'Langganan App Store / Google Play anda tidak dibatalkan secara automatik, dan keluarga anda akan ditutup untuk semua ahli.';
+
+  @override
+  String get push_kind_family_updates => 'Berita keluarga';
+
+  @override
+  String get push_kind_family_updates_hint =>
+      'Apabila seseorang menyertai atau keluar daripada keluarga anda';
+
+  @override
+  String get push_kind_family_goals => 'Matlamat keluarga';
+
+  @override
+  String get push_kind_family_goals_hint =>
+      'Matlamat baharu dan pencapaian yang diraih bersama';
+
+  @override
+  String get family_my_family => 'Keluarga saya';
+
+  @override
+  String get family_you => 'Anda';
+
+  @override
+  String get family_member_fallback => 'Ahli';
+
+  @override
+  String get family_owner_fallback => 'pemilik';
+
+  @override
+  String get family_former_member => 'Bekas ahli';
+
+  @override
+  String get family_role_owner => 'Pemilik';
+
+  @override
+  String get family_seat_pending => 'Menunggu';
+
+  @override
+  String get family_seat_invite => 'Jemput';
+
+  @override
+  String family_seats_used(int used, int total) {
+    return '$used/$total ahli';
+  }
+
+  @override
+  String get family_have_code => 'Saya ada kod jemputan keluarga';
+
+  @override
+  String get family_have_code_desc =>
+      'Masukkan kod yang anda terima. Kami akan membuka jemputan sebaik sahaja akaun anda sedia.';
+
+  @override
+  String get family_join_with_code => 'Sertai keluarga dengan kod';
+
+  @override
+  String get family_join_title => 'Sertai keluarga';
+
+  @override
+  String get family_join_subtitle =>
+      'Masukkan kod 6 aksara yang dikongsi dengan anda.';
+
+  @override
+  String get family_join_scan => 'Imbas kod QR';
+
+  @override
+  String family_join_invites_you(String owner) {
+    return '$owner menjemput anda untuk menyertai';
+  }
+
+  @override
+  String get family_join_plan_name => 'Pelan Keluarga Nour Premium';
+
+  @override
+  String family_join_members_count(int count, int total) {
+    return '$count/$total ahli';
+  }
+
+  @override
+  String get family_join_unlock => 'Apa yang anda akan peroleh';
+
+  @override
+  String get family_join_cta => 'Sertai pelan';
+
+  @override
+  String get family_join_other_code => 'Gunakan kod lain';
+
+  @override
+  String get family_join_leave_current =>
+      'Keluar daripada keluarga semasa saya';
+
+  @override
+  String get family_join_in_other_family =>
+      'Anda sudah berada dalam keluarga lain. Keluar dahulu untuk menyertai keluarga ini.';
+
+  @override
+  String get family_join_already_member =>
+      'Anda sudah menjadi sebahagian daripada keluarga ini.';
+
+  @override
+  String get family_join_own_premium_warning =>
+      'Anda sudah membayar Premium. Selepas menyertai, anda boleh membatalkan langganan anda sendiri dalam tetapan kedai.';
+
+  @override
+  String family_joined_title(String owner) {
+    return 'Selamat datang ke keluarga $owner';
+  }
+
+  @override
+  String get family_joined_subtitle =>
+      'Premium kini dibuka untuk anda. Berkembang bersama, insyaAllah.';
+
+  @override
+  String get family_open_hub => 'Buka keluarga saya';
+
+  @override
+  String get family_scan_title => 'Imbas jemputan';
+
+  @override
+  String get family_scan_hint => 'Halakan kamera anda ke kod QR keluarga.';
+
+  @override
+  String get family_scan_invalid => 'Kod QR ini bukan jemputan keluarga Nour.';
+
+  @override
+  String get family_scan_permission_denied =>
+      'Akses kamera diperlukan untuk mengimbas. Anda juga boleh menaip kod.';
+
+  @override
+  String get family_scan_unavailable =>
+      'Kamera tidak tersedia. Anda boleh menaip kod sebagai ganti.';
+
+  @override
+  String get family_scan_open_settings => 'Buka tetapan';
+
+  @override
+  String get family_invite_title => 'Jemput ke keluarga anda';
+
+  @override
+  String get family_invite_subtitle =>
+      'Kongsi kod ini. Ia boleh digunakan sekali dan sah selama 48 jam.';
+
+  @override
+  String get family_invite_code_label => 'Kod jemputan';
+
+  @override
+  String family_invite_valid_hours(int hours) {
+    return 'Sah selama $hours jam';
+  }
+
+  @override
+  String family_invite_valid_minutes(int minutes) {
+    return 'Sah selama $minutes min';
+  }
+
+  @override
+  String get family_invite_expired_label => 'Tamat tempoh';
+
+  @override
+  String get family_invite_show_qr => 'Tunjukkan kod QR';
+
+  @override
+  String get family_invite_qr_label => 'Kod QR jemputan';
+
+  @override
+  String get family_invite_share => 'Kongsi pautan jemputan';
+
+  @override
+  String get family_invite_copy => 'Salin kod';
+
+  @override
+  String get family_invite_copied => 'Kod disalin';
+
+  @override
+  String get family_invite_new_code => 'Kod baharu';
+
+  @override
+  String get family_invite_revoke => 'Batalkan';
+
+  @override
+  String get family_invite_cta => 'Jemput seseorang';
+
+  @override
+  String family_invite_share_message(String code, String link) {
+    return 'Sertai keluarga saya di Nour 🌙 Gunakan kod $code (sah 48 jam). $link';
+  }
+
+  @override
+  String get family_full_label => 'Keluarga sudah penuh';
+
+  @override
+  String get family_pending_invites => 'Jemputan belum selesai';
+
+  @override
+  String get family_hub_owner_title => 'Keluarga anda';
+
+  @override
+  String family_hub_member_title(String owner) {
+    return 'Keluarga $owner';
+  }
+
+  @override
+  String get family_progress_title => 'Kemajuan hari ini';
+
+  @override
+  String family_streak_days(int days) {
+    return '$days h';
+  }
+
+  @override
+  String get family_chip_dhikr => 'Zikir';
+
+  @override
+  String get family_chip_quick_action => 'Tindakan harian';
+
+  @override
+  String get family_ajr_today => 'ajr hari ini';
+
+  @override
+  String family_ajr_points(int ajr) {
+    return '$ajr ajr';
+  }
+
+  @override
+  String get family_leaderboard_title => '5 Teratas';
+
+  @override
+  String get family_period_week => 'Minggu';
+
+  @override
+  String get family_period_month => 'Bulan';
+
+  @override
+  String get family_period_all => 'Sepanjang masa';
+
+  @override
+  String get family_leaderboard_all_hint =>
+      'Sepanjang masa mengira ajr yang diperoleh sejak menyertai keluarga ini.';
+
+  @override
+  String get family_leaderboard_empty =>
+      'Belum ada ajr bagi tempoh ini. Mulakan dengan zikir hari ini.';
+
+  @override
+  String get family_goals_title => 'Matlamat keluarga';
+
+  @override
+  String get family_goals_empty_owner =>
+      'Mulakan matlamat dan maju bersama, setiap aktiviti dikira.';
+
+  @override
+  String get family_goals_empty_member =>
+      'Belum ada matlamat. Pemilik keluarga anda boleh memulakannya.';
+
+  @override
+  String get family_goal_new => 'Matlamat baharu';
+
+  @override
+  String get family_goal_create_title => 'Pilih matlamat keluarga';
+
+  @override
+  String get family_goal_dhikr => 'Zikir keluarga';
+
+  @override
+  String get family_goal_dhikr_desc => 'Setiap zikir yang diselesaikan dikira';
+
+  @override
+  String get family_goal_quiz => 'Kuiz keluarga';
+
+  @override
+  String get family_goal_quiz_desc => 'Setiap kuiz yang dimainkan dikira';
+
+  @override
+  String get family_goal_daily_dua => 'Satu doa sehari';
+
+  @override
+  String get family_goal_daily_dua_desc => 'Setiap ahli membaca doa harian';
+
+  @override
+  String get family_goal_quran => 'Bacaan Al-Quran';
+
+  @override
+  String get family_goal_quran_desc => 'Setiap ahli membaca ayat harian';
+
+  @override
+  String get family_goal_ramadan => 'Ramadan bersama';
+
+  @override
+  String get family_goal_ramadan_desc => 'Setiap hari streak sepanjang Ramadan';
+
+  @override
+  String family_goal_target(int target, int days) {
+    return 'Matlamat: $target dalam $days hari';
+  }
+
+  @override
+  String family_goal_target_ramadan(int target) {
+    return 'Matlamat: $target sepanjang Ramadan';
+  }
+
+  @override
+  String family_goal_progress(int progress, int target) {
+    return '$progress / $target';
+  }
+
+  @override
+  String family_goal_days_left(int days) {
+    return '$days hari lagi';
+  }
+
+  @override
+  String get family_goal_last_day => 'Hari terakhir';
+
+  @override
+  String get family_goal_completed => 'Selesai, Alhamdulillah';
+
+  @override
+  String get family_goal_cancel => 'Hentikan matlamat ini';
+
+  @override
+  String get family_goal_cancel_confirm =>
+      'Hentikan matlamat ini untuk seluruh keluarga?';
+
+  @override
+  String get family_leave => 'Keluar daripada keluarga';
+
+  @override
+  String family_leave_confirm_title(String owner) {
+    return 'Keluar daripada keluarga $owner?';
+  }
+
+  @override
+  String get family_leave_confirm_desc =>
+      'Anda akan kehilangan Premium yang termasuk dalam Family Pack serta-merta.';
+
+  @override
+  String get family_left_message => 'Anda telah keluar daripada keluarga.';
+
+  @override
+  String get family_remove => 'Keluarkan';
+
+  @override
+  String family_remove_confirm_title(String name) {
+    return 'Keluarkan $name daripada keluarga?';
+  }
+
+  @override
+  String get family_remove_confirm_desc =>
+      'Mereka akan kehilangan Premium serta-merta. Anda boleh menjemput orang lain.';
+
+  @override
+  String get family_dissolve => 'Tutup keluarga';
+
+  @override
+  String get family_dissolve_confirm_title => 'Tutup keluarga anda?';
+
+  @override
+  String get family_dissolve_confirm_desc =>
+      'Semua ahli kehilangan Premium serta-merta. Langganan anda sendiri tidak dibatalkan.';
+
+  @override
+  String get family_rename => 'Namakan semula keluarga';
+
+  @override
+  String get family_rename_hint => 'cth. Keluarga Rahman';
+
+  @override
+  String get family_renew => 'Perbaharui';
+
+  @override
+  String get family_owner_inactive =>
+      'Family Pack anda telah tamat. Perbaharui untuk memulihkan Premium bagi keluarga anda.';
+
+  @override
+  String get family_offline_chip => 'Luar talian';
+
+  @override
+  String get family_discover_title => 'Nour Family Pack';
+
+  @override
+  String get family_discover_desc =>
+      'Satu langganan untuk sehingga 5 orang, dan ruang peribadi untuk melihat kemajuan satu sama lain serta mencapai matlamat bersama.';
+
+  @override
+  String get family_discover_cta => 'Terokai Family Pack';
+
+  @override
+  String get family_upgrade_note =>
+      'Naik taraf menggantikan pelan semasa anda; kedai akan memulangkan bahagian yang belum digunakan.';
+
+  @override
+  String get family_restart_title => 'Sediakan keluarga anda';
+
+  @override
+  String get family_restart_desc =>
+      'Family Pack anda aktif. Jemput sehingga 4 orang untuk berkongsinya.';
 }

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/config/app_config.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
@@ -38,7 +39,7 @@ class ProfilePage extends HookConsumerWidget {
         : l10n.profile_guest;
     final handle = _handle(profile?.name, session.email);
 
-    Future<void> onConnect() => context.router.push(const SignInRoute());
+    Future<void> onConnect() => context.router.push(SignInRoute());
 
     Future<void> onLogout() async {
       final auth = ref.read(authProvider.notifier);
@@ -165,6 +166,20 @@ class ProfilePage extends HookConsumerWidget {
                             icon: Icons.mosque_outlined,
                             label: l10n.profile_my_mosques,
                             onTap: () => MyMosquesSheet.show(context),
+                          ),
+                        // Family Pack (05 §6.2): "My family".
+                        if (ref.watch(familyEnabledProvider))
+                          ProfileMenuRow(
+                            icon: Icons.groups_2_outlined,
+                            label: l10n.family_my_family,
+                            onTap: () => nav.toFamilyHub(),
+                          ),
+                        // Hidden until Premium is sold, unless already Premium.
+                        if (ref.watch(canSellPremiumProvider) || ref.watch(isPremiumProvider))
+                          ProfileMenuRow(
+                            icon: Icons.workspace_premium_outlined,
+                            label: l10n.settings_subscription_title,
+                            onTap: () => nav.toManageSubscription(),
                           ),
                       ],
                     ],

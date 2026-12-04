@@ -40,7 +40,43 @@ abstract class AnalyticsEvents {
   static const adhkarNotificationToggle = 'adhkar_notification_toggle';
   static const dailyAyahNotificationToggle = 'daily_ayah_notif_toggle';
 
+  // ── Premium (docs/v2_premium/04 §11) — no prices / revenue here ─────────
+  static const paywallViewed = 'paywall_viewed';
+  static const paywallPackageSelected = 'paywall_package_selected';
+  static const paywallPurchaseStarted = 'paywall_purchase_started';
+  static const paywallPurchaseSucceeded = 'paywall_purchase_succeeded';
+  static const paywallPurchaseCancelled = 'paywall_purchase_cancelled';
+  static const paywallPurchaseFailed = 'paywall_purchase_failed';
+  static const paywallClosed = 'paywall_closed';
+  static const paywallRestoreTapped = 'paywall_restore_tapped';
+  static const paywallRestoreResult = 'paywall_restore_result';
+  static const premiumBannerViewed = 'premium_banner_viewed';
+  static const premiumBannerTapped = 'premium_banner_tapped';
+  static const premiumBannerDismissed = 'premium_banner_dismissed';
+  static const premiumGateBlocked = 'premium_gate_blocked';
+  static const premiumWelcomeViewed = 'premium_welcome_viewed';
+
+  // ── Family (docs/v2_premium/05 §11) — never codes, names or user ids ────
+  static const familyHubViewed = 'family_hub_viewed';
+  static const familyInviteCreated = 'family_invite_created';
+  static const familyInviteShared = 'family_invite_shared';
+  static const familyInviteQrShown = 'family_invite_qr_shown';
+  static const familyInviteCodeCopied = 'family_invite_code_copied';
+  static const familyJoinStarted = 'family_join_started';
+  static const familyJoinPreviewResult = 'family_join_preview_result';
+  static const familyJoinResult = 'family_join_result';
+  static const familyLeft = 'family_left';
+  static const familyMemberRemoved = 'family_member_removed';
+  static const familyDissolved = 'family_dissolved';
+  static const familyLeaderboardPeriodChanged = 'family_leaderboard_period_changed';
+  static const familyGoalCreated = 'family_goal_created';
+  static const familyGoalCompleted = 'family_goal_completed';
+
   // ── Settings ────────────────────────────────────────────────────────────
   static const settingsOpen = 'settings_open';
   static const settingChanged = 'setting_changed';
+
+  // ── Deep links (docs/v2_premium/06 §2.3) ────────────────────────────────
+  /// A link was opened (`target`, `source`). Never carries ids or codes.
+  static const deeplinkOpened = 'deeplink_opened';
 }

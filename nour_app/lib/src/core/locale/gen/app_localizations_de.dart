@@ -4214,4 +4214,908 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get error_api_mosque_donations_not_verified =>
       'Deine Moschee muss verifiziert sein, bevor sie Spenden einrichten kann.';
+
+  @override
+  String get auth_connect_subtitle_premium =>
+      'Erstelle dein kostenloses Konto, um deinen Test zu starten. Dein Fortschritt bleibt erhalten.';
+
+  @override
+  String get auth_connect_subtitle_family =>
+      'Erstelle dein kostenloses Konto, um der Familie beizutreten. Dein Fortschritt bleibt erhalten.';
+
+  @override
+  String get common_close => 'Schließen';
+
+  @override
+  String get deeplink_invite_invalid => 'Dieser Einladungslink ist ungültig';
+
+  @override
+  String get error_api_purchase_pending =>
+      'Zahlung wartet auf Bestätigung. Premium wird freigeschaltet, sobald sie bestätigt ist.';
+
+  @override
+  String get error_api_already_subscribed =>
+      'Du hast dieses Abo bereits. Dein Kauf wird wiederhergestellt…';
+
+  @override
+  String get error_api_purchase_owned_by_other_account =>
+      'Dieser Kauf gehört zu einem anderen Nour-Konto. Melde dich mit diesem Konto an.';
+
+  @override
+  String get error_api_store_unavailable =>
+      'Der Store ist gerade nicht verfügbar. Bitte versuche es erneut.';
+
+  @override
+  String get error_api_purchases_not_allowed =>
+      'Käufe sind auf diesem Gerät deaktiviert.';
+
+  @override
+  String get error_api_purchase_failed =>
+      'Der Kauf konnte nicht abgeschlossen werden. Dir wurde nichts berechnet.';
+
+  @override
+  String get error_api_account_required => 'Bitte erstelle zuerst ein Konto.';
+
+  @override
+  String get error_api_store_sync_failed =>
+      'Wir konnten dein Abo nicht prüfen. Bitte versuche es erneut.';
+
+  @override
+  String get error_api_premium_status_load_failed =>
+      'Wir konnten deinen Premium-Status nicht laden.';
+
+  @override
+  String get error_api_offerings_load_failed =>
+      'Die Tarife sind gerade nicht verfügbar.';
+
+  @override
+  String get error_api_invite_invalid =>
+      'Dieser Code ist ungültig. Prüfe ihn und versuche es erneut.';
+
+  @override
+  String get error_api_invite_expired =>
+      'Diese Einladung ist abgelaufen. Bitte um einen neuen Code.';
+
+  @override
+  String get error_api_family_full => 'Diese Familie ist voll (5 Personen).';
+
+  @override
+  String get error_api_family_inactive =>
+      'Dieses Familienpaket ist gerade nicht aktiv.';
+
+  @override
+  String get error_api_already_in_family =>
+      'Du bist bereits in einer Familie. Verlasse sie zuerst, um einer anderen beizutreten.';
+
+  @override
+  String get error_api_already_member =>
+      'Du bist bereits Mitglied dieser Familie.';
+
+  @override
+  String get error_api_cannot_join_own_family =>
+      'Das ist der Code deiner eigenen Familie.';
+
+  @override
+  String get error_api_family_join_limit =>
+      'Diese Familie hat ihr jährliches Limit für neue Mitglieder erreicht.';
+
+  @override
+  String get error_api_too_many_attempts =>
+      'Zu viele Versuche. Bitte warte ein paar Minuten und versuche es erneut.';
+
+  @override
+  String get error_api_too_many_invites =>
+      'Zu viele Einladungen heute. Versuche es morgen erneut.';
+
+  @override
+  String get error_api_not_family_owner =>
+      'Nur der Familienverwalter kann das tun.';
+
+  @override
+  String get error_api_not_family_member =>
+      'Du bist kein Mitglied dieser Familie.';
+
+  @override
+  String get error_api_owner_cannot_leave =>
+      'Als Verwalter kannst du die Familie schließen, statt sie zu verlassen.';
+
+  @override
+  String get error_api_family_goal_limit =>
+      'Deine Familie hat bereits 3 aktive Ziele.';
+
+  @override
+  String get error_api_family_goal_duplicate => 'Dieses Ziel läuft bereits.';
+
+  @override
+  String get error_api_family_goal_invalid =>
+      'Dieses Ziel ist nicht verfügbar.';
+
+  @override
+  String get error_api_ramadan_not_active =>
+      'Ramadan-Ziele sind während des Ramadan verfügbar.';
+
+  @override
+  String get error_api_family_invalid_name =>
+      'Der Familienname darf höchstens 40 Zeichen lang sein.';
+
+  @override
+  String get error_api_family_load_failed =>
+      'Wir konnten deine Familie nicht laden.';
+
+  @override
+  String get error_api_family_action_failed =>
+      'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
+
+  @override
+  String get paywall_title_default => 'Deine Praxis, ohne Grenzen.';
+
+  @override
+  String get paywall_subtitle_default =>
+      'Schalte das komplette Nour-Erlebnis frei und vertiefe deinen Deen jeden Tag.';
+
+  @override
+  String get paywall_title_dua_wall => 'Teile deine Dua mit der Gemeinschaft';
+
+  @override
+  String get paywall_subtitle_dua_wall =>
+      'Veröffentliche deine Duas und erhalte das Amin der ganzen Gemeinschaft.';
+
+  @override
+  String get paywall_title_reciter => 'Schalte deine Lieblingsrezitatoren frei';
+
+  @override
+  String get paywall_subtitle_reciter =>
+      'Höre den Koran mit der Stimme, die dein Herz berührt.';
+
+  @override
+  String get paywall_title_family => 'Nour Premium für deine ganze Familie';
+
+  @override
+  String get paywall_subtitle_family =>
+      'Bis zu 5 Personen, ein Abo und ein Familienbereich, um gemeinsam zu wachsen.';
+
+  @override
+  String get paywall_title_widget => 'Nour auf deinem Startbildschirm';
+
+  @override
+  String get paywall_subtitle_widget =>
+      'Adhkar und Gebetszeiten auf einen Blick mit Premium-Widgets.';
+
+  @override
+  String get paywall_benefit_dua_wall => 'Dua-Wand';
+
+  @override
+  String get paywall_benefit_dua_wall_desc =>
+      'Bitte um Duas und mache Dua mit der Gemeinschaft';
+
+  @override
+  String get paywall_benefit_reciters => 'Premium-Rezitatoren';
+
+  @override
+  String get paywall_benefit_reciters_desc =>
+      'Vollständige Audio-Personalisierung';
+
+  @override
+  String get paywall_benefit_widgets => 'Premium-Widgets';
+
+  @override
+  String get paywall_benefit_widgets_desc =>
+      'Adhkar und Gebete auf deinem Startbildschirm';
+
+  @override
+  String get paywall_benefit_family => 'Familienpaket';
+
+  @override
+  String get paywall_benefit_family_desc =>
+      'Teile Premium und Fortschritt mit bis zu 4 Liebsten';
+
+  @override
+  String get paywall_select_plan => 'Wähle deinen Tarif';
+
+  @override
+  String get paywall_select_plan_trial =>
+      'Wähle einen Tarif für deinen kostenlosen Test';
+
+  @override
+  String get paywall_offer_annual => 'Jährlich';
+
+  @override
+  String get paywall_offer_monthly => 'Monatlich';
+
+  @override
+  String get paywall_offer_family => 'Familie';
+
+  @override
+  String get paywall_per_year => '/Jahr';
+
+  @override
+  String get paywall_per_month => '/Monat';
+
+  @override
+  String get paywall_per_week => '/Woche';
+
+  @override
+  String get paywall_badge_best_value => 'Bestes Angebot';
+
+  @override
+  String paywall_badge_save(int percent) {
+    return 'Spare $percent %';
+  }
+
+  @override
+  String paywall_badge_family_people(int count) {
+    return '$count Mitglieder';
+  }
+
+  @override
+  String paywall_annual_per_month(String price) {
+    return 'Nur $price/Monat, jährlich abgerechnet';
+  }
+
+  @override
+  String paywall_trial_then(int days, String price) {
+    return '$days Tage kostenlos, danach $price';
+  }
+
+  @override
+  String paywall_intro_then(String introPrice, String price) {
+    return '$introPrice im ersten Jahr, danach $price';
+  }
+
+  @override
+  String paywall_billed(String price) {
+    return 'Abgerechnet: $price';
+  }
+
+  @override
+  String paywall_cta_start_trial(int days) {
+    return 'Meinen $days-tägigen kostenlosen Test starten';
+  }
+
+  @override
+  String get paywall_cta_continue => 'Weiter';
+
+  @override
+  String get paywall_cancel_anytime => 'Jederzeit kündbar.';
+
+  @override
+  String get paywall_trial_reminder =>
+      'Wir erinnern dich 2 Tage vor Ende deines Tests.';
+
+  @override
+  String get paywall_restore => 'Käufe wiederherstellen';
+
+  @override
+  String get paywall_terms => 'Nutzungsbedingungen';
+
+  @override
+  String get paywall_privacy => 'Datenschutzerklärung';
+
+  @override
+  String get paywall_close => 'Schließen';
+
+  @override
+  String paywall_legal_autorenew(String name, String price) {
+    return '$name: $price. Die Zahlung wird über dein App Store- oder Google Play-Konto abgerechnet. Das Abo verlängert sich automatisch, sofern es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Verwalte oder kündige es jederzeit in den Einstellungen deines Store-Kontos.';
+  }
+
+  @override
+  String get paywall_activating => 'Dein Premium wird aktiviert…';
+
+  @override
+  String get paywall_activation_delayed =>
+      'Kauf erhalten. Die Aktivierung läuft, wir melden uns, sobald alles bereit ist.';
+
+  @override
+  String get paywall_offers_error =>
+      'Die Tarife konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get paywall_restore_none =>
+      'Für dieses Apple- / Google-Konto wurde kein aktives Abo gefunden.';
+
+  @override
+  String paywall_leave_family_title(String owner) {
+    return 'Zuerst die Familie von $owner verlassen?';
+  }
+
+  @override
+  String get paywall_leave_family_desc =>
+      'Du kannst nur in einer Familie sein. Verlasse deine aktuelle Familie, um dein eigenes Familienpaket zu starten.';
+
+  @override
+  String get paywall_leave_family_cta => 'Verlassen und fortfahren';
+
+  @override
+  String get paywall_teaser_cta_trial => 'Meinen kostenlosen Test freischalten';
+
+  @override
+  String get paywall_teaser_cta_plans => 'Premium-Tarife ansehen';
+
+  @override
+  String get paywall_teaser_dua_title => 'Teile deine Dua mit der Gemeinschaft';
+
+  @override
+  String get paywall_teaser_dua_1 => 'Veröffentliche eine Dua pro Tag';
+
+  @override
+  String get paywall_teaser_dua_1_desc =>
+      'Teile ein tägliches Anliegen mit der Gemeinschaft';
+
+  @override
+  String get paywall_teaser_dua_2 => 'Erhalte Amin-Benachrichtigungen';
+
+  @override
+  String get paywall_teaser_dua_2_desc =>
+      'Werde benachrichtigt, wenn andere für dich beten';
+
+  @override
+  String get paywall_teaser_dua_3 => 'Greife auf deinen Dua-Verlauf zu';
+
+  @override
+  String get paywall_teaser_dua_3_desc =>
+      'Behalte alle Duas im Blick, die du geteilt hast';
+
+  @override
+  String get paywall_teaser_reciter_title =>
+      'Schalte deine Lieblingsrezitatoren frei';
+
+  @override
+  String get paywall_teaser_reciter_1 => 'Premium-Stimmen';
+
+  @override
+  String get paywall_teaser_reciter_1_desc =>
+      'Entdecke eine größere Auswahl an Koran-Rezitatoren';
+
+  @override
+  String get paywall_teaser_reciter_2 => 'Finde deinen Lieblingsstil';
+
+  @override
+  String get paywall_teaser_reciter_2_desc =>
+      'Wähle den Klang und Rhythmus, den du bevorzugst';
+
+  @override
+  String get paywall_teaser_reciter_3 => 'Vor der Auswahl reinhören';
+
+  @override
+  String get paywall_teaser_reciter_3_desc =>
+      'Erst anhören, dann deinen Rezitator wählen';
+
+  @override
+  String get premium_badge => 'Premium';
+
+  @override
+  String get premium_got_it => 'Verstanden';
+
+  @override
+  String get premium_see_premium => 'Premium ansehen';
+
+  @override
+  String get premium_get_premium => 'Premium holen';
+
+  @override
+  String get premium_coming_soon => 'Demnächst verfügbar';
+
+  @override
+  String get premium_coming_soon_desc =>
+      'Nour Premium ist sehr bald verfügbar, inshaAllah.';
+
+  @override
+  String get premium_banner_title => 'Schalte Nour Premium frei';
+
+  @override
+  String get premium_banner_subtitle =>
+      'Dua-Wand, Premium-Rezitatoren und ein Familienbereich für deine tägliche Praxis.';
+
+  @override
+  String get premium_banner_cta => 'Premium freischalten';
+
+  @override
+  String get premium_banner_dismiss => 'Vorerst ausblenden';
+
+  @override
+  String get premium_billing_issue =>
+      'Zahlungsproblem: Aktualisiere deine Zahlungsmethode, um Premium zu behalten.';
+
+  @override
+  String premium_ended_title(String owner) {
+    return 'Das Familienpaket von $owner ist beendet';
+  }
+
+  @override
+  String get premium_ended_desc =>
+      'Premium-Funktionen sind pausiert. Du kannst dir dein eigenes Premium holen oder die Familie verlassen.';
+
+  @override
+  String premium_reciter_fallback(String reciter, String fallback) {
+    return '$reciter ist ein Premium-Rezitator. Stattdessen wird $fallback abgespielt.';
+  }
+
+  @override
+  String get premium_welcome_title_solo => 'Willkommen bei Nour Premium';
+
+  @override
+  String get premium_welcome_subtitle_solo =>
+      'Möge Allah deinen Weg segnen und deinen Ajr vervielfachen.';
+
+  @override
+  String get premium_welcome_subtitle_trial =>
+      'Dein kostenloser Test hat begonnen. Möge Allah deinen Weg segnen und deinen Ajr vervielfachen.';
+
+  @override
+  String get premium_welcome_title_family =>
+      'Alhamdulillah! Dein Familientarif ist aktiv';
+
+  @override
+  String get premium_welcome_subtitle_family =>
+      'Lade bis zu 4 Personen ein, dein Nour Premium zu teilen.';
+
+  @override
+  String get premium_welcome_cta_explore => 'Alhamdulillah';
+
+  @override
+  String get premium_welcome_cta_invite => 'Einladungslink teilen';
+
+  @override
+  String get premium_trial_reminder_title =>
+      'Dein kostenloser Test endet in 2 Tagen';
+
+  @override
+  String get premium_trial_reminder_body =>
+      'Dein Abo beginnt nach dem Test. Verwalte es jederzeit in den Einstellungen.';
+
+  @override
+  String get settings_subscription_title => 'Abo';
+
+  @override
+  String get settings_subscription_free => 'Nour Free';
+
+  @override
+  String settings_subscription_renews_on(String date) {
+    return 'Verlängert sich am $date';
+  }
+
+  @override
+  String settings_subscription_ends_on(String date) {
+    return 'Endet am $date';
+  }
+
+  @override
+  String settings_subscription_trial_ends(String date) {
+    return 'Kostenloser Test endet am $date';
+  }
+
+  @override
+  String settings_subscription_family_source(String owner) {
+    return 'Im Familienpaket von $owner enthalten';
+  }
+
+  @override
+  String get settings_subscription_offline =>
+      'Offline: Dein zuletzt bekannter Status wird angezeigt';
+
+  @override
+  String get settings_subscription_manage => 'Abo verwalten';
+
+  @override
+  String get settings_subscription_update_payment => 'Aktualisieren';
+
+  @override
+  String get settings_subscription_see_plans => 'Tarife ansehen';
+
+  @override
+  String get settings_subscription_upgrade_family => 'Auf Familie upgraden';
+
+  @override
+  String get settings_subscription_double_payment =>
+      'Du zahlst auch für dein eigenes Premium. Du kannst es in deinen Store-Einstellungen kündigen; wir kündigen es nie für dich.';
+
+  @override
+  String get settings_subscription_store_note =>
+      'Abos werden über den App Store oder Google Play abgerechnet und verwaltet.';
+
+  @override
+  String get profile_delete_subscription_warning =>
+      'Dein App Store- / Google Play-Abo wird beim Löschen deines Kontos nicht automatisch gekündigt.';
+
+  @override
+  String get profile_delete_subscription_warning_family =>
+      'Dein App Store- / Google Play-Abo wird nicht automatisch gekündigt, und deine Familie wird für alle Mitglieder geschlossen.';
+
+  @override
+  String get push_kind_family_updates => 'Familien-Neuigkeiten';
+
+  @override
+  String get push_kind_family_updates_hint =>
+      'Wenn jemand deiner Familie beitritt oder sie verlässt';
+
+  @override
+  String get push_kind_family_goals => 'Familienziele';
+
+  @override
+  String get push_kind_family_goals_hint =>
+      'Neue Ziele und gemeinsam erreichte Meilensteine';
+
+  @override
+  String get family_my_family => 'Meine Familie';
+
+  @override
+  String get family_you => 'Du';
+
+  @override
+  String get family_member_fallback => 'Mitglied';
+
+  @override
+  String get family_owner_fallback => 'der Verwalter';
+
+  @override
+  String get family_former_member => 'Ehemaliges Mitglied';
+
+  @override
+  String get family_role_owner => 'Verwalter';
+
+  @override
+  String get family_seat_pending => 'Ausstehend';
+
+  @override
+  String get family_seat_invite => 'Einladen';
+
+  @override
+  String family_seats_used(int used, int total) {
+    return '$used/$total Mitglieder';
+  }
+
+  @override
+  String get family_have_code => 'Ich habe einen Familien-Einladungscode';
+
+  @override
+  String get family_have_code_desc =>
+      'Gib den erhaltenen Code ein. Wir öffnen die Einladung, sobald dein Konto bereit ist.';
+
+  @override
+  String get family_join_with_code => 'Mit einem Code einer Familie beitreten';
+
+  @override
+  String get family_join_title => 'Einer Familie beitreten';
+
+  @override
+  String get family_join_subtitle =>
+      'Gib den 6-stelligen Code ein, den du erhalten hast.';
+
+  @override
+  String get family_join_scan => 'QR-Code scannen';
+
+  @override
+  String family_join_invites_you(String owner) {
+    return '$owner lädt dich zum Beitritt ein';
+  }
+
+  @override
+  String get family_join_plan_name => 'Nour Premium Familientarif';
+
+  @override
+  String family_join_members_count(int count, int total) {
+    return '$count/$total Mitglieder';
+  }
+
+  @override
+  String get family_join_unlock => 'Was du freischaltest';
+
+  @override
+  String get family_join_cta => 'Dem Tarif beitreten';
+
+  @override
+  String get family_join_other_code => 'Anderen Code verwenden';
+
+  @override
+  String get family_join_leave_current => 'Meine aktuelle Familie verlassen';
+
+  @override
+  String get family_join_in_other_family =>
+      'Du bist bereits in einer anderen Familie. Verlasse sie zuerst, um dieser beizutreten.';
+
+  @override
+  String get family_join_already_member =>
+      'Du gehörst bereits zu dieser Familie.';
+
+  @override
+  String get family_join_own_premium_warning =>
+      'Du zahlst bereits für Premium. Nach dem Beitritt kannst du dein eigenes Abo in deinen Store-Einstellungen kündigen.';
+
+  @override
+  String family_joined_title(String owner) {
+    return 'Willkommen in der Familie von $owner';
+  }
+
+  @override
+  String get family_joined_subtitle =>
+      'Premium ist jetzt für dich freigeschaltet. Wachst gemeinsam, inshaAllah.';
+
+  @override
+  String get family_open_hub => 'Meine Familie öffnen';
+
+  @override
+  String get family_scan_title => 'Einladung scannen';
+
+  @override
+  String get family_scan_hint =>
+      'Richte deine Kamera auf den Familien-QR-Code.';
+
+  @override
+  String get family_scan_invalid =>
+      'Dieser QR-Code ist keine Nour-Familieneinladung.';
+
+  @override
+  String get family_scan_permission_denied =>
+      'Zum Scannen wird Kamerazugriff benötigt. Du kannst den Code auch eingeben.';
+
+  @override
+  String get family_scan_unavailable =>
+      'Die Kamera ist nicht verfügbar. Du kannst den Code stattdessen eingeben.';
+
+  @override
+  String get family_scan_open_settings => 'Einstellungen öffnen';
+
+  @override
+  String get family_invite_title => 'In deine Familie einladen';
+
+  @override
+  String get family_invite_subtitle =>
+      'Teile diesen Code. Er funktioniert einmal und ist 48 Stunden gültig.';
+
+  @override
+  String get family_invite_code_label => 'Einladungscode';
+
+  @override
+  String family_invite_valid_hours(int hours) {
+    return 'Gültig für $hours Std.';
+  }
+
+  @override
+  String family_invite_valid_minutes(int minutes) {
+    return 'Gültig für $minutes Min.';
+  }
+
+  @override
+  String get family_invite_expired_label => 'Abgelaufen';
+
+  @override
+  String get family_invite_show_qr => 'QR-Code anzeigen';
+
+  @override
+  String get family_invite_qr_label => 'Einladungs-QR-Code';
+
+  @override
+  String get family_invite_share => 'Einladungslink teilen';
+
+  @override
+  String get family_invite_copy => 'Code kopieren';
+
+  @override
+  String get family_invite_copied => 'Code kopiert';
+
+  @override
+  String get family_invite_new_code => 'Neuer Code';
+
+  @override
+  String get family_invite_revoke => 'Widerrufen';
+
+  @override
+  String get family_invite_cta => 'Jemanden einladen';
+
+  @override
+  String family_invite_share_message(String code, String link) {
+    return 'Tritt meiner Familie auf Nour bei 🌙 Nutze den Code $code (48 Std. gültig). $link';
+  }
+
+  @override
+  String get family_full_label => 'Familie ist voll';
+
+  @override
+  String get family_pending_invites => 'Ausstehende Einladungen';
+
+  @override
+  String get family_hub_owner_title => 'Deine Familie';
+
+  @override
+  String family_hub_member_title(String owner) {
+    return 'Familie von $owner';
+  }
+
+  @override
+  String get family_progress_title => 'Heutiger Fortschritt';
+
+  @override
+  String family_streak_days(int days) {
+    return '$days T.';
+  }
+
+  @override
+  String get family_chip_dhikr => 'Dhikr';
+
+  @override
+  String get family_chip_quick_action => 'Tägliche Aktion';
+
+  @override
+  String get family_ajr_today => 'Ajr heute';
+
+  @override
+  String family_ajr_points(int ajr) {
+    return '$ajr Ajr';
+  }
+
+  @override
+  String get family_leaderboard_title => 'Top 5';
+
+  @override
+  String get family_period_week => 'Woche';
+
+  @override
+  String get family_period_month => 'Monat';
+
+  @override
+  String get family_period_all => 'Gesamt';
+
+  @override
+  String get family_leaderboard_all_hint =>
+      'Gesamt zählt den Ajr, der seit dem Beitritt zu dieser Familie verdient wurde.';
+
+  @override
+  String get family_leaderboard_empty =>
+      'Noch kein Ajr in diesem Zeitraum. Beginne mit dem heutigen Dhikr.';
+
+  @override
+  String get family_goals_title => 'Familienziele';
+
+  @override
+  String get family_goals_empty_owner =>
+      'Starte ein Ziel und kommt gemeinsam voran, jede Aktivität zählt.';
+
+  @override
+  String get family_goals_empty_member =>
+      'Noch kein Ziel. Der Verwalter deiner Familie kann eines starten.';
+
+  @override
+  String get family_goal_new => 'Neues Ziel';
+
+  @override
+  String get family_goal_create_title => 'Wähle ein Familienziel';
+
+  @override
+  String get family_goal_dhikr => 'Familien-Dhikr';
+
+  @override
+  String get family_goal_dhikr_desc => 'Jeder abgeschlossene Dhikr zählt';
+
+  @override
+  String get family_goal_quiz => 'Familien-Quiz';
+
+  @override
+  String get family_goal_quiz_desc => 'Jedes gespielte Quiz zählt';
+
+  @override
+  String get family_goal_daily_dua => 'Eine Dua am Tag';
+
+  @override
+  String get family_goal_daily_dua_desc =>
+      'Jedes Mitglied liest die tägliche Dua';
+
+  @override
+  String get family_goal_quran => 'Koran-Lesung';
+
+  @override
+  String get family_goal_quran_desc => 'Jedes Mitglied liest die tägliche Ayah';
+
+  @override
+  String get family_goal_ramadan => 'Gemeinsam durch den Ramadan';
+
+  @override
+  String get family_goal_ramadan_desc => 'Jeder Serientag während des Ramadan';
+
+  @override
+  String family_goal_target(int target, int days) {
+    return 'Ziel: $target in $days Tagen';
+  }
+
+  @override
+  String family_goal_target_ramadan(int target) {
+    return 'Ziel: $target während des Ramadan';
+  }
+
+  @override
+  String family_goal_progress(int progress, int target) {
+    return '$progress / $target';
+  }
+
+  @override
+  String family_goal_days_left(int days) {
+    return 'Noch $days Tage';
+  }
+
+  @override
+  String get family_goal_last_day => 'Letzter Tag';
+
+  @override
+  String get family_goal_completed => 'Abgeschlossen, Alhamdulillah';
+
+  @override
+  String get family_goal_cancel => 'Dieses Ziel beenden';
+
+  @override
+  String get family_goal_cancel_confirm =>
+      'Dieses Ziel für die ganze Familie beenden?';
+
+  @override
+  String get family_leave => 'Familie verlassen';
+
+  @override
+  String family_leave_confirm_title(String owner) {
+    return 'Die Familie von $owner verlassen?';
+  }
+
+  @override
+  String get family_leave_confirm_desc =>
+      'Du verlierst sofort das im Familienpaket enthaltene Premium.';
+
+  @override
+  String get family_left_message => 'Du hast die Familie verlassen.';
+
+  @override
+  String get family_remove => 'Entfernen';
+
+  @override
+  String family_remove_confirm_title(String name) {
+    return '$name aus der Familie entfernen?';
+  }
+
+  @override
+  String get family_remove_confirm_desc =>
+      'Die Person verliert sofort Premium. Du kannst jemand anderen einladen.';
+
+  @override
+  String get family_dissolve => 'Familie schließen';
+
+  @override
+  String get family_dissolve_confirm_title => 'Deine Familie schließen?';
+
+  @override
+  String get family_dissolve_confirm_desc =>
+      'Alle Mitglieder verlieren sofort Premium. Dein eigenes Abo wird nicht gekündigt.';
+
+  @override
+  String get family_rename => 'Familie umbenennen';
+
+  @override
+  String get family_rename_hint => 'z. B. Familie Rahmani';
+
+  @override
+  String get family_renew => 'Erneuern';
+
+  @override
+  String get family_owner_inactive =>
+      'Dein Familienpaket ist beendet. Erneuere es, um Premium für deine Familie wiederherzustellen.';
+
+  @override
+  String get family_offline_chip => 'Offline';
+
+  @override
+  String get family_discover_title => 'Nour Familienpaket';
+
+  @override
+  String get family_discover_desc =>
+      'Ein Abo für bis zu 5 Personen und ein privater Bereich, um den Fortschritt der anderen zu sehen und gemeinsam Ziele zu erreichen.';
+
+  @override
+  String get family_discover_cta => 'Das Familienpaket entdecken';
+
+  @override
+  String get family_upgrade_note =>
+      'Das Upgrade ersetzt deinen aktuellen Tarif; der Store erstattet den ungenutzten Teil.';
+
+  @override
+  String get family_restart_title => 'Richte deine Familie ein';
+
+  @override
+  String get family_restart_desc =>
+      'Dein Familienpaket ist aktiv. Lade bis zu 4 Personen ein, es zu teilen.';
 }

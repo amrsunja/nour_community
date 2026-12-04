@@ -11,6 +11,9 @@
 
 		<!-- Location permissions -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Family invitations: in-app QR scanner (asked only when the user taps "Scan"). -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
 		<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
 		<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -82,6 +85,11 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <!-- Links are routed by DeepLinksServices (app_links), never by
+                 Flutter's default deep linking (docs/v2_premium/06 §2.2). -->
+            <meta-data
+              android:name="flutter_deeplinking_enabled"
+              android:value="false" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -104,13 +112,44 @@
                 <data android:scheme="nour" android:host="mosque-admin" />
             </intent-filter>
 
-        		<!-- Deep links -->
+        		<!-- Verified app links (https://nour-community.com/...). Allow-list only:
+        		     keep in sync with DeepLinkTarget.parse and the website's
+        		     apple-app-site-association / assetlinks.json
+        		     (docs/v2_premium/web/). Legal pages (/terms-of-use,
+        		     /privacy-policy…) must stay on the web. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" android:host="nour-community.com" />
                 <data android:scheme="https" />
+                <data android:scheme="http" />
+                <!-- Apex host only: below Android 12 one unverifiable host
+                     (e.g. www redirecting to the apex) fails the whole filter. -->
+                <data android:host="nour-community.com" />
+                <data android:path="/family" />
+                <data android:path="/family/join" />
+                <data android:path="/premium" />
+                <data android:path="/prayer-times" />
+                <data android:path="/qibla" />
+                <data android:path="/qibla-finder" />
+                <data android:path="/hijri-calendar" />
+                <data android:path="/zakat-calculator" />
+                <data android:path="/quiz" />
+                <data android:path="/daily-ayah" />
+                <data android:path="/daily-dua" />
+                <data android:path="/dua-library" />
+                <data android:path="/adhkars-list" />
+                <data android:pathPrefix="/f/" />
+                <data android:pathPrefix="/mosque/" />
+                <data android:pathPrefix="/mosque-admin" />
+                <data android:pathPrefix="/surah/" />
+                <data android:pathPrefix="/hadith/" />
+                <data android:pathPrefix="/hadith-collection/" />
+                <data android:pathPrefix="/dua/" />
+                <data android:pathPrefix="/adhkar/" />
+                <data android:pathPrefix="/dhikr" />
+                <data android:pathPrefix="/project/" />
+                <data android:pathPrefix="/widget/" />
             </intent-filter>
         </activity>
         <!-- FCM: default channel for pushes received while the app is in background -->

@@ -20,38 +20,16 @@ class ToolsPage extends HookConsumerWidget {
     final nav = ref.read(navigationServicesProvider);
     final analytics = ref.read(analyticsRepoProvider);
 
+    // Tools only: the daily actions (ayah, dua, quiz) live on the dashboard
+    // (docs/v2_premium/06 §3). 6 tiles = 3 full rows of 2.
     final tools = useMemoized(() {
       return [
-        _ToolItem(
-          Assets.images.illustration12,
-          l10n.tools_daily_ayah,
-          onTap: () {
-            analytics.trackDailyVerseView(source: 'tools');
-            nav.toDailyAyah();
-          }
-        ),
-        _ToolItem(
-          Assets.images.illustration19,
-          l10n.tools_daily_dua,
-          onTap: () {
-            analytics.trackDailyDuaRecite(period: 'daily');
-            nav.toDailyDua();
-          }
-        ),
         _ToolItem(
           Assets.images.illustration13,
           l10n.tools_dua_library,
           onTap: () {
             analytics.trackFeatureOpen('dua_library', source: 'tools');
             nav.toDuaLibrary();
-          }
-        ),
-        _ToolItem(
-          Assets.images.illustration14,
-          l10n.tools_daily_quiz,
-          onTap: () {
-            analytics.trackFeatureOpen('quiz', source: 'tools');
-            nav.toQuiz();
           }
         ),
         _ToolItem(

@@ -3,6 +3,7 @@ import 'package:nour/src/core/routing/app_router.gr.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
 import 'package:nour/src/core/routing/route_paths.dart';
 import 'package:nour/src/features/payments/data/models/tx_enums.dart';
+import 'package:nour/src/features/premium/domain/premium_features.dart';
 
 import 'app_router.dart';
 
@@ -10,6 +11,9 @@ abstract class NavigationServices {
 	void pop();
 
 	void toSignIn();
+	/// Pushes the sign-in page over the current stack (account link from an
+	/// anonymous session). Resolves `true` once an account is linked.
+	Future<bool> pushSignIn({SignInReason reason = SignInReason.generic});
 	void toRoot();
 	void toWelcome();
 	/// [resetStack] rebuilds the stack as Welcome → ProfileType (used when
@@ -110,7 +114,24 @@ abstract class NavigationServices {
 	void toRemindersSettings();
 	void toFavoriteReciterSettings();
 	void toLanguageSettings();
+
+	// Premium (docs/v2_premium/04)
+	/// Opens the paywall for [ctx]. With [overHome] the stack is rebuilt as
+	/// Home → Paywall (end of onboarding). With [fromGate] the paywall pops
+	/// with its [PaywallResult] instead of replacing itself with the welcome
+	/// screen (the gate shows it, then continues the gated action).
+	Future<PaywallResult?> toPaywall({required PaywallContext ctx, bool overHome = false, bool fromGate = false});
+	Future<void> toPremiumWelcome({String? plan, bool replace = false});
+	void toManageSubscription();
+
+	// Family Pack (docs/v2_premium/05)
+	void toFamilyHub({bool openInvite = false, bool replace = false});
+	void toFamilyJoin({String? code, String entry = 'typed'});
+	Future<String?> toFamilyScan();
 }
+
+/// Why the sign-in page was opened (changes its subtitle only).
+enum SignInReason { generic, premium, family }
 
 class NavigationServicesImpl implements NavigationServices {
 	final AppRouter router;
@@ -127,6 +148,12 @@ class NavigationServicesImpl implements NavigationServices {
   @override
   void toSignIn() {
 		router.replaceAll([SignInRoute()]);
+  }
+
+  @override
+  Future<bool> pushSignIn({SignInReason reason = SignInReason.generic}) async {
+		final res = await router.push<bool>(SignInRoute(reason: reason));
+		return res ?? false;
   }
 
   @override
@@ -477,5 +504,42 @@ class NavigationServicesImpl implements NavigationServices {
   @override
   void toLanguageSettings() {
 		router.push(LanguageRoute());
+  }
+
+  @override
+  Future<PaywallResult?> toPaywall({required PaywallContext ctx, bool overHome = false, bool fromGate = false}) async {
+		final route = PaywallRoute(ctx: ctx.value, fromGate: fromGate);
+		if (overHome) {
+			await router.replaceAll([HomeRouterRoute(), route]);
+			return null;
+		}
+		return router.push<PaywallResult>(route);
+  }
+
+  @override
+  Future<void> toPremiumWelcome({String? plan, bool replace = false}) async {
+		final route = PremiumWelcomeRoute(plan: plan);
+		replace ? await router.replace(route) : await router.push(route);
+  }
+
+  @override
+  void toManageSubscription() {
+		router.push(const ManageSubscriptionRoute());
+  }
+
+  @override
+  void toFamilyHub({bool openInvite = false, bool replace = false}) {
+		final route = FamilyHubRoute(openInvite: openInvite);
+		replace ? router.replace(route) : router.push(route);
+  }
+
+  @override
+  void toFamilyJoin({String? code, String entry = 'typed'}) {
+		router.push(FamilyJoinRoute(code: code, entry: entry));
+  }
+
+  @override
+  Future<String?> toFamilyScan() {
+		return router.push<String>(const FamilyScanRoute());
   }
 }

@@ -4173,4 +4173,896 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get error_api_mosque_donations_not_verified =>
       'Bağışları kurmadan önce caminizin doğrulanması gerekir.';
+
+  @override
+  String get auth_connect_subtitle_premium =>
+      'Denemenizi başlatmak için ücretsiz hesabınızı oluşturun. İlerlemeniz sizinle kalır.';
+
+  @override
+  String get auth_connect_subtitle_family =>
+      'Aileye katılmak için ücretsiz hesabınızı oluşturun. İlerlemeniz sizinle kalır.';
+
+  @override
+  String get common_close => 'Kapat';
+
+  @override
+  String get deeplink_invite_invalid => 'Bu davet bağlantısı geçerli değil';
+
+  @override
+  String get error_api_purchase_pending =>
+      'Ödeme onay bekliyor. Onaylanır onaylanmaz Premium açılacak.';
+
+  @override
+  String get error_api_already_subscribed =>
+      'Bu aboneliğe zaten sahipsiniz. Satın alımınız geri yükleniyor…';
+
+  @override
+  String get error_api_purchase_owned_by_other_account =>
+      'Bu satın alım başka bir Nour hesabına ait. Lütfen o hesapla giriş yapın.';
+
+  @override
+  String get error_api_store_unavailable =>
+      'Mağaza şu anda kullanılamıyor. Lütfen tekrar deneyin.';
+
+  @override
+  String get error_api_purchases_not_allowed =>
+      'Bu cihazda satın alımlar devre dışı.';
+
+  @override
+  String get error_api_purchase_failed =>
+      'Satın alım tamamlanamadı. Sizden ücret alınmadı.';
+
+  @override
+  String get error_api_account_required => 'Lütfen önce bir hesap oluşturun.';
+
+  @override
+  String get error_api_store_sync_failed =>
+      'Aboneliğiniz kontrol edilemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get error_api_premium_status_load_failed =>
+      'Premium durumunuz yüklenemedi.';
+
+  @override
+  String get error_api_offerings_load_failed =>
+      'Planlar şu anda kullanılamıyor.';
+
+  @override
+  String get error_api_invite_invalid =>
+      'Bu kod geçerli değil. Kontrol edip tekrar deneyin.';
+
+  @override
+  String get error_api_invite_expired =>
+      'Bu davetin süresi doldu. Yeni bir kod isteyin.';
+
+  @override
+  String get error_api_family_full => 'Bu aile dolu (5 kişi).';
+
+  @override
+  String get error_api_family_inactive => 'Bu Aile Paketi şu anda aktif değil.';
+
+  @override
+  String get error_api_already_in_family =>
+      'Zaten bir ailedesiniz. Başka birine katılmak için önce mevcut ailenizden ayrılın.';
+
+  @override
+  String get error_api_already_member => 'Bu ailenin zaten bir üyesisiniz.';
+
+  @override
+  String get error_api_cannot_join_own_family => 'Bu, kendi ailenizin kodu.';
+
+  @override
+  String get error_api_family_join_limit =>
+      'Bu aile, yıllık yeni üye sınırına ulaştı.';
+
+  @override
+  String get error_api_too_many_attempts =>
+      'Çok fazla deneme yapıldı. Lütfen birkaç dakika bekleyip tekrar deneyin.';
+
+  @override
+  String get error_api_too_many_invites =>
+      'Bugün çok fazla davet gönderildi. Yarın tekrar deneyin.';
+
+  @override
+  String get error_api_not_family_owner =>
+      'Bunu yalnızca aile sahibi yapabilir.';
+
+  @override
+  String get error_api_not_family_member => 'Bu ailenin üyesi değilsiniz.';
+
+  @override
+  String get error_api_owner_cannot_leave =>
+      'Aile sahibi olarak ayrılmak yerine aileyi kapatabilirsiniz.';
+
+  @override
+  String get error_api_family_goal_limit =>
+      'Ailenizin zaten 3 aktif hedefi var.';
+
+  @override
+  String get error_api_family_goal_duplicate => 'Bu hedef zaten devam ediyor.';
+
+  @override
+  String get error_api_family_goal_invalid => 'Bu hedef kullanılamıyor.';
+
+  @override
+  String get error_api_ramadan_not_active =>
+      'Ramazan hedefleri Ramazan ayında açılır.';
+
+  @override
+  String get error_api_family_invalid_name =>
+      'Aile adı en fazla 40 karakter olmalıdır.';
+
+  @override
+  String get error_api_family_load_failed => 'Aileniz yüklenemedi.';
+
+  @override
+  String get error_api_family_action_failed =>
+      'Bir şeyler ters gitti. Lütfen tekrar deneyin.';
+
+  @override
+  String get paywall_title_default => 'İbadetiniz, sınırsız.';
+
+  @override
+  String get paywall_subtitle_default =>
+      'Nour deneyiminin tamamını açın ve dininizi her gün derinleştirin.';
+
+  @override
+  String get paywall_title_dua_wall => 'Duanızı toplulukla paylaşın';
+
+  @override
+  String get paywall_subtitle_dua_wall =>
+      'Dualarınızı paylaşın ve tüm topluluğun âminini alın.';
+
+  @override
+  String get paywall_title_reciter => 'Favori kârilerinizin kilidini açın';
+
+  @override
+  String get paywall_subtitle_reciter =>
+      'Kur\'an\'ı kalbinize dokunan sesle dinleyin.';
+
+  @override
+  String get paywall_title_family => 'Tüm aileniz için Nour Premium';
+
+  @override
+  String get paywall_subtitle_family =>
+      '5 kişiye kadar, tek abonelik ve birlikte gelişmek için bir aile alanı.';
+
+  @override
+  String get paywall_title_widget => 'Ana ekranınızda Nour';
+
+  @override
+  String get paywall_subtitle_widget =>
+      'Premium widget\'larla zikirler ve namaz vakitleri bir bakışta.';
+
+  @override
+  String get paywall_benefit_dua_wall => 'Dua Duvarı';
+
+  @override
+  String get paywall_benefit_dua_wall_desc =>
+      'Toplulukla birlikte dua isteyin ve dua edin';
+
+  @override
+  String get paywall_benefit_reciters => 'Premium kâriler';
+
+  @override
+  String get paywall_benefit_reciters_desc => 'Tam ses kişiselleştirmesi';
+
+  @override
+  String get paywall_benefit_widgets => 'Premium widget\'lar';
+
+  @override
+  String get paywall_benefit_widgets_desc =>
+      'Ana ekranınızda zikirler ve namaz vakitleri';
+
+  @override
+  String get paywall_benefit_family => 'Aile Paketi';
+
+  @override
+  String get paywall_benefit_family_desc =>
+      'Premium\'u ve ilerlemeyi 4 sevdiğinizle paylaşın';
+
+  @override
+  String get paywall_select_plan => 'Planınızı seçin';
+
+  @override
+  String get paywall_select_plan_trial => 'Ücretsiz deneme için bir plan seçin';
+
+  @override
+  String get paywall_offer_annual => 'Yıllık';
+
+  @override
+  String get paywall_offer_monthly => 'Aylık';
+
+  @override
+  String get paywall_offer_family => 'Aile';
+
+  @override
+  String get paywall_per_year => '/yıl';
+
+  @override
+  String get paywall_per_month => '/ay';
+
+  @override
+  String get paywall_per_week => '/hafta';
+
+  @override
+  String get paywall_badge_best_value => 'En avantajlı';
+
+  @override
+  String paywall_badge_save(int percent) {
+    return '%$percent tasarruf';
+  }
+
+  @override
+  String paywall_badge_family_people(int count) {
+    return '$count üye';
+  }
+
+  @override
+  String paywall_annual_per_month(String price) {
+    return 'Yalnızca $price/ay, yıllık faturalandırılır';
+  }
+
+  @override
+  String paywall_trial_then(int days, String price) {
+    return '$days gün ücretsiz, ardından $price';
+  }
+
+  @override
+  String paywall_intro_then(String introPrice, String price) {
+    return 'İlk yıl $introPrice, ardından $price';
+  }
+
+  @override
+  String paywall_billed(String price) {
+    return 'Faturalandırılan tutar: $price';
+  }
+
+  @override
+  String paywall_cta_start_trial(int days) {
+    return '$days günlük ücretsiz denememi başlat';
+  }
+
+  @override
+  String get paywall_cta_continue => 'Devam';
+
+  @override
+  String get paywall_cancel_anytime => 'İstediğiniz zaman iptal edin.';
+
+  @override
+  String get paywall_trial_reminder =>
+      'Denemeniz bitmeden 2 gün önce size hatırlatacağız.';
+
+  @override
+  String get paywall_restore => 'Satın alımları geri yükle';
+
+  @override
+  String get paywall_terms => 'Kullanım Koşulları';
+
+  @override
+  String get paywall_privacy => 'Gizlilik Politikası';
+
+  @override
+  String get paywall_close => 'Kapat';
+
+  @override
+  String paywall_legal_autorenew(String name, String price) {
+    return '$name: $price. Ödeme App Store veya Google Play hesabınızdan tahsil edilir. Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. Aboneliğinizi istediğiniz zaman mağaza hesap ayarlarınızdan yönetebilir veya iptal edebilirsiniz.';
+  }
+
+  @override
+  String get paywall_activating => 'Premium\'unuz etkinleştiriliyor…';
+
+  @override
+  String get paywall_activation_delayed =>
+      'Satın alım alındı. Etkinleştirme devam ediyor, hazır olduğunda size haber vereceğiz.';
+
+  @override
+  String get paywall_offers_error =>
+      'Planlar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get paywall_restore_none =>
+      'Bu Apple / Google hesabı için aktif bir abonelik bulunamadı.';
+
+  @override
+  String paywall_leave_family_title(String owner) {
+    return 'Önce $owner ailesinden ayrılmak istiyor musunuz?';
+  }
+
+  @override
+  String get paywall_leave_family_desc =>
+      'Yalnızca bir ailede olabilirsiniz. Kendi Aile Paketinizi başlatmak için mevcut ailenizden ayrılın.';
+
+  @override
+  String get paywall_leave_family_cta => 'Ayrıl ve devam et';
+
+  @override
+  String get paywall_teaser_cta_trial => 'Ücretsiz denememi aç';
+
+  @override
+  String get paywall_teaser_cta_plans => 'Premium planlarını gör';
+
+  @override
+  String get paywall_teaser_dua_title => 'Duanızı toplulukla paylaşın';
+
+  @override
+  String get paywall_teaser_dua_1 => 'Günde bir dua paylaşın';
+
+  @override
+  String get paywall_teaser_dua_1_desc =>
+      'Günlük bir niyetinizi toplulukla paylaşın';
+
+  @override
+  String get paywall_teaser_dua_2 => 'Âmin bildirimleri alın';
+
+  @override
+  String get paywall_teaser_dua_2_desc =>
+      'Başkaları sizin için dua ettiğinde haberdar olun';
+
+  @override
+  String get paywall_teaser_dua_3 => 'Dua geçmişinize erişin';
+
+  @override
+  String get paywall_teaser_dua_3_desc =>
+      'Paylaştığınız tüm duaları takip edin';
+
+  @override
+  String get paywall_teaser_reciter_title =>
+      'Favori kârilerinizin kilidini açın';
+
+  @override
+  String get paywall_teaser_reciter_1 => 'Premium sesler';
+
+  @override
+  String get paywall_teaser_reciter_1_desc =>
+      'Daha geniş bir Kur\'an kârisi seçkisini keşfedin';
+
+  @override
+  String get paywall_teaser_reciter_2 => 'Favori tarzınızı bulun';
+
+  @override
+  String get paywall_teaser_reciter_2_desc =>
+      'Tercih ettiğiniz tonu ve ritmi seçin';
+
+  @override
+  String get paywall_teaser_reciter_3 => 'Seçmeden önce dinleyin';
+
+  @override
+  String get paywall_teaser_reciter_3_desc =>
+      'Önce dinleyin, sonra kârinizi seçin';
+
+  @override
+  String get premium_badge => 'Premium';
+
+  @override
+  String get premium_got_it => 'Anladım';
+
+  @override
+  String get premium_see_premium => 'Premium\'u gör';
+
+  @override
+  String get premium_get_premium => 'Premium\'a geç';
+
+  @override
+  String get premium_coming_soon => 'Çok yakında';
+
+  @override
+  String get premium_coming_soon_desc =>
+      'Nour Premium çok yakında kullanıma sunulacak, inşallah.';
+
+  @override
+  String get premium_banner_title => 'Nour Premium\'un kilidini açın';
+
+  @override
+  String get premium_banner_subtitle =>
+      'Günlük ibadetiniz için Dua Duvarı, premium kâriler ve bir aile alanı.';
+
+  @override
+  String get premium_banner_cta => 'Premium\'u aç';
+
+  @override
+  String get premium_banner_dismiss => 'Şimdilik gizle';
+
+  @override
+  String get premium_billing_issue =>
+      'Ödeme sorunu: Premium\'u korumak için ödeme yönteminizi güncelleyin.';
+
+  @override
+  String premium_ended_title(String owner) {
+    return '$owner tarafından yönetilen Aile Paketi sona erdi';
+  }
+
+  @override
+  String get premium_ended_desc =>
+      'Premium özellikler duraklatıldı. Kendi Premium\'unuzu alabilir veya aileden ayrılabilirsiniz.';
+
+  @override
+  String premium_reciter_fallback(String reciter, String fallback) {
+    return '$reciter bir Premium kâridir. Bunun yerine $fallback dinletiliyor.';
+  }
+
+  @override
+  String get premium_welcome_title_solo => 'Nour Premium\'a hoş geldiniz';
+
+  @override
+  String get premium_welcome_subtitle_solo =>
+      'Allah yolculuğunuzu mübarek kılsın ve ecrinizi kat kat artırsın.';
+
+  @override
+  String get premium_welcome_subtitle_trial =>
+      'Ücretsiz denemeniz başladı. Allah yolculuğunuzu mübarek kılsın ve ecrinizi kat kat artırsın.';
+
+  @override
+  String get premium_welcome_title_family =>
+      'Elhamdülillah! Aile planınız aktif';
+
+  @override
+  String get premium_welcome_subtitle_family =>
+      'Nour Premium\'unuzu paylaşmak için 4 kişiye kadar davet edin.';
+
+  @override
+  String get premium_welcome_cta_explore => 'Elhamdülillah';
+
+  @override
+  String get premium_welcome_cta_invite => 'Davet bağlantısını paylaş';
+
+  @override
+  String get premium_trial_reminder_title =>
+      'Ücretsiz denemeniz 2 gün içinde bitiyor';
+
+  @override
+  String get premium_trial_reminder_body =>
+      'Aboneliğiniz deneme süresinin ardından başlar. İstediğiniz zaman Ayarlar\'dan yönetebilirsiniz.';
+
+  @override
+  String get settings_subscription_title => 'Abonelik';
+
+  @override
+  String get settings_subscription_free => 'Nour Ücretsiz';
+
+  @override
+  String settings_subscription_renews_on(String date) {
+    return '$date tarihinde yenilenir';
+  }
+
+  @override
+  String settings_subscription_ends_on(String date) {
+    return '$date tarihinde sona erer';
+  }
+
+  @override
+  String settings_subscription_trial_ends(String date) {
+    return 'Ücretsiz deneme $date tarihinde sona erer';
+  }
+
+  @override
+  String settings_subscription_family_source(String owner) {
+    return '$owner tarafından yönetilen Aile Paketine dahil';
+  }
+
+  @override
+  String get settings_subscription_offline =>
+      'Çevrimdışı: bilinen son durumunuz gösteriliyor';
+
+  @override
+  String get settings_subscription_manage => 'Aboneliği yönet';
+
+  @override
+  String get settings_subscription_update_payment => 'Güncelle';
+
+  @override
+  String get settings_subscription_see_plans => 'Planları gör';
+
+  @override
+  String get settings_subscription_upgrade_family => 'Aile planına geç';
+
+  @override
+  String get settings_subscription_double_payment =>
+      'Kendi Premium\'unuz için de ödeme yapıyorsunuz. Onu mağaza ayarlarınızdan iptal edebilirsiniz; biz asla sizin yerinize iptal etmeyiz.';
+
+  @override
+  String get settings_subscription_store_note =>
+      'Abonelikler App Store veya Google Play tarafından faturalandırılır ve yönetilir.';
+
+  @override
+  String get profile_delete_subscription_warning =>
+      'Hesabınızı sildiğinizde App Store / Google Play aboneliğiniz otomatik olarak iptal edilmez.';
+
+  @override
+  String get profile_delete_subscription_warning_family =>
+      'App Store / Google Play aboneliğiniz otomatik olarak iptal edilmez ve aileniz tüm üyeler için kapatılır.';
+
+  @override
+  String get push_kind_family_updates => 'Aile güncellemeleri';
+
+  @override
+  String get push_kind_family_updates_hint =>
+      'Birisi ailenize katıldığında veya ayrıldığında';
+
+  @override
+  String get push_kind_family_goals => 'Aile hedefleri';
+
+  @override
+  String get push_kind_family_goals_hint =>
+      'Yeni hedefler ve birlikte ulaşılan aşamalar';
+
+  @override
+  String get family_my_family => 'Ailem';
+
+  @override
+  String get family_you => 'Siz';
+
+  @override
+  String get family_member_fallback => 'Üye';
+
+  @override
+  String get family_owner_fallback => 'aile sahibi';
+
+  @override
+  String get family_former_member => 'Eski üye';
+
+  @override
+  String get family_role_owner => 'Sahip';
+
+  @override
+  String get family_seat_pending => 'Beklemede';
+
+  @override
+  String get family_seat_invite => 'Davet et';
+
+  @override
+  String family_seats_used(int used, int total) {
+    return '$used/$total üye';
+  }
+
+  @override
+  String get family_have_code => 'Aile davet kodum var';
+
+  @override
+  String get family_have_code_desc =>
+      'Aldığınız kodu girin. Hesabınız hazır olduğunda daveti açacağız.';
+
+  @override
+  String get family_join_with_code => 'Kodla bir aileye katıl';
+
+  @override
+  String get family_join_title => 'Bir aileye katıl';
+
+  @override
+  String get family_join_subtitle =>
+      'Sizinle paylaşılan 6 karakterlik kodu girin.';
+
+  @override
+  String get family_join_scan => 'QR kod tara';
+
+  @override
+  String family_join_invites_you(String owner) {
+    return '$owner sizi katılmaya davet ediyor';
+  }
+
+  @override
+  String get family_join_plan_name => 'Nour Premium Aile planı';
+
+  @override
+  String family_join_members_count(int count, int total) {
+    return '$count/$total üye';
+  }
+
+  @override
+  String get family_join_unlock => 'Neler açılacak';
+
+  @override
+  String get family_join_cta => 'Plana katıl';
+
+  @override
+  String get family_join_other_code => 'Başka bir kod kullan';
+
+  @override
+  String get family_join_leave_current => 'Mevcut ailemden ayrıl';
+
+  @override
+  String get family_join_in_other_family =>
+      'Zaten başka bir ailedesiniz. Bu aileye katılmak için önce oradan ayrılın.';
+
+  @override
+  String get family_join_already_member => 'Zaten bu ailenin bir parçasısınız.';
+
+  @override
+  String get family_join_own_premium_warning =>
+      'Zaten Premium için ödeme yapıyorsunuz. Katıldıktan sonra kendi aboneliğinizi mağaza ayarlarınızdan iptal edebilirsiniz.';
+
+  @override
+  String family_joined_title(String owner) {
+    return '$owner ailesine hoş geldiniz';
+  }
+
+  @override
+  String get family_joined_subtitle =>
+      'Premium artık sizin için açık. Birlikte gelişin, inşallah.';
+
+  @override
+  String get family_open_hub => 'Ailemi aç';
+
+  @override
+  String get family_scan_title => 'Daveti tara';
+
+  @override
+  String get family_scan_hint => 'Kameranızı aile QR koduna doğrultun.';
+
+  @override
+  String get family_scan_invalid => 'Bu QR kod bir Nour aile daveti değil.';
+
+  @override
+  String get family_scan_permission_denied =>
+      'Taramak için kamera erişimi gerekiyor. Kodu elle de girebilirsiniz.';
+
+  @override
+  String get family_scan_unavailable =>
+      'Kamera kullanılamıyor. Bunun yerine kodu yazabilirsiniz.';
+
+  @override
+  String get family_scan_open_settings => 'Ayarları aç';
+
+  @override
+  String get family_invite_title => 'Ailenize davet edin';
+
+  @override
+  String get family_invite_subtitle =>
+      'Bu kodu paylaşın. Tek kullanımlıktır ve 48 saat geçerlidir.';
+
+  @override
+  String get family_invite_code_label => 'Davet kodu';
+
+  @override
+  String family_invite_valid_hours(int hours) {
+    return '$hours sa geçerli';
+  }
+
+  @override
+  String family_invite_valid_minutes(int minutes) {
+    return '$minutes dk geçerli';
+  }
+
+  @override
+  String get family_invite_expired_label => 'Süresi doldu';
+
+  @override
+  String get family_invite_show_qr => 'QR kodu göster';
+
+  @override
+  String get family_invite_qr_label => 'Davet QR kodu';
+
+  @override
+  String get family_invite_share => 'Davet bağlantısını paylaş';
+
+  @override
+  String get family_invite_copy => 'Kodu kopyala';
+
+  @override
+  String get family_invite_copied => 'Kod kopyalandı';
+
+  @override
+  String get family_invite_new_code => 'Yeni kod';
+
+  @override
+  String get family_invite_revoke => 'İptal et';
+
+  @override
+  String get family_invite_cta => 'Birini davet et';
+
+  @override
+  String family_invite_share_message(String code, String link) {
+    return 'Nour\'da aileme katıl 🌙 $code kodunu kullan (48 saat geçerli). $link';
+  }
+
+  @override
+  String get family_full_label => 'Aile dolu';
+
+  @override
+  String get family_pending_invites => 'Bekleyen davetler';
+
+  @override
+  String get family_hub_owner_title => 'Aileniz';
+
+  @override
+  String family_hub_member_title(String owner) {
+    return '$owner ailesi';
+  }
+
+  @override
+  String get family_progress_title => 'Bugünün ilerlemesi';
+
+  @override
+  String family_streak_days(int days) {
+    return '$days g';
+  }
+
+  @override
+  String get family_chip_dhikr => 'Zikir';
+
+  @override
+  String get family_chip_quick_action => 'Günlük eylem';
+
+  @override
+  String get family_ajr_today => 'bugünkü Ajr';
+
+  @override
+  String family_ajr_points(int ajr) {
+    return '$ajr Ajr';
+  }
+
+  @override
+  String get family_leaderboard_title => 'İlk 5';
+
+  @override
+  String get family_period_week => 'Hafta';
+
+  @override
+  String get family_period_month => 'Ay';
+
+  @override
+  String get family_period_all => 'Tüm zamanlar';
+
+  @override
+  String get family_leaderboard_all_hint =>
+      'Tüm zamanlar, bu aileye katıldığınızdan beri kazanılan Ajr\'ı sayar.';
+
+  @override
+  String get family_leaderboard_empty =>
+      'Bu dönemde henüz Ajr yok. Bugünün zikriyle başlayın.';
+
+  @override
+  String get family_goals_title => 'Aile hedefleri';
+
+  @override
+  String get family_goals_empty_owner =>
+      'Bir hedef başlatın ve birlikte ilerleyin, her etkinlik sayılır.';
+
+  @override
+  String get family_goals_empty_member =>
+      'Henüz hedef yok. Aile sahibiniz bir hedef başlatabilir.';
+
+  @override
+  String get family_goal_new => 'Yeni hedef';
+
+  @override
+  String get family_goal_create_title => 'Bir aile hedefi seçin';
+
+  @override
+  String get family_goal_dhikr => 'Aile zikri';
+
+  @override
+  String get family_goal_dhikr_desc => 'Tamamlanan her zikir sayılır';
+
+  @override
+  String get family_goal_quiz => 'Aile quizi';
+
+  @override
+  String get family_goal_quiz_desc => 'Oynanan her quiz sayılır';
+
+  @override
+  String get family_goal_daily_dua => 'Günde bir dua';
+
+  @override
+  String get family_goal_daily_dua_desc => 'Her üye günlük duayı okur';
+
+  @override
+  String get family_goal_quran => 'Kur\'an okuma';
+
+  @override
+  String get family_goal_quran_desc => 'Her üye günlük ayeti okur';
+
+  @override
+  String get family_goal_ramadan => 'Birlikte Ramazan';
+
+  @override
+  String get family_goal_ramadan_desc => 'Ramazan boyunca serinin her günü';
+
+  @override
+  String family_goal_target(int target, int days) {
+    return 'Hedef: $days günde $target';
+  }
+
+  @override
+  String family_goal_target_ramadan(int target) {
+    return 'Hedef: Ramazan boyunca $target';
+  }
+
+  @override
+  String family_goal_progress(int progress, int target) {
+    return '$progress / $target';
+  }
+
+  @override
+  String family_goal_days_left(int days) {
+    return '$days gün kaldı';
+  }
+
+  @override
+  String get family_goal_last_day => 'Son gün';
+
+  @override
+  String get family_goal_completed => 'Tamamlandı, Elhamdülillah';
+
+  @override
+  String get family_goal_cancel => 'Bu hedefi durdur';
+
+  @override
+  String get family_goal_cancel_confirm =>
+      'Bu hedef tüm aile için durdurulsun mu?';
+
+  @override
+  String get family_leave => 'Aileden ayrıl';
+
+  @override
+  String family_leave_confirm_title(String owner) {
+    return '$owner ailesinden ayrılmak istiyor musunuz?';
+  }
+
+  @override
+  String get family_leave_confirm_desc =>
+      'Aile Paketine dahil olan Premium\'u hemen kaybedeceksiniz.';
+
+  @override
+  String get family_left_message => 'Aileden ayrıldınız.';
+
+  @override
+  String get family_remove => 'Çıkar';
+
+  @override
+  String family_remove_confirm_title(String name) {
+    return '$name aileden çıkarılsın mı?';
+  }
+
+  @override
+  String get family_remove_confirm_desc =>
+      'Premium\'u hemen kaybedecek. Yerine başka birini davet edebilirsiniz.';
+
+  @override
+  String get family_dissolve => 'Aileyi kapat';
+
+  @override
+  String get family_dissolve_confirm_title => 'Aileniz kapatılsın mı?';
+
+  @override
+  String get family_dissolve_confirm_desc =>
+      'Tüm üyeler Premium\'u hemen kaybeder. Kendi aboneliğiniz iptal edilmez.';
+
+  @override
+  String get family_rename => 'Aileyi yeniden adlandır';
+
+  @override
+  String get family_rename_hint => 'örn. Rahmani Ailesi';
+
+  @override
+  String get family_renew => 'Yenile';
+
+  @override
+  String get family_owner_inactive =>
+      'Aile Paketiniz sona erdi. Aileniz için Premium\'u geri getirmek üzere yenileyin.';
+
+  @override
+  String get family_offline_chip => 'Çevrimdışı';
+
+  @override
+  String get family_discover_title => 'Nour Aile Paketi';
+
+  @override
+  String get family_discover_desc =>
+      '5 kişiye kadar tek abonelik ve birbirinizin ilerlemesini görüp hedeflere birlikte ulaşmak için özel bir alan.';
+
+  @override
+  String get family_discover_cta => 'Aile Paketini keşfedin';
+
+  @override
+  String get family_upgrade_note =>
+      'Yükseltme mevcut planınızın yerini alır; kullanılmayan kısmı mağaza iade eder.';
+
+  @override
+  String get family_restart_title => 'Ailenizi kurun';
+
+  @override
+  String get family_restart_desc =>
+      'Aile Paketiniz aktif. Paylaşmak için 4 kişiye kadar davet edin.';
 }

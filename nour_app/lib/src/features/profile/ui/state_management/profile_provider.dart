@@ -234,4 +234,11 @@ class ProfilePresenter extends Presenter<ProfileState> {
       },
     );
   }
+
+  /// Mirrors the server-side `fn_mark_onboarding_paywall_shown` locally.
+  void setOnboardingPaywallShown(DateTime at) {
+    final p = state.profile;
+    if (p == null) return;
+    state = state.copyWith(profile: p.copyWith(onboardingPaywallShownAt: at));
+  }
 }
