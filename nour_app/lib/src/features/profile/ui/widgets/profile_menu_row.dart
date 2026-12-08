@@ -3,17 +3,22 @@ import 'package:nour/src/core/design_system/design_system.dart';
 
 /// Tappable settings-style row: leading gold [icon], [label], trailing
 /// directional chevron. Sits inside a flat [UICard].
+///
+/// When [isBusy] is true the chevron is swapped for a small spinner (same
+/// footprint, no layout jump) and taps are ignored.
 class ProfileMenuRow extends StatelessWidget {
   const ProfileMenuRow({
     super.key,
     required this.icon,
     required this.label,
     this.onTap,
+    this.isBusy = false,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback? onTap;
+  final bool isBusy;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +26,7 @@ class ProfileMenuRow extends StatelessWidget {
 
     return UIGradientCard(
       padding: const EdgeInsets.all(14),
-      onTap: onTap,
+      onTap: isBusy ? null : onTap,
       reverseGradient: true,
       child: Row(
         children: [
@@ -36,10 +41,20 @@ class ProfileMenuRow extends StatelessWidget {
                   .copyWith(color: UIColorsToken.white),
             ),
           ),
-          const Icon(
-            Icons.chevron_right,
-            size: 22,
-            color: UIColorsToken.yellow,
+          SizedBox.square(
+            dimension: 22,
+            child: isBusy
+                ? const Center(
+                    child: UICircularProgressBar(
+                      size: 16,
+                      color: UIColorsToken.yellow,
+                    ),
+                  )
+                : const Icon(
+                    Icons.chevron_right,
+                    size: 22,
+                    color: UIColorsToken.yellow,
+                  ),
           ),
         ],
       ),

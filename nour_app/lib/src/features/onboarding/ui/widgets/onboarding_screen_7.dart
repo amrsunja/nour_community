@@ -8,6 +8,10 @@ import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/core/utils/enums/reciter_type.dart';
 import 'package:nour/src/core/utils/islamic_tools/quran_tool.dart';
 import 'package:nour/src/features/onboarding/ui/state_management/onboarding_provider.dart';
+import 'package:nour/src/features/premium/domain/premium_features.dart';
+import 'package:nour/src/features/premium/ui/state_management/reciter_access_provider.dart';
+import 'package:nour/src/features/premium/ui/widgets/premium_gate.dart';
+import 'package:nour/src/features/premium/ui/widgets/premium_widgets.dart';
 import 'package:nour/src/features/settings/ui/state_management/settings_provider.dart';
 import 'package:nour/src/features/onboarding/domain/onboarding_step.dart';
 
@@ -31,6 +35,16 @@ class OnboardingScreen7 extends HookConsumerWidget {
     );
 
     final selected = useState<ReciterType>(stored ?? ReciterType.defaultReciter);
+    final freeReciters = ref.watch(freeRecitersProvider);
+
+    // Same gate as Settings › Favourite reciter: Premium reciters go through
+    // the single Premium gate (teaser → paywall → continue) before selection.
+    Future<void> onSelect(ReciterType reciter) async {
+      void apply() => selected.value = reciter;
+
+      if (!reciter.isPremiumFor(freeReciters)) return apply();
+      await ref.read(premiumGateProvider).run(context, PremiumFeature.premiumReciter, onAllowed: apply);
+    }
 
     Future<void> onContinue() async {
       await audioPresenter.stop();
@@ -83,9 +97,10 @@ class OnboardingScreen7 extends HookConsumerWidget {
                           child: _ReciterCard(
                             reciter: reciter,
                             selected: selected.value == reciter,
+                            isPremium: reciter.isPremiumFor(freeReciters),
                             isPlaying: isCurrent && audioState.isPlaying,
                             isLoadingPreview: isCurrent && audioState.isLoading,
-                            onTap: () => selected.value = reciter,
+                            onTap: () => onSelect(reciter),
                             onPreviewTap: () => audioPresenter.toggle(
                               url: previewUrl,
                               title: reciter.displayName,
@@ -121,6 +136,7 @@ class _ReciterCard extends StatelessWidget {
   const _ReciterCard({
     required this.reciter,
     required this.selected,
+    this.isPremium = false,
     required this.isPlaying,
     required this.isLoadingPreview,
     required this.onTap,
@@ -129,6 +145,8 @@ class _ReciterCard extends StatelessWidget {
 
   final ReciterType reciter;
   final bool selected;
+  /// Shows the Premium chip (a preview stays free for everyone).
+  final bool isPremium;
   final bool isPlaying;
   final bool isLoadingPreview;
   final VoidCallback onTap;
@@ -156,6 +174,10 @@ class _ReciterCard extends StatelessWidget {
                 child: Text(reciter.displayName),
               ),
             ),
+            if (isPremium) ...[
+              const PremiumBadge(),
+              const UISpace.horz(10),
+            ],
             if (isLoadingPreview)
               UICircularProgressBar(size: 22)
             else
