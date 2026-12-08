@@ -1536,6 +1536,8 @@
   "family_chip_dhikr": "Zikir",
   "family_chip_quick_action": "Günlük eylem",
   "family_ajr_today": "bugünkü Ajr",
+  "family_stats_ajr_today": "Ailenin bugünkü ecri",
+  "family_stats_active_today": "Bugün aktif",
   "family_ajr_points": "{ajr} Ajr",
   "family_leaderboard_title": "İlk 5",
   "family_period_week": "Hafta",

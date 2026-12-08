@@ -4892,6 +4892,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get family_ajr_today => 'bugünkü Ajr';
 
   @override
+  String get family_stats_ajr_today => 'Ailenin bugünkü ecri';
+
+  @override
+  String get family_stats_active_today => 'Bugün aktif';
+
+  @override
   String family_ajr_points(int ajr) {
     return '$ajr Ajr';
   }

@@ -1536,6 +1536,8 @@
   "family_chip_dhikr": "الذكر",
   "family_chip_quick_action": "العمل اليومي",
   "family_ajr_today": "أجر اليوم",
+  "family_stats_ajr_today": "أجر العائلة اليوم",
+  "family_stats_active_today": "نشطون اليوم",
   "family_ajr_points": "{ajr} أجر",
   "family_leaderboard_title": "أفضل 5",
   "family_period_week": "الأسبوع",

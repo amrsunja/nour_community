@@ -1536,6 +1536,8 @@
   "family_chip_dhikr": "যিকির",
   "family_chip_quick_action": "দৈনিক কাজ",
   "family_ajr_today": "আজকের আজর",
+  "family_stats_ajr_today": "আজ পরিবারের আজর",
+  "family_stats_active_today": "আজ সক্রিয়",
   "family_ajr_points": "{ajr} আজর",
   "family_leaderboard_title": "শীর্ষ ৫",
   "family_period_week": "সপ্তাহ",

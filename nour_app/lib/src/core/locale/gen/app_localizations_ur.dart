@@ -4888,6 +4888,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get family_ajr_today => 'آج کا اجر';
 
   @override
+  String get family_stats_ajr_today => 'آج خاندان کا اجر';
+
+  @override
+  String get family_stats_active_today => 'آج فعال';
+
+  @override
   String family_ajr_points(int ajr) {
     return '$ajr اجر';
   }

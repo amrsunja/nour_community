@@ -1536,6 +1536,8 @@
   "family_chip_dhikr": "ذکر",
   "family_chip_quick_action": "روزانہ کا عمل",
   "family_ajr_today": "آج کا اجر",
+  "family_stats_ajr_today": "آج خاندان کا اجر",
+  "family_stats_active_today": "آج فعال",
   "family_ajr_points": "{ajr} اجر",
   "family_leaderboard_title": "ٹاپ 5",
   "family_period_week": "ہفتہ",

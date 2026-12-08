@@ -1663,6 +1663,8 @@
   "family_chip_dhikr": "Dhikr",
   "family_chip_quick_action": "Action du jour",
   "family_ajr_today": "ajr aujourd'hui",
+  "family_stats_ajr_today": "Ajr de la famille aujourd'hui",
+  "family_stats_active_today": "Actifs aujourd'hui",
   "family_ajr_points": "{ajr} ajr",
   "family_leaderboard_title": "Top 5",
   "family_period_week": "Semaine",

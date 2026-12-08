@@ -1536,6 +1536,8 @@
   "family_chip_dhikr": "Dhikr",
   "family_chip_quick_action": "Dagelijkse actie",
   "family_ajr_today": "ajr vandaag",
+  "family_stats_ajr_today": "Ajr van het gezin vandaag",
+  "family_stats_active_today": "Vandaag actief",
   "family_ajr_points": "{ajr} ajr",
   "family_leaderboard_title": "Top 5",
   "family_period_week": "Week",

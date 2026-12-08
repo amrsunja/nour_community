@@ -1993,6 +1993,8 @@
   "family_chip_dhikr": "Dhikr",
   "family_chip_quick_action": "Daily action",
   "family_ajr_today": "ajr today",
+  "family_stats_ajr_today": "Family ajr today",
+  "family_stats_active_today": "Active today",
   "family_ajr_points": "{ajr} ajr",
   "@family_ajr_points": {"placeholders": {"ajr": {"type": "int"}}},
   "family_leaderboard_title": "Top 5",
