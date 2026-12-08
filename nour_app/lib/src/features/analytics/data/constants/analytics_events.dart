@@ -72,6 +72,14 @@ abstract class AnalyticsEvents {
   static const familyGoalCreated = 'family_goal_created';
   static const familyGoalCompleted = 'family_goal_completed';
 
+  // ── Dua Wall — never the dua text, names or user ids ───────────────────
+  static const duaWallPosted = 'dua_wall_posted';
+  static const duaWallEdited = 'dua_wall_edited';
+  static const duaWallDeleted = 'dua_wall_deleted';
+  static const duaWallAmeen = 'dua_wall_ameen';
+  static const duaWallReported = 'dua_wall_reported';
+  static const duaWallDailyLimitHit = 'dua_wall_daily_limit_hit';
+
   // ── Settings ────────────────────────────────────────────────────────────
   static const settingsOpen = 'settings_open';
   static const settingChanged = 'setting_changed';

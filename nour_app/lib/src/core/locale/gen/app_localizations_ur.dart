@@ -5064,4 +5064,237 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get family_restart_desc =>
       'آپ کا Family Pack فعال ہے۔ اسے شیئر کرنے کے لیے 4 افراد تک کو مدعو کریں۔';
+
+  @override
+  String get dua_wall_title => 'دعا کی دیوار';
+
+  @override
+  String get dua_wall_my_duas => 'میری دعائیں';
+
+  @override
+  String get dua_wall_share_cta => 'دعا شیئر کریں';
+
+  @override
+  String get dua_wall_time_just_now => 'ابھی ابھی';
+
+  @override
+  String dua_wall_time_minutes(int n) {
+    return '$n منٹ پہلے';
+  }
+
+  @override
+  String dua_wall_time_hours(int n) {
+    return '$n گھنٹے پہلے';
+  }
+
+  @override
+  String dua_wall_time_days(int n) {
+    return '$n دن پہلے';
+  }
+
+  @override
+  String get dua_wall_anonymous => 'گمنام';
+
+  @override
+  String dua_wall_ameen_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نے آمین کہا',
+      one: '1 نے آمین کہا',
+      zero: 'ابھی کوئی آمین نہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dua_wall_in_review => 'زیرِ جائزہ';
+
+  @override
+  String get dua_wall_edit => 'ترمیم';
+
+  @override
+  String get dua_wall_delete => 'حذف کریں';
+
+  @override
+  String get dua_wall_offline_title => 'آپ آف لائن ہیں';
+
+  @override
+  String get dua_wall_offline_subtitle =>
+      'آن لائن واپس آتے ہی آپ کی دعا کی دیوار اور آمین خود بخود اپ ڈیٹ ہو جائیں گے۔';
+
+  @override
+  String get dua_wall_empty_title => 'دیوار خاموش ہے';
+
+  @override
+  String get dua_wall_empty_subtitle =>
+      'آج سب سے پہلے دعا شیئر کریں۔ دوسرے آمین کہہ کر شامل ہو سکیں گے۔';
+
+  @override
+  String get dua_wall_delete_confirm_title => 'یہ دعا حذف کریں؟';
+
+  @override
+  String get dua_wall_delete_confirm_desc =>
+      'یہ اپنے آمین سمیت دیوار سے ہٹا دی جائے گی۔ آج کی آپ کی دعا استعمال شدہ رہے گی۔';
+
+  @override
+  String get dua_wall_daily_limit_title => 'آپ نے آج کی دعا شیئر کر دی';
+
+  @override
+  String get dua_wall_daily_limit_desc =>
+      'آپ روزانہ ایک دعا شیئر کر سکتے ہیں۔ کل دوبارہ آئیں، ان شاء اللہ۔';
+
+  @override
+  String get dua_wall_report_title => 'اس دعا کی رپورٹ کریں';
+
+  @override
+  String get dua_wall_report_desc =>
+      'ہمیں بتائیں کیا مسئلہ ہے۔ دو رپورٹس کے بعد دعا چھپا دی جاتی ہے جب تک ہماری ٹیم اس کا جائزہ نہ لے۔';
+
+  @override
+  String get dua_wall_report_reason_inappropriate => 'نامناسب مواد';
+
+  @override
+  String get dua_wall_report_reason_offensive => 'توہین آمیز یا نفرت انگیز';
+
+  @override
+  String get dua_wall_report_reason_spam => 'اسپام یا اشتہار';
+
+  @override
+  String get dua_wall_report_reason_other => 'کچھ اور';
+
+  @override
+  String get dua_wall_report_thanks =>
+      'شکریہ۔ یہ دعا اب آپ کو نہیں دکھائی جائے گی۔';
+
+  @override
+  String get dua_wall_say_ameen => 'آمین کہیں';
+
+  @override
+  String get dua_wall_ameen_done => 'آپ نے آمین کہا';
+
+  @override
+  String get dua_wall_end_title => 'آپ نے تمام دعائیں پڑھ لیں';
+
+  @override
+  String get dua_wall_end_subtitle => 'بعد میں آئیں، یا اپنی دعا شیئر کریں';
+
+  @override
+  String get dua_wall_swipe_hint => 'اگلی کے لیے سوائپ کریں';
+
+  @override
+  String get dua_wall_create_title => 'دعا بنائیں';
+
+  @override
+  String get dua_wall_edit_title => 'میری دعا میں ترمیم';
+
+  @override
+  String get dua_wall_create_label => 'دعا شیئر کریں تاکہ دوسرے آمین کہیں';
+
+  @override
+  String get dua_wall_prefix => 'یا اللہ';
+
+  @override
+  String get dua_wall_post_as => 'بطور شائع کریں';
+
+  @override
+  String get dua_wall_post_as_profile => 'میری پروفائل';
+
+  @override
+  String get dua_wall_post => 'شائع کریں';
+
+  @override
+  String get dua_wall_shared_title => 'آپ کی دعا شیئر ہو گئی';
+
+  @override
+  String get dua_wall_shared_subtitle =>
+      'یہ اب دیوار پر ہے۔ کمیونٹی آمین کہہ کر شامل ہو سکتی ہے۔';
+
+  @override
+  String get dua_wall_back_home => 'ہوم پر واپس جائیں';
+
+  @override
+  String get dua_wall_mine_empty_title => 'ابھی کوئی دعا شیئر نہیں کی';
+
+  @override
+  String get dua_wall_mine_empty_subtitle =>
+      'اپنی پہلی دعا شیئر کریں اور کمیونٹی آمین کہہ کر شامل ہو گی۔';
+
+  @override
+  String get push_kind_dua_ameen => 'میری دعاؤں پر آمین';
+
+  @override
+  String get push_kind_dua_ameen_hint =>
+      'جب کوئی آپ کی شیئر کی گئی دعا پر آمین کہے';
+
+  @override
+  String get admin_tab_dua_wall => 'دعا کی دیوار';
+
+  @override
+  String get admin_dua_wall_section_review => 'زیرِ جائزہ';
+
+  @override
+  String get admin_dua_wall_section_reported => 'رپورٹ شدہ';
+
+  @override
+  String get admin_dua_wall_section_removed => 'ہٹائی گئی';
+
+  @override
+  String get admin_dua_wall_empty => 'جائزے کے لیے کچھ نہیں';
+
+  @override
+  String admin_dua_wall_reports_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رپورٹس',
+      one: '1 رپورٹ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_dua_wall_resolved => 'حل شدہ';
+
+  @override
+  String get admin_dua_wall_restore => 'دیوار پر واپس لائیں';
+
+  @override
+  String get admin_dua_wall_remove => 'ہٹائیں';
+
+  @override
+  String get admin_dua_wall_restored => 'دعا دیوار پر واپس آ گئی';
+
+  @override
+  String get admin_dua_wall_removed => 'دعا ہٹا دی گئی';
+
+  @override
+  String get error_api_premium_required => 'یہ فیچر پریمیم ممبرز کے لیے ہے۔';
+
+  @override
+  String get error_api_dua_daily_limit =>
+      'آپ آج پہلے ہی ایک دعا شیئر کر چکے ہیں۔ کل دوبارہ آئیں۔';
+
+  @override
+  String get error_api_dua_invalid_length =>
+      'دعا 3 سے 280 حروف کے درمیان ہونی چاہیے۔';
+
+  @override
+  String get error_api_dua_not_found => 'یہ دعا اب دستیاب نہیں ہے۔';
+
+  @override
+  String get error_api_cannot_ameen_own_dua =>
+      'آپ اپنی دعا پر آمین نہیں کہہ سکتے۔';
+
+  @override
+  String get error_api_cannot_report_own_dua =>
+      'آپ اپنی دعا کی رپورٹ نہیں کر سکتے۔';
+
+  @override
+  String get error_api_dua_wall_load_failed =>
+      'دعا کی دیوار لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get error_api_dua_wall_action_failed =>
+      'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔';
 }

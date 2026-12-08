@@ -5075,4 +5075,238 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get family_restart_desc =>
       'Your Family Pack is active. Invite up to 4 people to share it.';
+
+  @override
+  String get dua_wall_title => 'Dua wall';
+
+  @override
+  String get dua_wall_my_duas => 'My duas';
+
+  @override
+  String get dua_wall_share_cta => 'Share a dua';
+
+  @override
+  String get dua_wall_time_just_now => 'Just now';
+
+  @override
+  String dua_wall_time_minutes(int n) {
+    return '${n}m ago';
+  }
+
+  @override
+  String dua_wall_time_hours(int n) {
+    return '${n}h ago';
+  }
+
+  @override
+  String dua_wall_time_days(int n) {
+    return '${n}d ago';
+  }
+
+  @override
+  String get dua_wall_anonymous => 'Anonymous';
+
+  @override
+  String dua_wall_ameen_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count said Ameen',
+      one: '1 said Ameen',
+      zero: 'No Ameen yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dua_wall_in_review => 'In review';
+
+  @override
+  String get dua_wall_edit => 'Edit';
+
+  @override
+  String get dua_wall_delete => 'Delete';
+
+  @override
+  String get dua_wall_offline_title => 'You\'re offline';
+
+  @override
+  String get dua_wall_offline_subtitle =>
+      'Your dua wall and ameens will update automatically once you\'re back online.';
+
+  @override
+  String get dua_wall_empty_title => 'The wall is quiet';
+
+  @override
+  String get dua_wall_empty_subtitle =>
+      'Be the first to share an invocation today. Others will be able to join with an Ameen.';
+
+  @override
+  String get dua_wall_delete_confirm_title => 'Delete this dua?';
+
+  @override
+  String get dua_wall_delete_confirm_desc =>
+      'It will be removed from the wall with its Ameens. Your dua for today stays used.';
+
+  @override
+  String get dua_wall_daily_limit_title => 'You\'ve shared today\'s dua';
+
+  @override
+  String get dua_wall_daily_limit_desc =>
+      'You can share one dua per day. Come back tomorrow, in shaa Allah.';
+
+  @override
+  String get dua_wall_report_title => 'Report this dua';
+
+  @override
+  String get dua_wall_report_desc =>
+      'Tell us what\'s wrong. After two reports, the dua is hidden until our team reviews it.';
+
+  @override
+  String get dua_wall_report_reason_inappropriate => 'Inappropriate content';
+
+  @override
+  String get dua_wall_report_reason_offensive => 'Offensive or hateful';
+
+  @override
+  String get dua_wall_report_reason_spam => 'Spam or advertising';
+
+  @override
+  String get dua_wall_report_reason_other => 'Something else';
+
+  @override
+  String get dua_wall_report_thanks =>
+      'Thank you. You won\'t see this dua anymore.';
+
+  @override
+  String get dua_wall_say_ameen => 'Say Ameen';
+
+  @override
+  String get dua_wall_ameen_done => 'You said Ameen';
+
+  @override
+  String get dua_wall_end_title => 'You\'ve read every dua';
+
+  @override
+  String get dua_wall_end_subtitle => 'Come back later, or share your own';
+
+  @override
+  String get dua_wall_swipe_hint => 'Swipe for the next';
+
+  @override
+  String get dua_wall_create_title => 'Create a dua';
+
+  @override
+  String get dua_wall_edit_title => 'Edit my dua';
+
+  @override
+  String get dua_wall_create_label => 'Share a dua for others to say Ameen';
+
+  @override
+  String get dua_wall_prefix => 'May Allah';
+
+  @override
+  String get dua_wall_post_as => 'Post as';
+
+  @override
+  String get dua_wall_post_as_profile => 'My profile';
+
+  @override
+  String get dua_wall_post => 'Post';
+
+  @override
+  String get dua_wall_shared_title => 'Your dua is shared';
+
+  @override
+  String get dua_wall_shared_subtitle =>
+      'It\'s now on the wall. The community can join it with an Ameen.';
+
+  @override
+  String get dua_wall_back_home => 'Go back to home';
+
+  @override
+  String get dua_wall_mine_empty_title => 'No dua shared yet';
+
+  @override
+  String get dua_wall_mine_empty_subtitle =>
+      'Share your first dua and the community will join you with an Ameen.';
+
+  @override
+  String get push_kind_dua_ameen => 'Ameen on my duas';
+
+  @override
+  String get push_kind_dua_ameen_hint =>
+      'When someone says Ameen to a dua you shared';
+
+  @override
+  String get admin_tab_dua_wall => 'Dua wall';
+
+  @override
+  String get admin_dua_wall_section_review => 'In review';
+
+  @override
+  String get admin_dua_wall_section_reported => 'Reported';
+
+  @override
+  String get admin_dua_wall_section_removed => 'Removed';
+
+  @override
+  String get admin_dua_wall_empty => 'Nothing to review';
+
+  @override
+  String admin_dua_wall_reports_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reports',
+      one: '1 report',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_dua_wall_resolved => 'resolved';
+
+  @override
+  String get admin_dua_wall_restore => 'Put back on the wall';
+
+  @override
+  String get admin_dua_wall_remove => 'Remove';
+
+  @override
+  String get admin_dua_wall_restored => 'Dua put back on the wall';
+
+  @override
+  String get admin_dua_wall_removed => 'Dua removed';
+
+  @override
+  String get error_api_premium_required =>
+      'This feature is for Premium members.';
+
+  @override
+  String get error_api_dua_daily_limit =>
+      'You\'ve already shared a dua today. Come back tomorrow.';
+
+  @override
+  String get error_api_dua_invalid_length =>
+      'A dua must be between 3 and 280 characters.';
+
+  @override
+  String get error_api_dua_not_found => 'This dua is no longer available.';
+
+  @override
+  String get error_api_cannot_ameen_own_dua =>
+      'You can\'t say Ameen to your own dua.';
+
+  @override
+  String get error_api_cannot_report_own_dua =>
+      'You can\'t report your own dua.';
+
+  @override
+  String get error_api_dua_wall_load_failed =>
+      'We couldn\'t load the Dua wall. Please try again.';
+
+  @override
+  String get error_api_dua_wall_action_failed =>
+      'Something went wrong. Please try again.';
 }

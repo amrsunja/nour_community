@@ -5067,4 +5067,239 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get family_restart_desc =>
       'আপনার ফ্যামিলি প্যাক সক্রিয়। এটি শেয়ার করতে সর্বোচ্চ ৪ জনকে আমন্ত্রণ জানান।';
+
+  @override
+  String get dua_wall_title => 'দোয়ার দেয়াল';
+
+  @override
+  String get dua_wall_my_duas => 'আমার দোয়া';
+
+  @override
+  String get dua_wall_share_cta => 'দোয়া শেয়ার করুন';
+
+  @override
+  String get dua_wall_time_just_now => 'এইমাত্র';
+
+  @override
+  String dua_wall_time_minutes(int n) {
+    return '$n মি. আগে';
+  }
+
+  @override
+  String dua_wall_time_hours(int n) {
+    return '$n ঘ. আগে';
+  }
+
+  @override
+  String dua_wall_time_days(int n) {
+    return '$n দিন আগে';
+  }
+
+  @override
+  String get dua_wall_anonymous => 'বেনামী';
+
+  @override
+  String dua_wall_ameen_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন আমীন বলেছেন',
+      one: '১ জন আমীন বলেছেন',
+      zero: 'এখনো কোনো আমীন নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dua_wall_in_review => 'পর্যালোচনায়';
+
+  @override
+  String get dua_wall_edit => 'সম্পাদনা';
+
+  @override
+  String get dua_wall_delete => 'মুছুন';
+
+  @override
+  String get dua_wall_offline_title => 'আপনি অফলাইনে আছেন';
+
+  @override
+  String get dua_wall_offline_subtitle =>
+      'অনলাইনে ফিরলে আপনার দোয়ার দেয়াল ও আমীন স্বয়ংক্রিয়ভাবে আপডেট হবে।';
+
+  @override
+  String get dua_wall_empty_title => 'দেয়াল নীরব';
+
+  @override
+  String get dua_wall_empty_subtitle =>
+      'আজ প্রথম দোয়া শেয়ার করুন। অন্যরা আমীন বলে যোগ দিতে পারবেন।';
+
+  @override
+  String get dua_wall_delete_confirm_title => 'এই দোয়াটি মুছবেন?';
+
+  @override
+  String get dua_wall_delete_confirm_desc =>
+      'এটি আমীনসহ দেয়াল থেকে সরিয়ে ফেলা হবে। আজকের দোয়াটি ব্যবহৃত হিসেবেই থাকবে।';
+
+  @override
+  String get dua_wall_daily_limit_title => 'আপনি আজকের দোয়া শেয়ার করেছেন';
+
+  @override
+  String get dua_wall_daily_limit_desc =>
+      'আপনি দিনে একটি দোয়া শেয়ার করতে পারবেন। কাল আবার আসুন, ইনশাআল্লাহ।';
+
+  @override
+  String get dua_wall_report_title => 'এই দোয়াটি রিপোর্ট করুন';
+
+  @override
+  String get dua_wall_report_desc =>
+      'সমস্যাটি আমাদের জানান। দুটি রিপোর্টের পর আমাদের টিম পর্যালোচনা না করা পর্যন্ত দোয়াটি লুকানো থাকবে।';
+
+  @override
+  String get dua_wall_report_reason_inappropriate => 'অনুপযুক্ত বিষয়বস্তু';
+
+  @override
+  String get dua_wall_report_reason_offensive => 'আপত্তিকর বা ঘৃণাপূর্ণ';
+
+  @override
+  String get dua_wall_report_reason_spam => 'স্প্যাম বা বিজ্ঞাপন';
+
+  @override
+  String get dua_wall_report_reason_other => 'অন্য কিছু';
+
+  @override
+  String get dua_wall_report_thanks =>
+      'ধন্যবাদ। এই দোয়াটি আর আপনাকে দেখানো হবে না।';
+
+  @override
+  String get dua_wall_say_ameen => 'আমীন বলুন';
+
+  @override
+  String get dua_wall_ameen_done => 'আপনি আমীন বলেছেন';
+
+  @override
+  String get dua_wall_end_title => 'আপনি সব দোয়া পড়ে ফেলেছেন';
+
+  @override
+  String get dua_wall_end_subtitle =>
+      'পরে আবার আসুন, অথবা নিজের দোয়া শেয়ার করুন';
+
+  @override
+  String get dua_wall_swipe_hint => 'পরেরটির জন্য সোয়াইপ করুন';
+
+  @override
+  String get dua_wall_create_title => 'দোয়া লিখুন';
+
+  @override
+  String get dua_wall_edit_title => 'আমার দোয়া সম্পাদনা';
+
+  @override
+  String get dua_wall_create_label => 'দোয়া শেয়ার করুন যাতে অন্যরা আমীন বলেন';
+
+  @override
+  String get dua_wall_prefix => 'হে আল্লাহ';
+
+  @override
+  String get dua_wall_post_as => 'যে নামে পোস্ট করবেন';
+
+  @override
+  String get dua_wall_post_as_profile => 'আমার প্রোফাইল';
+
+  @override
+  String get dua_wall_post => 'পোস্ট করুন';
+
+  @override
+  String get dua_wall_shared_title => 'আপনার দোয়া শেয়ার হয়েছে';
+
+  @override
+  String get dua_wall_shared_subtitle =>
+      'এটি এখন দেয়ালে আছে। কমিউনিটি আমীন বলে যোগ দিতে পারে।';
+
+  @override
+  String get dua_wall_back_home => 'হোমে ফিরে যান';
+
+  @override
+  String get dua_wall_mine_empty_title => 'এখনো কোনো দোয়া শেয়ার করা হয়নি';
+
+  @override
+  String get dua_wall_mine_empty_subtitle =>
+      'আপনার প্রথম দোয়া শেয়ার করুন, কমিউনিটি আমীন বলে যোগ দেবে।';
+
+  @override
+  String get push_kind_dua_ameen => 'আমার দোয়ায় আমীন';
+
+  @override
+  String get push_kind_dua_ameen_hint =>
+      'কেউ আপনার শেয়ার করা দোয়ায় আমীন বললে';
+
+  @override
+  String get admin_tab_dua_wall => 'দোয়ার দেয়াল';
+
+  @override
+  String get admin_dua_wall_section_review => 'পর্যালোচনায়';
+
+  @override
+  String get admin_dua_wall_section_reported => 'রিপোর্টকৃত';
+
+  @override
+  String get admin_dua_wall_section_removed => 'সরানো হয়েছে';
+
+  @override
+  String get admin_dua_wall_empty => 'পর্যালোচনার কিছু নেই';
+
+  @override
+  String admin_dua_wall_reports_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি রিপোর্ট',
+      one: '১টি রিপোর্ট',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_dua_wall_resolved => 'সমাধানকৃত';
+
+  @override
+  String get admin_dua_wall_restore => 'দেয়ালে ফিরিয়ে দিন';
+
+  @override
+  String get admin_dua_wall_remove => 'সরান';
+
+  @override
+  String get admin_dua_wall_restored => 'দোয়া দেয়ালে ফিরিয়ে দেওয়া হয়েছে';
+
+  @override
+  String get admin_dua_wall_removed => 'দোয়া সরানো হয়েছে';
+
+  @override
+  String get error_api_premium_required =>
+      'এই ফিচারটি প্রিমিয়াম সদস্যদের জন্য।';
+
+  @override
+  String get error_api_dua_daily_limit =>
+      'আপনি আজ ইতিমধ্যে একটি দোয়া শেয়ার করেছেন। কাল আবার আসুন।';
+
+  @override
+  String get error_api_dua_invalid_length =>
+      'দোয়া ৩ থেকে ২৮০ অক্ষরের মধ্যে হতে হবে।';
+
+  @override
+  String get error_api_dua_not_found => 'এই দোয়াটি আর পাওয়া যাচ্ছে না।';
+
+  @override
+  String get error_api_cannot_ameen_own_dua =>
+      'আপনি নিজের দোয়ায় আমীন বলতে পারবেন না।';
+
+  @override
+  String get error_api_cannot_report_own_dua =>
+      'আপনি নিজের দোয়া রিপোর্ট করতে পারবেন না।';
+
+  @override
+  String get error_api_dua_wall_load_failed =>
+      'দোয়ার দেয়াল লোড করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get error_api_dua_wall_action_failed =>
+      'কিছু ভুল হয়েছে। আবার চেষ্টা করুন।';
 }

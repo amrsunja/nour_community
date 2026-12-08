@@ -30,6 +30,8 @@
           { "/": "/daily-ayah", "comment": "daily ayah (reminder)" },
           { "/": "/daily-dua", "comment": "daily dua" },
           { "/": "/dua-library", "comment": "tool" },
+          { "/": "/dua-wall", "comment": "Dua Wall" },
+          { "/": "/dua-wall/mine", "comment": "Dua Wall: my duas (Ameen push)" },
           { "/": "/widget/*", "comment": "reserved for native home-screen widgets" }
         ]
       }

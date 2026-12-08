@@ -5021,4 +5021,234 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get family_restart_desc =>
       'باقة العائلة مفعّلة. ادعُ حتى 4 أشخاص لمشاركتها.';
+
+  @override
+  String get dua_wall_title => 'حائط الأدعية';
+
+  @override
+  String get dua_wall_my_duas => 'أدعيتي';
+
+  @override
+  String get dua_wall_share_cta => 'شارك دعاءً';
+
+  @override
+  String get dua_wall_time_just_now => 'الآن';
+
+  @override
+  String dua_wall_time_minutes(int n) {
+    return 'منذ $n د';
+  }
+
+  @override
+  String dua_wall_time_hours(int n) {
+    return 'منذ $n س';
+  }
+
+  @override
+  String dua_wall_time_days(int n) {
+    return 'منذ $n ي';
+  }
+
+  @override
+  String get dua_wall_anonymous => 'مجهول';
+
+  @override
+  String dua_wall_ameen_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أمّن $count',
+      one: 'أمّن شخص واحد',
+      zero: 'لا تأمين بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dua_wall_in_review => 'قيد المراجعة';
+
+  @override
+  String get dua_wall_edit => 'تعديل';
+
+  @override
+  String get dua_wall_delete => 'حذف';
+
+  @override
+  String get dua_wall_offline_title => 'أنت غير متصل';
+
+  @override
+  String get dua_wall_offline_subtitle =>
+      'سيتم تحديث حائط الأدعية والتأمينات تلقائيًا عند عودتك إلى الاتصال.';
+
+  @override
+  String get dua_wall_empty_title => 'الحائط هادئ';
+
+  @override
+  String get dua_wall_empty_subtitle =>
+      'كن أول من يشارك دعاءً اليوم. سيتمكن الآخرون من التأمين عليه.';
+
+  @override
+  String get dua_wall_delete_confirm_title => 'حذف هذا الدعاء؟';
+
+  @override
+  String get dua_wall_delete_confirm_desc =>
+      'سيُزال من الحائط مع تأميناته. يبقى دعاؤك لهذا اليوم مُحتسبًا.';
+
+  @override
+  String get dua_wall_daily_limit_title => 'لقد شاركت دعاء اليوم';
+
+  @override
+  String get dua_wall_daily_limit_desc =>
+      'يمكنك مشاركة دعاء واحد في اليوم. عد غدًا إن شاء الله.';
+
+  @override
+  String get dua_wall_report_title => 'الإبلاغ عن هذا الدعاء';
+
+  @override
+  String get dua_wall_report_desc =>
+      'أخبرنا بالمشكلة. بعد بلاغين، يُخفى الدعاء حتى يراجعه فريقنا.';
+
+  @override
+  String get dua_wall_report_reason_inappropriate => 'محتوى غير لائق';
+
+  @override
+  String get dua_wall_report_reason_offensive => 'مسيء أو يحض على الكراهية';
+
+  @override
+  String get dua_wall_report_reason_spam => 'رسائل مزعجة أو إعلان';
+
+  @override
+  String get dua_wall_report_reason_other => 'سبب آخر';
+
+  @override
+  String get dua_wall_report_thanks =>
+      'شكرًا لك. لن يظهر لك هذا الدعاء بعد الآن.';
+
+  @override
+  String get dua_wall_say_ameen => 'قل آمين';
+
+  @override
+  String get dua_wall_ameen_done => 'قلت آمين';
+
+  @override
+  String get dua_wall_end_title => 'لقد قرأت كل الأدعية';
+
+  @override
+  String get dua_wall_end_subtitle => 'عد لاحقًا، أو شارك دعاءك';
+
+  @override
+  String get dua_wall_swipe_hint => 'اسحب للتالي';
+
+  @override
+  String get dua_wall_create_title => 'إنشاء دعاء';
+
+  @override
+  String get dua_wall_edit_title => 'تعديل دعائي';
+
+  @override
+  String get dua_wall_create_label => 'شارك دعاءً ليؤمّن عليه الآخرون';
+
+  @override
+  String get dua_wall_prefix => 'اللهم';
+
+  @override
+  String get dua_wall_post_as => 'النشر باسم';
+
+  @override
+  String get dua_wall_post_as_profile => 'ملفي الشخصي';
+
+  @override
+  String get dua_wall_post => 'نشر';
+
+  @override
+  String get dua_wall_shared_title => 'تمت مشاركة دعائك';
+
+  @override
+  String get dua_wall_shared_subtitle =>
+      'أصبح الآن على الحائط. يمكن للمجتمع التأمين عليه.';
+
+  @override
+  String get dua_wall_back_home => 'العودة إلى الرئيسية';
+
+  @override
+  String get dua_wall_mine_empty_title => 'لم تشارك أي دعاء بعد';
+
+  @override
+  String get dua_wall_mine_empty_subtitle =>
+      'شارك دعاءك الأول وسيؤمّن عليه المجتمع.';
+
+  @override
+  String get push_kind_dua_ameen => 'التأمين على أدعيتي';
+
+  @override
+  String get push_kind_dua_ameen_hint =>
+      'عندما يقول أحدهم آمين على دعاء شاركته';
+
+  @override
+  String get admin_tab_dua_wall => 'حائط الأدعية';
+
+  @override
+  String get admin_dua_wall_section_review => 'قيد المراجعة';
+
+  @override
+  String get admin_dua_wall_section_reported => 'مُبلغ عنها';
+
+  @override
+  String get admin_dua_wall_section_removed => 'محذوفة';
+
+  @override
+  String get admin_dua_wall_empty => 'لا شيء للمراجعة';
+
+  @override
+  String admin_dua_wall_reports_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بلاغات',
+      one: 'بلاغ واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_dua_wall_resolved => 'تمت معالجته';
+
+  @override
+  String get admin_dua_wall_restore => 'إعادته إلى الحائط';
+
+  @override
+  String get admin_dua_wall_remove => 'حذف';
+
+  @override
+  String get admin_dua_wall_restored => 'أُعيد الدعاء إلى الحائط';
+
+  @override
+  String get admin_dua_wall_removed => 'حُذف الدعاء';
+
+  @override
+  String get error_api_premium_required => 'هذه الميزة مخصصة لأعضاء بريميوم.';
+
+  @override
+  String get error_api_dua_daily_limit =>
+      'لقد شاركت دعاءً اليوم بالفعل. عد غدًا.';
+
+  @override
+  String get error_api_dua_invalid_length =>
+      'يجب أن يكون الدعاء بين 3 و280 حرفًا.';
+
+  @override
+  String get error_api_dua_not_found => 'هذا الدعاء لم يعد متاحًا.';
+
+  @override
+  String get error_api_cannot_ameen_own_dua => 'لا يمكنك التأمين على دعائك.';
+
+  @override
+  String get error_api_cannot_report_own_dua => 'لا يمكنك الإبلاغ عن دعائك.';
+
+  @override
+  String get error_api_dua_wall_load_failed =>
+      'تعذر تحميل حائط الأدعية. حاول مرة أخرى.';
+
+  @override
+  String get error_api_dua_wall_action_failed => 'حدث خطأ ما. حاول مرة أخرى.';
 }

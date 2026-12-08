@@ -205,6 +205,10 @@ class AnalyticsRepo {
   Future<void> trackFamily(String event, [Map<String, Object?> params = const {}]) =>
       remoteDatasource.logEvent(event, params);
 
+  /// Dua Wall events (AnalyticsEvents.duaWall*). No text, names or ids.
+  Future<void> trackDuaWall(String event, [Map<String, Object?> params = const {}]) =>
+      remoteDatasource.logEvent(event, params);
+
   // ── Settings ────────────────────────────────────────────────────────────
   Future<void> trackSettingsOpen() =>
       remoteDatasource.logEvent(AnalyticsEvents.settingsOpen);

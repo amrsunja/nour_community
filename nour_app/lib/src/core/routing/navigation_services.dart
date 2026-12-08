@@ -2,6 +2,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/routing/app_router.gr.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
 import 'package:nour/src/core/routing/route_paths.dart';
+import 'package:nour/src/features/dua_wall/data/models/dua_wall_my_dua_model.dart';
 import 'package:nour/src/features/payments/data/models/tx_enums.dart';
 import 'package:nour/src/features/premium/domain/premium_features.dart';
 
@@ -100,6 +101,17 @@ abstract class NavigationServices {
 	void toDuaLibrary();
 	void toDuaReader({required int initialDuaId, bool recordProgress});
 	void toDailyDua();
+
+	// Dua Wall
+	void toDuaWall();
+	/// Create (or edit, with [editing]) a dua. Resolves with the saved dua.
+	Future<DuaWallMyDuaModel?> toDuaWallCreate({DuaWallMyDuaModel? editing});
+	/// "Your dua is shared" confirmation, replacing the create page.
+	void toDuaWallShared({required DuaWallMyDuaModel dua});
+	void toDuaWallMine();
+	/// Leaves the Dua Wall flow: pops the pages stacked over the navbar and
+	/// selects the Dashboard tab ("Go back to home").
+	void backToDashboard();
 
 	void toQuiz();
 
@@ -438,6 +450,35 @@ class NavigationServicesImpl implements NavigationServices {
   @override
   void toDuaLibrary() {
 		router.push(DuaListRoute());
+  }
+
+  @override
+  void toDuaWall() {
+		router.push(const DuaWallRoute());
+  }
+
+  @override
+  Future<DuaWallMyDuaModel?> toDuaWallCreate({DuaWallMyDuaModel? editing}) {
+		return router.push<DuaWallMyDuaModel>(DuaWallCreateRoute(editing: editing));
+  }
+
+  @override
+  void toDuaWallShared({required DuaWallMyDuaModel dua}) {
+		router.replace(DuaWallSharedRoute(dua: dua));
+  }
+
+  @override
+  void toDuaWallMine() {
+		router.push(const DuaWallMineRoute());
+  }
+
+  @override
+  void backToDashboard() {
+		// `navigate` pops each stack back to the matching route (here HomeRoute,
+		// under the full-screen pages) and activates the Dashboard tab.
+		router.navigate(const HomeRouterRoute(children: [
+			HomeRoute(children: [DashboardRouterRoute()]),
+		]));
   }
 
   @override

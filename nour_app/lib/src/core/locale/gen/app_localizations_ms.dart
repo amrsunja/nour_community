@@ -5084,4 +5084,240 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get family_restart_desc =>
       'Family Pack anda aktif. Jemput sehingga 4 orang untuk berkongsinya.';
+
+  @override
+  String get dua_wall_title => 'Dinding doa';
+
+  @override
+  String get dua_wall_my_duas => 'Doa saya';
+
+  @override
+  String get dua_wall_share_cta => 'Kongsi doa';
+
+  @override
+  String get dua_wall_time_just_now => 'Baru sahaja';
+
+  @override
+  String dua_wall_time_minutes(int n) {
+    return '$n min lalu';
+  }
+
+  @override
+  String dua_wall_time_hours(int n) {
+    return '$n jam lalu';
+  }
+
+  @override
+  String dua_wall_time_days(int n) {
+    return '$n hari lalu';
+  }
+
+  @override
+  String get dua_wall_anonymous => 'Tanpa nama';
+
+  @override
+  String dua_wall_ameen_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mengaminkan',
+      one: '1 mengaminkan',
+      zero: 'Belum ada Amin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dua_wall_in_review => 'Dalam semakan';
+
+  @override
+  String get dua_wall_edit => 'Edit';
+
+  @override
+  String get dua_wall_delete => 'Padam';
+
+  @override
+  String get dua_wall_offline_title => 'Anda di luar talian';
+
+  @override
+  String get dua_wall_offline_subtitle =>
+      'Dinding doa dan amin anda akan dikemas kini secara automatik apabila anda kembali dalam talian.';
+
+  @override
+  String get dua_wall_empty_title => 'Dinding sedang sunyi';
+
+  @override
+  String get dua_wall_empty_subtitle =>
+      'Jadilah yang pertama berkongsi doa hari ini. Orang lain boleh menyertai dengan Amin.';
+
+  @override
+  String get dua_wall_delete_confirm_title => 'Padam doa ini?';
+
+  @override
+  String get dua_wall_delete_confirm_desc =>
+      'Ia akan dibuang dari dinding bersama amin-aminnya. Doa anda untuk hari ini kekal digunakan.';
+
+  @override
+  String get dua_wall_daily_limit_title => 'Anda telah berkongsi doa hari ini';
+
+  @override
+  String get dua_wall_daily_limit_desc =>
+      'Anda boleh berkongsi satu doa sehari. Datang lagi esok, insya-Allah.';
+
+  @override
+  String get dua_wall_report_title => 'Laporkan doa ini';
+
+  @override
+  String get dua_wall_report_desc =>
+      'Beritahu kami apa masalahnya. Selepas dua laporan, doa disembunyikan sehingga pasukan kami menyemaknya.';
+
+  @override
+  String get dua_wall_report_reason_inappropriate => 'Kandungan tidak sesuai';
+
+  @override
+  String get dua_wall_report_reason_offensive =>
+      'Menyinggung atau berunsur kebencian';
+
+  @override
+  String get dua_wall_report_reason_spam => 'Spam atau iklan';
+
+  @override
+  String get dua_wall_report_reason_other => 'Lain-lain';
+
+  @override
+  String get dua_wall_report_thanks =>
+      'Terima kasih. Doa ini tidak akan dipaparkan kepada anda lagi.';
+
+  @override
+  String get dua_wall_say_ameen => 'Ucap Amin';
+
+  @override
+  String get dua_wall_ameen_done => 'Anda telah mengaminkan';
+
+  @override
+  String get dua_wall_end_title => 'Anda telah membaca semua doa';
+
+  @override
+  String get dua_wall_end_subtitle =>
+      'Datang lagi nanti, atau kongsi doa anda sendiri';
+
+  @override
+  String get dua_wall_swipe_hint => 'Leret untuk seterusnya';
+
+  @override
+  String get dua_wall_create_title => 'Cipta doa';
+
+  @override
+  String get dua_wall_edit_title => 'Edit doa saya';
+
+  @override
+  String get dua_wall_create_label =>
+      'Kongsi doa supaya orang lain mengaminkan';
+
+  @override
+  String get dua_wall_prefix => 'Semoga Allah';
+
+  @override
+  String get dua_wall_post_as => 'Hantar sebagai';
+
+  @override
+  String get dua_wall_post_as_profile => 'Profil saya';
+
+  @override
+  String get dua_wall_post => 'Hantar';
+
+  @override
+  String get dua_wall_shared_title => 'Doa anda telah dikongsi';
+
+  @override
+  String get dua_wall_shared_subtitle =>
+      'Ia kini di dinding. Komuniti boleh menyertai dengan Amin.';
+
+  @override
+  String get dua_wall_back_home => 'Kembali ke laman utama';
+
+  @override
+  String get dua_wall_mine_empty_title => 'Belum ada doa dikongsi';
+
+  @override
+  String get dua_wall_mine_empty_subtitle =>
+      'Kongsi doa pertama anda dan komuniti akan mengaminkannya.';
+
+  @override
+  String get push_kind_dua_ameen => 'Amin pada doa saya';
+
+  @override
+  String get push_kind_dua_ameen_hint =>
+      'Apabila seseorang mengaminkan doa yang anda kongsi';
+
+  @override
+  String get admin_tab_dua_wall => 'Dinding doa';
+
+  @override
+  String get admin_dua_wall_section_review => 'Dalam semakan';
+
+  @override
+  String get admin_dua_wall_section_reported => 'Dilaporkan';
+
+  @override
+  String get admin_dua_wall_section_removed => 'Dibuang';
+
+  @override
+  String get admin_dua_wall_empty => 'Tiada apa untuk disemak';
+
+  @override
+  String admin_dua_wall_reports_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count laporan',
+      one: '1 laporan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_dua_wall_resolved => 'selesai';
+
+  @override
+  String get admin_dua_wall_restore => 'Kembalikan ke dinding';
+
+  @override
+  String get admin_dua_wall_remove => 'Buang';
+
+  @override
+  String get admin_dua_wall_restored => 'Doa dikembalikan ke dinding';
+
+  @override
+  String get admin_dua_wall_removed => 'Doa dibuang';
+
+  @override
+  String get error_api_premium_required => 'Ciri ini untuk ahli Premium.';
+
+  @override
+  String get error_api_dua_daily_limit =>
+      'Anda sudah berkongsi doa hari ini. Datang lagi esok.';
+
+  @override
+  String get error_api_dua_invalid_length =>
+      'Doa mesti antara 3 hingga 280 aksara.';
+
+  @override
+  String get error_api_dua_not_found => 'Doa ini tidak lagi tersedia.';
+
+  @override
+  String get error_api_cannot_ameen_own_dua =>
+      'Anda tidak boleh mengaminkan doa anda sendiri.';
+
+  @override
+  String get error_api_cannot_report_own_dua =>
+      'Anda tidak boleh melaporkan doa anda sendiri.';
+
+  @override
+  String get error_api_dua_wall_load_failed =>
+      'Dinding doa tidak dapat dimuatkan. Sila cuba lagi.';
+
+  @override
+  String get error_api_dua_wall_action_failed =>
+      'Sesuatu tidak kena. Sila cuba lagi.';
 }

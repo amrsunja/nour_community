@@ -193,6 +193,9 @@ class DeepLinksServices {
       case ProjectTarget(:final projectId):
         nav.toImpactProjectDetail(projectId: projectId);
 
+      case DuaWallTarget(:final mine):
+        mine ? nav.toDuaWallMine() : nav.toDuaWall();
+
       // ── Tools ───────────────────────────────────────────────────────────
       case ToolTarget(:final tool):
         switch (tool) {

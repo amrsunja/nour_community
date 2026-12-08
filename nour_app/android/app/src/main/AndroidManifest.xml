@@ -138,6 +138,8 @@
                 <data android:path="/daily-ayah" />
                 <data android:path="/daily-dua" />
                 <data android:path="/dua-library" />
+                <data android:path="/dua-wall" />
+                <data android:path="/dua-wall/mine" />
                 <data android:path="/adhkars-list" />
                 <data android:pathPrefix="/f/" />
                 <data android:pathPrefix="/mosque/" />

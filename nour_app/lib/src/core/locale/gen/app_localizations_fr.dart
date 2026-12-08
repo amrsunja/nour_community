@@ -5131,4 +5131,240 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get family_restart_desc =>
       'Votre Pack Famille est actif. Invitez jusqu\'à 4 personnes à le partager.';
+
+  @override
+  String get dua_wall_title => 'Mur des duas';
+
+  @override
+  String get dua_wall_my_duas => 'Mes duas';
+
+  @override
+  String get dua_wall_share_cta => 'Partager une dua';
+
+  @override
+  String get dua_wall_time_just_now => 'À l\'instant';
+
+  @override
+  String dua_wall_time_minutes(int n) {
+    return 'il y a $n min';
+  }
+
+  @override
+  String dua_wall_time_hours(int n) {
+    return 'il y a $n h';
+  }
+
+  @override
+  String dua_wall_time_days(int n) {
+    return 'il y a $n j';
+  }
+
+  @override
+  String get dua_wall_anonymous => 'Anonyme';
+
+  @override
+  String dua_wall_ameen_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ont dit Ameen',
+      one: '1 a dit Ameen',
+      zero: 'Pas encore d\'Ameen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dua_wall_in_review => 'En revue';
+
+  @override
+  String get dua_wall_edit => 'Modifier';
+
+  @override
+  String get dua_wall_delete => 'Supprimer';
+
+  @override
+  String get dua_wall_offline_title => 'Vous êtes hors ligne';
+
+  @override
+  String get dua_wall_offline_subtitle =>
+      'Votre mur des duas et vos ameens se mettront à jour automatiquement dès votre retour en ligne.';
+
+  @override
+  String get dua_wall_empty_title => 'Le mur est calme';
+
+  @override
+  String get dua_wall_empty_subtitle =>
+      'Soyez le premier à partager une invocation aujourd\'hui. Les autres pourront s\'y joindre avec un Ameen.';
+
+  @override
+  String get dua_wall_delete_confirm_title => 'Supprimer cette dua ?';
+
+  @override
+  String get dua_wall_delete_confirm_desc =>
+      'Elle sera retirée du mur avec ses Ameens. Votre dua du jour reste utilisée.';
+
+  @override
+  String get dua_wall_daily_limit_title =>
+      'Vous avez partagé votre dua du jour';
+
+  @override
+  String get dua_wall_daily_limit_desc =>
+      'Vous pouvez partager une dua par jour. Revenez demain, in shaa Allah.';
+
+  @override
+  String get dua_wall_report_title => 'Signaler cette dua';
+
+  @override
+  String get dua_wall_report_desc =>
+      'Dites-nous ce qui ne va pas. Après deux signalements, la dua est masquée jusqu\'à vérification par notre équipe.';
+
+  @override
+  String get dua_wall_report_reason_inappropriate => 'Contenu inapproprié';
+
+  @override
+  String get dua_wall_report_reason_offensive => 'Offensant ou haineux';
+
+  @override
+  String get dua_wall_report_reason_spam => 'Spam ou publicité';
+
+  @override
+  String get dua_wall_report_reason_other => 'Autre chose';
+
+  @override
+  String get dua_wall_report_thanks =>
+      'Merci. Cette dua ne vous sera plus montrée.';
+
+  @override
+  String get dua_wall_say_ameen => 'Dire Ameen';
+
+  @override
+  String get dua_wall_ameen_done => 'Vous avez dit Ameen';
+
+  @override
+  String get dua_wall_end_title => 'Vous avez lu toutes les duas';
+
+  @override
+  String get dua_wall_end_subtitle => 'Revenez plus tard, ou partagez la vôtre';
+
+  @override
+  String get dua_wall_swipe_hint => 'Glissez pour la suivante';
+
+  @override
+  String get dua_wall_create_title => 'Créer une dua';
+
+  @override
+  String get dua_wall_edit_title => 'Modifier ma dua';
+
+  @override
+  String get dua_wall_create_label =>
+      'Partagez une dua pour que d\'autres disent Ameen';
+
+  @override
+  String get dua_wall_prefix => 'Qu\'Allah';
+
+  @override
+  String get dua_wall_post_as => 'Publier en tant que';
+
+  @override
+  String get dua_wall_post_as_profile => 'Mon profil';
+
+  @override
+  String get dua_wall_post => 'Publier';
+
+  @override
+  String get dua_wall_shared_title => 'Votre dua est partagée';
+
+  @override
+  String get dua_wall_shared_subtitle =>
+      'Elle est maintenant sur le mur. La communauté peut s\'y joindre avec un Ameen.';
+
+  @override
+  String get dua_wall_back_home => 'Retour à l\'accueil';
+
+  @override
+  String get dua_wall_mine_empty_title => 'Aucune dua partagée';
+
+  @override
+  String get dua_wall_mine_empty_subtitle =>
+      'Partagez votre première dua et la communauté s\'y joindra avec un Ameen.';
+
+  @override
+  String get push_kind_dua_ameen => 'Ameen sur mes duas';
+
+  @override
+  String get push_kind_dua_ameen_hint =>
+      'Quand quelqu\'un dit Ameen à une dua que vous avez partagée';
+
+  @override
+  String get admin_tab_dua_wall => 'Mur des duas';
+
+  @override
+  String get admin_dua_wall_section_review => 'En revue';
+
+  @override
+  String get admin_dua_wall_section_reported => 'Signalées';
+
+  @override
+  String get admin_dua_wall_section_removed => 'Supprimées';
+
+  @override
+  String get admin_dua_wall_empty => 'Rien à vérifier';
+
+  @override
+  String admin_dua_wall_reports_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count signalements',
+      one: '1 signalement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_dua_wall_resolved => 'traité';
+
+  @override
+  String get admin_dua_wall_restore => 'Remettre sur le mur';
+
+  @override
+  String get admin_dua_wall_remove => 'Supprimer';
+
+  @override
+  String get admin_dua_wall_restored => 'Dua remise sur le mur';
+
+  @override
+  String get admin_dua_wall_removed => 'Dua supprimée';
+
+  @override
+  String get error_api_premium_required =>
+      'Cette fonctionnalité est réservée aux membres Premium.';
+
+  @override
+  String get error_api_dua_daily_limit =>
+      'Vous avez déjà partagé une dua aujourd\'hui. Revenez demain.';
+
+  @override
+  String get error_api_dua_invalid_length =>
+      'Une dua doit contenir entre 3 et 280 caractères.';
+
+  @override
+  String get error_api_dua_not_found => 'Cette dua n\'est plus disponible.';
+
+  @override
+  String get error_api_cannot_ameen_own_dua =>
+      'Vous ne pouvez pas dire Ameen à votre propre dua.';
+
+  @override
+  String get error_api_cannot_report_own_dua =>
+      'Vous ne pouvez pas signaler votre propre dua.';
+
+  @override
+  String get error_api_dua_wall_load_failed =>
+      'Impossible de charger le mur des duas. Veuillez réessayer.';
+
+  @override
+  String get error_api_dua_wall_action_failed =>
+      'Une erreur est survenue. Veuillez réessayer.';
 }

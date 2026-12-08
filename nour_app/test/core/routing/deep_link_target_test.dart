@@ -220,6 +220,20 @@ void main() {
     });
   });
 
+  group('dua wall', () {
+    test('/dua-wall opens the wall', () {
+      expect(p('$web/${RoutePaths.duaWall}'), const DuaWallTarget());
+    });
+    test('/dua-wall/mine opens My duas (Ameen push)', () {
+      expect(p('$web/${RoutePaths.duaWallMine}'), const DuaWallTarget(mine: true));
+      expect(p('$web/dua-wall/MINE'), const DuaWallTarget(mine: true));
+    });
+    test('other sub-paths are unknown', () {
+      expect(p('$web/dua-wall/create'), isA<UnknownTarget>());
+      expect(p('$web/dua-wall/mine/1'), isA<UnknownTarget>());
+    });
+  });
+
   group('widgets (reserved)', () {
     test('/widget/{kind}', () {
       expect(p('$web/widget/daily-ayah'), const WidgetTarget('daily-ayah'));

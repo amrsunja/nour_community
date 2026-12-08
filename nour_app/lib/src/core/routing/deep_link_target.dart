@@ -184,6 +184,12 @@ sealed class DeepLinkTarget extends Equatable {
       case RoutePaths.dailyDua:
         return n == 1 ? const ToolTarget(DeepLinkTool.dailyDua) : unknown;
 
+      // ── Dua Wall ────────────────────────────────────────────────────────
+      case RoutePaths.duaWall: // dua-wall, dua-wall/mine (Ameen push)
+        if (n == 1) return const DuaWallTarget();
+        if (n == 2 && segs[1].toLowerCase() == 'mine') return const DuaWallTarget(mine: true);
+        return unknown;
+
       // ── Adhkar / Dhikr ──────────────────────────────────────────────────
       case 'adhkar': // adhkar/{subcategoryId}?adhkarId=
         final id = _id(n == 2 ? segs[1] : null);
@@ -306,6 +312,19 @@ class FamilyHubTarget extends DeepLinkTarget {
   const FamilyHubTarget();
   @override
   String get analyticsName => 'family_hub';
+}
+
+// ── Dua Wall ───────────────────────────────────────────────────────────────
+
+class DuaWallTarget extends DeepLinkTarget {
+  const DuaWallTarget({this.mine = false});
+
+  /// `true` → "My duas" (target of the Ameen push).
+  final bool mine;
+  @override
+  String get analyticsName => mine ? 'dua_wall_mine' : 'dua_wall';
+  @override
+  List<Object?> get props => [mine];
 }
 
 // ── Premium ────────────────────────────────────────────────────────────────

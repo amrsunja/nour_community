@@ -36,6 +36,8 @@ class PushSettingsPage extends ConsumerWidget {
       // issues are transactional and always on — not toggleable.
       if (!isMosque && familyOn) ('family_updates', l10n.push_kind_family_updates, l10n.push_kind_family_updates_hint),
       if (!isMosque && familyOn) ('family_milestone', l10n.push_kind_family_goals, l10n.push_kind_family_goals_hint),
+      // Dua Wall: an Ameen on one of my duas (profiles.push_prefs.dua_ameen).
+      if (!isMosque) ('dua_ameen', l10n.push_kind_dua_ameen, l10n.push_kind_dua_ameen_hint),
       ('system', l10n.push_kind_system, l10n.push_kind_system_hint),
     ];
 

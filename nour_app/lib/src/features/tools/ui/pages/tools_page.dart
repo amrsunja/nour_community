@@ -21,16 +21,26 @@ class ToolsPage extends HookConsumerWidget {
     final analytics = ref.read(analyticsRepoProvider);
 
     // Tools only: the daily actions (ayah, dua, quiz) live on the dashboard
-    // (docs/v2_premium/06 §3). 6 tiles = 3 full rows of 2.
+    // (docs/v2_premium/06 §3). The Dua Wall comes first, with its Premium
+    // crown (Figma Tools, Dua wall section): reading is free, posting is not.
     final tools = useMemoized(() {
       return [
+        _ToolItem(
+          Assets.images.duaWallHands,
+          l10n.dua_wall_title,
+          isPremium: true,
+          onTap: () {
+            analytics.trackFeatureOpen('dua_wall', source: 'tools');
+            nav.toDuaWall();
+          },
+        ),
         _ToolItem(
           Assets.images.illustration13,
           l10n.tools_dua_library,
           onTap: () {
             analytics.trackFeatureOpen('dua_library', source: 'tools');
             nav.toDuaLibrary();
-          }
+          },
         ),
         _ToolItem(
           Assets.images.illustration15,
@@ -38,7 +48,7 @@ class ToolsPage extends HookConsumerWidget {
           onTap: () {
             analytics.trackFeatureOpen('qibla_finder', source: 'tools');
             nav.toQiblaFinder();
-          }
+          },
         ),
         _ToolItem(
           Assets.images.illustration16,
@@ -46,7 +56,7 @@ class ToolsPage extends HookConsumerWidget {
           onTap: () {
             analytics.trackFeatureOpen('prayer_times', source: 'tools');
             nav.toPrayerTimes();
-          }
+          },
         ),
         _ToolItem(
           Assets.images.illustration17,
@@ -54,7 +64,7 @@ class ToolsPage extends HookConsumerWidget {
           onTap: () {
             analytics.trackFeatureOpen('zakat_calculator', source: 'tools');
             nav.toZakatCalculator();
-          }
+          },
         ),
         _ToolItem(
           Assets.images.illustration18,
@@ -62,7 +72,7 @@ class ToolsPage extends HookConsumerWidget {
           onTap: () {
             analytics.trackFeatureOpen('hijri_calendar', source: 'tools');
             nav.toHijriCalendar();
-          }
+          },
         ),
         _ToolItem(
           Assets.images.illustration36,
@@ -70,7 +80,7 @@ class ToolsPage extends HookConsumerWidget {
           onTap: () {
             analytics.trackFeatureOpen('adhkars_list', source: 'tools');
             nav.toAdhkarsList();
-          }
+          },
         ),
       ];
     }, [l10n]);
@@ -90,11 +100,10 @@ class ToolsPage extends HookConsumerWidget {
         itemBuilder: (context, index) {
           final tool = tools[index];
           return ToolCardWidget(
-            illustration: tool.asset.image(
-              height: 50,
-              filterQuality: FilterQuality.high),
+            illustration: tool.asset.image(height: 50, filterQuality: FilterQuality.high),
             label: tool.label,
             onTap: tool.onTap,
+            badge: tool.isPremium ? const ToolPremiumBadge() : null,
           );
         },
       ),
@@ -103,9 +112,10 @@ class ToolsPage extends HookConsumerWidget {
 }
 
 class _ToolItem {
-  const _ToolItem(this.asset, this.label, {this.onTap});
+  const _ToolItem(this.asset, this.label, {this.onTap, this.isPremium = false});
 
   final AssetGenImage asset;
   final String label;
   final VoidCallback? onTap;
+  final bool isPremium;
 }
