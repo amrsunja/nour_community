@@ -53,7 +53,11 @@ class FamilyHubPage extends HookConsumerWidget {
     }
 
     useEffect(() {
-      presenter.load();
+      // Deferred: effects run during build, and load() writes provider state
+      // synchronously before its first await. Writing then throws.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) presenter.load();
+      });
       final t = Timer.periodic(const Duration(seconds: 60), (_) => refresh());
       return t.cancel;
     }, const []);

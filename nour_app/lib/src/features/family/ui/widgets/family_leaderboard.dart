@@ -23,7 +23,11 @@ class FamilyLeaderboard extends HookConsumerWidget {
     final presenter = ref.read(familyLeaderboardProvider.notifier);
 
     useEffect(() {
-      presenter.load();
+      // Deferred: effects run during build, and load() writes provider state
+      // synchronously before its first await. Writing then throws.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) presenter.load();
+      });
       return null;
     }, const []);
 

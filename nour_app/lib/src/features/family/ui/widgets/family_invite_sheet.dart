@@ -52,8 +52,13 @@ class _InviteBody extends HookConsumerWidget {
 
     useEffect(() {
       if (invite.value == null) {
-        presenter.invite().then((i) {
-          if (context.mounted) invite.value = i;
+        // Deferred: effects run during build, and invite() writes provider state
+        // synchronously before its first await. Writing then throws.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!context.mounted) return;
+          presenter.invite().then((i) {
+            if (context.mounted) invite.value = i;
+          });
         });
       }
       final t = Timer.periodic(const Duration(seconds: 30), (_) => tick.value++);
