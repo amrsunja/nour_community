@@ -4461,8 +4461,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get paywall_close => 'Tutup';
 
   @override
-  String paywall_legal_autorenew(String name, String price) {
-    return '$name: $price. Bayaran dicaj ke akaun App Store atau Google Play anda. Langganan diperbaharui secara automatik melainkan ia dibatalkan sekurang-kurangnya 24 jam sebelum tempoh semasa tamat. Urus atau batalkannya pada bila-bila masa dalam tetapan akaun kedai anda.';
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price. Bayaran dicaj ke akaun $store anda. Langganan diperbaharui secara automatik melainkan ia dibatalkan sekurang-kurangnya 24 jam sebelum tempoh semasa tamat. Urus atau batalkannya pada bila-bila masa dalam tetapan akaun kedai anda.';
   }
 
   @override
@@ -4477,8 +4477,9 @@ class AppLocalizationsMs extends AppLocalizations {
       'Pelan tidak dapat dimuatkan. Semak sambungan anda dan cuba lagi.';
 
   @override
-  String get paywall_restore_none =>
-      'Tiada langganan aktif ditemui untuk akaun Apple / Google ini.';
+  String paywall_restore_none(String store) {
+    return 'Tiada langganan aktif ditemui untuk akaun $store ini.';
+  }
 
   @override
   String paywall_leave_family_title(String owner) {
@@ -4675,16 +4676,19 @@ class AppLocalizationsMs extends AppLocalizations {
       'Anda juga membayar Premium anda sendiri. Anda boleh membatalkannya dalam tetapan kedai; kami tidak akan membatalkannya bagi pihak anda.';
 
   @override
-  String get settings_subscription_store_note =>
-      'Langganan dibilkan dan diurus oleh App Store atau Google Play.';
+  String settings_subscription_store_note(String store) {
+    return 'Langganan dibilkan dan diurus melalui akaun $store anda.';
+  }
 
   @override
-  String get profile_delete_subscription_warning =>
-      'Langganan App Store / Google Play anda tidak dibatalkan secara automatik apabila anda memadam akaun.';
+  String profile_delete_subscription_warning(String store) {
+    return 'Langganan $store anda tidak dibatalkan secara automatik apabila anda memadam akaun.';
+  }
 
   @override
-  String get profile_delete_subscription_warning_family =>
-      'Langganan App Store / Google Play anda tidak dibatalkan secara automatik, dan keluarga anda akan ditutup untuk semua ahli.';
+  String profile_delete_subscription_warning_family(String store) {
+    return 'Langganan $store anda tidak dibatalkan secara automatik, dan keluarga anda akan ditutup untuk semua ahli.';
+  }
 
   @override
   String get push_kind_family_updates => 'Berita keluarga';

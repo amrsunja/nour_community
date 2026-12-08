@@ -3,6 +3,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
+import 'package:nour/src/core/utils/app_store_name.dart';
 import 'package:nour/src/features/premium/data/models/premium_status_model.dart';
 import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 
@@ -68,8 +69,8 @@ class DeleteAccountSheet extends ConsumerWidget {
                   children: [
                     Text(
                       status.isFamilyOwner
-                          ? l10n.profile_delete_subscription_warning_family
-                          : l10n.profile_delete_subscription_warning,
+                          ? l10n.profile_delete_subscription_warning_family(appStoreName)
+                          : l10n.profile_delete_subscription_warning(appStoreName),
                       style: theme.typo.inter.bodySmall.copyWith(color: UIColorsToken.white),
                     ),
                     UIButton.textual(

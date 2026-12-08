@@ -43,6 +43,17 @@ class UIColorsToken {
     ]
   );
 
+  /// Premium upsell surfaces (dashboard banner): warm dark bronze that lets
+  /// the gold star and glow stand out.
+  static const bgPremiumBanner = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [
+      Color(0xff2C271C),
+      Color(0xff221E15)
+    ]
+  );
+
   static final Color bgDeemphasize = white.withValues(alpha: .3);
   static const Color bgTertiaryGreen = Color(0xff353F32);
   static const Color bgSurface = Color(0xff1A1A1A);

@@ -4406,8 +4406,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paywall_close => 'إغلاق';
 
   @override
-  String paywall_legal_autorenew(String name, String price) {
-    return '$name: $price. يُخصم المبلغ من حسابك في App Store أو Google Play. يتجدد الاشتراك تلقائيًا ما لم يتم إلغاؤه قبل 24 ساعة على الأقل من نهاية الفترة الحالية. يمكنك إدارته أو إلغاؤه في أي وقت من إعدادات حسابك في المتجر.';
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price. يُخصم المبلغ من حسابك في $store. يتجدد الاشتراك تلقائيًا ما لم يتم إلغاؤه قبل 24 ساعة على الأقل من نهاية الفترة الحالية. يمكنك إدارته أو إلغاؤه في أي وقت من إعدادات حسابك في المتجر.';
   }
 
   @override
@@ -4422,8 +4422,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر تحميل الخطط. تحقّق من اتصالك وحاول مرة أخرى.';
 
   @override
-  String get paywall_restore_none =>
-      'لم يُعثر على اشتراك نشط لحساب Apple / Google هذا.';
+  String paywall_restore_none(String store) {
+    return 'لم يُعثر على اشتراك نشط لحساب $store هذا.';
+  }
 
   @override
   String paywall_leave_family_title(String owner) {
@@ -4616,16 +4617,19 @@ class AppLocalizationsAr extends AppLocalizations {
       'أنت تدفع أيضًا مقابل بريميوم خاص بك. يمكنك إلغاؤه من إعدادات المتجر؛ نحن لا نلغيه نيابةً عنك أبدًا.';
 
   @override
-  String get settings_subscription_store_note =>
-      'تتم فوترة الاشتراكات وإدارتها عبر App Store أو Google Play.';
+  String settings_subscription_store_note(String store) {
+    return 'تتم فوترة الاشتراكات وإدارتها عبر حسابك في $store.';
+  }
 
   @override
-  String get profile_delete_subscription_warning =>
-      'لا يُلغى اشتراكك في App Store / Google Play تلقائيًا عند حذف حسابك.';
+  String profile_delete_subscription_warning(String store) {
+    return 'لا يُلغى اشتراكك في $store تلقائيًا عند حذف حسابك.';
+  }
 
   @override
-  String get profile_delete_subscription_warning_family =>
-      'لا يُلغى اشتراكك في App Store / Google Play تلقائيًا، وستُغلق عائلتك لجميع الأعضاء.';
+  String profile_delete_subscription_warning_family(String store) {
+    return 'لا يُلغى اشتراكك في $store تلقائيًا، وستُغلق عائلتك لجميع الأعضاء.';
+  }
 
   @override
   String get push_kind_family_updates => 'تحديثات العائلة';

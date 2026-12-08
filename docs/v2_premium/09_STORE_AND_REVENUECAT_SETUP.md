@@ -219,6 +219,65 @@ Site: <https://app.revenuecat.com>
    ```json
    { "highlight": "$rc_annual", "show_family": true }
    ```
+   Optional: add a `copy` key to drive the paywall wording from RevenueCat (see *C6.1*).
+
+### C6.1 Paywall wording (offering metadata `copy`)
+
+Prices, trial length and intro offers always come from the stores. The `copy` key only changes **text**, so labels can be edited, or A/B tested with RevenueCat Experiments (one offering per variant), without an app release. Parsed by `PaywallCopyModel` (`features/premium/data/models/paywall_copy_model.dart`).
+
+Rules:
+- **Every key is optional.** Anything missing falls back to the ARB string in the app.
+- **One entry per language**, keyed by the app locale (`en`, `fr`, `ar`, `de`, `nl`, `tr`, `id`, `ur`, `bn`, `ms`, `ru`). A language that isn't listed uses the ARB string, **not** English.
+- **Benefits are all-or-nothing per language.** If one row lacks a language, the app shows its own ARB list for that language, so a card never mixes two languages.
+- **Never put a price in a text.** Use placeholders. Their values come from the store, and if one has no value (for example `{percent}` when there is no monthly plan), the app uses its ARB string instead.
+
+| Placeholder | Value |
+|---|---|
+| `{price}` | Store price + period, e.g. `$49.99/year` |
+| `{intro_price}` | Intro (launch) price, only when the user is eligible |
+| `{price_per_month}` | Store per-month price of the package |
+| `{percent}` | Annual saving vs 12 × monthly |
+| `{days}` | Free-trial length, only when the user is eligible |
+| `{count}` | `members` of the package (default 5) |
+
+Screen keys: `default` (onboarding, home banner, settings, deep link) and the contextual ones `dua_wall`, `reciter`, `family`, `widget`. Package keys are the RevenueCat **package identifiers**.
+
+```json
+{
+  "highlight": "$rc_annual",
+  "show_family": true,
+  "copy": {
+    "screens": {
+      "default": {
+        "title":    { "en": "Your practice, without limits.", "fr": "Votre pratique, sans limites." },
+        "subtitle": { "en": "Unlock the complete Nour experience and deepen your deen every day.",
+                      "fr": "Débloquez l'expérience Nour complète et approfondissez votre deen chaque jour." },
+        "benefits": [
+          { "title":    { "en": "Dua Wall", "fr": "Mur des douas" },
+            "subtitle": { "en": "Ask and make duas with the community", "fr": "Demandez et faites des douas avec la communauté" } }
+        ]
+      }
+    },
+    "select_plan":       { "en": "Choose your plan", "fr": "Choisissez votre formule" },
+    "select_plan_trial": { "en": "Select a plan for your free trial", "fr": "Choisissez une formule pour votre essai gratuit" },
+    "cta":               { "en": "Continue", "fr": "Continuer" },
+    "cta_trial":         { "en": "Start {days}-day free trial", "fr": "Commencer mon essai gratuit de {days} jours" },
+    "trial_line":        { "en": "{days} days free, then {price}", "fr": "{days} jours gratuits, puis {price}" },
+    "packages": {
+      "$rc_annual":    { "name":  { "en": "Yearly", "fr": "Annuel" },
+                         "badge": { "en": "Save {percent}%", "fr": "Économisez {percent} %" },
+                         "note":  { "en": "Just {price_per_month}/month, billed yearly", "fr": "Seulement {price_per_month}/mois, facturé annuellement" } },
+      "$rc_monthly":   { "name":  { "en": "Monthly", "fr": "Mensuel" } },
+      "family_annual": { "name":  { "en": "Family", "fr": "Famille" },
+                         "chip":  { "en": "{count} members", "fr": "{count} membres" },
+                         "members": 5,
+                         "note":  { "en": "{intro_price} first year, then {price}", "fr": "{intro_price} la première année, puis {price}" } }
+    }
+  }
+}
+```
+
+These stay in the app on purpose, and the metadata can't change them: the auto-renewal legal text, "Cancel anytime", the trial reminder, and Restore / Terms / Privacy. They are store-review text and must stay exact in every language. `members` is display only: the server enforces the real family size (05).
 4. Offerings list → `default` → **⋯** → **Make default** (it must show *Current*/*Default*).
 
 ### C7. Restore behaviour (decision O3)

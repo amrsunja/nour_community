@@ -4495,8 +4495,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paywall_close => 'Schließen';
 
   @override
-  String paywall_legal_autorenew(String name, String price) {
-    return '$name: $price. Die Zahlung wird über dein App Store- oder Google Play-Konto abgerechnet. Das Abo verlängert sich automatisch, sofern es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Verwalte oder kündige es jederzeit in den Einstellungen deines Store-Kontos.';
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price. Die Zahlung wird über dein $store-Konto abgerechnet. Das Abo verlängert sich automatisch, sofern es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Verwalte oder kündige es jederzeit in den Einstellungen deines Store-Kontos.';
   }
 
   @override
@@ -4511,8 +4511,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Tarife konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.';
 
   @override
-  String get paywall_restore_none =>
-      'Für dieses Apple- / Google-Konto wurde kein aktives Abo gefunden.';
+  String paywall_restore_none(String store) {
+    return 'Für dieses $store-Konto wurde kein aktives Abo gefunden.';
+  }
 
   @override
   String paywall_leave_family_title(String owner) {
@@ -4711,16 +4712,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Du zahlst auch für dein eigenes Premium. Du kannst es in deinen Store-Einstellungen kündigen; wir kündigen es nie für dich.';
 
   @override
-  String get settings_subscription_store_note =>
-      'Abos werden über den App Store oder Google Play abgerechnet und verwaltet.';
+  String settings_subscription_store_note(String store) {
+    return 'Abos werden über dein $store-Konto abgerechnet und verwaltet.';
+  }
 
   @override
-  String get profile_delete_subscription_warning =>
-      'Dein App Store- / Google Play-Abo wird beim Löschen deines Kontos nicht automatisch gekündigt.';
+  String profile_delete_subscription_warning(String store) {
+    return 'Dein $store-Abo wird beim Löschen deines Kontos nicht automatisch gekündigt.';
+  }
 
   @override
-  String get profile_delete_subscription_warning_family =>
-      'Dein App Store- / Google Play-Abo wird nicht automatisch gekündigt, und deine Familie wird für alle Mitglieder geschlossen.';
+  String profile_delete_subscription_warning_family(String store) {
+    return 'Dein $store-Abo wird nicht automatisch gekündigt, und deine Familie wird für alle Mitglieder geschlossen.';
+  }
 
   @override
   String get push_kind_family_updates => 'Familien-Neuigkeiten';

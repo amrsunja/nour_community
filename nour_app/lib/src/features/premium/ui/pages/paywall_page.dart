@@ -5,21 +5,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:nour/gen/assets.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/network/supabase_client.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
+import 'package:nour/src/core/utils/app_store_name.dart';
 import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/core/utils/url_launcher_service.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../data/models/paywall_copy_model.dart';
 import '../../data/models/paywall_package_model.dart';
 import '../../domain/premium_features.dart';
 import '../state_management/paywall_provider.dart';
 import '../state_management/premium_provider.dart';
 import '../widgets/paywall_offer_card.dart';
 import '../widgets/premium_widgets.dart';
+
+/// Horizontal inset of the paywall content (Figma: 35–40 px, wider than the
+/// app-wide [kPageHorzPadding]).
+const double kPaywallHorzPadding = 40;
 
 /// THE paywall (docs/v2_premium/04 §1–§3, Figma "Paywall & upsell").
 /// One page for every context; the context only changes the header and the
@@ -118,14 +125,27 @@ class PaywallPage extends HookConsumerWidget {
     final busy = paywall.isBusy;
     final activating = paywall.phase == PaywallPhase.activating || paywall.phase == PaywallPhase.activationDelayed;
 
-    final (title, subtitle) = _header(l10n, context0);
+    // Wording: RevenueCat offering metadata first, ARB as the fallback.
+    final copy = offering?.copy ?? PaywallCopyModel.empty;
+    final lang = l10n.localeName;
+    final screen = copy.screens[_screenKey(context0)];
+    final (arbTitle, arbSubtitle) = _header(l10n, context0);
+    final title = screen?.title?.resolve(lang) ?? arbTitle;
+    final subtitle = screen?.subtitle?.resolve(lang) ?? arbSubtitle;
+    final trialDays = selected?.showsTrial ?? false ? selected?.trialDays?.toString() : null;
+    final selectPlan = selected?.showsTrial ?? false
+        ? copy.selectPlanTrial?.format(lang, {'days': trialDays}) ?? l10n.paywall_select_plan_trial
+        : copy.selectPlan?.format(lang) ?? l10n.paywall_select_plan;
 
-    Widget animated(Widget w, int i) => reduceMotion
+    // Intro: the lantern drops first, then every element arrives one after
+    // another (step i starts after the lantern has landed).
+    Widget animated(Widget w, int step) => reduceMotion
         ? w.animate().fadeIn(duration: 250.ms)
         : w
-            .animate(delay: Duration(milliseconds: 60 * i))
-            .fadeIn(duration: 350.ms, curve: Curves.easeOutCubic)
-            .moveY(begin: 16, end: 0, curve: Curves.easeOutCubic);
+            .animate(delay: Duration(milliseconds: 700 + 140 * step))
+            .fadeIn(duration: 500.ms, curve: Curves.easeOut)
+            .moveY(begin: 24, end: 0, duration: 650.ms, curve: Curves.easeOutBack)
+            .scaleXY(begin: 0.96, end: 1, duration: 650.ms, curve: Curves.easeOutCubic);
 
     return PopScope(
       canPop: !busy,
@@ -140,10 +160,10 @@ class PaywallPage extends HookConsumerWidget {
                 Expanded(
                   child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(kPageHorzPadding, 8, kPageHorzPadding, 16),
+                    padding: const EdgeInsets.fromLTRB(kPaywallHorzPadding, 8, kPaywallHorzPadding, 16),
                     child: Column(
                       children: [
-                        animated(_Lantern(reduceMotion: reduceMotion), 0),
+                        _Lantern(reduceMotion: reduceMotion),
                         const UISpace.vert(8),
                         animated(
                           Text(
@@ -163,11 +183,42 @@ class PaywallPage extends HookConsumerWidget {
                           2,
                         ),
                         const UISpace.vert(24),
-                        animated(PremiumBenefitsCard(benefits: benefitsFor(context0), animate: !reduceMotion), 3),
+                        // The card animates as one block; its rows must not
+                        // run their own delays, or they'd start before the card.
+                        animated(
+                          Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              // Gold glow under the card's bottom edge.
+                              Positioned(
+                                left: 0,
+                                right: 0,
+                                bottom: -28,
+                                height: 72,
+                                child: IgnorePointer(
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      gradient: RadialGradient(colors: [
+                                        UIColorsToken.yellow.withValues(alpha: 0.3),
+                                        UIColorsToken.yellow.withValues(alpha: 0),
+                                      ]),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              PremiumBenefitsCard(
+                                benefits: benefitsFor(context0),
+                                rows: screen?.benefitsIn(lang),
+                                animate: false,
+                              ),
+                            ],
+                          ),
+                          3,
+                        ),
                         const UISpace.vert(28),
                         animated(
                           Text(
-                            selected?.showsTrial ?? false ? l10n.paywall_select_plan_trial : l10n.paywall_select_plan,
+                            selectPlan,
                             style: typo.inter.title.copyWith(color: UIColorsToken.white),
                           ),
                           4,
@@ -185,6 +236,10 @@ class PaywallPage extends HookConsumerWidget {
                                 selected: visible[i] == selected,
                                 enabled: !busy,
                                 savingsPercent: offering.annualSavingsPercent,
+                                comparePriceString: visible[i].kind == PaywallPackageKind.annual
+                                    ? _monthlyTotal(context, offering.byKind(PaywallPackageKind.monthly), visible[i])
+                                    : null,
+                                copy: copy.packages[visible[i].id],
                                 onTap: () => presenter.select(visible[i]),
                               ),
                               5 + i,
@@ -195,26 +250,36 @@ class PaywallPage extends HookConsumerWidget {
                           const UISpace.vert(4),
                           AnimatedSwitcher(
                             duration: const Duration(milliseconds: 200),
-                            child: _TrialLine(key: ValueKey(selected.id), package: selected),
+                            child: _TrialLine(key: ValueKey(selected.id), package: selected, template: copy.trialLine),
                           ),
                         ],
                         const UISpace.vert(20),
-                        _Footer(
-                          enabled: !busy,
-                          onRestore: presenter.restore,
-                          restoring: paywall.phase == PaywallPhase.restoring,
+                        // Submit sits inside the list, after the plans: nothing
+                        // is overlaid on the offers or the footer.
+                        animated(
+                          _BottomBar(
+                            package: selected,
+                            copy: copy,
+                            busy: paywall.phase == PaywallPhase.purchasing,
+                            disabled: busy || selected == null,
+                            onTap: selected == null ? null : () => presenter.purchase(selected),
+                          ),
+                          5 + visible.length,
+                        ),
+                        const UISpace.vert(20),
+                        animated(
+                          _Footer(
+                            enabled: !busy,
+                            onRestore: presenter.restore,
+                            restoring: paywall.phase == PaywallPhase.restoring,
+                          ),
+                          6 + visible.length,
                         ),
                         const UISpace.vert(12),
-                        if (selected != null) _LegalText(package: selected),
+                        if (selected != null) animated(_LegalText(package: selected), 7 + visible.length),
                       ],
                     ),
                   ),
-                ),
-                _BottomBar(
-                  package: selected,
-                  busy: paywall.phase == PaywallPhase.purchasing,
-                  disabled: busy || selected == null,
-                  onTap: selected == null ? null : () => presenter.purchase(selected),
                 ),
               ],
             ),
@@ -249,6 +314,28 @@ class PaywallPage extends HookConsumerWidget {
       ),
     );
   }
+
+  /// Twelve months at the monthly store price, formatted in the store's
+  /// currency: the undiscounted yearly price the savings badge compares to.
+  static String? _monthlyTotal(BuildContext context, PaywallPackageModel? monthly, PaywallPackageModel annual) {
+    if (monthly == null || monthly.price <= 0) return null;
+    final total = monthly.price * 12;
+    try {
+      return NumberFormat.currency(
+        locale: Localizations.localeOf(context).toLanguageTag(),
+        name: annual.currencyCode,
+      ).format(total);
+    } catch (_) {
+      return NumberFormat.currency(name: annual.currencyCode).format(total);
+    }
+  }
+
+  /// Metadata `copy.screens` key: contextual paywalls have their own header,
+  /// every other context uses `default` (same split as [_header]).
+  static String _screenKey(PaywallContext ctx) => switch (ctx) {
+        PaywallContext.duaWall || PaywallContext.reciter || PaywallContext.family || PaywallContext.widget => ctx.value,
+        _ => 'default',
+      };
 
   static (String, String) _header(AppLocale l10n, PaywallContext ctx) => switch (ctx) {
         PaywallContext.duaWall => (l10n.paywall_title_dua_wall, l10n.paywall_subtitle_dua_wall),
@@ -314,36 +401,54 @@ class _Lantern extends StatelessWidget {
   const _Lantern({required this.reduceMotion});
   final bool reduceMotion;
 
+  static const double _height = 300;
+
   @override
   Widget build(BuildContext context) {
-    final image = Assets.images.premiumLantern.image(height: 230, filterQuality: FilterQuality.medium);
+    final image = Assets.images.premiumLantern.image(height: _height, filterQuality: FilterQuality.medium);
     if (reduceMotion) return image;
     // Gentle swing around the hanging point + soft glow.
-    return Stack(
-      alignment: Alignment.center,
+    final lantern = Stack(
+      alignment: Alignment.topCenter,
+      clipBehavior: Clip.none,
       children: [
-        Container(
-          width: 180,
-          height: 180,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: RadialGradient(colors: [
-              UIColorsToken.yellow.withValues(alpha: 0.25),
-              UIColorsToken.yellow.withValues(alpha: 0),
-            ]),
+        Positioned(
+          top: _height / 2 - 120,
+          left: 0,
+          right: 0,
+          child: Center(
+            child: Container(
+              width: 240,
+              height: 240,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(colors: [
+                  UIColorsToken.yellow.withValues(alpha: 0.25),
+                  UIColorsToken.yellow.withValues(alpha: 0),
+                ]),
+              ),
+            ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 0.85, end: 1.1, duration: 1800.ms),
           ),
-        ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 0.85, end: 1.1, duration: 1800.ms),
+        ),
         image
             .animate(onPlay: (c) => c.repeat(reverse: true))
             .rotate(begin: -0.008, end: 0.008, alignment: Alignment.topCenter, duration: 2400.ms, curve: Curves.easeInOut),
       ],
     );
+    // Elastic drop from above the top edge, then the gentle swing takes over.
+    return lantern
+        .animate()
+        .fadeIn(duration: 300.ms)
+        .moveY(begin: -_height - 40, end: 0, duration: 1400.ms, curve: Curves.elasticOut);
   }
 }
 
 class _TrialLine extends ConsumerWidget {
-  const _TrialLine({super.key, required this.package});
+  const _TrialLine({super.key, required this.package, this.template});
   final PaywallPackageModel package;
+
+  /// Metadata `trial_line` (`{days}`, `{price}`), ARB fallback.
+  final LocalizedText? template;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -352,7 +457,8 @@ class _TrialLine extends ConsumerWidget {
     final price = '${package.priceString}${periodSuffix(l10n, package.period)}';
     final String text;
     if (package.showsTrial) {
-      text = l10n.paywall_trial_then(package.trialDays ?? 7, price);
+      text = template?.format(l10n.localeName, {'days': package.trialDays?.toString(), 'price': price}) ??
+          l10n.paywall_trial_then(package.trialDays ?? 7, price);
     } else if (package.showsIntroPrice) {
       text = l10n.paywall_intro_then(package.introPriceString!, price);
     } else {
@@ -367,53 +473,53 @@ class _TrialLine extends ConsumerWidget {
 }
 
 class _BottomBar extends ConsumerWidget {
-  const _BottomBar({required this.package, required this.busy, required this.disabled, required this.onTap});
+  const _BottomBar({
+    required this.package,
+    required this.busy,
+    required this.disabled,
+    required this.onTap,
+    this.copy = PaywallCopyModel.empty,
+  });
 
   final PaywallPackageModel? package;
   final bool busy;
   final bool disabled;
   final VoidCallback? onTap;
+  final PaywallCopyModel copy;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = ref.watch(l10nProvider);
     final typo = UITheme.of(context).typo;
     final trial = package?.showsTrial ?? false;
+    final label = trial
+        ? copy.ctaTrial?.format(l10n.localeName, {'days': package?.trialDays?.toString()}) ??
+            l10n.paywall_cta_start_trial(package?.trialDays ?? 7)
+        : copy.cta?.format(l10n.localeName) ?? l10n.paywall_cta_continue;
     final button = UIButton.primary(
-      label: trial ? l10n.paywall_cta_start_trial(package?.trialDays ?? 7) : l10n.paywall_cta_continue,
+      label: label,
       fullWidth: true,
       isBusy: busy,
       onTap: disabled ? null : onTap,
     );
-    return Container(
-      padding: const EdgeInsets.fromLTRB(kPageHorzPadding, 12, kPageHorzPadding, 8),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [UIColorsToken.bgPrimary.withValues(alpha: 0), UIColorsToken.bgPrimary],
-          stops: const [0, 0.35],
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        disabled || MediaQuery.of(context).disableAnimations ? button : UiRepeatShimerAnimation(child: button),
+        const UISpace.vert(8),
+        Text(
+          l10n.paywall_cancel_anytime,
+          style: typo.inter.caption.copyWith(color: UIColorsToken.textYellowDarker),
         ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          disabled || MediaQuery.of(context).disableAnimations ? button : UiRepeatShimerAnimation(child: button),
-          const UISpace.vert(8),
+        if (trial) ...[
+          const UISpace.vert(2),
           Text(
-            l10n.paywall_cancel_anytime,
-            style: typo.inter.caption.copyWith(color: UIColorsToken.textYellowDarker),
+            l10n.paywall_trial_reminder,
+            textAlign: TextAlign.center,
+            style: typo.inter.smallCaption.copyWith(color: UIColorsToken.textParagraph),
           ),
-          if (trial) ...[
-            const UISpace.vert(2),
-            Text(
-              l10n.paywall_trial_reminder,
-              textAlign: TextAlign.center,
-              style: typo.inter.smallCaption.copyWith(color: UIColorsToken.textParagraph),
-            ),
-          ],
         ],
-      ),
+      ],
     );
   }
 }
@@ -475,6 +581,7 @@ class _LegalText extends ConsumerWidget {
       l10n.paywall_legal_autorenew(
         'Nour Premium · $name',
         '${package.priceString}${periodSuffix(l10n, package.period)}',
+        appStoreName,
       ),
       textAlign: TextAlign.center,
       style: typo.inter.smallCaption.copyWith(color: UIColorsToken.white.withValues(alpha: 0.4)),

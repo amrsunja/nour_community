@@ -88,7 +88,7 @@ On Android, RevenueCat reports Play products as `subscriptionId:basePlanId` (for
   - `$rc_monthly` → `nour_premium_monthly` / `nour_premium:monthly`
   - `$rc_annual` → `nour_premium_annual` / `nour_premium:annual`
   - custom package `family_annual` → `nour_family_annual` / `nour_family:annual`
-- Offering metadata, read by the paywall: `{ "highlight": "$rc_annual", "show_family": true }`. This allows changing the highlighted offer without an app release.
+- Offering metadata, read by the paywall: `{ "highlight": "$rc_annual", "show_family": true }`. This allows changing the highlighted offer without an app release. An optional `copy` key drives the paywall wording (titles, benefits, plan names, badges, CTA) with ARB fallback. Prices always come from the stores. Schema: 09 §C6.1.
 - **Restore behavior:** "Keep with original App User ID" (decision O3).
 - **Webhook:**
   - URL: `https://<project-ref>.supabase.co/functions/v1/revenuecat-webhook`

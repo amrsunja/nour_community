@@ -66,60 +66,86 @@ class PremiumHomeBanner extends HookConsumerWidget {
       padding: padding,
       child: UITap(
         onTap: open,
-        child: Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            gradient: UIColorsToken.bgPriGreen,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: UIColorsToken.white.withValues(alpha: 0.06)),
-          ),
-          child: Stack(
-            children: [
-              PositionedDirectional(
-                end: -18,
-                bottom: -26,
-                child: Assets.images.premiumStar.image(width: 110, height: 110, opacity: const AlwaysStoppedAnimation(0.95)),
-              ),
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 96, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l10n.premium_banner_title, style: typo.inter.title.copyWith(color: UIColorsToken.white)),
-                    const UISpace.vert(6),
-                    Text(
-                      l10n.premium_banner_subtitle,
-                      style: typo.inter.bodySmall.copyWith(color: UIColorsToken.textParagraph),
-                    ),
-                    const UISpace.vert(12),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
+        child: UiRepeatShimerAnimation(
+          sweepDuration: const Duration(milliseconds: 1800),
+          pause: const Duration(milliseconds: 2600),
+          color: UIColorsToken.white.withValues(alpha: 0.14),
+          curve: Curves.easeInOut,
+          child: Container(
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              gradient: UIColorsToken.bgPremiumBanner,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: UIColorsToken.white.withValues(alpha: 0.06)),
+            ),
+            child: Stack(
+              children: [
+                PositionedDirectional(
+                  end: -18,
+                  bottom: -26,
+                  child: SizedBox.square(
+                    dimension: 110,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      clipBehavior: Clip.none,
                       children: [
-                        Text(l10n.premium_banner_cta, style: typo.inter.headline.copyWith(color: UIColorsToken.textYellow)),
-                        const UISpace.horz(4),
-                        const Icon(Icons.arrow_forward, size: 16, color: UIColorsToken.textYellow),
+                        // Soft gold light behind the star, breathing slowly.
+                        UICornerGlow(
+                          diameter: 130,
+                          blur: 36,
+                          color: UIColorsToken.yellow.withValues(alpha: 0.5),
+                        ).animate(onPlay: (c) => c.repeat(reverse: true)).fade(
+                          begin: 0.45,
+                          end: 1,
+                          duration: 2400.ms,
+                          curve: Curves.easeInOut,
+                        ),
+                        Assets.images.premiumStar.image(width: 110, height: 110, opacity: const AlwaysStoppedAnimation(0.95)),
                       ],
-                    ),
-                  ],
-                ),
-              ),
-              PositionedDirectional(
-                top: 2,
-                end: 2,
-                child: Semantics(
-                  button: true,
-                  label: l10n.premium_banner_dismiss,
-                  child: UITap(
-                    onTap: dismiss,
-                    child: SizedBox(
-                      width: 40,
-                      height: 40,
-                      child: Icon(Icons.close, size: 16, color: UIColorsToken.white.withValues(alpha: 0.5)),
                     ),
                   ),
                 ),
-              ),
-            ],
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 96, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.premium_banner_title, style: typo.inter.title.copyWith(color: UIColorsToken.white)),
+                      const UISpace.vert(6),
+                      Text(
+                        l10n.premium_banner_subtitle,
+                        style: typo.inter.bodySmall.copyWith(color: UIColorsToken.textParagraph),
+                      ),
+                      const UISpace.vert(12),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(l10n.premium_banner_cta, style: typo.inter.headline.copyWith(color: UIColorsToken.textYellow)),
+                          const UISpace.horz(4),
+                          const Icon(Icons.arrow_forward, size: 16, color: UIColorsToken.textYellow),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                PositionedDirectional(
+                  top: 2,
+                  end: 2,
+                  child: Semantics(
+                    button: true,
+                    label: l10n.premium_banner_dismiss,
+                    child: UITap(
+                      onTap: dismiss,
+                      child: SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: Icon(Icons.close, size: 16, color: UIColorsToken.white.withValues(alpha: 0.5)),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

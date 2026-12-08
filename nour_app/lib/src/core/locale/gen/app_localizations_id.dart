@@ -4462,8 +4462,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get paywall_close => 'Tutup';
 
   @override
-  String paywall_legal_autorenew(String name, String price) {
-    return '$name: $price. Pembayaran ditagihkan ke akun App Store atau Google Play-mu. Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berjalan berakhir. Kelola atau batalkan kapan saja di pengaturan akun toko.';
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price. Pembayaran ditagihkan ke akun $store-mu. Langganan diperpanjang otomatis kecuali dibatalkan paling lambat 24 jam sebelum periode berjalan berakhir. Kelola atau batalkan kapan saja di pengaturan akun toko.';
   }
 
   @override
@@ -4478,8 +4478,9 @@ class AppLocalizationsId extends AppLocalizations {
       'Paket tidak dapat dimuat. Periksa koneksimu dan coba lagi.';
 
   @override
-  String get paywall_restore_none =>
-      'Tidak ditemukan langganan aktif untuk akun Apple / Google ini.';
+  String paywall_restore_none(String store) {
+    return 'Tidak ditemukan langganan aktif untuk akun $store ini.';
+  }
 
   @override
   String paywall_leave_family_title(String owner) {
@@ -4677,16 +4678,19 @@ class AppLocalizationsId extends AppLocalizations {
       'Kamu juga membayar Premium-mu sendiri. Kamu bisa membatalkannya di pengaturan toko; kami tidak pernah membatalkannya untukmu.';
 
   @override
-  String get settings_subscription_store_note =>
-      'Langganan ditagih dan dikelola oleh App Store atau Google Play.';
+  String settings_subscription_store_note(String store) {
+    return 'Langganan ditagih dan dikelola melalui akun $store-mu.';
+  }
 
   @override
-  String get profile_delete_subscription_warning =>
-      'Langganan App Store / Google Play-mu tidak otomatis dibatalkan saat kamu menghapus akun.';
+  String profile_delete_subscription_warning(String store) {
+    return 'Langganan $store-mu tidak otomatis dibatalkan saat kamu menghapus akun.';
+  }
 
   @override
-  String get profile_delete_subscription_warning_family =>
-      'Langganan App Store / Google Play-mu tidak otomatis dibatalkan, dan keluargamu akan ditutup untuk semua anggota.';
+  String profile_delete_subscription_warning_family(String store) {
+    return 'Langganan $store-mu tidak otomatis dibatalkan, dan keluargamu akan ditutup untuk semua anggota.';
+  }
 
   @override
   String get push_kind_family_updates => 'Kabar keluarga';
