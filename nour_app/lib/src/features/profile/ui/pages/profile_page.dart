@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/config/app_config.dart';
@@ -33,6 +34,9 @@ class ProfilePage extends HookConsumerWidget {
     final isLoading = ref.watch(authProvider.select((s) => s.isLoading));
     final isMosqueAccount = profile?.isMosqueAccount ?? false;
     final mosquesEnabled = ref.watch(appConfigProvider.select((c) => c.mosquesEnabled));
+    // Covers the whole logout bounce (sign-out + re-authorization), not just
+    // authProvider.isLoading, which drops before authorization() finishes.
+    final isLoggingOut = useState(false);
 
     final name = (profile?.name?.trim().isNotEmpty ?? false)
         ? profile!.name!.trim()
@@ -42,14 +46,17 @@ class ProfilePage extends HookConsumerWidget {
     Future<void> onConnect() => context.router.push(SignInRoute());
 
     Future<void> onLogout() async {
-      final auth = ref.read(authProvider.notifier);
-
-      await auth.logout().then((value) async {
-        if (!value) return ;
+      if (isLoggingOut.value) return;
+      isLoggingOut.value = true;
+      try {
+        final auth = ref.read(authProvider.notifier);
+        if (!await auth.logout()) return;
 
         await auth.authorization();
         ref.read(navigationServicesProvider).toRoot();
-      });
+      } finally {
+        if (context.mounted) isLoggingOut.value = false;
+      }
     }
 
     Future<void> onDeleteAccount() async {
@@ -261,6 +268,7 @@ class ProfilePage extends HookConsumerWidget {
                         ProfileMenuRow(
                           icon: Icons.logout,
                           label: l10n.profile_logout,
+                          isBusy: isLoggingOut.value,
                           onTap: onLogout,
                         ),
                       // Delete is offered for BOTH anonymous and permanent

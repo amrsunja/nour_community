@@ -6,8 +6,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
-import 'package:nour/src/core/utils/state_management/app_events.dart';
-import 'package:nour/src/core/utils/state_management/single_events.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/analytics/data/constants/analytics_events.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -49,6 +47,7 @@ class _InviteBody extends HookConsumerWidget {
     final invite = useState<FamilyInviteModel?>(initial);
     final showQr = useState(false);
     final tick = useState(0);
+    final toast = useRef<OverlayEntry?>(null);
 
     useEffect(() {
       if (invite.value == null) {
@@ -80,7 +79,21 @@ class _InviteBody extends HookConsumerWidget {
       if (inv == null) return;
       await Clipboard.setData(ClipboardData(text: FamilyCode.format(inv.code)));
       analytics.trackFamily(AnalyticsEvents.familyInviteCodeCopied);
-      ref.read(appEventProvider).send(ShowSuccessMessageEvent(l10n.family_invite_copied));
+      if (!context.mounted) return;
+      // The app-wide snackbar lives on the root Scaffold, under this modal
+      // sheet, so it would be hidden. Show the toast in the sheet's overlay.
+      if (toast.value?.mounted ?? false) toast.value!.remove();
+      late final OverlayEntry entry;
+      entry = OverlayEntry(
+        builder: (_) => _CopiedToast(
+          message: l10n.family_invite_copied,
+          onDone: () {
+            if (entry.mounted) entry.remove();
+          },
+        ),
+      );
+      toast.value = entry;
+      Overlay.of(context).insert(entry);
     }
 
     Future<void> newCode() async {
@@ -177,6 +190,51 @@ class _InviteBody extends HookConsumerWidget {
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Success toast pinned to the top of the screen, above the modal sheet.
+/// Same look as the app snackbar ([UIAlert.success]); fades out on its own.
+class _CopiedToast extends HookWidget {
+  const _CopiedToast({required this.message, required this.onDone});
+  final String message;
+  final VoidCallback onDone;
+
+  @override
+  Widget build(BuildContext context) {
+    final fade = useAnimationController(duration: const Duration(milliseconds: 250));
+
+    useEffect(() {
+      fade.forward();
+      final t = Timer(const Duration(seconds: 2), () {
+        fade.reverse().whenCompleteOrCancel(onDone);
+      });
+      return t.cancel;
+    }, const []);
+
+    return Positioned(
+      top: 0,
+      left: 16,
+      right: 16,
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: IgnorePointer(
+            child: FadeTransition(
+              opacity: fade,
+              child: Material(
+                type: MaterialType.transparency,
+                child: Semantics(
+                  liveRegion: true,
+                  child: UIAlert.success(label: message),
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );
