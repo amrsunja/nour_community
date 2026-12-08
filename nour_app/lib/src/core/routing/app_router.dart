@@ -331,6 +331,26 @@ class AppRouter extends RootStackRouter {
               page: DailyDuaRoute.page,
             ),
 
+            /// Dua Wall (full-screen over the bottom navbar)
+            AutoRoute(
+              path: RoutePaths.duaWall,
+              page: DuaWallRoute.page,
+            ),
+            AutoRoute(
+              path: RoutePaths.duaWallCreate,
+              page: DuaWallCreateRoute.page,
+            ),
+            customRoute(
+              path: RoutePaths.duaWallShared,
+              page: DuaWallSharedRoute.page,
+              transitionsBuilder: TransitionsBuilders.fadeIn,
+              durationInMilliseconds: 400,
+            ),
+            AutoRoute(
+              path: RoutePaths.duaWallMine,
+              page: DuaWallMineRoute.page,
+            ),
+
             /// Quiz (full-screen over the bottom navbar)
             AutoRoute(
               path: RoutePaths.quiz,

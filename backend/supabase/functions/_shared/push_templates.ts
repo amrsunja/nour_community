@@ -21,7 +21,8 @@ export type TemplateKey =
   | "family_premium_ended"
   | "family_billing_issue"
   | "family_goal_started"
-  | "family_goal_milestone";
+  | "family_goal_milestone"
+  | "dua_ameen";
 
 export const TEMPLATE_KEYS: TemplateKey[] = [
   "family_member_joined",
@@ -32,6 +33,7 @@ export const TEMPLATE_KEYS: TemplateKey[] = [
   "family_billing_issue",
   "family_goal_started",
   "family_goal_milestone",
+  "dua_ameen",
 ];
 
 export const GOAL_KINDS = [
@@ -148,6 +150,20 @@ export const TEMPLATES: Record<TemplateKey, Partial<Record<Lang, Msg>> & { en: M
     bn: { title: "পারিবারিক লক্ষ্য", body: "আপনার পরিবার {goal} লক্ষ্যের {pct}% পূরণ করেছে 🌙" },
     ms: { title: "Matlamat keluarga", body: "Keluarga anda mencapai {pct}% matlamat {goal} 🌙" },
     ru: { title: "Семейная цель", body: "Ваша семья выполнила {pct}% цели «{goal}» 🌙" },
+  },
+  // Dua Wall: someone said Ameen to the recipient's dua (Devis AD202610-12).
+  dua_ameen: {
+    en: { title: "Ameen 🤲", body: "Someone just said Ameen to your dua" },
+    fr: { title: "Ameen 🤲", body: "Quelqu'un vient de dire Ameen à votre dua" },
+    ar: { title: "آمين 🤲", body: "قال أحدهم آمين على دعائك" },
+    de: { title: "Amin 🤲", body: "Jemand hat gerade Amin zu deiner Dua gesagt" },
+    nl: { title: "Amien 🤲", body: "Iemand zei net Amien op je dua" },
+    tr: { title: "Amin 🤲", body: "Biri az önce duana Amin dedi" },
+    id: { title: "Aamiin 🤲", body: "Seseorang baru saja mengaminkan doamu" },
+    ur: { title: "آمین 🤲", body: "کسی نے ابھی آپ کی دعا پر آمین کہا" },
+    bn: { title: "আমীন 🤲", body: "কেউ এইমাত্র আপনার দোয়ায় আমীন বলেছেন" },
+    ms: { title: "Amin 🤲", body: "Seseorang baru sahaja mengaminkan doa anda" },
+    ru: { title: "Амин 🤲", body: "Кто-то только что сказал Амин на вашу дуа" },
   },
 };
 

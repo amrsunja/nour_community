@@ -132,6 +132,13 @@ abstract class RoutePaths {
 
   static const dailyDua = 'daily-dua';
 
+  // Dua Wall (Devis AD202610-12 "Mur des Dua")
+  static const duaWall = 'dua-wall';
+  static const duaWallCreate = 'dua-wall/create';
+  static const duaWallShared = 'dua-wall/shared';
+  /// "My duas" — also the target of the Ameen push (`/dua-wall/mine`).
+  static const duaWallMine = 'dua-wall/mine';
+
   // Quiz
   static const quiz = 'quiz';
 

@@ -9017,6 +9017,396 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your Family Pack is active. Invite up to 4 people to share it.'**
   String get family_restart_desc;
+
+  /// No description provided for @dua_wall_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua wall'**
+  String get dua_wall_title;
+
+  /// No description provided for @dua_wall_my_duas.
+  ///
+  /// In en, this message translates to:
+  /// **'My duas'**
+  String get dua_wall_my_duas;
+
+  /// No description provided for @dua_wall_share_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a dua'**
+  String get dua_wall_share_cta;
+
+  /// No description provided for @dua_wall_time_just_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get dua_wall_time_just_now;
+
+  /// No description provided for @dua_wall_time_minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}m ago'**
+  String dua_wall_time_minutes(int n);
+
+  /// No description provided for @dua_wall_time_hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}h ago'**
+  String dua_wall_time_hours(int n);
+
+  /// No description provided for @dua_wall_time_days.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}d ago'**
+  String dua_wall_time_days(int n);
+
+  /// No description provided for @dua_wall_anonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous'**
+  String get dua_wall_anonymous;
+
+  /// No description provided for @dua_wall_ameen_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No Ameen yet} =1{1 said Ameen} other{{count} said Ameen}}'**
+  String dua_wall_ameen_count(int count);
+
+  /// No description provided for @dua_wall_in_review.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get dua_wall_in_review;
+
+  /// No description provided for @dua_wall_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get dua_wall_edit;
+
+  /// No description provided for @dua_wall_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get dua_wall_delete;
+
+  /// No description provided for @dua_wall_offline_title.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get dua_wall_offline_title;
+
+  /// No description provided for @dua_wall_offline_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dua wall and ameens will update automatically once you\'re back online.'**
+  String get dua_wall_offline_subtitle;
+
+  /// No description provided for @dua_wall_empty_title.
+  ///
+  /// In en, this message translates to:
+  /// **'The wall is quiet'**
+  String get dua_wall_empty_title;
+
+  /// No description provided for @dua_wall_empty_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to share an invocation today. Others will be able to join with an Ameen.'**
+  String get dua_wall_empty_subtitle;
+
+  /// No description provided for @dua_wall_delete_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this dua?'**
+  String get dua_wall_delete_confirm_title;
+
+  /// No description provided for @dua_wall_delete_confirm_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from the wall with its Ameens. Your dua for today stays used.'**
+  String get dua_wall_delete_confirm_desc;
+
+  /// No description provided for @dua_wall_daily_limit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve shared today\'s dua'**
+  String get dua_wall_daily_limit_title;
+
+  /// No description provided for @dua_wall_daily_limit_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'You can share one dua per day. Come back tomorrow, in shaa Allah.'**
+  String get dua_wall_daily_limit_desc;
+
+  /// No description provided for @dua_wall_report_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this dua'**
+  String get dua_wall_report_title;
+
+  /// No description provided for @dua_wall_report_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what\'s wrong. After two reports, the dua is hidden until our team reviews it.'**
+  String get dua_wall_report_desc;
+
+  /// No description provided for @dua_wall_report_reason_inappropriate.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate content'**
+  String get dua_wall_report_reason_inappropriate;
+
+  /// No description provided for @dua_wall_report_reason_offensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive or hateful'**
+  String get dua_wall_report_reason_offensive;
+
+  /// No description provided for @dua_wall_report_reason_spam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or advertising'**
+  String get dua_wall_report_reason_spam;
+
+  /// No description provided for @dua_wall_report_reason_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get dua_wall_report_reason_other;
+
+  /// No description provided for @dua_wall_report_thanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. You won\'t see this dua anymore.'**
+  String get dua_wall_report_thanks;
+
+  /// No description provided for @dua_wall_say_ameen.
+  ///
+  /// In en, this message translates to:
+  /// **'Say Ameen'**
+  String get dua_wall_say_ameen;
+
+  /// No description provided for @dua_wall_ameen_done.
+  ///
+  /// In en, this message translates to:
+  /// **'You said Ameen'**
+  String get dua_wall_ameen_done;
+
+  /// No description provided for @dua_wall_end_title.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve read every dua'**
+  String get dua_wall_end_title;
+
+  /// No description provided for @dua_wall_end_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back later, or share your own'**
+  String get dua_wall_end_subtitle;
+
+  /// No description provided for @dua_wall_swipe_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe for the next'**
+  String get dua_wall_swipe_hint;
+
+  /// No description provided for @dua_wall_create_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a dua'**
+  String get dua_wall_create_title;
+
+  /// No description provided for @dua_wall_edit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit my dua'**
+  String get dua_wall_edit_title;
+
+  /// No description provided for @dua_wall_create_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a dua for others to say Ameen'**
+  String get dua_wall_create_label;
+
+  /// No description provided for @dua_wall_prefix.
+  ///
+  /// In en, this message translates to:
+  /// **'May Allah'**
+  String get dua_wall_prefix;
+
+  /// No description provided for @dua_wall_post_as.
+  ///
+  /// In en, this message translates to:
+  /// **'Post as'**
+  String get dua_wall_post_as;
+
+  /// No description provided for @dua_wall_post_as_profile.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get dua_wall_post_as_profile;
+
+  /// No description provided for @dua_wall_post.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get dua_wall_post;
+
+  /// No description provided for @dua_wall_shared_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dua is shared'**
+  String get dua_wall_shared_title;
+
+  /// No description provided for @dua_wall_shared_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s now on the wall. The community can join it with an Ameen.'**
+  String get dua_wall_shared_subtitle;
+
+  /// No description provided for @dua_wall_back_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to home'**
+  String get dua_wall_back_home;
+
+  /// No description provided for @dua_wall_mine_empty_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No dua shared yet'**
+  String get dua_wall_mine_empty_title;
+
+  /// No description provided for @dua_wall_mine_empty_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your first dua and the community will join you with an Ameen.'**
+  String get dua_wall_mine_empty_subtitle;
+
+  /// No description provided for @push_kind_dua_ameen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ameen on my duas'**
+  String get push_kind_dua_ameen;
+
+  /// No description provided for @push_kind_dua_ameen_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone says Ameen to a dua you shared'**
+  String get push_kind_dua_ameen_hint;
+
+  /// No description provided for @admin_tab_dua_wall.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua wall'**
+  String get admin_tab_dua_wall;
+
+  /// No description provided for @admin_dua_wall_section_review.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get admin_dua_wall_section_review;
+
+  /// No description provided for @admin_dua_wall_section_reported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported'**
+  String get admin_dua_wall_section_reported;
+
+  /// No description provided for @admin_dua_wall_section_removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get admin_dua_wall_section_removed;
+
+  /// No description provided for @admin_dua_wall_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review'**
+  String get admin_dua_wall_empty;
+
+  /// No description provided for @admin_dua_wall_reports_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 report} other{{count} reports}}'**
+  String admin_dua_wall_reports_count(int count);
+
+  /// No description provided for @admin_dua_wall_resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'resolved'**
+  String get admin_dua_wall_resolved;
+
+  /// No description provided for @admin_dua_wall_restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back on the wall'**
+  String get admin_dua_wall_restore;
+
+  /// No description provided for @admin_dua_wall_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get admin_dua_wall_remove;
+
+  /// No description provided for @admin_dua_wall_restored.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua put back on the wall'**
+  String get admin_dua_wall_restored;
+
+  /// No description provided for @admin_dua_wall_removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua removed'**
+  String get admin_dua_wall_removed;
+
+  /// No description provided for @error_api_premium_required.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is for Premium members.'**
+  String get error_api_premium_required;
+
+  /// No description provided for @error_api_dua_daily_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already shared a dua today. Come back tomorrow.'**
+  String get error_api_dua_daily_limit;
+
+  /// No description provided for @error_api_dua_invalid_length.
+  ///
+  /// In en, this message translates to:
+  /// **'A dua must be between 3 and 280 characters.'**
+  String get error_api_dua_invalid_length;
+
+  /// No description provided for @error_api_dua_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This dua is no longer available.'**
+  String get error_api_dua_not_found;
+
+  /// No description provided for @error_api_cannot_ameen_own_dua.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t say Ameen to your own dua.'**
+  String get error_api_cannot_ameen_own_dua;
+
+  /// No description provided for @error_api_cannot_report_own_dua.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t report your own dua.'**
+  String get error_api_cannot_report_own_dua;
+
+  /// No description provided for @error_api_dua_wall_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the Dua wall. Please try again.'**
+  String get error_api_dua_wall_load_failed;
+
+  /// No description provided for @error_api_dua_wall_action_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get error_api_dua_wall_action_failed;
 }
 
 class _AppLocalizationsDelegate

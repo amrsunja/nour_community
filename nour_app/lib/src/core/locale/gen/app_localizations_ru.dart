@@ -5094,4 +5094,245 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get family_restart_desc =>
       'Ваш Семейный пакет активен. Пригласите до 4 человек, чтобы разделить его.';
+
+  @override
+  String get dua_wall_title => 'Стена дуа';
+
+  @override
+  String get dua_wall_my_duas => 'Мои дуа';
+
+  @override
+  String get dua_wall_share_cta => 'Поделиться дуа';
+
+  @override
+  String get dua_wall_time_just_now => 'Только что';
+
+  @override
+  String dua_wall_time_minutes(int n) {
+    return '$n мин назад';
+  }
+
+  @override
+  String dua_wall_time_hours(int n) {
+    return '$n ч назад';
+  }
+
+  @override
+  String dua_wall_time_days(int n) {
+    return '$n дн назад';
+  }
+
+  @override
+  String get dua_wall_anonymous => 'Анонимно';
+
+  @override
+  String dua_wall_ameen_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count сказали Амин',
+      many: '$count сказали Амин',
+      few: '$count сказали Амин',
+      one: '$count сказал Амин',
+      zero: 'Пока нет Амин',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dua_wall_in_review => 'На проверке';
+
+  @override
+  String get dua_wall_edit => 'Изменить';
+
+  @override
+  String get dua_wall_delete => 'Удалить';
+
+  @override
+  String get dua_wall_offline_title => 'Вы офлайн';
+
+  @override
+  String get dua_wall_offline_subtitle =>
+      'Ваша стена дуа и Амин обновятся автоматически, когда вы снова будете в сети.';
+
+  @override
+  String get dua_wall_empty_title => 'На стене тихо';
+
+  @override
+  String get dua_wall_empty_subtitle =>
+      'Будьте первым, кто поделится мольбой сегодня. Другие смогут присоединиться словом Амин.';
+
+  @override
+  String get dua_wall_delete_confirm_title => 'Удалить эту дуа?';
+
+  @override
+  String get dua_wall_delete_confirm_desc =>
+      'Она будет удалена со стены вместе с Амин. Ваша дуа на сегодня останется использованной.';
+
+  @override
+  String get dua_wall_daily_limit_title => 'Вы уже поделились дуа сегодня';
+
+  @override
+  String get dua_wall_daily_limit_desc =>
+      'Можно делиться одной дуа в день. Возвращайтесь завтра, ин ша Аллах.';
+
+  @override
+  String get dua_wall_report_title => 'Пожаловаться на дуа';
+
+  @override
+  String get dua_wall_report_desc =>
+      'Расскажите, что не так. После двух жалоб дуа скрывается, пока наша команда её не проверит.';
+
+  @override
+  String get dua_wall_report_reason_inappropriate => 'Неуместное содержание';
+
+  @override
+  String get dua_wall_report_reason_offensive =>
+      'Оскорбительное или ненавистническое';
+
+  @override
+  String get dua_wall_report_reason_spam => 'Спам или реклама';
+
+  @override
+  String get dua_wall_report_reason_other => 'Другое';
+
+  @override
+  String get dua_wall_report_thanks =>
+      'Спасибо. Эта дуа больше не будет вам показываться.';
+
+  @override
+  String get dua_wall_say_ameen => 'Сказать Амин';
+
+  @override
+  String get dua_wall_ameen_done => 'Вы сказали Амин';
+
+  @override
+  String get dua_wall_end_title => 'Вы прочитали все дуа';
+
+  @override
+  String get dua_wall_end_subtitle =>
+      'Возвращайтесь позже или поделитесь своей';
+
+  @override
+  String get dua_wall_swipe_hint => 'Смахните к следующей';
+
+  @override
+  String get dua_wall_create_title => 'Создать дуа';
+
+  @override
+  String get dua_wall_edit_title => 'Изменить мою дуа';
+
+  @override
+  String get dua_wall_create_label =>
+      'Поделитесь дуа, чтобы другие сказали Амин';
+
+  @override
+  String get dua_wall_prefix => 'Пусть Аллах';
+
+  @override
+  String get dua_wall_post_as => 'Опубликовать как';
+
+  @override
+  String get dua_wall_post_as_profile => 'Мой профиль';
+
+  @override
+  String get dua_wall_post => 'Опубликовать';
+
+  @override
+  String get dua_wall_shared_title => 'Ваша дуа опубликована';
+
+  @override
+  String get dua_wall_shared_subtitle =>
+      'Теперь она на стене. Сообщество может присоединиться словом Амин.';
+
+  @override
+  String get dua_wall_back_home => 'Вернуться на главную';
+
+  @override
+  String get dua_wall_mine_empty_title => 'Вы ещё не делились дуа';
+
+  @override
+  String get dua_wall_mine_empty_subtitle =>
+      'Поделитесь первой дуа, и сообщество скажет Амин вместе с вами.';
+
+  @override
+  String get push_kind_dua_ameen => 'Амин на мои дуа';
+
+  @override
+  String get push_kind_dua_ameen_hint =>
+      'Когда кто-то говорит Амин на вашу дуа';
+
+  @override
+  String get admin_tab_dua_wall => 'Стена дуа';
+
+  @override
+  String get admin_dua_wall_section_review => 'На проверке';
+
+  @override
+  String get admin_dua_wall_section_reported => 'С жалобами';
+
+  @override
+  String get admin_dua_wall_section_removed => 'Удалённые';
+
+  @override
+  String get admin_dua_wall_empty => 'Нечего проверять';
+
+  @override
+  String admin_dua_wall_reports_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count жалобы',
+      many: '$count жалоб',
+      few: '$count жалобы',
+      one: '$count жалоба',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_dua_wall_resolved => 'решено';
+
+  @override
+  String get admin_dua_wall_restore => 'Вернуть на стену';
+
+  @override
+  String get admin_dua_wall_remove => 'Удалить';
+
+  @override
+  String get admin_dua_wall_restored => 'Дуа возвращена на стену';
+
+  @override
+  String get admin_dua_wall_removed => 'Дуа удалена';
+
+  @override
+  String get error_api_premium_required =>
+      'Эта функция доступна участникам Premium.';
+
+  @override
+  String get error_api_dua_daily_limit =>
+      'Вы уже поделились дуа сегодня. Возвращайтесь завтра.';
+
+  @override
+  String get error_api_dua_invalid_length =>
+      'Дуа должна содержать от 3 до 280 символов.';
+
+  @override
+  String get error_api_dua_not_found => 'Эта дуа больше недоступна.';
+
+  @override
+  String get error_api_cannot_ameen_own_dua =>
+      'Нельзя сказать Амин на свою дуа.';
+
+  @override
+  String get error_api_cannot_report_own_dua =>
+      'Нельзя пожаловаться на свою дуа.';
+
+  @override
+  String get error_api_dua_wall_load_failed =>
+      'Не удалось загрузить стену дуа. Попробуйте ещё раз.';
+
+  @override
+  String get error_api_dua_wall_action_failed =>
+      'Что-то пошло не так. Попробуйте ещё раз.';
 }

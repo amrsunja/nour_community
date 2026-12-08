@@ -5069,4 +5069,239 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get family_restart_desc =>
       'Aile Paketiniz aktif. Paylaşmak için 4 kişiye kadar davet edin.';
+
+  @override
+  String get dua_wall_title => 'Dua duvarı';
+
+  @override
+  String get dua_wall_my_duas => 'Dualarım';
+
+  @override
+  String get dua_wall_share_cta => 'Dua paylaş';
+
+  @override
+  String get dua_wall_time_just_now => 'Az önce';
+
+  @override
+  String dua_wall_time_minutes(int n) {
+    return '$n dk önce';
+  }
+
+  @override
+  String dua_wall_time_hours(int n) {
+    return '$n sa önce';
+  }
+
+  @override
+  String dua_wall_time_days(int n) {
+    return '$n g önce';
+  }
+
+  @override
+  String get dua_wall_anonymous => 'Anonim';
+
+  @override
+  String dua_wall_ameen_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kişi Amin dedi',
+      one: '1 kişi Amin dedi',
+      zero: 'Henüz Amin yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dua_wall_in_review => 'İncelemede';
+
+  @override
+  String get dua_wall_edit => 'Düzenle';
+
+  @override
+  String get dua_wall_delete => 'Sil';
+
+  @override
+  String get dua_wall_offline_title => 'Çevrimdışısın';
+
+  @override
+  String get dua_wall_offline_subtitle =>
+      'Dua duvarın ve aminlerin tekrar çevrimiçi olduğunda otomatik olarak güncellenecek.';
+
+  @override
+  String get dua_wall_empty_title => 'Duvar sessiz';
+
+  @override
+  String get dua_wall_empty_subtitle =>
+      'Bugün bir dua paylaşan ilk kişi ol. Diğerleri Amin diyerek katılabilecek.';
+
+  @override
+  String get dua_wall_delete_confirm_title => 'Bu dua silinsin mi?';
+
+  @override
+  String get dua_wall_delete_confirm_desc =>
+      'Aminleriyle birlikte duvardan kaldırılacak. Bugünkü dua hakkın kullanılmış sayılır.';
+
+  @override
+  String get dua_wall_daily_limit_title => 'Bugünün duasını paylaştın';
+
+  @override
+  String get dua_wall_daily_limit_desc =>
+      'Günde bir dua paylaşabilirsin. Yarın tekrar gel, inşallah.';
+
+  @override
+  String get dua_wall_report_title => 'Bu duayı bildir';
+
+  @override
+  String get dua_wall_report_desc =>
+      'Sorunu bize anlat. İki bildirimden sonra dua, ekibimiz inceleyene kadar gizlenir.';
+
+  @override
+  String get dua_wall_report_reason_inappropriate => 'Uygunsuz içerik';
+
+  @override
+  String get dua_wall_report_reason_offensive =>
+      'Saldırgan veya nefret içerikli';
+
+  @override
+  String get dua_wall_report_reason_spam => 'Spam veya reklam';
+
+  @override
+  String get dua_wall_report_reason_other => 'Başka bir şey';
+
+  @override
+  String get dua_wall_report_thanks =>
+      'Teşekkürler. Bu dua artık sana gösterilmeyecek.';
+
+  @override
+  String get dua_wall_say_ameen => 'Amin de';
+
+  @override
+  String get dua_wall_ameen_done => 'Amin dedin';
+
+  @override
+  String get dua_wall_end_title => 'Tüm duaları okudun';
+
+  @override
+  String get dua_wall_end_subtitle =>
+      'Daha sonra tekrar gel ya da kendi duanı paylaş';
+
+  @override
+  String get dua_wall_swipe_hint => 'Sonraki için kaydır';
+
+  @override
+  String get dua_wall_create_title => 'Dua oluştur';
+
+  @override
+  String get dua_wall_edit_title => 'Duamı düzenle';
+
+  @override
+  String get dua_wall_create_label =>
+      'Başkalarının Amin demesi için bir dua paylaş';
+
+  @override
+  String get dua_wall_prefix => 'Allah\'ım';
+
+  @override
+  String get dua_wall_post_as => 'Şu adla paylaş';
+
+  @override
+  String get dua_wall_post_as_profile => 'Profilim';
+
+  @override
+  String get dua_wall_post => 'Paylaş';
+
+  @override
+  String get dua_wall_shared_title => 'Duan paylaşıldı';
+
+  @override
+  String get dua_wall_shared_subtitle =>
+      'Artık duvarda. Topluluk Amin diyerek katılabilir.';
+
+  @override
+  String get dua_wall_back_home => 'Ana sayfaya dön';
+
+  @override
+  String get dua_wall_mine_empty_title => 'Henüz dua paylaşmadın';
+
+  @override
+  String get dua_wall_mine_empty_subtitle =>
+      'İlk duanı paylaş, topluluk Amin diyerek katılsın.';
+
+  @override
+  String get push_kind_dua_ameen => 'Dualarıma Amin';
+
+  @override
+  String get push_kind_dua_ameen_hint =>
+      'Paylaştığın bir duaya biri Amin dediğinde';
+
+  @override
+  String get admin_tab_dua_wall => 'Dua duvarı';
+
+  @override
+  String get admin_dua_wall_section_review => 'İncelemede';
+
+  @override
+  String get admin_dua_wall_section_reported => 'Bildirilen';
+
+  @override
+  String get admin_dua_wall_section_removed => 'Kaldırılan';
+
+  @override
+  String get admin_dua_wall_empty => 'İncelenecek bir şey yok';
+
+  @override
+  String admin_dua_wall_reports_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bildirim',
+      one: '1 bildirim',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_dua_wall_resolved => 'çözüldü';
+
+  @override
+  String get admin_dua_wall_restore => 'Duvara geri koy';
+
+  @override
+  String get admin_dua_wall_remove => 'Kaldır';
+
+  @override
+  String get admin_dua_wall_restored => 'Dua duvara geri kondu';
+
+  @override
+  String get admin_dua_wall_removed => 'Dua kaldırıldı';
+
+  @override
+  String get error_api_premium_required =>
+      'Bu özellik Premium üyelere özeldir.';
+
+  @override
+  String get error_api_dua_daily_limit =>
+      'Bugün zaten bir dua paylaştın. Yarın tekrar gel.';
+
+  @override
+  String get error_api_dua_invalid_length =>
+      'Bir dua 3 ile 280 karakter arasında olmalıdır.';
+
+  @override
+  String get error_api_dua_not_found => 'Bu dua artık mevcut değil.';
+
+  @override
+  String get error_api_cannot_ameen_own_dua => 'Kendi duana Amin diyemezsin.';
+
+  @override
+  String get error_api_cannot_report_own_dua => 'Kendi duanı bildiremezsin.';
+
+  @override
+  String get error_api_dua_wall_load_failed =>
+      'Dua duvarı yüklenemedi. Lütfen tekrar dene.';
+
+  @override
+  String get error_api_dua_wall_action_failed =>
+      'Bir şeyler ters gitti. Lütfen tekrar dene.';
 }

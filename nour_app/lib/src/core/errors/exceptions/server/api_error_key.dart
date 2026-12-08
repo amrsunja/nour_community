@@ -192,4 +192,14 @@ enum ApiErrorKey {
   familyInvalidName,
   familyLoadFailed,
   familyActionFailed,
+
+  // Dua Wall (Devis AD202610-12)
+  premiumRequired,
+  duaDailyLimit,
+  duaInvalidLength,
+  duaNotFound,
+  cannotAmeenOwnDua,
+  cannotReportOwnDua,
+  duaWallLoadFailed,
+  duaWallActionFailed,
 }

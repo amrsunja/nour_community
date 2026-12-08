@@ -372,6 +372,23 @@ class ServerFailure extends Failure {
         return l.error_api_family_load_failed;
       case ApiErrorKey.familyActionFailed:
         return l.error_api_family_action_failed;
+      // Dua Wall (Devis AD202610-12)
+      case ApiErrorKey.premiumRequired:
+        return l.error_api_premium_required;
+      case ApiErrorKey.duaDailyLimit:
+        return l.error_api_dua_daily_limit;
+      case ApiErrorKey.duaInvalidLength:
+        return l.error_api_dua_invalid_length;
+      case ApiErrorKey.duaNotFound:
+        return l.error_api_dua_not_found;
+      case ApiErrorKey.cannotAmeenOwnDua:
+        return l.error_api_cannot_ameen_own_dua;
+      case ApiErrorKey.cannotReportOwnDua:
+        return l.error_api_cannot_report_own_dua;
+      case ApiErrorKey.duaWallLoadFailed:
+        return l.error_api_dua_wall_load_failed;
+      case ApiErrorKey.duaWallActionFailed:
+        return l.error_api_dua_wall_action_failed;
     }
   }
 }
