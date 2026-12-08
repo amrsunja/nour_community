@@ -202,4 +202,13 @@ enum ApiErrorKey {
   cannotReportOwnDua,
   duaWallLoadFailed,
   duaWallActionFailed,
+
+  // Quiz History (Devis AD202610-13)
+  qhDisabled,
+  qhNotFound,
+  qhLevelLocked,
+  qhNoEnergy,
+  qhAttemptClosed,
+  qhLoadFailed,
+  qhActionFailed,
 }

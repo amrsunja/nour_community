@@ -9419,6 +9419,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get error_api_dua_wall_action_failed;
+
+  /// No description provided for @nav_play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get nav_play;
+
+  /// No description provided for @qh_universes_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Universes'**
+  String get qh_universes_title;
+
+  /// No description provided for @qh_universes_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a universe and start your journey'**
+  String get qh_universes_subtitle;
+
+  /// No description provided for @qh_universe_levels.
+  ///
+  /// In en, this message translates to:
+  /// **'{passed}/{total} levels'**
+  String qh_universe_levels(int passed, int total);
+
+  /// No description provided for @qh_universe_chapters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} chapters'**
+  String qh_universe_chapters(int count);
+
+  /// No description provided for @qh_enter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get qh_enter;
+
+  /// No description provided for @qh_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get qh_continue;
+
+  /// No description provided for @qh_coming_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'More universes coming soon'**
+  String get qh_coming_soon;
+
+  /// No description provided for @qh_offline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and try again.'**
+  String get qh_offline;
+
+  /// No description provided for @qh_chapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}'**
+  String qh_chapter(int number);
+
+  /// No description provided for @qh_level.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {number}'**
+  String qh_level(int number);
+
+  /// No description provided for @qh_question_of.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current}/{total}'**
+  String qh_question_of(int current, int total);
+
+  /// No description provided for @qh_begin_ajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin · +{ajr} Ajr'**
+  String qh_begin_ajr(int ajr);
+
+  /// No description provided for @qh_continue_ajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue · +{ajr} Ajr'**
+  String qh_continue_ajr(int ajr);
+
+  /// No description provided for @qh_replay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get qh_replay;
+
+  /// No description provided for @qh_pass_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn {ajr} Ajr to unlock the next level'**
+  String qh_pass_hint(int ajr);
+
+  /// No description provided for @qh_locked_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass the previous level to unlock this one'**
+  String get qh_locked_hint;
+
+  /// No description provided for @qh_no_energy_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of energy'**
+  String get qh_no_energy_title;
+
+  /// No description provided for @qh_no_energy_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your energy refills on its own. Come back soon to keep playing.'**
+  String get qh_no_energy_body;
+
+  /// No description provided for @qh_no_energy_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next energy in {time}'**
+  String qh_no_energy_next(String time);
+
+  /// No description provided for @qh_energy_full.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy full'**
+  String get qh_energy_full;
+
+  /// No description provided for @qh_got_it.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get qh_got_it;
+
+  /// No description provided for @qh_quit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this level?'**
+  String get qh_quit_title;
+
+  /// No description provided for @qh_quit_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are saved. You can continue later without spending energy.'**
+  String get qh_quit_body;
+
+  /// No description provided for @qh_quit_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get qh_quit_confirm;
+
+  /// No description provided for @qh_quit_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get qh_quit_cancel;
+
+  /// No description provided for @qh_listen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get qh_listen;
+
+  /// No description provided for @qh_result_passed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Level complete!'**
+  String get qh_result_passed_title;
+
+  /// No description provided for @qh_result_failed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there'**
+  String get qh_result_failed_title;
+
+  /// No description provided for @qh_result_failed_body.
+  ///
+  /// In en, this message translates to:
+  /// **'You need {ajr} Ajr to pass this level. Try again!'**
+  String qh_result_failed_body(int ajr);
+
+  /// No description provided for @qh_result_correct.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct}/{total} correct answers'**
+  String qh_result_correct(int correct, int total);
+
+  /// No description provided for @qh_result_score.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get qh_result_score;
+
+  /// No description provided for @qh_result_ajr_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Ajr earned'**
+  String get qh_result_ajr_label;
+
+  /// No description provided for @qh_result_no_new_ajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Beat your best score to earn more Ajr on this level.'**
+  String get qh_result_no_new_ajr;
+
+  /// No description provided for @qh_back_to_map.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the map'**
+  String get qh_back_to_map;
+
+  /// No description provided for @qh_chapter_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter complete!'**
+  String get qh_chapter_completed;
+
+  /// No description provided for @error_api_qh_disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz History is not available right now.'**
+  String get error_api_qh_disabled;
+
+  /// No description provided for @error_api_qh_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This level is no longer available.'**
+  String get error_api_qh_not_found;
+
+  /// No description provided for @error_api_qh_level_locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass the previous level to unlock this one.'**
+  String get error_api_qh_level_locked;
+
+  /// No description provided for @error_api_qh_no_energy.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re out of energy. It refills on its own.'**
+  String get error_api_qh_no_energy;
+
+  /// No description provided for @error_api_qh_attempt_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'This game is over. Start the level again from the map.'**
+  String get error_api_qh_attempt_closed;
+
+  /// No description provided for @error_api_qh_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the map. Please try again.'**
+  String get error_api_qh_load_failed;
+
+  /// No description provided for @error_api_qh_action_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get error_api_qh_action_failed;
+
+  /// No description provided for @paywall_title_quiz_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Live the stories of the Prophets'**
+  String get paywall_title_quiz_history;
+
+  /// No description provided for @paywall_subtitle_quiz_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock every level of Quiz History and keep your journey going.'**
+  String get paywall_subtitle_quiz_history;
+
+  /// No description provided for @paywall_benefit_quiz_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz History'**
+  String get paywall_benefit_quiz_history;
+
+  /// No description provided for @paywall_benefit_quiz_history_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Every chapter of the Prophets\' stories, level by level'**
+  String get paywall_benefit_quiz_history_desc;
 }
 
 class _AppLocalizationsDelegate

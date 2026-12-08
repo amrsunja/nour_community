@@ -5310,4 +5310,177 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get error_api_dua_wall_action_failed =>
       'Bir şeyler ters gitti. Lütfen tekrar dene.';
+
+  @override
+  String get nav_play => 'Oyna';
+
+  @override
+  String get qh_universes_title => 'Evrenler';
+
+  @override
+  String get qh_universes_subtitle => 'Bir evren seç ve yolculuğuna başla';
+
+  @override
+  String qh_universe_levels(int passed, int total) {
+    return '$passed/$total seviye';
+  }
+
+  @override
+  String qh_universe_chapters(int count) {
+    return '$count bölüm';
+  }
+
+  @override
+  String get qh_enter => 'Gir';
+
+  @override
+  String get qh_continue => 'Devam et';
+
+  @override
+  String get qh_coming_soon => 'Yeni evrenler yakında';
+
+  @override
+  String get qh_offline =>
+      'Çevrimdışısın. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String qh_chapter(int number) {
+    return 'Bölüm $number';
+  }
+
+  @override
+  String qh_level(int number) {
+    return 'Seviye $number';
+  }
+
+  @override
+  String qh_question_of(int current, int total) {
+    return 'Soru $current/$total';
+  }
+
+  @override
+  String qh_begin_ajr(int ajr) {
+    return 'Başla · +$ajr Ajr';
+  }
+
+  @override
+  String qh_continue_ajr(int ajr) {
+    return 'Devam et · +$ajr Ajr';
+  }
+
+  @override
+  String get qh_replay => 'Tekrar oyna';
+
+  @override
+  String qh_pass_hint(int ajr) {
+    return 'Sonraki seviyeyi açmak için $ajr Ajr kazan';
+  }
+
+  @override
+  String get qh_locked_hint => 'Bunu açmak için önceki seviyeyi geç';
+
+  @override
+  String get qh_no_energy_title => 'Enerjin bitti';
+
+  @override
+  String get qh_no_energy_body =>
+      'Enerjin kendiliğinden dolar. Oynamaya devam etmek için yakında geri gel.';
+
+  @override
+  String qh_no_energy_next(String time) {
+    return 'Sonraki enerji: $time';
+  }
+
+  @override
+  String get qh_energy_full => 'Enerji dolu';
+
+  @override
+  String get qh_got_it => 'Anladım';
+
+  @override
+  String get qh_quit_title => 'Bu seviyeden çıkılsın mı?';
+
+  @override
+  String get qh_quit_body =>
+      'Cevapların kaydedildi. Daha sonra enerji harcamadan devam edebilirsin.';
+
+  @override
+  String get qh_quit_confirm => 'Çık';
+
+  @override
+  String get qh_quit_cancel => 'Oynamaya devam et';
+
+  @override
+  String get qh_listen => 'Dinle';
+
+  @override
+  String get qh_result_passed_title => 'Seviye tamamlandı!';
+
+  @override
+  String get qh_result_failed_title => 'Az kaldı';
+
+  @override
+  String qh_result_failed_body(int ajr) {
+    return 'Bu seviyeyi geçmek için $ajr Ajr gerekiyor. Tekrar dene!';
+  }
+
+  @override
+  String qh_result_correct(int correct, int total) {
+    return '$correct/$total doğru cevap';
+  }
+
+  @override
+  String get qh_result_score => 'Puan';
+
+  @override
+  String get qh_result_ajr_label => 'Kazanılan Ajr';
+
+  @override
+  String get qh_result_no_new_ajr =>
+      'Bu seviyede daha fazla Ajr için en iyi puanını geç.';
+
+  @override
+  String get qh_back_to_map => 'Haritaya dön';
+
+  @override
+  String get qh_chapter_completed => 'Bölüm tamamlandı!';
+
+  @override
+  String get error_api_qh_disabled => 'Quiz History şu anda kullanılamıyor.';
+
+  @override
+  String get error_api_qh_not_found => 'Bu seviye artık mevcut değil.';
+
+  @override
+  String get error_api_qh_level_locked =>
+      'Bunu açmak için önceki seviyeyi geç.';
+
+  @override
+  String get error_api_qh_no_energy => 'Enerjin bitti. Kendiliğinden dolacak.';
+
+  @override
+  String get error_api_qh_attempt_closed =>
+      'Bu oyun bitti. Seviyeyi haritadan yeniden başlat.';
+
+  @override
+  String get error_api_qh_load_failed =>
+      'Harita yüklenemedi. Lütfen tekrar dene.';
+
+  @override
+  String get error_api_qh_action_failed =>
+      'Bir şeyler ters gitti. Lütfen tekrar dene.';
+
+  @override
+  String get paywall_title_quiz_history => 'Peygamberlerin hikâyelerini yaşa';
+
+  @override
+  String get paywall_subtitle_quiz_history =>
+      'Quiz History\'nin tüm seviyelerini aç ve yolculuğuna devam et.';
+
+  @override
+  String get paywall_benefit_quiz_history => 'Quiz History';
+
+  @override
+  String get paywall_benefit_quiz_history_desc =>
+      'Peygamber kıssalarının tüm bölümleri, seviye seviye';
 }

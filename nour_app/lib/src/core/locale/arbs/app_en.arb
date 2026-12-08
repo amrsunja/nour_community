@@ -2122,5 +2122,139 @@
   "error_api_cannot_ameen_own_dua": "You can't say Ameen to your own dua.",
   "error_api_cannot_report_own_dua": "You can't report your own dua.",
   "error_api_dua_wall_load_failed": "We couldn't load the Dua wall. Please try again.",
-  "error_api_dua_wall_action_failed": "Something went wrong. Please try again."
+  "error_api_dua_wall_action_failed": "Something went wrong. Please try again.",
+
+  "nav_play": "Play",
+  "qh_universes_title": "Universes",
+  "qh_universes_subtitle": "Pick a universe and start your journey",
+  "qh_universe_levels": "{passed}/{total} levels",
+  "@qh_universe_levels": {
+    "placeholders": {
+      "passed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "qh_universe_chapters": "{count} chapters",
+  "@qh_universe_chapters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "qh_enter": "Enter",
+  "qh_continue": "Continue",
+  "qh_coming_soon": "More universes coming soon",
+  "qh_offline": "You're offline. Check your connection and try again.",
+  "qh_chapter": "Chapter {number}",
+  "@qh_chapter": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "qh_level": "Level {number}",
+  "@qh_level": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "qh_question_of": "Question {current}/{total}",
+  "@qh_question_of": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "qh_begin_ajr": "Begin · +{ajr} Ajr",
+  "@qh_begin_ajr": {
+    "placeholders": {
+      "ajr": {
+        "type": "int"
+      }
+    }
+  },
+  "qh_continue_ajr": "Continue · +{ajr} Ajr",
+  "@qh_continue_ajr": {
+    "placeholders": {
+      "ajr": {
+        "type": "int"
+      }
+    }
+  },
+  "qh_replay": "Play again",
+  "qh_pass_hint": "Earn {ajr} Ajr to unlock the next level",
+  "@qh_pass_hint": {
+    "placeholders": {
+      "ajr": {
+        "type": "int"
+      }
+    }
+  },
+  "qh_locked_hint": "Pass the previous level to unlock this one",
+  "qh_no_energy_title": "Out of energy",
+  "qh_no_energy_body": "Your energy refills on its own. Come back soon to keep playing.",
+  "qh_no_energy_next": "Next energy in {time}",
+  "@qh_no_energy_next": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "qh_energy_full": "Energy full",
+  "qh_got_it": "Got it",
+  "qh_quit_title": "Leave this level?",
+  "qh_quit_body": "Your answers are saved. You can continue later without spending energy.",
+  "qh_quit_confirm": "Leave",
+  "qh_quit_cancel": "Keep playing",
+  "qh_listen": "Listen",
+  "qh_result_passed_title": "Level complete!",
+  "qh_result_failed_title": "Almost there",
+  "qh_result_failed_body": "You need {ajr} Ajr to pass this level. Try again!",
+  "@qh_result_failed_body": {
+    "placeholders": {
+      "ajr": {
+        "type": "int"
+      }
+    }
+  },
+  "qh_result_correct": "{correct}/{total} correct answers",
+  "@qh_result_correct": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "qh_result_score": "Score",
+  "qh_result_ajr_label": "Ajr earned",
+  "qh_result_no_new_ajr": "Beat your best score to earn more Ajr on this level.",
+  "qh_back_to_map": "Back to the map",
+  "qh_chapter_completed": "Chapter complete!",
+  "error_api_qh_disabled": "Quiz History is not available right now.",
+  "error_api_qh_not_found": "This level is no longer available.",
+  "error_api_qh_level_locked": "Pass the previous level to unlock this one.",
+  "error_api_qh_no_energy": "You're out of energy. It refills on its own.",
+  "error_api_qh_attempt_closed": "This game is over. Start the level again from the map.",
+  "error_api_qh_load_failed": "We couldn't load the map. Please try again.",
+  "error_api_qh_action_failed": "Something went wrong. Please try again.",
+  "paywall_title_quiz_history": "Live the stories of the Prophets",
+  "paywall_subtitle_quiz_history": "Unlock every level of Quiz History and keep your journey going.",
+  "paywall_benefit_quiz_history": "Quiz History",
+  "paywall_benefit_quiz_history_desc": "Every chapter of the Prophets' stories, level by level"
 }

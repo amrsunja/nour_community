@@ -5326,4 +5326,180 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get error_api_dua_wall_action_failed =>
       'Sesuatu tidak kena. Sila cuba lagi.';
+
+  @override
+  String get nav_play => 'Main';
+
+  @override
+  String get qh_universes_title => 'Alam';
+
+  @override
+  String get qh_universes_subtitle => 'Pilih alam dan mulakan perjalanan anda';
+
+  @override
+  String qh_universe_levels(int passed, int total) {
+    return '$passed/$total tahap';
+  }
+
+  @override
+  String qh_universe_chapters(int count) {
+    return '$count bab';
+  }
+
+  @override
+  String get qh_enter => 'Masuk';
+
+  @override
+  String get qh_continue => 'Teruskan';
+
+  @override
+  String get qh_coming_soon => 'Lebih banyak alam akan datang';
+
+  @override
+  String get qh_offline =>
+      'Anda di luar talian. Semak sambungan dan cuba lagi.';
+
+  @override
+  String qh_chapter(int number) {
+    return 'Bab $number';
+  }
+
+  @override
+  String qh_level(int number) {
+    return 'Tahap $number';
+  }
+
+  @override
+  String qh_question_of(int current, int total) {
+    return 'Soalan $current/$total';
+  }
+
+  @override
+  String qh_begin_ajr(int ajr) {
+    return 'Mula · +$ajr Ajr';
+  }
+
+  @override
+  String qh_continue_ajr(int ajr) {
+    return 'Teruskan · +$ajr Ajr';
+  }
+
+  @override
+  String get qh_replay => 'Main semula';
+
+  @override
+  String qh_pass_hint(int ajr) {
+    return 'Kumpul $ajr Ajr untuk membuka tahap seterusnya';
+  }
+
+  @override
+  String get qh_locked_hint =>
+      'Lepasi tahap sebelumnya untuk membuka tahap ini';
+
+  @override
+  String get qh_no_energy_title => 'Tenaga habis';
+
+  @override
+  String get qh_no_energy_body =>
+      'Tenaga anda diisi semula secara automatik. Kembali nanti untuk terus bermain.';
+
+  @override
+  String qh_no_energy_next(String time) {
+    return 'Tenaga seterusnya dalam $time';
+  }
+
+  @override
+  String get qh_energy_full => 'Tenaga penuh';
+
+  @override
+  String get qh_got_it => 'Faham';
+
+  @override
+  String get qh_quit_title => 'Tinggalkan tahap ini?';
+
+  @override
+  String get qh_quit_body =>
+      'Jawapan anda disimpan. Anda boleh teruskan kemudian tanpa menggunakan tenaga.';
+
+  @override
+  String get qh_quit_confirm => 'Keluar';
+
+  @override
+  String get qh_quit_cancel => 'Teruskan bermain';
+
+  @override
+  String get qh_listen => 'Dengar';
+
+  @override
+  String get qh_result_passed_title => 'Tahap selesai!';
+
+  @override
+  String get qh_result_failed_title => 'Hampir berjaya';
+
+  @override
+  String qh_result_failed_body(int ajr) {
+    return 'Anda perlukan $ajr Ajr untuk lulus tahap ini. Cuba lagi!';
+  }
+
+  @override
+  String qh_result_correct(int correct, int total) {
+    return '$correct/$total jawapan betul';
+  }
+
+  @override
+  String get qh_result_score => 'Skor';
+
+  @override
+  String get qh_result_ajr_label => 'Ajr diperoleh';
+
+  @override
+  String get qh_result_no_new_ajr =>
+      'Atasi skor terbaik anda untuk mendapat lebih banyak Ajr di tahap ini.';
+
+  @override
+  String get qh_back_to_map => 'Kembali ke peta';
+
+  @override
+  String get qh_chapter_completed => 'Bab selesai!';
+
+  @override
+  String get error_api_qh_disabled =>
+      'Quiz History tidak tersedia buat masa ini.';
+
+  @override
+  String get error_api_qh_not_found => 'Tahap ini tidak lagi tersedia.';
+
+  @override
+  String get error_api_qh_level_locked =>
+      'Lepasi tahap sebelumnya untuk membuka tahap ini.';
+
+  @override
+  String get error_api_qh_no_energy =>
+      'Tenaga anda habis. Ia akan diisi semula secara automatik.';
+
+  @override
+  String get error_api_qh_attempt_closed =>
+      'Permainan ini telah tamat. Mulakan tahap semula dari peta.';
+
+  @override
+  String get error_api_qh_load_failed =>
+      'Peta tidak dapat dimuatkan. Sila cuba lagi.';
+
+  @override
+  String get error_api_qh_action_failed =>
+      'Sesuatu tidak kena. Sila cuba lagi.';
+
+  @override
+  String get paywall_title_quiz_history => 'Hayati kisah para nabi';
+
+  @override
+  String get paywall_subtitle_quiz_history =>
+      'Buka semua tahap Quiz History dan teruskan perjalanan anda.';
+
+  @override
+  String get paywall_benefit_quiz_history => 'Quiz History';
+
+  @override
+  String get paywall_benefit_quiz_history_desc =>
+      'Semua bab kisah para nabi, tahap demi tahap';
 }

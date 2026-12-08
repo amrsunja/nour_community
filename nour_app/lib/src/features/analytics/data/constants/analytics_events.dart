@@ -78,6 +78,14 @@ abstract class AnalyticsEvents {
   static const duaWallDeleted = 'dua_wall_deleted';
   static const duaWallAmeen = 'dua_wall_ameen';
   static const duaWallReported = 'dua_wall_reported';
+
+  // Quiz History (Devis AD202610-13)
+  static const quizHistoryOpened = 'quiz_history_opened';
+  static const quizHistoryUniverseOpened = 'quiz_history_universe_opened';
+  static const quizHistoryLevelStarted = 'quiz_history_level_started';
+  static const quizHistoryLevelFinished = 'quiz_history_level_finished';
+  static const quizHistoryNoEnergy = 'quiz_history_no_energy';
+  static const quizHistoryPremiumTapped = 'quiz_history_premium_tapped';
   static const duaWallDailyLimitHit = 'dua_wall_daily_limit_hit';
 
   // ── Settings ────────────────────────────────────────────────────────────

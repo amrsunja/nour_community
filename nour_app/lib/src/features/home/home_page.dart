@@ -13,6 +13,7 @@ import 'package:nour/src/features/profile/ui/state_management/profile_provider.d
 import 'package:nour/src/features/profile/ui/state_management/reward_provider.dart';
 import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 import 'package:nour/src/features/premium/ui/widgets/premium_notices_listener.dart';
+import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 
 @RoutePage()
 class HomePage extends HookConsumerWidget {
@@ -22,6 +23,7 @@ class HomePage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final dhikrP= ref.read(dhikrProvider.notifier);
     final l10n = ref.watch(l10nProvider);
+    final quizHistoryEnabled = ref.watch(appConfigProvider.select((c) => c.quizHistoryEnabled));
 
     // Reward coordinator: pushes the streak / daily-dhikr reward pages off the
     // realtime daily_activity stream (once per day, claimed server-side).
@@ -101,6 +103,16 @@ class HomePage extends HookConsumerWidget {
                         AppVibrations.buttonClick();
                         ref.read(navigationServicesProvider).toDhikrsList();
                       },
+                      // Quiz History replaces Dhikr in the nav bar (kill
+                      // switch app_config.quiz_history_enabled). Dhikr stays
+                      // reachable from the dashboard.
+                      playLabel: l10n.nav_play,
+                      onPlayTap: quizHistoryEnabled
+                          ? () {
+                              AppVibrations.buttonClick();
+                              ref.read(navigationServicesProvider).toQuizHistory();
+                            }
+                          : null,
                     )
                   ),
                 )

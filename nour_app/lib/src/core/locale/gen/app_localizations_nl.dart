@@ -5332,4 +5332,179 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get error_api_dua_wall_action_failed =>
       'Er ging iets mis. Probeer het opnieuw.';
+
+  @override
+  String get nav_play => 'Spelen';
+
+  @override
+  String get qh_universes_title => 'Werelden';
+
+  @override
+  String get qh_universes_subtitle => 'Kies een wereld en begin je reis';
+
+  @override
+  String qh_universe_levels(int passed, int total) {
+    return '$passed/$total levels';
+  }
+
+  @override
+  String qh_universe_chapters(int count) {
+    return '$count hoofdstukken';
+  }
+
+  @override
+  String get qh_enter => 'Betreden';
+
+  @override
+  String get qh_continue => 'Doorgaan';
+
+  @override
+  String get qh_coming_soon => 'Binnenkort meer werelden';
+
+  @override
+  String get qh_offline =>
+      'Je bent offline. Controleer je verbinding en probeer het opnieuw.';
+
+  @override
+  String qh_chapter(int number) {
+    return 'Hoofdstuk $number';
+  }
+
+  @override
+  String qh_level(int number) {
+    return 'Level $number';
+  }
+
+  @override
+  String qh_question_of(int current, int total) {
+    return 'Vraag $current/$total';
+  }
+
+  @override
+  String qh_begin_ajr(int ajr) {
+    return 'Beginnen · +$ajr Ajr';
+  }
+
+  @override
+  String qh_continue_ajr(int ajr) {
+    return 'Doorgaan · +$ajr Ajr';
+  }
+
+  @override
+  String get qh_replay => 'Opnieuw spelen';
+
+  @override
+  String qh_pass_hint(int ajr) {
+    return 'Verdien $ajr Ajr om het volgende level te ontgrendelen';
+  }
+
+  @override
+  String get qh_locked_hint => 'Haal het vorige level om dit te ontgrendelen';
+
+  @override
+  String get qh_no_energy_title => 'Geen energie meer';
+
+  @override
+  String get qh_no_energy_body =>
+      'Je energie laadt vanzelf weer op. Kom snel terug om verder te spelen.';
+
+  @override
+  String qh_no_energy_next(String time) {
+    return 'Volgende energie over $time';
+  }
+
+  @override
+  String get qh_energy_full => 'Energie vol';
+
+  @override
+  String get qh_got_it => 'Begrepen';
+
+  @override
+  String get qh_quit_title => 'Dit level verlaten?';
+
+  @override
+  String get qh_quit_body =>
+      'Je antwoorden zijn opgeslagen. Je kunt later verder zonder energie te gebruiken.';
+
+  @override
+  String get qh_quit_confirm => 'Verlaten';
+
+  @override
+  String get qh_quit_cancel => 'Verder spelen';
+
+  @override
+  String get qh_listen => 'Luisteren';
+
+  @override
+  String get qh_result_passed_title => 'Level voltooid!';
+
+  @override
+  String get qh_result_failed_title => 'Bijna';
+
+  @override
+  String qh_result_failed_body(int ajr) {
+    return 'Je hebt $ajr Ajr nodig om dit level te halen. Probeer het opnieuw!';
+  }
+
+  @override
+  String qh_result_correct(int correct, int total) {
+    return '$correct/$total goede antwoorden';
+  }
+
+  @override
+  String get qh_result_score => 'Score';
+
+  @override
+  String get qh_result_ajr_label => 'Ajr verdiend';
+
+  @override
+  String get qh_result_no_new_ajr =>
+      'Verbeter je beste score om meer Ajr te verdienen op dit level.';
+
+  @override
+  String get qh_back_to_map => 'Terug naar de kaart';
+
+  @override
+  String get qh_chapter_completed => 'Hoofdstuk voltooid!';
+
+  @override
+  String get error_api_qh_disabled =>
+      'Quiz History is momenteel niet beschikbaar.';
+
+  @override
+  String get error_api_qh_not_found => 'Dit level is niet meer beschikbaar.';
+
+  @override
+  String get error_api_qh_level_locked =>
+      'Haal het vorige level om dit te ontgrendelen.';
+
+  @override
+  String get error_api_qh_no_energy =>
+      'Je energie is op. Die laadt vanzelf weer op.';
+
+  @override
+  String get error_api_qh_attempt_closed =>
+      'Dit spel is afgelopen. Start het level opnieuw vanaf de kaart.';
+
+  @override
+  String get error_api_qh_load_failed =>
+      'De kaart kon niet worden geladen. Probeer het opnieuw.';
+
+  @override
+  String get error_api_qh_action_failed =>
+      'Er ging iets mis. Probeer het opnieuw.';
+
+  @override
+  String get paywall_title_quiz_history => 'Beleef de verhalen van de profeten';
+
+  @override
+  String get paywall_subtitle_quiz_history =>
+      'Ontgrendel alle levels van Quiz History en zet je reis voort.';
+
+  @override
+  String get paywall_benefit_quiz_history => 'Quiz History';
+
+  @override
+  String get paywall_benefit_quiz_history_desc =>
+      'Alle hoofdstukken van de profetenverhalen, level na level';
 }
