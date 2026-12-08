@@ -4443,8 +4443,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get paywall_close => 'بند کریں';
 
   @override
-  String paywall_legal_autorenew(String name, String price) {
-    return '$name: $price۔ ادائیگی آپ کے App Store یا Google Play اکاؤنٹ سے وصول کی جاتی ہے۔ سبسکرپشن خودکار طور پر تجدید ہوتی ہے، جب تک کہ اسے موجودہ مدت کے اختتام سے کم از کم 24 گھنٹے پہلے منسوخ نہ کیا جائے۔ آپ اسے کسی بھی وقت اپنے اسٹور اکاؤنٹ کی ترتیبات میں منظم یا منسوخ کر سکتے ہیں۔';
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price۔ ادائیگی آپ کے $store اکاؤنٹ سے وصول کی جاتی ہے۔ سبسکرپشن خودکار طور پر تجدید ہوتی ہے، جب تک کہ اسے موجودہ مدت کے اختتام سے کم از کم 24 گھنٹے پہلے منسوخ نہ کیا جائے۔ آپ اسے کسی بھی وقت اپنے اسٹور اکاؤنٹ کی ترتیبات میں منظم یا منسوخ کر سکتے ہیں۔';
   }
 
   @override
@@ -4459,8 +4459,9 @@ class AppLocalizationsUr extends AppLocalizations {
       'پلانز لوڈ نہیں ہو سکے۔ اپنا کنکشن چیک کر کے دوبارہ کوشش کریں۔';
 
   @override
-  String get paywall_restore_none =>
-      'اس Apple / Google اکاؤنٹ کے لیے کوئی فعال سبسکرپشن نہیں ملی۔';
+  String paywall_restore_none(String store) {
+    return 'اس $store اکاؤنٹ کے لیے کوئی فعال سبسکرپشن نہیں ملی۔';
+  }
 
   @override
   String paywall_leave_family_title(String owner) {
@@ -4658,16 +4659,19 @@ class AppLocalizationsUr extends AppLocalizations {
       'آپ اپنے ذاتی Premium کی ادائیگی بھی کر رہے ہیں۔ آپ اسے اپنے اسٹور کی ترتیبات میں منسوخ کر سکتے ہیں؛ ہم اسے کبھی آپ کی جگہ منسوخ نہیں کرتے۔';
 
   @override
-  String get settings_subscription_store_note =>
-      'سبسکرپشنز کا بل اور انتظام App Store یا Google Play کرتے ہیں۔';
+  String settings_subscription_store_note(String store) {
+    return 'سبسکرپشنز کا بل اور انتظام آپ کے $store اکاؤنٹ کے ذریعے ہوتا ہے۔';
+  }
 
   @override
-  String get profile_delete_subscription_warning =>
-      'اکاؤنٹ حذف کرنے پر آپ کی App Store / Google Play سبسکرپشن خودکار طور پر منسوخ نہیں ہوتی۔';
+  String profile_delete_subscription_warning(String store) {
+    return 'اکاؤنٹ حذف کرنے پر آپ کی $store سبسکرپشن خودکار طور پر منسوخ نہیں ہوتی۔';
+  }
 
   @override
-  String get profile_delete_subscription_warning_family =>
-      'آپ کی App Store / Google Play سبسکرپشن خودکار طور پر منسوخ نہیں ہوتی، اور آپ کی فیملی تمام اراکین کے لیے بند ہو جائے گی۔';
+  String profile_delete_subscription_warning_family(String store) {
+    return 'آپ کی $store سبسکرپشن خودکار طور پر منسوخ نہیں ہوتی، اور آپ کی فیملی تمام اراکین کے لیے بند ہو جائے گی۔';
+  }
 
   @override
   String get push_kind_family_updates => 'فیملی اپ ڈیٹس';

@@ -4466,8 +4466,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get paywall_close => 'Sluiten';
 
   @override
-  String paywall_legal_autorenew(String name, String price) {
-    return '$name: $price. De betaling wordt in rekening gebracht via je App Store- of Google Play-account. Het abonnement wordt automatisch verlengd, tenzij het ten minste 24 uur voor het einde van de huidige periode wordt opgezegd. Beheer of annuleer het op elk moment in de accountinstellingen van je store.';
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price. De betaling wordt in rekening gebracht via je $store-account. Het abonnement wordt automatisch verlengd, tenzij het ten minste 24 uur voor het einde van de huidige periode wordt opgezegd. Beheer of annuleer het op elk moment in de accountinstellingen van je store.';
   }
 
   @override
@@ -4482,8 +4482,9 @@ class AppLocalizationsNl extends AppLocalizations {
       'De abonnementen konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.';
 
   @override
-  String get paywall_restore_none =>
-      'Er is geen actief abonnement gevonden voor dit Apple- / Google-account.';
+  String paywall_restore_none(String store) {
+    return 'Er is geen actief abonnement gevonden voor dit $store-account.';
+  }
 
   @override
   String paywall_leave_family_title(String owner) {
@@ -4682,16 +4683,19 @@ class AppLocalizationsNl extends AppLocalizations {
       'Je betaalt ook voor je eigen Premium. Je kunt dit opzeggen in de instellingen van je store; wij zeggen het nooit voor je op.';
 
   @override
-  String get settings_subscription_store_note =>
-      'Abonnementen worden gefactureerd en beheerd door de App Store of Google Play.';
+  String settings_subscription_store_note(String store) {
+    return 'Abonnementen worden gefactureerd en beheerd via je $store-account.';
+  }
 
   @override
-  String get profile_delete_subscription_warning =>
-      'Je App Store- / Google Play-abonnement wordt niet automatisch opgezegd wanneer je je account verwijdert.';
+  String profile_delete_subscription_warning(String store) {
+    return 'Je $store-abonnement wordt niet automatisch opgezegd wanneer je je account verwijdert.';
+  }
 
   @override
-  String get profile_delete_subscription_warning_family =>
-      'Je App Store- / Google Play-abonnement wordt niet automatisch opgezegd en je familie wordt voor alle leden gesloten.';
+  String profile_delete_subscription_warning_family(String store) {
+    return 'Je $store-abonnement wordt niet automatisch opgezegd en je familie wordt voor alle leden gesloten.';
+  }
 
   @override
   String get push_kind_family_updates => 'Familie-updates';

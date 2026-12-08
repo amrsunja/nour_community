@@ -11,6 +11,7 @@ import 'package:nour/src/core/routing/navigation_services.dart';
 import 'package:nour/src/core/utils/state_management/app_events.dart';
 import 'package:nour/src/core/utils/state_management/presenter.dart';
 import 'package:nour/src/core/utils/state_management/single_events.dart';
+import 'package:nour/src/core/utils/app_store_name.dart';
 import 'package:nour/src/core/utils/talker/talker.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/analytics/data/constants/analytics_events.dart';
@@ -313,7 +314,7 @@ class PaywallPresenter extends EventPresenter<PaywallState, PaywallEvent> {
     }
     state = state.copyWith(phase: PaywallPhase.idle);
     _analytics.trackPaywallRestoreResult('none');
-    _appEvents.send(ShowInfoMessageEvent(l10n.paywall_restore_none));
+    _appEvents.send(ShowInfoMessageEvent(l10n.paywall_restore_none(appStoreName)));
   }
 
   void trackClosed() {

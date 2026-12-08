@@ -9,6 +9,7 @@ import 'package:nour/gen/assets.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
+import 'package:nour/src/core/utils/app_store_name.dart';
 import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/core/utils/url_launcher_service.dart';
 
@@ -162,7 +163,7 @@ class ManageSubscriptionPage extends HookConsumerWidget {
                     ),
                   const UISpace.vert(20),
                   Text(
-                    l10n.settings_subscription_store_note,
+                    l10n.settings_subscription_store_note(appStoreName),
                     style: typo.inter.smallCaption.copyWith(color: UIColorsToken.white.withValues(alpha: 0.4)),
                   ),
                 ],

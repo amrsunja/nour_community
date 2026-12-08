@@ -4446,8 +4446,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywall_close => 'Kapat';
 
   @override
-  String paywall_legal_autorenew(String name, String price) {
-    return '$name: $price. Ödeme App Store veya Google Play hesabınızdan tahsil edilir. Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. Aboneliğinizi istediğiniz zaman mağaza hesap ayarlarınızdan yönetebilir veya iptal edebilirsiniz.';
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price. Ödeme $store hesabınızdan tahsil edilir. Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. Aboneliğinizi istediğiniz zaman mağaza hesap ayarlarınızdan yönetebilir veya iptal edebilirsiniz.';
   }
 
   @override
@@ -4462,8 +4462,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Planlar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.';
 
   @override
-  String get paywall_restore_none =>
-      'Bu Apple / Google hesabı için aktif bir abonelik bulunamadı.';
+  String paywall_restore_none(String store) {
+    return 'Bu $store hesabı için aktif bir abonelik bulunamadı.';
+  }
 
   @override
   String paywall_leave_family_title(String owner) {
@@ -4662,16 +4663,19 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kendi Premium\'unuz için de ödeme yapıyorsunuz. Onu mağaza ayarlarınızdan iptal edebilirsiniz; biz asla sizin yerinize iptal etmeyiz.';
 
   @override
-  String get settings_subscription_store_note =>
-      'Abonelikler App Store veya Google Play tarafından faturalandırılır ve yönetilir.';
+  String settings_subscription_store_note(String store) {
+    return 'Abonelikler $store hesabınız üzerinden faturalandırılır ve yönetilir.';
+  }
 
   @override
-  String get profile_delete_subscription_warning =>
-      'Hesabınızı sildiğinizde App Store / Google Play aboneliğiniz otomatik olarak iptal edilmez.';
+  String profile_delete_subscription_warning(String store) {
+    return 'Hesabınızı sildiğinizde $store aboneliğiniz otomatik olarak iptal edilmez.';
+  }
 
   @override
-  String get profile_delete_subscription_warning_family =>
-      'App Store / Google Play aboneliğiniz otomatik olarak iptal edilmez ve aileniz tüm üyeler için kapatılır.';
+  String profile_delete_subscription_warning_family(String store) {
+    return '$store aboneliğiniz otomatik olarak iptal edilmez ve aileniz tüm üyeler için kapatılır.';
+  }
 
   @override
   String get push_kind_family_updates => 'Aile güncellemeleri';

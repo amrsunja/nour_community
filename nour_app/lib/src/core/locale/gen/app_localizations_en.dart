@@ -4452,8 +4452,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywall_close => 'Close';
 
   @override
-  String paywall_legal_autorenew(String name, String price) {
-    return '$name: $price. Payment is charged to your App Store or Google Play account. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the current period. Manage or cancel it anytime in your store account settings.';
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price. Payment is charged to your $store account. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the current period. Manage or cancel it anytime in your store account settings.';
   }
 
   @override
@@ -4468,8 +4468,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Plans couldn\'t be loaded. Check your connection and try again.';
 
   @override
-  String get paywall_restore_none =>
-      'No active subscription was found for this Apple / Google account.';
+  String paywall_restore_none(String store) {
+    return 'No active subscription was found for this $store account.';
+  }
 
   @override
   String paywall_leave_family_title(String owner) {
@@ -4666,16 +4667,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'You also pay for your own Premium. You can cancel it in your store settings; we never cancel it for you.';
 
   @override
-  String get settings_subscription_store_note =>
-      'Subscriptions are billed and managed by the App Store or Google Play.';
+  String settings_subscription_store_note(String store) {
+    return 'Subscriptions are billed and managed through your $store account.';
+  }
 
   @override
-  String get profile_delete_subscription_warning =>
-      'Your App Store / Google Play subscription is not cancelled automatically when you delete your account.';
+  String profile_delete_subscription_warning(String store) {
+    return 'Your $store subscription is not cancelled automatically when you delete your account.';
+  }
 
   @override
-  String get profile_delete_subscription_warning_family =>
-      'Your App Store / Google Play subscription is not cancelled automatically, and your family will be closed for all members.';
+  String profile_delete_subscription_warning_family(String store) {
+    return 'Your $store subscription is not cancelled automatically, and your family will be closed for all members.';
+  }
 
   @override
   String get push_kind_family_updates => 'Family updates';

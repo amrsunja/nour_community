@@ -9,6 +9,7 @@ import 'package:nour/src/core/utils/env_services.dart';
 import 'package:nour/src/core/utils/talker/talker.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+import '../models/paywall_copy_model.dart';
 import '../models/paywall_package_model.dart';
 
 final revenueCatDataProvider = Provider((ref) => RevenueCatDatasource());
@@ -142,6 +143,7 @@ class RevenueCatDatasource {
         ],
         highlightPackageId: highlight is String ? highlight : null,
         showFamily: showFamily is bool ? showFamily : true,
+        copy: _copyOf(current.metadata['copy']),
       );
     } on ServerException {
       rethrow;
@@ -172,6 +174,16 @@ class RevenueCatDatasource {
     } catch (e, st) {
       talker.handle(e, st, 'revenuecat_eligibility');
       return {for (final id in ids) id: false};
+    }
+  }
+
+  /// Bad copy metadata must never break the paywall: ARB strings are used.
+  PaywallCopyModel _copyOf(Object? raw) {
+    try {
+      return PaywallCopyModel.fromMetadata(raw);
+    } catch (e, st) {
+      talker.handle(e, st, 'revenuecat_paywall_copy');
+      return PaywallCopyModel.empty;
     }
   }
 

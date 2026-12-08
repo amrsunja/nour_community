@@ -3,7 +3,12 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 
+import '../../data/models/paywall_copy_model.dart';
 import '../../data/models/paywall_package_model.dart';
+
+/// Family size shown when the offering metadata doesn't set `members`:
+/// owner + 4 members (decision D8). Display only.
+const int kDefaultFamilyPeople = 5;
 
 /// Localized "/year", "/month" suffixes for store prices.
 String periodSuffix(AppLocale l, BillingPeriod p) => switch (p) {
@@ -22,13 +27,24 @@ class PaywallOfferCard extends ConsumerWidget {
     required this.selected,
     required this.onTap,
     this.savingsPercent,
+    this.comparePriceString,
+    this.copy,
     this.enabled = true,
   });
+
+  /// Labels from the RevenueCat offering metadata for this package. Any
+  /// missing or unresolvable text falls back to the ARB string.
+  final PaywallPackageCopy? copy;
 
   final PaywallPackageModel package;
   final bool selected;
   final VoidCallback onTap;
   final int? savingsPercent;
+
+  /// Price shown struck through under the current price: what the same
+  /// period costs without the discount (e.g. 12 months at the monthly price).
+  /// Ignored when the package has an intro price: the renewal price is used.
+  final String? comparePriceString;
   final bool enabled;
 
   @override
@@ -37,30 +53,55 @@ class PaywallOfferCard extends ConsumerWidget {
     final typo = UITheme.of(context).typo;
     final reduceMotion = MediaQuery.of(context).disableAnimations;
 
-    final name = switch (package.kind) {
-      PaywallPackageKind.annual => l10n.paywall_offer_annual,
-      PaywallPackageKind.monthly => l10n.paywall_offer_monthly,
-      PaywallPackageKind.familyAnnual => l10n.paywall_offer_family,
-    };
-
+    final lang = l10n.localeName;
     final suffix = periodSuffix(l10n, package.period);
     final mainPrice = package.showsIntroPrice
         ? '${package.introPriceString}$suffix'
         : '${package.priceString}$suffix';
+    final members = copy?.members ?? kDefaultFamilyPeople;
 
-    final String? secondary = switch (package.kind) {
-      _ when package.showsIntroPrice =>
-        l10n.paywall_intro_then(package.introPriceString!, '${package.priceString}$suffix'),
-      PaywallPackageKind.annual when package.pricePerMonthString != null =>
-        l10n.paywall_annual_per_month(package.pricePerMonthString!),
-      _ => null,
+    // Values the metadata templates may reference. All come from the store
+    // (or the computed savings); null = not applicable → ARB fallback.
+    final args = <String, String?>{
+      'price': '${package.priceString}$suffix',
+      'intro_price': package.showsIntroPrice ? package.introPriceString : null,
+      'price_per_month': package.pricePerMonthString,
+      'percent': savingsPercent?.toString(),
+      'days': package.showsTrial ? package.trialDays?.toString() : null,
+      'count': '$members',
     };
 
-    final badge = switch (package.kind) {
-      PaywallPackageKind.annual when savingsPercent != null => l10n.paywall_badge_save(savingsPercent!),
-      PaywallPackageKind.annual => l10n.paywall_badge_best_value,
-      _ => null,
-    };
+    final name = copy?.name?.format(lang, args) ??
+        switch (package.kind) {
+          PaywallPackageKind.annual => l10n.paywall_offer_annual,
+          PaywallPackageKind.monthly => l10n.paywall_offer_monthly,
+          PaywallPackageKind.familyAnnual => l10n.paywall_offer_family,
+        };
+
+    final String? secondary = copy?.note?.format(lang, args) ??
+        switch (package.kind) {
+          _ when package.showsIntroPrice =>
+            l10n.paywall_intro_then(package.introPriceString!, '${package.priceString}$suffix'),
+          PaywallPackageKind.annual when package.pricePerMonthString != null =>
+            l10n.paywall_annual_per_month(package.pricePerMonthString!),
+          _ => null,
+        };
+
+    final String? badge = copy?.badge?.format(lang, args) ??
+        switch (package.kind) {
+          PaywallPackageKind.annual when savingsPercent != null => l10n.paywall_badge_save(savingsPercent!),
+          PaywallPackageKind.annual => l10n.paywall_badge_best_value,
+          _ => null,
+        };
+
+    final String? chip = copy?.chip?.format(lang, args) ??
+        (package.kind.isFamily ? l10n.paywall_badge_family_people(members) : null);
+
+    // Struck-through price under the current one: the renewal price when an
+    // intro price applies, otherwise the undiscounted comparison (if any).
+    final struck = package.showsIntroPrice
+        ? '${package.priceString}$suffix'
+        : (comparePriceString != null ? '$comparePriceString$suffix' : null);
 
     final card = AnimatedScale(
       scale: selected && !reduceMotion ? 1.02 : 1,
@@ -74,31 +115,53 @@ class PaywallOfferCard extends ConsumerWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: selected ? UIColorsToken.textYellow : UIColorsToken.white.withValues(alpha: 0.06),
-            width: selected ? 1.5 : 1,
+            width: 1,
           ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                _Radio(selected: selected),
-                const UISpace.horz(10),
-                Flexible(
-                  child: Text(
-                    name,
-                    style: typo.inter.title.copyWith(color: UIColorsToken.white),
-                    overflow: TextOverflow.ellipsis,
+                Expanded(
+                  child: Row(
+                    children: [
+                      _Radio(selected: selected),
+                      const UISpace.horz(10),
+                      Flexible(
+                        child: Text(
+                          name,
+                          style: typo.inter.title.copyWith(color: UIColorsToken.white),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (chip != null) ...[
+                        const UISpace.horz(8),
+                        _Chip(label: chip, outlined: true),
+                      ],
+                    ],
                   ),
                 ),
-                if (package.kind.isFamily) ...[
-                  const UISpace.horz(8),
-                  _Chip(label: l10n.paywall_badge_family_people(5), outlined: true),
-                ],
-                const Spacer(),
-                Text(
-                  mainPrice,
-                  style: typo.inter.title.copyWith(color: UIColorsToken.white, fontWeight: FontWeight.w600),
+                const UISpace.horz(8),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      mainPrice,
+                      style: typo.inter.title.copyWith(color: UIColorsToken.white, fontWeight: FontWeight.w600),
+                    ),
+                    if (struck != null)
+                      Text(
+                        struck,
+                        style: typo.inter.bodySmall.copyWith(
+                          color: UIColorsToken.textParagraph,
+                          decoration: TextDecoration.lineThrough,
+                          decorationColor: UIColorsToken.textParagraph,
+                        ),
+                      ),
+                  ],
                 ),
               ],
             ),
@@ -154,7 +217,7 @@ class _Radio extends StatelessWidget {
         scale: selected ? 1 : 0,
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOutBack,
-        child: const Icon(Icons.check, size: 12, color: UIColorsToken.black),
+        child: const Icon(Icons.check, size: 12, color: UIColorsToken.white),
       ),
     );
   }
@@ -171,14 +234,16 @@ class _Chip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
+        // Members chip: soft yellow tint. Badge: gold gradient.
+        color: outlined ? UIColorsToken.yellow.withValues(alpha: 0.5) : null,
         gradient: outlined ? null : UIColorsToken.bgPriYellow,
         borderRadius: BorderRadius.circular(20),
-        border: outlined ? Border.all(color: UIColorsToken.textYellow.withValues(alpha: 0.6)) : null,
       ),
       child: Text(
         label,
         style: typo.inter.smallCaption.copyWith(
-          color: outlined ? UIColorsToken.textYellow : UIColorsToken.black,
+          fontSize: 10,
+          color: UIColorsToken.white,
           fontWeight: FontWeight.w600,
         ),
       ),

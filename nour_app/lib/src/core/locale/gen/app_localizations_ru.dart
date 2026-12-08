@@ -4471,8 +4471,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paywall_close => 'Закрыть';
 
   @override
-  String paywall_legal_autorenew(String name, String price) {
-    return '$name: $price. Оплата списывается с вашего аккаунта App Store или Google Play. Подписка продлевается автоматически, если её не отменить как минимум за 24 часа до окончания текущего периода. Управлять подпиской или отменить её можно в любой момент в настройках аккаунта магазина.';
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price. Оплата списывается с вашего аккаунта $store. Подписка продлевается автоматически, если её не отменить как минимум за 24 часа до окончания текущего периода. Управлять подпиской или отменить её можно в любой момент в настройках аккаунта магазина.';
   }
 
   @override
@@ -4487,8 +4487,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось загрузить тарифы. Проверьте подключение и попробуйте ещё раз.';
 
   @override
-  String get paywall_restore_none =>
-      'Для этого аккаунта Apple / Google не найдено активной подписки.';
+  String paywall_restore_none(String store) {
+    return 'Для этого аккаунта $store не найдено активной подписки.';
+  }
 
   @override
   String paywall_leave_family_title(String owner) {
@@ -4686,16 +4687,19 @@ class AppLocalizationsRu extends AppLocalizations {
       'Вы также оплачиваете собственный Premium. Его можно отменить в настройках магазина; мы никогда не отменяем подписку за вас.';
 
   @override
-  String get settings_subscription_store_note =>
-      'Подписки оплачиваются и управляются через App Store или Google Play.';
+  String settings_subscription_store_note(String store) {
+    return 'Подписки оплачиваются и управляются через ваш аккаунт $store.';
+  }
 
   @override
-  String get profile_delete_subscription_warning =>
-      'Подписка App Store / Google Play не отменяется автоматически при удалении аккаунта.';
+  String profile_delete_subscription_warning(String store) {
+    return 'Подписка $store не отменяется автоматически при удалении аккаунта.';
+  }
 
   @override
-  String get profile_delete_subscription_warning_family =>
-      'Подписка App Store / Google Play не отменяется автоматически, а ваша семья будет закрыта для всех участников.';
+  String profile_delete_subscription_warning_family(String store) {
+    return 'Подписка $store не отменяется автоматически, а ваша семья будет закрыта для всех участников.';
+  }
 
   @override
   String get push_kind_family_updates => 'Новости семьи';

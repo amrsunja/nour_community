@@ -4444,8 +4444,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get paywall_close => 'বন্ধ করুন';
 
   @override
-  String paywall_legal_autorenew(String name, String price) {
-    return '$name: $price। পেমেন্ট আপনার App Store বা Google Play অ্যাকাউন্ট থেকে নেওয়া হবে। বর্তমান মেয়াদ শেষ হওয়ার অন্তত ২৪ ঘণ্টা আগে বাতিল না করলে সাবস্ক্রিপশনটি স্বয়ংক্রিয়ভাবে নবায়ন হবে। আপনার স্টোর অ্যাকাউন্টের সেটিংসে যেকোনো সময় এটি পরিচালনা বা বাতিল করতে পারবেন।';
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price। পেমেন্ট আপনার $store অ্যাকাউন্ট থেকে নেওয়া হবে। বর্তমান মেয়াদ শেষ হওয়ার অন্তত ২৪ ঘণ্টা আগে বাতিল না করলে সাবস্ক্রিপশনটি স্বয়ংক্রিয়ভাবে নবায়ন হবে। আপনার স্টোর অ্যাকাউন্টের সেটিংসে যেকোনো সময় এটি পরিচালনা বা বাতিল করতে পারবেন।';
   }
 
   @override
@@ -4460,8 +4460,9 @@ class AppLocalizationsBn extends AppLocalizations {
       'প্ল্যানগুলো লোড করা যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।';
 
   @override
-  String get paywall_restore_none =>
-      'এই Apple / Google অ্যাকাউন্টে কোনো সক্রিয় সাবস্ক্রিপশন পাওয়া যায়নি।';
+  String paywall_restore_none(String store) {
+    return 'এই $store অ্যাকাউন্টে কোনো সক্রিয় সাবস্ক্রিপশন পাওয়া যায়নি।';
+  }
 
   @override
   String paywall_leave_family_title(String owner) {
@@ -4660,16 +4661,19 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনি নিজের প্রিমিয়ামের জন্যও পেমেন্ট করছেন। স্টোর সেটিংসে গিয়ে আপনি সেটি বাতিল করতে পারেন; আমরা কখনো আপনার হয়ে তা বাতিল করি না।';
 
   @override
-  String get settings_subscription_store_note =>
-      'সাবস্ক্রিপশনের বিল ও পরিচালনা App Store বা Google Play করে।';
+  String settings_subscription_store_note(String store) {
+    return 'সাবস্ক্রিপশনের বিল ও পরিচালনা আপনার $store অ্যাকাউন্টের মাধ্যমে হয়।';
+  }
 
   @override
-  String get profile_delete_subscription_warning =>
-      'অ্যাকাউন্ট মুছে ফেললে আপনার App Store / Google Play সাবস্ক্রিপশন স্বয়ংক্রিয়ভাবে বাতিল হয় না।';
+  String profile_delete_subscription_warning(String store) {
+    return 'অ্যাকাউন্ট মুছে ফেললে আপনার $store সাবস্ক্রিপশন স্বয়ংক্রিয়ভাবে বাতিল হয় না।';
+  }
 
   @override
-  String get profile_delete_subscription_warning_family =>
-      'আপনার App Store / Google Play সাবস্ক্রিপশন স্বয়ংক্রিয়ভাবে বাতিল হয় না, এবং সব সদস্যের জন্য আপনার পরিবারটি বন্ধ হয়ে যাবে।';
+  String profile_delete_subscription_warning_family(String store) {
+    return 'আপনার $store সাবস্ক্রিপশন স্বয়ংক্রিয়ভাবে বাতিল হয় না, এবং সব সদস্যের জন্য আপনার পরিবারটি বন্ধ হয়ে যাবে।';
+  }
 
   @override
   String get push_kind_family_updates => 'পরিবারের আপডেট';

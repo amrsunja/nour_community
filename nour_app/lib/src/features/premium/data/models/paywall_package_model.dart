@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'paywall_copy_model.dart';
+
 /// Which plan a package sells (independent of the store identifiers).
 enum PaywallPackageKind {
   annual,
@@ -107,6 +109,7 @@ class PaywallOfferingModel extends Equatable {
     required this.packages,
     this.highlightPackageId,
     this.showFamily = true,
+    this.copy = PaywallCopyModel.empty,
   });
 
   final String id;
@@ -115,6 +118,9 @@ class PaywallOfferingModel extends Equatable {
   /// From offering metadata `{ "highlight": "$rc_annual" }` (03 §2.4).
   final String? highlightPackageId;
   final bool showFamily;
+
+  /// Paywall wording from offering metadata `copy` (09 §C6), ARB fallback.
+  final PaywallCopyModel copy;
 
   PaywallPackageModel? byKind(PaywallPackageKind kind) {
     for (final p in packages) {
@@ -145,5 +151,5 @@ class PaywallOfferingModel extends Equatable {
   }
 
   @override
-  List<Object?> get props => [id, packages, highlightPackageId, showFamily];
+  List<Object?> get props => [id, packages, highlightPackageId, showFamily, copy];
 }

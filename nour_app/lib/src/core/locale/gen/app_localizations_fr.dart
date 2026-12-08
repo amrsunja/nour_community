@@ -4503,8 +4503,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paywall_close => 'Fermer';
 
   @override
-  String paywall_legal_autorenew(String name, String price) {
-    return '$name : $price. Le paiement est débité de votre compte App Store ou Google Play. L\'abonnement se renouvelle automatiquement, sauf s\'il est annulé au moins 24 heures avant la fin de la période en cours. Gérez-le ou annulez-le à tout moment dans les réglages de votre compte de la boutique.';
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name : $price. Le paiement est débité de votre compte $store. L\'abonnement se renouvelle automatiquement, sauf s\'il est annulé au moins 24 heures avant la fin de la période en cours. Gérez-le ou annulez-le à tout moment dans les réglages de votre compte de la boutique.';
   }
 
   @override
@@ -4519,8 +4519,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de charger les formules. Vérifiez votre connexion et réessayez.';
 
   @override
-  String get paywall_restore_none =>
-      'Aucun abonnement actif n\'a été trouvé pour ce compte Apple / Google.';
+  String paywall_restore_none(String store) {
+    return 'Aucun abonnement actif n\'a été trouvé pour ce compte $store.';
+  }
 
   @override
   String paywall_leave_family_title(String owner) {
@@ -4720,16 +4721,19 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous payez aussi votre propre Premium. Vous pouvez l\'annuler dans les réglages de la boutique ; nous ne l\'annulons jamais à votre place.';
 
   @override
-  String get settings_subscription_store_note =>
-      'Les abonnements sont facturés et gérés par l\'App Store ou Google Play.';
+  String settings_subscription_store_note(String store) {
+    return 'Les abonnements sont facturés et gérés via votre compte $store.';
+  }
 
   @override
-  String get profile_delete_subscription_warning =>
-      'Votre abonnement App Store / Google Play n\'est pas annulé automatiquement lorsque vous supprimez votre compte.';
+  String profile_delete_subscription_warning(String store) {
+    return 'Votre abonnement $store n\'est pas annulé automatiquement lorsque vous supprimez votre compte.';
+  }
 
   @override
-  String get profile_delete_subscription_warning_family =>
-      'Votre abonnement App Store / Google Play n\'est pas annulé automatiquement, et votre famille sera fermée pour tous ses membres.';
+  String profile_delete_subscription_warning_family(String store) {
+    return 'Votre abonnement $store n\'est pas annulé automatiquement, et votre famille sera fermée pour tous ses membres.';
+  }
 
   @override
   String get push_kind_family_updates => 'Actualités de la famille';

@@ -71,9 +71,16 @@ class PremiumBenefitRow extends StatelessWidget {
 
 /// Dark rounded card listing benefits.
 class PremiumBenefitsCard extends StatelessWidget {
-  const PremiumBenefitsCard({super.key, required this.benefits, this.animate = true});
+  const PremiumBenefitsCard({super.key, required this.benefits, this.rows, this.animate = true});
+
+  /// Gap between two benefit rows (Figma: 12 px).
+  static const double rowSpacing = 12;
 
   final List<PremiumBenefit> benefits;
+
+  /// Ready-made rows (paywall copy from RevenueCat metadata). When set, they
+  /// replace [benefits].
+  final List<({String title, String subtitle})>? rows;
   final bool animate;
 
   @override
@@ -90,12 +97,11 @@ class PremiumBenefitsCard extends StatelessWidget {
         ),
         child: Column(
           children: [
-            for (var i = 0; i < benefits.length; i++) ...[
-              if (i > 0) const UISpace.vert(14),
-              _maybeAnimate(
-                PremiumBenefitRow(title: benefits[i].title(l10n), subtitle: benefits[i].subtitle(l10n)),
-                i,
-              ),
+            for (final (i, row) in (rows ??
+                    [for (final b in benefits) (title: b.title(l10n), subtitle: b.subtitle(l10n))])
+                .indexed) ...[
+              if (i > 0) const UISpace.vert(rowSpacing),
+              _maybeAnimate(PremiumBenefitRow(title: row.title, subtitle: row.subtitle), i),
             ],
           ],
         ),
