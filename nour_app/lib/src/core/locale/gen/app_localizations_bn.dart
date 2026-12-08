@@ -4890,6 +4890,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get family_ajr_today => 'আজকের আজর';
 
   @override
+  String get family_stats_ajr_today => 'আজ পরিবারের আজর';
+
+  @override
+  String get family_stats_active_today => 'আজ সক্রিয়';
+
+  @override
   String family_ajr_points(int ajr) {
     return '$ajr আজর';
   }

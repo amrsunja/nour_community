@@ -1536,6 +1536,8 @@
   "family_chip_dhikr": "Dzikir",
   "family_chip_quick_action": "Aksi harian",
   "family_ajr_today": "ajr hari ini",
+  "family_stats_ajr_today": "Ajr keluarga hari ini",
+  "family_stats_active_today": "Aktif hari ini",
   "family_ajr_points": "{ajr} ajr",
   "family_leaderboard_title": "5 Teratas",
   "family_period_week": "Minggu",

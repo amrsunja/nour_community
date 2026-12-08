@@ -4845,6 +4845,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get family_ajr_today => 'أجر اليوم';
 
   @override
+  String get family_stats_ajr_today => 'أجر العائلة اليوم';
+
+  @override
+  String get family_stats_active_today => 'نشطون اليوم';
+
+  @override
   String family_ajr_points(int ajr) {
     return '$ajr أجر';
   }

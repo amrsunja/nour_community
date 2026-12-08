@@ -20,6 +20,7 @@ import '../../data/models/family_member_model.dart';
 import '../../data/models/family_overview_model.dart';
 import '../state_management/family_leaderboard_provider.dart';
 import '../state_management/family_provider.dart';
+import '../widgets/family_decor.dart';
 import '../widgets/family_goal_card.dart';
 import '../widgets/family_invite_sheet.dart';
 import '../widgets/family_leaderboard.dart';
@@ -67,10 +68,7 @@ class FamilyHubPage extends HookConsumerWidget {
 
     useEffect(() {
       if (hubState == FamilyHubState.loading) return null;
-      ref.read(analyticsRepoProvider).trackFamily(AnalyticsEvents.familyHubViewed, {
-        'role': overview?.myRole?.name ?? 'none',
-        'state': hubState.name,
-      });
+      ref.read(analyticsRepoProvider).trackFamily(AnalyticsEvents.familyHubViewed, {'role': overview?.myRole?.name ?? 'none', 'state': hubState.name});
       if (openInvite && !invitedOnce.value && (overview?.isOwner ?? false) && !(overview?.isFull ?? true)) {
         invitedOnce.value = true;
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -82,7 +80,10 @@ class FamilyHubPage extends HookConsumerWidget {
 
     final title = overview?.group?.name ?? l10n.family_my_family;
 
-    return Scaffold(
+    // No SafeArea: the page runs to the bottom edge. UIAppBar keeps the top
+    // inset; scroll views add the bottom inset to their padding.
+    return UIGradientLinedScaffold(
+      safeArea: false,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -102,9 +103,8 @@ class FamilyHubPage extends HookConsumerWidget {
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                decoration: BoxDecoration(color: UIColorsToken.bgSurface, borderRadius: BorderRadius.circular(20)),
-                child: Text(l10n.family_offline_chip,
-                    style: UITheme.of(context).typo.inter.smallCaption.copyWith(color: UIColorsToken.textYellow)),
+                decoration: familyCardDecoration(radius: 20),
+                child: Text(l10n.family_offline_chip, style: UITheme.of(context).typo.inter.smallCaption.copyWith(color: UIColorsToken.textYellow)),
               ),
             ),
           Expanded(
@@ -112,11 +112,8 @@ class FamilyHubPage extends HookConsumerWidget {
               onRefresh: refresh,
               child: switch (hubState) {
                 FamilyHubState.loading => const _Skeleton(),
-                FamilyHubState.noFamilyFree || FamilyHubState.noFamilySolo => _NoFamily(
-                    solo: hubState == FamilyHubState.noFamilySolo,
-                    failed: state.failed,
-                    onRetry: presenter.load,
-                  ),
+                FamilyHubState.noFamilyFree ||
+                FamilyHubState.noFamilySolo => _NoFamily(solo: hubState == FamilyHubState.noFamilySolo, failed: state.failed, onRetry: presenter.load),
                 _ => _InFamily(overview: overview!, hubState: hubState),
               },
             ),
@@ -214,9 +211,17 @@ Future<bool> _confirm(BuildContext context, WidgetRef ref, String title, String 
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(title, textAlign: TextAlign.center, style: typo.inter.titleMedium.copyWith(color: UIColorsToken.white)),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: typo.inter.titleMedium.copyWith(color: UIColorsToken.white),
+              ),
               const UISpace.vert(8),
-              Text(desc, textAlign: TextAlign.center, style: typo.inter.bodyMedium.copyWith(color: UIColorsToken.textParagraph)),
+              Text(
+                desc,
+                textAlign: TextAlign.center,
+                style: typo.inter.bodyMedium.copyWith(color: UIColorsToken.textParagraph),
+              ),
               const UISpace.vert(24),
               UIButton.primary(label: cta, fullWidth: true, onTap: () => Navigator.of(ctx).pop(true)),
               UIButton.textual(label: l10n.common_cancel, fullWidth: true, onTap: () => Navigator.of(ctx).pop(false)),
@@ -251,156 +256,184 @@ class _InFamily extends ConsumerWidget {
 
     void invite() => FamilyInviteSheet.show(context, initial: overview.latestInvite);
 
-    Widget section(String title, {Widget? trailing}) => Padding(
-          padding: const EdgeInsets.only(top: 28, bottom: 12),
-          child: Row(
+    var step = 0;
+    Widget enter(Widget w) => familyEnter(context, w, step++);
+
+    final members = overview.members;
+    final ajrToday = members.fold<int>(0, (a, m) => a + m.ajrToday);
+    final activeToday = members.where((m) => m.ajrToday > 0 || m.today.dhikrDone || m.today.quickActionDone).length;
+
+    return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+      padding: EdgeInsets.fromLTRB(kPageHorzPadding, 0, kPageHorzPadding, 48 + MediaQuery.paddingOf(context).bottom),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // ---- State banners ----
+          if (hubState == FamilyHubState.ownerInactive)
+            _Banner(
+              text: l10n.family_owner_inactive,
+              action: canSell ? l10n.family_renew : null,
+              onTap: () => nav.toPaywall(ctx: PaywallContext.family),
+            )
+          else if (hubState == FamilyHubState.memberInactive)
+            _Banner(
+              text: l10n.premium_ended_title(owner),
+              action: canSell ? l10n.premium_get_premium : null,
+              onTap: () => nav.toPaywall(ctx: PaywallContext.family),
+            )
+          else if (isOwner && group.billingIssue)
+            _Banner(text: l10n.premium_billing_issue, action: l10n.settings_subscription_update_payment, onTap: nav.toManageSubscription),
+          if (!isOwner && premium.source.name == 'own') ...[
+            const UISpace.vert(8),
+            _Banner(text: l10n.settings_subscription_double_payment, action: l10n.settings_subscription_manage, onTap: nav.toManageSubscription),
+          ],
+
+          // ---- Hero: star, title, seats ----
+          Stack(
+            clipBehavior: Clip.none,
             children: [
-              Expanded(child: Text(title, style: typo.inter.title.copyWith(color: UIColorsToken.white))),
-              ?trailing,
+              const Positioned(left: -kPageHorzPadding, right: -kPageHorzPadding, top: 0, bottom: 40, child: FamilyFloatingStars()),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Center(child: FamilyHeroStar()),
+                  enter(
+                    Text(
+                      isOwner ? l10n.family_hub_owner_title : l10n.family_hub_member_title(owner),
+                      textAlign: TextAlign.center,
+                      style: typo.inter.display.copyWith(color: UIColorsToken.white, height: 1.15),
+                    ),
+                  ),
+                  const UISpace.vert(10),
+                  enter(
+                    Center(
+                      child: _SeatsPill(used: group.seatsUsed, total: group.seatsTotal),
+                    ),
+                  ),
+                  const UISpace.vert(26),
+                  FamilySeatsRow(
+                    members: members,
+                    pendingInvites: isOwner ? overview.pendingInvites.length : 0,
+                    onInvite: isOwner && !inactive && !full ? invite : null,
+                  ),
+                ],
+              ),
             ],
           ),
-        );
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(kPageHorzPadding, 4, kPageHorzPadding, 40),
-      children: [
-        // ---- State banners ----
-        if (hubState == FamilyHubState.ownerInactive)
-          _Banner(
-            text: l10n.family_owner_inactive,
-            action: canSell ? l10n.family_renew : null,
-            onTap: () => nav.toPaywall(ctx: PaywallContext.family),
-          )
-        else if (hubState == FamilyHubState.memberInactive)
-          _Banner(
-            text: l10n.premium_ended_title(owner),
-            action: canSell ? l10n.premium_get_premium : null,
-            onTap: () => nav.toPaywall(ctx: PaywallContext.family),
-          )
-        else if (isOwner && group.billingIssue)
-          _Banner(
-            text: l10n.premium_billing_issue,
-            action: l10n.settings_subscription_update_payment,
-            onTap: nav.toManageSubscription,
-          ),
-        if (!isOwner && premium.source.name == 'own') ...[
-          const UISpace.vert(8),
-          _Banner(text: l10n.settings_subscription_double_payment, action: l10n.settings_subscription_manage, onTap: nav.toManageSubscription),
-        ],
-
-        // ---- Header + seats ----
-        const UISpace.vert(12),
-        Text(
-          isOwner ? l10n.family_hub_owner_title : l10n.family_hub_member_title(owner),
-          textAlign: TextAlign.center,
-          style: typo.inter.largeTitle.copyWith(color: UIColorsToken.white),
-        ),
-        const UISpace.vert(6),
-        Text(
-          l10n.family_seats_used(group.seatsUsed, group.seatsTotal),
-          textAlign: TextAlign.center,
-          style: typo.inter.caption.copyWith(color: UIColorsToken.textYellow),
-        ),
-        const UISpace.vert(20),
-        FamilySeatsRow(
-          members: overview.members,
-          pendingInvites: isOwner ? overview.pendingInvites.length : 0,
-          onInvite: isOwner && !inactive && !full ? invite : null,
-        ),
-        if (isOwner) ...[
-          const UISpace.vert(20),
-          UIButton.primary(
-            label: full ? l10n.family_full_label : l10n.family_invite_cta,
-            assetIcon: full ? null : UIIconsToken.icons.share,
-            iconAxis: UIButtonIconAxis.leading,
-            fullWidth: true,
-            isBusy: busy == 'invite',
-            onTap: inactive || full || busy != null ? null : invite,
-          ),
-        ],
-
-        // ---- Pending invites (owner) ----
-        if (isOwner && overview.pendingInvites.isNotEmpty) ...[
-          section(l10n.family_pending_invites),
-          for (final inv in overview.pendingInvites)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Container(
-                padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 4, 10),
-                decoration: BoxDecoration(color: UIColorsToken.bgSurface, borderRadius: BorderRadius.circular(12)),
-                child: Row(
-                  children: [
-                    Text(_formatCode(inv.code), style: typo.inter.title.copyWith(color: UIColorsToken.textYellow, letterSpacing: 2)),
-                    const UISpace.horz(10),
-                    Expanded(child: Text(formatRemaining(inv.remaining, l10n), style: typo.inter.caption.copyWith(color: UIColorsToken.textParagraph))),
-                    UIButton.textual(
-                      label: l10n.family_invite_revoke,
-                      isSmall: true,
-                      onTap: busy != null ? null : () => presenter.revokeInvite(inv.id),
-                    ),
-                  ],
-                ),
+          if (isOwner) ...[
+            const UISpace.vert(24),
+            enter(
+              UIButton.primary(
+                label: full ? l10n.family_full_label : l10n.family_invite_cta,
+                assetIcon: full ? null : UIIconsToken.icons.share,
+                iconAxis: UIButtonIconAxis.leading,
+                fullWidth: true,
+                isBusy: busy == 'invite',
+                onTap: inactive || full || busy != null ? null : invite,
               ),
             ),
-        ],
+          ],
 
-        // ---- Members' progress ----
-        section(l10n.family_progress_title),
-        for (final m in overview.members) ...[
-          FamilyMemberCard(
-            member: m,
-            onMore: isOwner && !m.isOwner ? () => _memberMenu(context, ref, m) : null,
-          ),
-          const UISpace.vert(8),
-        ],
-
-        // ---- Top 5 ----
-        section(l10n.family_leaderboard_title),
-        const FamilyLeaderboard(),
-
-        // ---- Goals ----
-        section(
-          l10n.family_goals_title,
-          trailing: isOwner && !inactive && overview.activeGoals.where((g) => g.isActive).length < 3
-              ? UIButton.textual(
-                  label: l10n.family_goal_new,
-                  isSmall: true,
-                  onTap: () => FamilyGoalCreateSheet.show(
-                    context,
-                    members: group.seatsUsed,
-                    active: {for (final g in overview.activeGoals.where((g) => g.isActive)) g.kind},
+          // ---- Today's family stats ----
+          const UISpace.vert(16),
+          enter(
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _StatTile(value: ajrToday, prefix: '+', label: l10n.family_stats_ajr_today, star: true),
                   ),
-                )
-              : null,
-        ),
-        if (overview.activeGoals.isEmpty)
-          Text(
-            isOwner ? l10n.family_goals_empty_owner : l10n.family_goals_empty_member,
-            style: typo.inter.bodyMedium.copyWith(color: UIColorsToken.textParagraph),
-          )
-        else
-          for (final g in overview.activeGoals) ...[
-            FamilyGoalCard(goal: g, canCancel: isOwner),
+                  const UISpace.horz(12),
+                  Expanded(
+                    child: _StatTile(value: activeToday, suffix: '/${members.length}', label: l10n.family_stats_active_today),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // ---- Pending invites (owner) ----
+          if (isOwner && overview.pendingInvites.isNotEmpty) ...[
+            FamilySectionTitle(title: l10n.family_pending_invites),
+            for (final inv in overview.pendingInvites)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Container(
+                  padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 4, 10),
+                  decoration: familyCardDecoration(radius: 14),
+                  child: Row(
+                    children: [
+                      Text(_formatCode(inv.code), style: typo.inter.title.copyWith(color: UIColorsToken.textYellow, letterSpacing: 2)),
+                      const UISpace.horz(10),
+                      Expanded(
+                        child: Text(formatRemaining(inv.remaining, l10n), style: typo.inter.caption.copyWith(color: UIColorsToken.textParagraph)),
+                      ),
+                      UIButton.textual(label: l10n.family_invite_revoke, isSmall: true, onTap: busy != null ? null : () => presenter.revokeInvite(inv.id)),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+
+          // ---- Members' progress ----
+          enter(FamilySectionTitle(title: l10n.family_progress_title)),
+          for (final m in members) ...[
+            enter(FamilyMemberCard(member: m, onMore: isOwner && !m.isOwner ? () => _memberMenu(context, ref, m) : null)),
             const UISpace.vert(10),
           ],
 
-        // ---- Leave (members) ----
-        if (!isOwner) ...[
-          const UISpace.vert(32),
-          UIButton.textual(
-            label: l10n.family_leave,
-            fullWidth: true,
-            contentColor: UIColorsToken.red,
-            isBusy: busy == 'leave',
-            onTap: busy != null
-                ? null
-                : () async {
-                    final ok = await _confirm(context, ref, l10n.family_leave_confirm_title(owner), l10n.family_leave_confirm_desc, l10n.family_leave);
-                    if (ok) await presenter.leave();
-                  },
+          // ---- Top 5 ----
+          enter(FamilySectionTitle(title: l10n.family_leaderboard_title)),
+          enter(const FamilyLeaderboard()),
+
+          // ---- Goals ----
+          FamilySectionTitle(
+            title: l10n.family_goals_title,
+            trailing: isOwner && !inactive && overview.activeGoals.where((g) => g.isActive).length < 3
+                ? UIButton.textual(
+                    label: l10n.family_goal_new,
+                    isSmall: true,
+                    onTap: () => FamilyGoalCreateSheet.show(
+                      context,
+                      members: group.seatsUsed,
+                      active: {for (final g in overview.activeGoals.where((g) => g.isActive)) g.kind},
+                    ),
+                  )
+                : null,
           ),
+          if (overview.activeGoals.isEmpty)
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: familyCardDecoration(),
+              child: Text(
+                isOwner ? l10n.family_goals_empty_owner : l10n.family_goals_empty_member,
+                textAlign: TextAlign.center,
+                style: typo.inter.bodyMedium.copyWith(color: UIColorsToken.textParagraph),
+              ),
+            )
+          else
+            for (final g in overview.activeGoals) ...[FamilyGoalCard(goal: g, canCancel: isOwner), const UISpace.vert(10)],
+
+          // ---- Leave (members) ----
+          if (!isOwner) ...[
+            const UISpace.vert(32),
+            UIButton.textual(
+              label: l10n.family_leave,
+              fullWidth: true,
+              contentColor: UIColorsToken.red,
+              isBusy: busy == 'leave',
+              onTap: busy != null
+                  ? null
+                  : () async {
+                      final ok = await _confirm(context, ref, l10n.family_leave_confirm_title(owner), l10n.family_leave_confirm_desc, l10n.family_leave);
+                      if (ok) await presenter.leave();
+                    },
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 
@@ -431,19 +464,35 @@ class _NoFamily extends ConsumerWidget {
     final ownerWithoutGroup = status.isFamilyOwner;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
+      physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+      padding: EdgeInsets.fromLTRB(24, 0, 24, 40 + MediaQuery.paddingOf(context).bottom),
       children: [
         if (failed) ...[
-          Text(l10n.error_api_family_load_failed, textAlign: TextAlign.center, style: typo.inter.bodyMedium.copyWith(color: UIColorsToken.textParagraph)),
-          Center(child: UIButton.textual(label: l10n.common_retry, onTap: () => onRetry())),
+          Text(
+            l10n.error_api_family_load_failed,
+            textAlign: TextAlign.center,
+            style: typo.inter.bodyMedium.copyWith(color: UIColorsToken.textParagraph),
+          ),
+          Center(
+            child: UIButton.textual(label: l10n.common_retry, onTap: () => onRetry()),
+          ),
           const UISpace.vert(12),
         ],
-        Assets.images.premiumStar.image(height: 120),
-        const UISpace.vert(20),
+        SizedBox(
+          height: 170,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: const [
+              Positioned(left: -24, right: -24, top: -8, bottom: 0, child: FamilyFloatingStars()),
+              Center(child: FamilyHeroStar(size: 110)),
+            ],
+          ),
+        ),
+        const UISpace.vert(12),
         Text(
           ownerWithoutGroup ? l10n.family_restart_title : l10n.family_discover_title,
           textAlign: TextAlign.center,
-          style: typo.inter.largeTitle.copyWith(color: UIColorsToken.white),
+          style: typo.inter.display.copyWith(color: UIColorsToken.white, height: 1.15),
         ),
         const UISpace.vert(8),
         Text(
@@ -471,7 +520,11 @@ class _NoFamily extends ConsumerWidget {
           ),
         if (solo && canSell) ...[
           const UISpace.vert(8),
-          Text(l10n.family_upgrade_note, textAlign: TextAlign.center, style: typo.inter.smallCaption.copyWith(color: UIColorsToken.textParagraph)),
+          Text(
+            l10n.family_upgrade_note,
+            textAlign: TextAlign.center,
+            style: typo.inter.smallCaption.copyWith(color: UIColorsToken.textParagraph),
+          ),
         ],
         const UISpace.vert(8),
         UIButton.textual(
@@ -495,15 +548,89 @@ class _Banner extends StatelessWidget {
     final typo = UITheme.of(context).typo;
     return Container(
       padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
-      decoration: BoxDecoration(
-        color: UIColorsToken.yellow.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: UIColorsToken.yellow.withValues(alpha: 0.4)),
-      ),
+      margin: const EdgeInsets.only(top: 4),
+      decoration: familyCardDecoration(highlight: true, radius: 14),
       child: Row(
         children: [
-          Expanded(child: Text(text, style: typo.inter.bodySmall.copyWith(color: UIColorsToken.white))),
+          Expanded(
+            child: Text(text, style: typo.inter.bodySmall.copyWith(color: UIColorsToken.white)),
+          ),
           if (action != null) UIButton.textual(label: action, isSmall: true, onTap: onTap),
+        ],
+      ),
+    );
+  }
+}
+
+/// "1/5 members" pill under the title.
+class _SeatsPill extends ConsumerWidget {
+  const _SeatsPill({required this.used, required this.total});
+  final int used;
+  final int total;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = ref.watch(l10nProvider);
+    final typo = UITheme.of(context).typo;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(10, 5, 14, 5),
+      decoration: BoxDecoration(
+        gradient: UIColorsToken.bgSecondYellow,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: UIColorsToken.textYellow.withValues(alpha: 0.4)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Assets.images.premiumCrown.image(width: 16, filterQuality: FilterQuality.medium),
+          const UISpace.horz(6),
+          Text(l10n.family_seats_used(used, total), style: typo.inter.caption.copyWith(color: UIColorsToken.textYellow)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Glass stat tile with a count-up number.
+class _StatTile extends StatelessWidget {
+  const _StatTile({required this.value, required this.label, this.prefix = '', this.suffix = '', this.star = false});
+  final int value;
+  final String label;
+  final String prefix;
+  final String suffix;
+  final bool star;
+
+  @override
+  Widget build(BuildContext context) {
+    final typo = UITheme.of(context).typo;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: familyCardDecoration(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              if (star) ...[
+                Assets.images.premiumStar.image(width: 18, filterQuality: FilterQuality.medium),
+                const UISpace.horz(6),
+              ] else ...[
+                const Icon(Icons.groups_rounded, size: 20, color: UIColorsToken.textYellow),
+                const UISpace.horz(6),
+              ],
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: value.toDouble()),
+                duration: const Duration(milliseconds: 1000),
+                curve: Curves.easeOutCubic,
+                builder: (_, v, _) => Text(
+                  '$prefix${v.round()}$suffix',
+                  style: typo.inter.largeTitle.copyWith(color: UIColorsToken.textYellow, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
+          const UISpace.vert(2),
+          Text(label, maxLines: 2, style: typo.inter.caption.copyWith(color: UIColorsToken.textParagraph)),
         ],
       ),
     );
@@ -521,7 +648,11 @@ class _Skeleton extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.all(kPageHorzPadding),
         children: [
-          Container(height: 150, decoration: BoxDecoration(color: UIColorsToken.bgSurface, borderRadius: BorderRadius.circular(16))),
+          const UISpace.vert(40),
+          Container(
+            height: 220,
+            decoration: BoxDecoration(color: UIColorsToken.bgSurface, borderRadius: BorderRadius.circular(16)),
+          ),
           const UISpace.vert(16),
           for (var i = 0; i < 3; i++)
             Container(

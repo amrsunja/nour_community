@@ -1536,6 +1536,8 @@
   "family_chip_dhikr": "Зикр",
   "family_chip_quick_action": "Действие дня",
   "family_ajr_today": "аджр сегодня",
+  "family_stats_ajr_today": "Аджр семьи сегодня",
+  "family_stats_active_today": "Активны сегодня",
   "family_ajr_points": "{ajr} аджр",
   "family_leaderboard_title": "Топ-5",
   "family_period_week": "Неделя",

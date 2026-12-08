@@ -8712,6 +8712,18 @@ abstract class AppLocalizations {
   /// **'ajr today'**
   String get family_ajr_today;
 
+  /// No description provided for @family_stats_ajr_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Family ajr today'**
+  String get family_stats_ajr_today;
+
+  /// No description provided for @family_stats_active_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Active today'**
+  String get family_stats_active_today;
+
   /// No description provided for @family_ajr_points.
   ///
   /// In en, this message translates to:
