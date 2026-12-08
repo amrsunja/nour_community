@@ -5308,4 +5308,178 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get error_api_dua_wall_action_failed =>
       'কিছু ভুল হয়েছে। আবার চেষ্টা করুন।';
+
+  @override
+  String get nav_play => 'খেলুন';
+
+  @override
+  String get qh_universes_title => 'মহাবিশ্ব';
+
+  @override
+  String get qh_universes_subtitle =>
+      'একটি মহাবিশ্ব বেছে নিয়ে আপনার যাত্রা শুরু করুন';
+
+  @override
+  String qh_universe_levels(int passed, int total) {
+    return '$passed/$total লেভেল';
+  }
+
+  @override
+  String qh_universe_chapters(int count) {
+    return '$countটি অধ্যায়';
+  }
+
+  @override
+  String get qh_enter => 'প্রবেশ করুন';
+
+  @override
+  String get qh_continue => 'চালিয়ে যান';
+
+  @override
+  String get qh_coming_soon => 'আরও মহাবিশ্ব শীঘ্রই আসছে';
+
+  @override
+  String get qh_offline =>
+      'আপনি অফলাইনে আছেন। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+
+  @override
+  String qh_chapter(int number) {
+    return 'অধ্যায় $number';
+  }
+
+  @override
+  String qh_level(int number) {
+    return 'লেভেল $number';
+  }
+
+  @override
+  String qh_question_of(int current, int total) {
+    return 'প্রশ্ন $current/$total';
+  }
+
+  @override
+  String qh_begin_ajr(int ajr) {
+    return 'শুরু করুন · +$ajr আজর';
+  }
+
+  @override
+  String qh_continue_ajr(int ajr) {
+    return 'চালিয়ে যান · +$ajr আজর';
+  }
+
+  @override
+  String get qh_replay => 'আবার খেলুন';
+
+  @override
+  String qh_pass_hint(int ajr) {
+    return 'পরের লেভেল খুলতে $ajr আজর অর্জন করুন';
+  }
+
+  @override
+  String get qh_locked_hint => 'এটি খুলতে আগের লেভেলটি পাস করুন';
+
+  @override
+  String get qh_no_energy_title => 'শক্তি শেষ';
+
+  @override
+  String get qh_no_energy_body =>
+      'আপনার শক্তি নিজে থেকেই পূর্ণ হয়। খেলা চালিয়ে যেতে শীঘ্রই ফিরে আসুন।';
+
+  @override
+  String qh_no_energy_next(String time) {
+    return 'পরবর্তী শক্তি $time পরে';
+  }
+
+  @override
+  String get qh_energy_full => 'শক্তি পূর্ণ';
+
+  @override
+  String get qh_got_it => 'বুঝেছি';
+
+  @override
+  String get qh_quit_title => 'এই লেভেল ছেড়ে যাবেন?';
+
+  @override
+  String get qh_quit_body =>
+      'আপনার উত্তরগুলো সংরক্ষিত আছে। পরে শক্তি খরচ না করেই চালিয়ে যেতে পারবেন।';
+
+  @override
+  String get qh_quit_confirm => 'ছেড়ে যান';
+
+  @override
+  String get qh_quit_cancel => 'খেলা চালিয়ে যান';
+
+  @override
+  String get qh_listen => 'শুনুন';
+
+  @override
+  String get qh_result_passed_title => 'লেভেল সম্পূর্ণ!';
+
+  @override
+  String get qh_result_failed_title => 'প্রায় হয়ে গেছে';
+
+  @override
+  String qh_result_failed_body(int ajr) {
+    return 'এই লেভেল পাস করতে $ajr আজর প্রয়োজন। আবার চেষ্টা করুন!';
+  }
+
+  @override
+  String qh_result_correct(int correct, int total) {
+    return '$correct/$totalটি সঠিক উত্তর';
+  }
+
+  @override
+  String get qh_result_score => 'স্কোর';
+
+  @override
+  String get qh_result_ajr_label => 'অর্জিত আজর';
+
+  @override
+  String get qh_result_no_new_ajr =>
+      'এই লেভেলে আরও আজর পেতে আপনার সেরা স্কোর ছাড়িয়ে যান।';
+
+  @override
+  String get qh_back_to_map => 'মানচিত্রে ফিরে যান';
+
+  @override
+  String get qh_chapter_completed => 'অধ্যায় সম্পূর্ণ!';
+
+  @override
+  String get error_api_qh_disabled => 'Quiz History এখন উপলব্ধ নয়।';
+
+  @override
+  String get error_api_qh_not_found => 'এই লেভেলটি আর উপলব্ধ নেই।';
+
+  @override
+  String get error_api_qh_level_locked => 'এটি খুলতে আগের লেভেলটি পাস করুন।';
+
+  @override
+  String get error_api_qh_no_energy =>
+      'আপনার শক্তি শেষ। এটি নিজে থেকেই পূর্ণ হবে।';
+
+  @override
+  String get error_api_qh_attempt_closed =>
+      'এই খেলা শেষ। মানচিত্র থেকে লেভেলটি আবার শুরু করুন।';
+
+  @override
+  String get error_api_qh_load_failed =>
+      'মানচিত্র লোড করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get error_api_qh_action_failed =>
+      'কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।';
+
+  @override
+  String get paywall_title_quiz_history => 'নবীদের কাহিনি উপভোগ করুন';
+
+  @override
+  String get paywall_subtitle_quiz_history =>
+      'Quiz History-এর সব লেভেল খুলুন এবং আপনার যাত্রা চালিয়ে যান।';
+
+  @override
+  String get paywall_benefit_quiz_history => 'Quiz History';
+
+  @override
+  String get paywall_benefit_quiz_history_desc =>
+      'নবীদের কাহিনির সব অধ্যায়, লেভেল ধরে ধরে';
 }

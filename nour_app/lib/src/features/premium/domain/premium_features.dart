@@ -9,6 +9,7 @@ enum PaywallContext {
   reciter('reciter'),
   widget('widget'),
   family('family'),
+  quizHistory('quiz_history'),
   deepLink('deep_link');
 
   const PaywallContext(this.value);
@@ -44,7 +45,11 @@ enum PremiumFeature {
   premiumWidgets(paywall: PaywallContext.widget, gate: GateType.soft),
 
   /// Family hub actions — every family RPC checks membership server-side.
-  familyHub(paywall: PaywallContext.family, gate: GateType.hard);
+  familyHub(paywall: PaywallContext.family, gate: GateType.hard),
+
+  /// Quiz History levels after `app_config.quiz_history_free_levels`:
+  /// fn_qh_start_level re-checks fn_is_premium.
+  quizHistory(paywall: PaywallContext.quizHistory, gate: GateType.hard);
 
   const PremiumFeature({required this.paywall, required this.gate});
 
@@ -56,6 +61,7 @@ enum PremiumFeature {
         PremiumFeature.premiumReciter => 'premium_reciter',
         PremiumFeature.premiumWidgets => 'premium_widgets',
         PremiumFeature.familyHub => 'family_hub',
+        PremiumFeature.quizHistory => 'quiz_history',
       };
 }
 

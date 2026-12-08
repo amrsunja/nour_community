@@ -1,0 +1,111 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+
+/// Clouds hiding the part of the map the user can't see yet.
+///
+/// Everything above [line] (in pixels, measured from the tile top) is covered.
+/// [line] moving up parts the clouds; moving down rolls them in.
+class UIMapCloudsPainter extends CustomPainter {
+  UIMapCloudsPainter({
+    required this.line,
+    required this.clock,
+    required this.seed,
+    required this.scale,
+    this.top,
+  }) : super(repaint: Listenable.merge([line, clock]));
+
+  /// Upper edge of the clouds in px from the tile top (null = tile top). Used
+  /// on the sky cap so the clouds end in a puffy bank under the stars.
+  final double? top;
+
+  /// Lower edge of the clouds, px from the top of this tile (<= 0: none).
+  final ValueListenable<double> line;
+  final Animation<double> clock;
+  final int seed;
+  final double scale;
+
+  static const Color light = Color(0xFFF4F6F1);
+  static const Color mid = Color(0xFFE7ECE4);
+  static const Color dark = Color(0xFFAFBDB1);
+
+  static const _tau = math.pi * 2;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final edge = math.min(line.value, size.height + 200 * scale);
+    if (edge <= 0) return;
+    final t = clock.value;
+    final rnd = math.Random(seed);
+    final w = size.width;
+    canvas.clipRect(Offset.zero & size);
+    final ceil = top ?? -200 * scale;
+    if (edge <= ceil) return;
+
+    final shadowPaint = Paint()..color = dark.withValues(alpha: 0.55);
+    final midPaint = Paint()..color = mid;
+    final lightPaint = Paint()..color = light;
+
+    // Solid body.
+    final bodyBottom = edge - 30 * scale;
+    if (bodyBottom > ceil) {
+      canvas.drawRect(Rect.fromLTRB(0, ceil, w, bodyBottom), Paint()..color = mid);
+    }
+
+    // Puffs inside the body give it a cumulus texture.
+    final rowGap = 64 * scale;
+    for (var y = bodyBottom - rowGap * 0.6; y > ceil + rowGap * 0.3; y -= rowGap) {
+      final count = 5 + rnd.nextInt(2);
+      for (var i = 0; i < count; i++) {
+        final r = (34 + rnd.nextDouble() * 26) * scale;
+        final phase = rnd.nextDouble();
+        final x = (i + rnd.nextDouble() * 0.6) * w / (count - 0.4) +
+            math.sin(_tau * (t + phase)) * 5 * scale;
+        final cy = y + (rnd.nextDouble() - 0.5) * 18 * scale;
+        canvas.drawCircle(Offset(x, cy + 6 * scale), r, midPaint);
+        canvas.drawCircle(Offset(x, cy), r * 0.86, lightPaint);
+      }
+    }
+
+    // Rolling edge: big puffs along the line, with a soft shadow on the map.
+    final step = 44 * scale;
+    final edgeRnd = math.Random(seed * 31 + 7);
+    final puffs = <(Offset, double)>[];
+    for (var x = -step / 2; x < w + step; x += step) {
+      final r = (34 + edgeRnd.nextDouble() * 20) * scale;
+      final phase = edgeRnd.nextDouble();
+      final dx = x + math.sin(_tau * (t + phase)) * 6 * scale;
+      final dy = edge - r * 0.55 + math.sin(_tau * (2 * t + phase)) * 3 * scale;
+      puffs.add((Offset(dx, dy), r));
+    }
+    for (final (c, r) in puffs) {
+      canvas.drawCircle(c + Offset(0, 10 * scale), r, shadowPaint);
+    }
+    for (final (c, r) in puffs) {
+      canvas.drawCircle(c + Offset(0, 4 * scale), r, midPaint);
+    }
+    for (final (c, r) in puffs) {
+      canvas.drawCircle(c - Offset(r * 0.08, r * 0.05), r * 0.9, lightPaint);
+    }
+
+    // Upper bank (sky cap only).
+    if (top != null) {
+      final topRnd = math.Random(seed * 17 + 3);
+      for (var x = -step / 2; x < w + step; x += step * 0.9) {
+        final r = (30 + topRnd.nextDouble() * 22) * scale;
+        final phase = topRnd.nextDouble();
+        final c = Offset(
+          x + math.sin(_tau * (t + phase)) * 5 * scale,
+          ceil + r * 0.35 + math.sin(_tau * (2 * t + phase)) * 2 * scale,
+        );
+        canvas.drawCircle(c, r, midPaint);
+        canvas.drawCircle(c - Offset(r * 0.06, r * 0.12), r * 0.85, lightPaint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(UIMapCloudsPainter old) =>
+      old.line != line || old.clock != clock || old.seed != seed || old.scale != scale || old.top != top;
+}

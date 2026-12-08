@@ -209,6 +209,10 @@ class AnalyticsRepo {
   Future<void> trackDuaWall(String event, [Map<String, Object?> params = const {}]) =>
       remoteDatasource.logEvent(event, params);
 
+  // ── Quiz History ────────────────────────────────────────────────────────
+  Future<void> trackQuizHistory(String event, [Map<String, Object?> params = const {}]) =>
+      remoteDatasource.logEvent(event, params);
+
   // ── Settings ────────────────────────────────────────────────────────────
   Future<void> trackSettingsOpen() =>
       remoteDatasource.logEvent(AnalyticsEvents.settingsOpen);

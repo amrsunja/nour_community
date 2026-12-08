@@ -3,6 +3,7 @@ import 'package:nour/src/core/routing/app_router.gr.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
 import 'package:nour/src/core/routing/route_paths.dart';
 import 'package:nour/src/features/dua_wall/data/models/dua_wall_my_dua_model.dart';
+import 'package:nour/src/features/quiz_history/data/models/quiz_history_models.dart';
 import 'package:nour/src/features/payments/data/models/tx_enums.dart';
 import 'package:nour/src/features/premium/domain/premium_features.dart';
 
@@ -109,6 +110,13 @@ abstract class NavigationServices {
 	/// "Your dua is shared" confirmation, replacing the create page.
 	void toDuaWallShared({required DuaWallMyDuaModel dua});
 	void toDuaWallMine();
+
+	// Quiz History
+	void toQuizHistory();
+	Future<void> toQuizHistoryMap({required String universeId});
+	/// Plays a started attempt. Resolves with the level result (null when the
+	/// player left before the end).
+	Future<QhFinishResult?> toQuizHistoryGame({required QhAttempt attempt});
 	/// Leaves the Dua Wall flow: pops the pages stacked over the navbar and
 	/// selects the Dashboard tab ("Go back to home").
 	void backToDashboard();
@@ -470,6 +478,21 @@ class NavigationServicesImpl implements NavigationServices {
   @override
   void toDuaWallMine() {
 		router.push(const DuaWallMineRoute());
+  }
+
+  @override
+  void toQuizHistory() {
+		router.push(const QuizHistoryUniversesRoute());
+  }
+
+  @override
+  Future<void> toQuizHistoryMap({required String universeId}) async {
+		await router.push(QuizHistoryMapRoute(universeId: universeId));
+  }
+
+  @override
+  Future<QhFinishResult?> toQuizHistoryGame({required QhAttempt attempt}) {
+		return router.push<QhFinishResult>(QuizHistoryGameRoute(attempt: attempt));
   }
 
   @override

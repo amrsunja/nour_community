@@ -5363,4 +5363,181 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get error_api_dua_wall_action_failed =>
       'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
+
+  @override
+  String get nav_play => 'Spielen';
+
+  @override
+  String get qh_universes_title => 'Welten';
+
+  @override
+  String get qh_universes_subtitle => 'Wähle eine Welt und beginne deine Reise';
+
+  @override
+  String qh_universe_levels(int passed, int total) {
+    return '$passed/$total Level';
+  }
+
+  @override
+  String qh_universe_chapters(int count) {
+    return '$count Kapitel';
+  }
+
+  @override
+  String get qh_enter => 'Betreten';
+
+  @override
+  String get qh_continue => 'Weiter';
+
+  @override
+  String get qh_coming_soon => 'Weitere Welten folgen bald';
+
+  @override
+  String get qh_offline =>
+      'Du bist offline. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String qh_chapter(int number) {
+    return 'Kapitel $number';
+  }
+
+  @override
+  String qh_level(int number) {
+    return 'Level $number';
+  }
+
+  @override
+  String qh_question_of(int current, int total) {
+    return 'Frage $current/$total';
+  }
+
+  @override
+  String qh_begin_ajr(int ajr) {
+    return 'Starten · +$ajr Ajr';
+  }
+
+  @override
+  String qh_continue_ajr(int ajr) {
+    return 'Weiter · +$ajr Ajr';
+  }
+
+  @override
+  String get qh_replay => 'Nochmal spielen';
+
+  @override
+  String qh_pass_hint(int ajr) {
+    return 'Sammle $ajr Ajr, um das nächste Level freizuschalten';
+  }
+
+  @override
+  String get qh_locked_hint =>
+      'Bestehe das vorherige Level, um dieses freizuschalten';
+
+  @override
+  String get qh_no_energy_title => 'Keine Energie mehr';
+
+  @override
+  String get qh_no_energy_body =>
+      'Deine Energie lädt sich von selbst wieder auf. Komm bald zurück, um weiterzuspielen.';
+
+  @override
+  String qh_no_energy_next(String time) {
+    return 'Nächste Energie in $time';
+  }
+
+  @override
+  String get qh_energy_full => 'Energie voll';
+
+  @override
+  String get qh_got_it => 'Verstanden';
+
+  @override
+  String get qh_quit_title => 'Dieses Level verlassen?';
+
+  @override
+  String get qh_quit_body =>
+      'Deine Antworten sind gespeichert. Du kannst später ohne Energieverbrauch weitermachen.';
+
+  @override
+  String get qh_quit_confirm => 'Verlassen';
+
+  @override
+  String get qh_quit_cancel => 'Weiterspielen';
+
+  @override
+  String get qh_listen => 'Anhören';
+
+  @override
+  String get qh_result_passed_title => 'Level geschafft!';
+
+  @override
+  String get qh_result_failed_title => 'Fast geschafft';
+
+  @override
+  String qh_result_failed_body(int ajr) {
+    return 'Du brauchst $ajr Ajr, um dieses Level zu bestehen. Versuch es nochmal!';
+  }
+
+  @override
+  String qh_result_correct(int correct, int total) {
+    return '$correct/$total richtige Antworten';
+  }
+
+  @override
+  String get qh_result_score => 'Punkte';
+
+  @override
+  String get qh_result_ajr_label => 'Ajr erhalten';
+
+  @override
+  String get qh_result_no_new_ajr =>
+      'Übertriff deine Bestleistung, um in diesem Level mehr Ajr zu erhalten.';
+
+  @override
+  String get qh_back_to_map => 'Zurück zur Karte';
+
+  @override
+  String get qh_chapter_completed => 'Kapitel abgeschlossen!';
+
+  @override
+  String get error_api_qh_disabled =>
+      'Quiz History ist gerade nicht verfügbar.';
+
+  @override
+  String get error_api_qh_not_found => 'Dieses Level ist nicht mehr verfügbar.';
+
+  @override
+  String get error_api_qh_level_locked =>
+      'Bestehe das vorherige Level, um dieses freizuschalten.';
+
+  @override
+  String get error_api_qh_no_energy =>
+      'Du hast keine Energie mehr. Sie lädt sich von selbst auf.';
+
+  @override
+  String get error_api_qh_attempt_closed =>
+      'Dieses Spiel ist beendet. Starte das Level erneut über die Karte.';
+
+  @override
+  String get error_api_qh_load_failed =>
+      'Die Karte konnte nicht geladen werden. Bitte versuche es erneut.';
+
+  @override
+  String get error_api_qh_action_failed =>
+      'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
+
+  @override
+  String get paywall_title_quiz_history =>
+      'Erlebe die Geschichten der Propheten';
+
+  @override
+  String get paywall_subtitle_quiz_history =>
+      'Schalte alle Level von Quiz History frei und setze deine Reise fort.';
+
+  @override
+  String get paywall_benefit_quiz_history => 'Quiz History';
+
+  @override
+  String get paywall_benefit_quiz_history_desc =>
+      'Alle Kapitel der Prophetengeschichten, Level für Level';
 }

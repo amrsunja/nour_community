@@ -23,6 +23,9 @@ class AppConfigState extends Equatable {
   /// `ReciterType.name` values that stay free (decision O4).
   final List<String> freeReciters;
 
+  /// Quiz History kill switch: when off, the nav bar shows Dhikr again.
+  final bool quizHistoryEnabled;
+
   static const defaultFreeReciters = ['alafasy', 'husary', 'minshawi'];
 
   const AppConfigState({
@@ -35,6 +38,7 @@ class AppConfigState extends Equatable {
     this.familyEnabled = false,
     this.onboardingPaywallEnabled = true,
     this.freeReciters = defaultFreeReciters,
+    this.quizHistoryEnabled = false,
   });
 
   AppConfigState copyWith({
@@ -47,6 +51,7 @@ class AppConfigState extends Equatable {
     bool? familyEnabled,
     bool? onboardingPaywallEnabled,
     List<String>? freeReciters,
+    bool? quizHistoryEnabled,
   }) =>
       AppConfigState(
         loaded: loaded ?? this.loaded,
@@ -58,6 +63,7 @@ class AppConfigState extends Equatable {
         familyEnabled: familyEnabled ?? this.familyEnabled,
         onboardingPaywallEnabled: onboardingPaywallEnabled ?? this.onboardingPaywallEnabled,
         freeReciters: freeReciters ?? this.freeReciters,
+        quizHistoryEnabled: quizHistoryEnabled ?? this.quizHistoryEnabled,
       );
 
   @override
@@ -71,6 +77,7 @@ class AppConfigState extends Equatable {
         familyEnabled,
         onboardingPaywallEnabled,
         freeReciters,
+        quizHistoryEnabled,
       ];
 }
 
@@ -96,6 +103,7 @@ class AppConfigPresenter extends Presenter<AppConfigState> {
         freeReciters: map['free_reciters'] is List
             ? (map['free_reciters'] as List).whereType<String>().toList()
             : AppConfigState.defaultFreeReciters,
+        quizHistoryEnabled: flag('quiz_history_enabled', false),
       );
     } catch (e, st) {
       talker.handle(e, st, 'app_config');
