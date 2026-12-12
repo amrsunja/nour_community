@@ -35,6 +35,8 @@ abstract final class UIMapArts {
   static final UIMapArt rock = UIMapArt(key: 'rock', width: 49.29, height: 31.52, build: _rock);
   /// `ruins_arch` (110.0 × 90.0)
   static final UIMapArt ruinsArch = UIMapArt(key: 'ruins_arch', width: 110.0, height: 90.0, build: _ruinsArch);
+  /// `sea_parted` (140.0 × 96.0)
+  static final UIMapArt seaParted = UIMapArt(key: 'sea_parted', width: 140.0, height: 96.0, build: _seaParted);
   /// `sparkle` (12.0 × 12.0)
   static final UIMapArt sparkle = UIMapArt(key: 'sparkle', width: 12.0, height: 12.0, build: _sparkle);
   /// `tree` (97.0 × 105.0)
@@ -61,6 +63,7 @@ abstract final class UIMapArts {
     'river_nuh': UIMapArts.riverNuh,
     'rock': UIMapArts.rock,
     'ruins_arch': UIMapArts.ruinsArch,
+    'sea_parted': UIMapArts.seaParted,
     'sparkle': UIMapArts.sparkle,
     'tree': UIMapArts.tree,
     'village': UIMapArts.village,
@@ -960,6 +963,182 @@ List<UIMapShape> _ruinsArch() => [
     ),
     ];
 
+List<UIMapShape> _seaParted() => [
+    UIMapShape(
+      0xFF3AA6B5,
+      Path()
+        ..addOval(Rect.fromCenter(center: Offset(70.0, 89.0), width: 140.0, height: 14.0)),
+    ),
+    UIMapShape(
+      0xFFCDEDEF,
+      Path()
+        ..moveTo(8.0, 90.0)
+        ..cubicTo(14.0, 87.0, 20.0, 91.0, 26.0, 88.5)
+        ..moveTo(114.0, 90.0)
+        ..cubicTo(120.0, 87.0, 126.0, 91.0, 132.0, 88.5),
+      strokeWidth: 2.0,
+      cap: StrokeCap.round,
+    ),
+    UIMapShape(
+      0xFFE2CB9F,
+      Path()
+        ..moveTo(56.0, 96.0)
+        ..lineTo(66.0, 34.0)
+        ..lineTo(74.0, 34.0)
+        ..lineTo(84.0, 96.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFD3BC8F,
+      Path()
+        ..moveTo(74.0, 34.0)
+        ..lineTo(84.0, 96.0)
+        ..lineTo(78.0, 96.0)
+        ..lineTo(72.0, 34.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFF3AA6B5,
+      Path()
+        ..moveTo(0.0, 90.0)
+        ..lineTo(0.0, 60.0)
+        ..cubicTo(0.0, 44.0, 14.0, 30.0, 30.0, 20.0)
+        ..cubicTo(40.0, 14.0, 48.0, 11.0, 54.0, 15.0)
+        ..lineTo(60.0, 90.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFF4FB3C0,
+      Path()
+        ..moveTo(47.0, 12.0)
+        ..cubicTo(50.0, 12.5, 52.5, 13.5, 54.0, 15.0)
+        ..lineTo(60.0, 90.0)
+        ..lineTo(50.0, 90.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFF5DB8C3,
+      Path()
+        ..moveTo(15.0, 44.0)
+        ..lineTo(18.0, 41.0)
+        ..lineTo(18.0, 84.0)
+        ..lineTo(15.0, 84.0)
+        ..close()
+        ..moveTo(29.0, 30.0)
+        ..lineTo(32.0, 28.0)
+        ..lineTo(32.0, 86.0)
+        ..lineTo(29.0, 86.0)
+        ..close()
+        ..moveTo(41.0, 21.0)
+        ..lineTo(44.0, 19.0)
+        ..lineTo(44.0, 86.0)
+        ..lineTo(41.0, 86.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFCDEDEF,
+      Path()
+        ..moveTo(2.0, 54.0)
+        ..cubicTo(6.0, 42.0, 16.0, 31.0, 30.0, 22.0)
+        ..cubicTo(40.0, 15.5, 47.0, 12.0, 54.0, 15.0)
+        ..cubicTo(50.0, 17.0, 46.0, 17.0, 43.0, 20.0)
+        ..cubicTo(40.0, 18.5, 36.0, 22.0, 32.0, 24.5)
+        ..cubicTo(28.0, 23.0, 22.0, 30.0, 18.0, 32.0)
+        ..cubicTo(13.0, 33.0, 7.0, 44.0, 2.0, 54.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFF3AA6B5,
+      Path()
+        ..moveTo(140.0, 90.0)
+        ..lineTo(140.0, 60.0)
+        ..cubicTo(140.0, 44.0, 126.0, 30.0, 110.0, 20.0)
+        ..cubicTo(100.0, 14.0, 92.0, 11.0, 86.0, 15.0)
+        ..lineTo(80.0, 90.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFF2F8F9C,
+      Path()
+        ..moveTo(93.0, 12.0)
+        ..cubicTo(90.0, 12.5, 87.5, 13.5, 86.0, 15.0)
+        ..lineTo(80.0, 90.0)
+        ..lineTo(90.0, 90.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFF4FB3C0,
+      Path()
+        ..moveTo(125.0, 44.0)
+        ..lineTo(122.0, 41.0)
+        ..lineTo(122.0, 84.0)
+        ..lineTo(125.0, 84.0)
+        ..close()
+        ..moveTo(111.0, 30.0)
+        ..lineTo(108.0, 28.0)
+        ..lineTo(108.0, 86.0)
+        ..lineTo(111.0, 86.0)
+        ..close()
+        ..moveTo(99.0, 21.0)
+        ..lineTo(96.0, 19.0)
+        ..lineTo(96.0, 86.0)
+        ..lineTo(99.0, 86.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFBFE6EA,
+      Path()
+        ..moveTo(138.0, 54.0)
+        ..cubicTo(134.0, 42.0, 124.0, 31.0, 110.0, 22.0)
+        ..cubicTo(100.0, 15.5, 93.0, 12.0, 86.0, 15.0)
+        ..cubicTo(90.0, 17.0, 94.0, 17.0, 97.0, 20.0)
+        ..cubicTo(100.0, 18.5, 104.0, 22.0, 108.0, 24.5)
+        ..cubicTo(112.0, 23.0, 118.0, 30.0, 122.0, 32.0)
+        ..cubicTo(127.0, 33.0, 133.0, 44.0, 138.0, 54.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFC2A878,
+      Path()
+        ..addOval(Rect.fromCenter(center: Offset(70.5, 84.5), width: 10.0, height: 3.0)),
+    ),
+    UIMapShape(
+      0xFF8A6238,
+      Path()
+        ..moveTo(70.0, 84.0)
+        ..lineTo(70.0, 36.0)
+        ..cubicTo(70.0, 30.0, 76.5, 30.0, 76.5, 35.0),
+      strokeWidth: 3.0,
+      cap: StrokeCap.round,
+    ),
+    UIMapShape(
+      0xFFA8794A,
+      Path()
+        ..moveTo(69.2, 84.0)
+        ..lineTo(69.2, 38.0),
+      strokeWidth: 1.0,
+      cap: StrokeCap.round,
+    ),
+    UIMapShape(
+      0xFFE8C570,
+      Path()
+        ..moveTo(82.0, 16.0)
+        ..lineTo(83.5, 20.5)
+        ..lineTo(88.0, 22.0)
+        ..lineTo(83.5, 23.5)
+        ..lineTo(82.0, 28.0)
+        ..lineTo(80.5, 23.5)
+        ..lineTo(76.0, 22.0)
+        ..lineTo(80.5, 20.5)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFE8C570,
+      Path()
+        ..addOval(Rect.fromCircle(center: Offset(61.0, 27.0), radius: 1.4)),
+    ),
+    ];
+
 List<UIMapShape> _sparkle() => [
     UIMapShape(
       0xFFEDC572,
@@ -1445,6 +1624,13 @@ class UIMapRuinsArch extends UIMapArtWidget {
 
   @override
   UIMapArt get art => UIMapArts.ruinsArch;
+}
+
+class UIMapSeaParted extends UIMapArtWidget {
+  const UIMapSeaParted({super.key, super.width, super.height, super.flipX});
+
+  @override
+  UIMapArt get art => UIMapArts.seaParted;
 }
 
 class UIMapSparkle extends UIMapArtWidget {

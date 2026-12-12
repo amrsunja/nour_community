@@ -2,11 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import 'ui_map_art.dart';
 import 'ui_map_arts.dart';
 
 /// A floating island built from map arts: the face of a universe in the
 /// universes list. [arts] are keywords of [UIMapArts] (unknown ones are
-/// skipped), placed back to front on the island.
+/// skipped), placed back to front on the island. Water arts (the ark on the
+/// flood, the parted sea…) go to a lagoon on the island's front rim instead,
+/// spilling over its edge.
 class UIMapIsland extends StatefulWidget {
   const UIMapIsland({
     super.key,
@@ -71,6 +74,17 @@ class _IslandPainter extends CustomPainter {
     (0.40, 0.50, 0.16),
   ];
 
+  /// Arts that sit on water: drawn in [_shoreSlots], front left then front
+  /// right, after every other art.
+  static const _shoreArts = {'ark_on_water', 'sea_parted'};
+
+  /// Lagoons on the front rim, as (x centre, base y, art width, bob phase)
+  /// fractions of the island width.
+  static const _shoreSlots = [
+    (0.21, 0.575, 0.25, 0.0),
+    (0.765, 0.575, 0.25, 0.5),
+  ];
+
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
@@ -129,14 +143,74 @@ class _IslandPainter extends CustomPainter {
 
     // Arts.
     var slot = 0;
+    final shore = <UIMapArt>[];
     for (final key in arts) {
       final art = UIMapArts.byKey[key];
-      if (art == null || slot >= _slots.length) continue;
+      if (art == null) continue;
+      if (_shoreArts.contains(key)) {
+        if (shore.length < _shoreSlots.length) shore.add(art);
+        continue;
+      }
+      if (slot >= _slots.length) continue;
       final (cx, by, fw) = _slots[slot++];
       final aw = w * fw;
       final ah = aw / art.aspectRatio;
       art.paintInto(canvas, Rect.fromLTWH(w * cx - aw / 2, w * by - ah, aw, ah));
     }
+
+    for (var i = 0; i < shore.length; i++) {
+      _paintShore(canvas, w, topRect, shore[i], _shoreSlots[i]);
+    }
+  }
+
+  /// A lagoon cut into the front rim, its water falling off the edge, and
+  /// [art] bobbing on it.
+  void _paintShore(Canvas canvas, double w, Rect top, UIMapArt art, (double, double, double, double) slot) {
+    final (cx, by, fw, ph) = slot;
+    final c = Offset(w * cx, w * by);
+    final lagoon = Rect.fromCenter(center: c.translate(0, -w * 0.018), width: w * fw * 1.04, height: w * 0.07);
+
+    // Stream falling off the rim, down the rocky underside.
+    final fall = Path()
+      ..moveTo(c.dx - w * 0.05, c.dy - w * 0.01)
+      ..quadraticBezierTo(c.dx - w * 0.035, c.dy + w * 0.06, c.dx - w * 0.012, c.dy + w * 0.15)
+      ..lineTo(c.dx + w * 0.012, c.dy + w * 0.15)
+      ..quadraticBezierTo(c.dx + w * 0.035, c.dy + w * 0.06, c.dx + w * 0.05, c.dy - w * 0.01)
+      ..close();
+    canvas.drawPath(
+      fall,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF4FB3C0), Color(0x993AA6B5), Color(0x003AA6B5)],
+        ).createShader(Rect.fromLTWH(c.dx - w * 0.05, c.dy, w * 0.1, w * 0.15)),
+    );
+    // The lagoon is cut into the grass top and its rim.
+    final island = Path()
+      ..addOval(top)
+      ..addOval(top.shift(Offset(0, w * 0.018)));
+    canvas.save();
+    canvas.clipPath(island);
+    canvas.drawOval(lagoon.shift(Offset(0, w * 0.012)), Paint()..color = const Color(0xFF2F8F9C));
+    canvas.drawOval(lagoon, Paint()..color = const Color(0xFF3AA6B5));
+    canvas.restore();
+
+    // The art's own water melts into the lagoon: below the lagoon's middle,
+    // it is clipped to it.
+    final bob = math.sin((t.value + ph) * math.pi * 4) * w * 0.004;
+    final aw = w * fw;
+    final ah = aw / art.aspectRatio;
+    canvas.save();
+    canvas.clipPath(
+      Path.combine(
+        PathOperation.union,
+        Path()..addRect(Rect.fromLTRB(0, -w, w, lagoon.center.dy)),
+        Path.combine(PathOperation.intersect, Path()..addOval(lagoon), island),
+      ),
+    );
+    art.paintInto(canvas, Rect.fromLTWH(c.dx - aw / 2, c.dy - ah + bob, aw, ah));
+    canvas.restore();
   }
 
   @override

@@ -96,10 +96,10 @@ Both are scenes in the same format as a chapter, usually without `path` or `pads
 ## Universe theme (`qh_universes.theme`)
 
 ```json
-{"island": ["mountains_snow", "ruins_arch", "tree", "waterfall"], "sky": "#272E22", "ground": "#87936B"}
+{"island": ["mountains_snow", "ruins_arch", "tree", "waterfall", "ark_on_water", "sea_parted"], "sky": "#272E22", "ground": "#87936B"}
 ```
 
-`island` lists up to 6 art keywords, placed back to front on the floating island of the universes list.
+`island` lists up to 6 art keywords, placed back to front on the floating island of the universes list. Water arts (`ark_on_water`, `sea_parted`) don't take one of those slots: up to 2 of them sit in lagoons on the island's front rim (front left, then front right), their water spilling over the edge.
 
 ## Adding an art
 
