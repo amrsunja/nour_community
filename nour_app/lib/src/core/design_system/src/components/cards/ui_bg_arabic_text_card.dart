@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 
 class UIBgArabicTextCard extends StatelessWidget {
@@ -44,6 +45,7 @@ class UIBgArabicTextCard extends StatelessWidget {
                 arabicBgText!,
                 textAlign: .center,
                 style: TextStyle(
+                  fontFamily: FontFamily.aThuluth,
                   color: UIColorsToken.textYellow.withValues(alpha: 0.05)
                 ),
               ),

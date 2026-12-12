@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 
 /// Scaffold with a dark surface, a top green gradient, and subtle
@@ -90,6 +91,7 @@ class UIGradientLinedScaffold extends StatelessWidget {
                               child: bgArabicText == null ? null : Text(
                                 bgArabicText!,
                                 style: TextStyle(
+                                  fontFamily: FontFamily.aThuluth,
                                   color: UIColorsToken.yellow.withValues(alpha: 0.07)
                                 ),
                               ),
