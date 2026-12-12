@@ -10,7 +10,7 @@ import '../state_management/premium_provider.dart';
 
 /// Benefits sold by Premium. Only features that exist or are contractually
 /// scheduled are listed (no AI assistant / Expert Quiz: out of scope).
-enum PremiumBenefit { duaWall, reciters, widgets, family }
+enum PremiumBenefit { duaWall, reciters, widgets, family, quizHistory }
 
 extension PremiumBenefitText on PremiumBenefit {
   String title(AppLocale l) => switch (this) {
@@ -18,6 +18,7 @@ extension PremiumBenefitText on PremiumBenefit {
         PremiumBenefit.reciters => l.paywall_benefit_reciters,
         PremiumBenefit.widgets => l.paywall_benefit_widgets,
         PremiumBenefit.family => l.paywall_benefit_family,
+        PremiumBenefit.quizHistory => l.paywall_benefit_quiz_history,
       };
 
   String subtitle(AppLocale l) => switch (this) {
@@ -25,6 +26,7 @@ extension PremiumBenefitText on PremiumBenefit {
         PremiumBenefit.reciters => l.paywall_benefit_reciters_desc,
         PremiumBenefit.widgets => l.paywall_benefit_widgets_desc,
         PremiumBenefit.family => l.paywall_benefit_family_desc,
+        PremiumBenefit.quizHistory => l.paywall_benefit_quiz_history_desc,
       };
 }
 
@@ -35,6 +37,7 @@ List<PremiumBenefit> benefitsFor(PaywallContext ctx) {
     PaywallContext.reciter => PremiumBenefit.reciters,
     PaywallContext.widget => PremiumBenefit.widgets,
     PaywallContext.family => PremiumBenefit.family,
+    PaywallContext.quizHistory => PremiumBenefit.quizHistory,
     _ => PremiumBenefit.duaWall,
   };
   return [first, ...PremiumBenefit.values.where((b) => b != first)];

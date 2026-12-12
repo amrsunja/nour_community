@@ -357,6 +357,24 @@ class AppRouter extends RootStackRouter {
               page: QuizRoute.page,
             ),
 
+            /// Quiz History (full-screen over the bottom navbar)
+            AutoRoute(
+              path: RoutePaths.quizHistory,
+              page: QuizHistoryUniversesRoute.page,
+            ),
+            customRoute(
+              path: RoutePaths.quizHistoryMap(),
+              page: QuizHistoryMapRoute.page,
+              transitionsBuilder: TransitionsBuilders.fadeIn,
+              durationInMilliseconds: 450,
+            ),
+            customRoute(
+              path: RoutePaths.quizHistoryGame,
+              page: QuizHistoryGameRoute.page,
+              transitionsBuilder: TransitionsBuilders.slideBottom,
+              durationInMilliseconds: 350,
+            ),
+
             /// Tools (full-screen over the bottom navbar)
             AutoRoute(
               path: RoutePaths.prayerTimes,

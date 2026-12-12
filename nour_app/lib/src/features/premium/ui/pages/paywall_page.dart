@@ -333,7 +333,11 @@ class PaywallPage extends HookConsumerWidget {
   /// Metadata `copy.screens` key: contextual paywalls have their own header,
   /// every other context uses `default` (same split as [_header]).
   static String _screenKey(PaywallContext ctx) => switch (ctx) {
-        PaywallContext.duaWall || PaywallContext.reciter || PaywallContext.family || PaywallContext.widget => ctx.value,
+        PaywallContext.duaWall ||
+        PaywallContext.reciter ||
+        PaywallContext.family ||
+        PaywallContext.widget ||
+        PaywallContext.quizHistory => ctx.value,
         _ => 'default',
       };
 
@@ -342,6 +346,7 @@ class PaywallPage extends HookConsumerWidget {
         PaywallContext.reciter => (l10n.paywall_title_reciter, l10n.paywall_subtitle_reciter),
         PaywallContext.family => (l10n.paywall_title_family, l10n.paywall_subtitle_family),
         PaywallContext.widget => (l10n.paywall_title_widget, l10n.paywall_subtitle_widget),
+        PaywallContext.quizHistory => (l10n.paywall_title_quiz_history, l10n.paywall_subtitle_quiz_history),
         _ => (l10n.paywall_title_default, l10n.paywall_subtitle_default),
       };
 

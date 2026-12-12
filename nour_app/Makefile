@@ -25,7 +25,7 @@ endef
 .DEFAULT_GOAL := help
 
 # Phony Targets
-.PHONY: help run-app build-web build-apk build-bundle build-ios upload_to_appstore gen-code gen-appicon gen-splashscreen format lint init-app
+.PHONY: help run-app build-web build-apk build-bundle build-ios upload_to_appstore gen-code gen-map-arts gen-appicon gen-splashscreen format lint init-app
 
 # Run app for environment
 run-app:
@@ -61,6 +61,10 @@ upload_to_appstore:
 gen-code:
 	@echo "Generating code..."
 	@flutter packages pub run build_runner build --delete-conflicting-outputs
+
+# Quiz History map arts: tool/quiz_map/svg/<keyword>.svg -> ui_map_arts.dart
+gen-map-arts:
+	@python3 tool/quiz_map/gen_map_arts.py
 
 # Generate app icon
 gen-appicon:

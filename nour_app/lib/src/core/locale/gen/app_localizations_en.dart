@@ -5315,4 +5315,179 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get error_api_dua_wall_action_failed =>
       'Something went wrong. Please try again.';
+
+  @override
+  String get nav_play => 'Play';
+
+  @override
+  String get qh_universes_title => 'Universes';
+
+  @override
+  String get qh_universes_subtitle => 'Pick a universe and start your journey';
+
+  @override
+  String qh_universe_levels(int passed, int total) {
+    return '$passed/$total levels';
+  }
+
+  @override
+  String qh_universe_chapters(int count) {
+    return '$count chapters';
+  }
+
+  @override
+  String get qh_enter => 'Enter';
+
+  @override
+  String get qh_continue => 'Continue';
+
+  @override
+  String get qh_coming_soon => 'More universes coming soon';
+
+  @override
+  String get qh_offline =>
+      'You\'re offline. Check your connection and try again.';
+
+  @override
+  String qh_chapter(int number) {
+    return 'Chapter $number';
+  }
+
+  @override
+  String qh_level(int number) {
+    return 'Level $number';
+  }
+
+  @override
+  String qh_question_of(int current, int total) {
+    return 'Question $current/$total';
+  }
+
+  @override
+  String qh_begin_ajr(int ajr) {
+    return 'Begin · +$ajr Ajr';
+  }
+
+  @override
+  String qh_continue_ajr(int ajr) {
+    return 'Continue · +$ajr Ajr';
+  }
+
+  @override
+  String get qh_replay => 'Play again';
+
+  @override
+  String qh_pass_hint(int ajr) {
+    return 'Earn $ajr Ajr to unlock the next level';
+  }
+
+  @override
+  String get qh_locked_hint => 'Pass the previous level to unlock this one';
+
+  @override
+  String get qh_no_energy_title => 'Out of energy';
+
+  @override
+  String get qh_no_energy_body =>
+      'Your energy refills on its own. Come back soon to keep playing.';
+
+  @override
+  String qh_no_energy_next(String time) {
+    return 'Next energy in $time';
+  }
+
+  @override
+  String get qh_energy_full => 'Energy full';
+
+  @override
+  String get qh_got_it => 'Got it';
+
+  @override
+  String get qh_quit_title => 'Leave this level?';
+
+  @override
+  String get qh_quit_body =>
+      'Your answers are saved. You can continue later without spending energy.';
+
+  @override
+  String get qh_quit_confirm => 'Leave';
+
+  @override
+  String get qh_quit_cancel => 'Keep playing';
+
+  @override
+  String get qh_listen => 'Listen';
+
+  @override
+  String get qh_result_passed_title => 'Level complete!';
+
+  @override
+  String get qh_result_failed_title => 'Almost there';
+
+  @override
+  String qh_result_failed_body(int ajr) {
+    return 'You need $ajr Ajr to pass this level. Try again!';
+  }
+
+  @override
+  String qh_result_correct(int correct, int total) {
+    return '$correct/$total correct answers';
+  }
+
+  @override
+  String get qh_result_score => 'Score';
+
+  @override
+  String get qh_result_ajr_label => 'Ajr earned';
+
+  @override
+  String get qh_result_no_new_ajr =>
+      'Beat your best score to earn more Ajr on this level.';
+
+  @override
+  String get qh_back_to_map => 'Back to the map';
+
+  @override
+  String get qh_chapter_completed => 'Chapter complete!';
+
+  @override
+  String get error_api_qh_disabled =>
+      'Quiz History is not available right now.';
+
+  @override
+  String get error_api_qh_not_found => 'This level is no longer available.';
+
+  @override
+  String get error_api_qh_level_locked =>
+      'Pass the previous level to unlock this one.';
+
+  @override
+  String get error_api_qh_no_energy =>
+      'You\'re out of energy. It refills on its own.';
+
+  @override
+  String get error_api_qh_attempt_closed =>
+      'This game is over. Start the level again from the map.';
+
+  @override
+  String get error_api_qh_load_failed =>
+      'We couldn\'t load the map. Please try again.';
+
+  @override
+  String get error_api_qh_action_failed =>
+      'Something went wrong. Please try again.';
+
+  @override
+  String get paywall_title_quiz_history => 'Live the stories of the Prophets';
+
+  @override
+  String get paywall_subtitle_quiz_history =>
+      'Unlock every level of Quiz History and keep your journey going.';
+
+  @override
+  String get paywall_benefit_quiz_history => 'Quiz History';
+
+  @override
+  String get paywall_benefit_quiz_history_desc =>
+      'Every chapter of the Prophets\' stories, level by level';
 }

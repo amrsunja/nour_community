@@ -59,3 +59,16 @@ export 'src/components/painters/ui_gradient_rays_painter.dart';
 //--------------------- ANIMATIONS ---------------------
 export 'src/components/animations/ui_repeat_shimer_animation.dart';
 export 'src/components/animations/ui_repeating_stars_animation.dart';
+
+//--------------------- QUIZ MAP ---------------------
+export 'src/components/quiz_map/ui_map_art.dart';
+export 'src/components/quiz_map/ui_map_arts.dart';
+export 'src/components/quiz_map/ui_map_scene.dart';
+export 'src/components/quiz_map/ui_map_props_painter.dart';
+export 'src/components/quiz_map/ui_map_road_painter.dart';
+export 'src/components/quiz_map/ui_map_clouds_painter.dart';
+export 'src/components/quiz_map/ui_map_level_pad.dart';
+export 'src/components/quiz_map/ui_map_tile.dart';
+export 'src/components/quiz_map/ui_universe_icon.dart';
+export 'src/components/quiz_map/ui_quiz_icons.dart';
+export 'src/components/quiz_map/ui_map_island.dart';

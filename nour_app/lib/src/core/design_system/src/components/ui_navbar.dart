@@ -5,14 +5,17 @@ import 'package:blur/blur.dart';
 
 
 /// Bottom navigation: a translucent pill holding the four primary tabs
-/// (Home / Source / Impact / Tools) plus a detached circular Dhikr action
-/// on the trailing edge that uses the `arabic_text` asset as its backdrop.
+/// (Home / Source / Impact / Tools) plus a detached circular action on the
+/// trailing edge (Dhikr, or Play for Quiz History when [onPlayTap] is set)
+/// that uses the `arabic_text` asset as its backdrop.
 class UINavBar extends StatelessWidget {
   const UINavBar({
     super.key,
     required this.currentPage,
     required this.onPageChange,
     this.onDhikrTap,
+    this.onPlayTap,
+    this.playLabel = 'Play',
     this.homeLabel = 'Home',
     this.sourceLabel = 'Source',
     this.impactLabel = 'Impact',
@@ -23,6 +26,11 @@ class UINavBar extends StatelessWidget {
   final int currentPage;
   final ValueChanged<int> onPageChange;
   final VoidCallback? onDhikrTap;
+
+  /// When set, the trailing round button is "Play" (Quiz History, animated
+  /// universe icon) instead of Dhikr.
+  final VoidCallback? onPlayTap;
+  final String playLabel;
 
   final String homeLabel;
   final String sourceLabel;
@@ -78,9 +86,12 @@ class UINavBar extends StatelessWidget {
           const SizedBox(width: 8),
           _DhikrButton(
             size: _height,
-            label: dhikrLabel,
+            label: onPlayTap != null ? playLabel : dhikrLabel,
             textStyle: typo.smallCaption,
-            onTap: onDhikrTap,
+            onTap: onPlayTap ?? onDhikrTap,
+            icon: onPlayTap != null
+                ? const UIUniverseIcon(size: 24, color: UIColorsToken.textYellow)
+                : null,
           ),
         ],
       ),
@@ -149,10 +160,14 @@ class _DhikrButton extends StatelessWidget {
     required this.label,
     required this.textStyle,
     required this.onTap,
+    this.icon,
   });
 
   final double size;
   final String label;
+
+  /// Replaces the dhikr icon (Play button).
+  final Widget? icon;
   final TextStyle textStyle;
   final VoidCallback? onTap;
 
@@ -185,7 +200,7 @@ class _DhikrButton extends StatelessWidget {
               Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  UIIcon(UIIconsToken.icons.dhikr, color: UIColorsToken.textYellow),
+                  icon ?? UIIcon(UIIconsToken.icons.dhikr, color: UIColorsToken.textYellow),
                   const SizedBox(height: 2),
                   Text(
                     label,

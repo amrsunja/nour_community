@@ -9,9 +9,10 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i89;
-import 'package:flutter/material.dart' as _i90;
-import 'package:nour/src/core/routing/navigation_services.dart' as _i92;
+import 'package:auto_route/auto_route.dart' as _i92;
+import 'package:flutter/foundation.dart' as _i96;
+import 'package:flutter/material.dart' as _i93;
+import 'package:nour/src/core/routing/navigation_services.dart' as _i97;
 import 'package:nour/src/features/adhkar/ui/pages/adhkar_detail_page.dart'
     as _i2;
 import 'package:nour/src/features/adhkar/ui/pages/adhkars_list_page.dart'
@@ -19,9 +20,9 @@ import 'package:nour/src/features/adhkar/ui/pages/adhkars_list_page.dart'
 import 'package:nour/src/features/admin/ui/pages/admin_dashboard_page.dart'
     as _i4;
 import 'package:nour/src/features/auth/ui/pages/profile_type_page.dart' as _i68;
-import 'package:nour/src/features/auth/ui/pages/sign_in_page.dart' as _i77;
-import 'package:nour/src/features/auth/ui/pages/sign_up_page.dart' as _i78;
-import 'package:nour/src/features/auth/ui/pages/welcome_page.dart' as _i85;
+import 'package:nour/src/features/auth/ui/pages/sign_in_page.dart' as _i80;
+import 'package:nour/src/features/auth/ui/pages/sign_up_page.dart' as _i81;
+import 'package:nour/src/features/auth/ui/pages/welcome_page.dart' as _i88;
 import 'package:nour/src/features/dashboard/ui/pages/dashboard_page.dart'
     as _i10;
 import 'package:nour/src/features/dhikr/ui/pages/dhikr_page.dart' as _i12;
@@ -30,7 +31,7 @@ import 'package:nour/src/features/dua/ui/pages/daily_dua_page.dart' as _i9;
 import 'package:nour/src/features/dua/ui/pages/dua_detail_page.dart' as _i15;
 import 'package:nour/src/features/dua/ui/pages/dua_list_page.dart' as _i16;
 import 'package:nour/src/features/dua_wall/data/models/dua_wall_my_dua_model.dart'
-    as _i91;
+    as _i94;
 import 'package:nour/src/features/dua_wall/ui/pages/dua_wall_create_page.dart'
     as _i17;
 import 'package:nour/src/features/dua_wall/ui/pages/dua_wall_mine_page.dart'
@@ -51,8 +52,8 @@ import 'package:nour/src/features/home/dashboard_router_route.dart' as _i11;
 import 'package:nour/src/features/home/home_page.dart' as _i28;
 import 'package:nour/src/features/home/home_router_page.dart' as _i29;
 import 'package:nour/src/features/home/impact_router_route.dart' as _i32;
-import 'package:nour/src/features/home/source_router_page.dart' as _i80;
-import 'package:nour/src/features/home/tools_router_route.dart' as _i83;
+import 'package:nour/src/features/home/source_router_page.dart' as _i83;
+import 'package:nour/src/features/home/tools_router_route.dart' as _i86;
 import 'package:nour/src/features/impact/ui/pages/impact_page.dart' as _i30;
 import 'package:nour/src/features/impact/ui/pages/impact_project_detail_page.dart'
     as _i31;
@@ -118,9 +119,9 @@ import 'package:nour/src/features/payments/ui/pages/donation_reward_page.dart'
 import 'package:nour/src/features/payments/ui/pages/my_donations_page.dart'
     as _i61;
 import 'package:nour/src/features/payments/ui/pages/zakat_checkout_page.dart'
-    as _i87;
+    as _i90;
 import 'package:nour/src/features/payments/ui/pages/zakat_reward_page.dart'
-    as _i88;
+    as _i91;
 import 'package:nour/src/features/premium/ui/pages/manage_subscription_page.dart'
     as _i34;
 import 'package:nour/src/features/premium/ui/pages/paywall_page.dart' as _i63;
@@ -133,41 +134,49 @@ import 'package:nour/src/features/profile/ui/pages/profile_page.dart' as _i66;
 import 'package:nour/src/features/profile/ui/pages/profile_statistics_page.dart'
     as _i67;
 import 'package:nour/src/features/profile/ui/pages/reward_daily_dhikr_page.dart'
-    as _i73;
+    as _i76;
 import 'package:nour/src/features/profile/ui/pages/reward_streak_page.dart'
-    as _i74;
-import 'package:nour/src/features/quiz/ui/pages/quiz_page.dart' as _i71;
+    as _i77;
+import 'package:nour/src/features/quiz/ui/pages/quiz_page.dart' as _i74;
+import 'package:nour/src/features/quiz_history/data/models/quiz_history_models.dart'
+    as _i95;
+import 'package:nour/src/features/quiz_history/ui/pages/quiz_history_game_page.dart'
+    as _i71;
+import 'package:nour/src/features/quiz_history/ui/pages/quiz_history_map_page.dart'
+    as _i72;
+import 'package:nour/src/features/quiz_history/ui/pages/quiz_history_universes_page.dart'
+    as _i73;
 import 'package:nour/src/features/quran/ui/pages/ayah_reader_page.dart' as _i5;
 import 'package:nour/src/features/quran/ui/pages/daily_ayah_page.dart' as _i8;
 import 'package:nour/src/features/quran/ui/pages/surah_detail_page.dart'
-    as _i81;
-import 'package:nour/src/features/root_page.dart' as _i75;
+    as _i84;
+import 'package:nour/src/features/root_page.dart' as _i78;
 import 'package:nour/src/features/settings/ui/pages/favorite_reciter_page.dart'
     as _i24;
 import 'package:nour/src/features/settings/ui/pages/language_page.dart' as _i33;
 import 'package:nour/src/features/settings/ui/pages/reminders_page.dart'
-    as _i72;
-import 'package:nour/src/features/settings/ui/pages/settings_page.dart' as _i76;
-import 'package:nour/src/features/source/ui/pages/source_page.dart' as _i79;
+    as _i75;
+import 'package:nour/src/features/settings/ui/pages/settings_page.dart' as _i79;
+import 'package:nour/src/features/source/ui/pages/source_page.dart' as _i82;
 import 'package:nour/src/features/tools/ui/pages/calendar_page.dart' as _i6;
 import 'package:nour/src/features/tools/ui/pages/prayer_times_page.dart'
     as _i64;
 import 'package:nour/src/features/tools/ui/pages/qibla_finder_page.dart'
     as _i70;
-import 'package:nour/src/features/tools/ui/pages/tools_page.dart' as _i82;
+import 'package:nour/src/features/tools/ui/pages/tools_page.dart' as _i85;
 import 'package:nour/src/features/tools/ui/pages/zakat_calculator_page.dart'
-    as _i86;
-import 'package:nour/src/features/webview/ui/pages/web_view_page.dart' as _i84;
+    as _i89;
+import 'package:nour/src/features/webview/ui/pages/web_view_page.dart' as _i87;
 
 /// generated route for
 /// [_i1.AccountInformationPage]
-class AccountInformationRoute extends _i89.PageRouteInfo<void> {
-  const AccountInformationRoute({List<_i89.PageRouteInfo>? children})
+class AccountInformationRoute extends _i92.PageRouteInfo<void> {
+  const AccountInformationRoute({List<_i92.PageRouteInfo>? children})
     : super(AccountInformationRoute.name, initialChildren: children);
 
   static const String name = 'AccountInformationRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i1.AccountInformationPage();
@@ -177,12 +186,12 @@ class AccountInformationRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.AdhkarDetailPage]
-class AdhkarDetailRoute extends _i89.PageRouteInfo<AdhkarDetailRouteArgs> {
+class AdhkarDetailRoute extends _i92.PageRouteInfo<AdhkarDetailRouteArgs> {
   AdhkarDetailRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int subcategoryId,
     int? initialAdhkarId,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          AdhkarDetailRoute.name,
          args: AdhkarDetailRouteArgs(
@@ -197,7 +206,7 @@ class AdhkarDetailRoute extends _i89.PageRouteInfo<AdhkarDetailRouteArgs> {
 
   static const String name = 'AdhkarDetailRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -224,7 +233,7 @@ class AdhkarDetailRouteArgs {
     this.initialAdhkarId,
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int subcategoryId;
 
@@ -251,13 +260,13 @@ class AdhkarDetailRouteArgs {
 
 /// generated route for
 /// [_i3.AdhkarsListPage]
-class AdhkarsListRoute extends _i89.PageRouteInfo<void> {
-  const AdhkarsListRoute({List<_i89.PageRouteInfo>? children})
+class AdhkarsListRoute extends _i92.PageRouteInfo<void> {
+  const AdhkarsListRoute({List<_i92.PageRouteInfo>? children})
     : super(AdhkarsListRoute.name, initialChildren: children);
 
   static const String name = 'AdhkarsListRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i3.AdhkarsListPage();
@@ -267,13 +276,13 @@ class AdhkarsListRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i4.AdminDashboardPage]
-class AdminDashboardRoute extends _i89.PageRouteInfo<void> {
-  const AdminDashboardRoute({List<_i89.PageRouteInfo>? children})
+class AdminDashboardRoute extends _i92.PageRouteInfo<void> {
+  const AdminDashboardRoute({List<_i92.PageRouteInfo>? children})
     : super(AdminDashboardRoute.name, initialChildren: children);
 
   static const String name = 'AdminDashboardRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i4.AdminDashboardPage();
@@ -283,13 +292,13 @@ class AdminDashboardRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i5.AyahReaderPage]
-class AyahReaderRoute extends _i89.PageRouteInfo<AyahReaderRouteArgs> {
+class AyahReaderRoute extends _i92.PageRouteInfo<AyahReaderRouteArgs> {
   AyahReaderRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int surahNumber,
     int initialAyah = 1,
     bool recordProgress = true,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          AyahReaderRoute.name,
          args: AyahReaderRouteArgs(
@@ -305,7 +314,7 @@ class AyahReaderRoute extends _i89.PageRouteInfo<AyahReaderRouteArgs> {
 
   static const String name = 'AyahReaderRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -335,7 +344,7 @@ class AyahReaderRouteArgs {
     this.recordProgress = true,
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int surahNumber;
 
@@ -368,13 +377,13 @@ class AyahReaderRouteArgs {
 
 /// generated route for
 /// [_i6.CalendarPage]
-class CalendarRoute extends _i89.PageRouteInfo<void> {
-  const CalendarRoute({List<_i89.PageRouteInfo>? children})
+class CalendarRoute extends _i92.PageRouteInfo<void> {
+  const CalendarRoute({List<_i92.PageRouteInfo>? children})
     : super(CalendarRoute.name, initialChildren: children);
 
   static const String name = 'CalendarRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i6.CalendarPage();
@@ -384,14 +393,14 @@ class CalendarRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i7.CheckoutPage]
-class CheckoutRoute extends _i89.PageRouteInfo<CheckoutRouteArgs> {
+class CheckoutRoute extends _i92.PageRouteInfo<CheckoutRouteArgs> {
   CheckoutRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int projectId,
     double amount = 10,
     String frequency = 'oneTime',
     bool isZakat = false,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          CheckoutRoute.name,
          args: CheckoutRouteArgs(
@@ -412,7 +421,7 @@ class CheckoutRoute extends _i89.PageRouteInfo<CheckoutRouteArgs> {
 
   static const String name = 'CheckoutRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -445,7 +454,7 @@ class CheckoutRouteArgs {
     this.isZakat = false,
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int projectId;
 
@@ -482,13 +491,13 @@ class CheckoutRouteArgs {
 
 /// generated route for
 /// [_i8.DailyAyahPage]
-class DailyAyahRoute extends _i89.PageRouteInfo<void> {
-  const DailyAyahRoute({List<_i89.PageRouteInfo>? children})
+class DailyAyahRoute extends _i92.PageRouteInfo<void> {
+  const DailyAyahRoute({List<_i92.PageRouteInfo>? children})
     : super(DailyAyahRoute.name, initialChildren: children);
 
   static const String name = 'DailyAyahRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i8.DailyAyahPage();
@@ -498,13 +507,13 @@ class DailyAyahRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i9.DailyDuaPage]
-class DailyDuaRoute extends _i89.PageRouteInfo<void> {
-  const DailyDuaRoute({List<_i89.PageRouteInfo>? children})
+class DailyDuaRoute extends _i92.PageRouteInfo<void> {
+  const DailyDuaRoute({List<_i92.PageRouteInfo>? children})
     : super(DailyDuaRoute.name, initialChildren: children);
 
   static const String name = 'DailyDuaRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i9.DailyDuaPage();
@@ -514,13 +523,13 @@ class DailyDuaRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i10.DashboardPage]
-class DashboardRoute extends _i89.PageRouteInfo<void> {
-  const DashboardRoute({List<_i89.PageRouteInfo>? children})
+class DashboardRoute extends _i92.PageRouteInfo<void> {
+  const DashboardRoute({List<_i92.PageRouteInfo>? children})
     : super(DashboardRoute.name, initialChildren: children);
 
   static const String name = 'DashboardRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i10.DashboardPage();
@@ -530,13 +539,13 @@ class DashboardRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i11.DashboardRouterPage]
-class DashboardRouterRoute extends _i89.PageRouteInfo<void> {
-  const DashboardRouterRoute({List<_i89.PageRouteInfo>? children})
+class DashboardRouterRoute extends _i92.PageRouteInfo<void> {
+  const DashboardRouterRoute({List<_i92.PageRouteInfo>? children})
     : super(DashboardRouterRoute.name, initialChildren: children);
 
   static const String name = 'DashboardRouterRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i11.DashboardRouterPage();
@@ -546,11 +555,11 @@ class DashboardRouterRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i12.DhikrPage]
-class DhikrRoute extends _i89.PageRouteInfo<DhikrRouteArgs> {
+class DhikrRoute extends _i92.PageRouteInfo<DhikrRouteArgs> {
   DhikrRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     int selectedId = 0,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          DhikrRoute.name,
          args: DhikrRouteArgs(key: key, selectedId: selectedId),
@@ -560,7 +569,7 @@ class DhikrRoute extends _i89.PageRouteInfo<DhikrRouteArgs> {
 
   static const String name = 'DhikrRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final queryParams = data.queryParams;
@@ -575,7 +584,7 @@ class DhikrRoute extends _i89.PageRouteInfo<DhikrRouteArgs> {
 class DhikrRouteArgs {
   const DhikrRouteArgs({this.key, this.selectedId = 0});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int selectedId;
 
@@ -597,13 +606,13 @@ class DhikrRouteArgs {
 
 /// generated route for
 /// [_i13.DhikrsListPage]
-class DhikrsListRoute extends _i89.PageRouteInfo<void> {
-  const DhikrsListRoute({List<_i89.PageRouteInfo>? children})
+class DhikrsListRoute extends _i92.PageRouteInfo<void> {
+  const DhikrsListRoute({List<_i92.PageRouteInfo>? children})
     : super(DhikrsListRoute.name, initialChildren: children);
 
   static const String name = 'DhikrsListRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i13.DhikrsListPage();
@@ -613,13 +622,13 @@ class DhikrsListRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i14.DonationRewardPage]
-class DonationRewardRoute extends _i89.PageRouteInfo<DonationRewardRouteArgs> {
+class DonationRewardRoute extends _i92.PageRouteInfo<DonationRewardRouteArgs> {
   DonationRewardRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int projectId,
     double amount = 0,
     String frequency = 'oneTime',
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          DonationRewardRoute.name,
          args: DonationRewardRouteArgs(
@@ -635,7 +644,7 @@ class DonationRewardRoute extends _i89.PageRouteInfo<DonationRewardRouteArgs> {
 
   static const String name = 'DonationRewardRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -665,7 +674,7 @@ class DonationRewardRouteArgs {
     this.frequency = 'oneTime',
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int projectId;
 
@@ -695,12 +704,12 @@ class DonationRewardRouteArgs {
 
 /// generated route for
 /// [_i15.DuaDetailPage]
-class DuaDetailRoute extends _i89.PageRouteInfo<DuaDetailRouteArgs> {
+class DuaDetailRoute extends _i92.PageRouteInfo<DuaDetailRouteArgs> {
   DuaDetailRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int initialDuaId,
     bool recordProgress = true,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          DuaDetailRoute.name,
          args: DuaDetailRouteArgs(
@@ -715,7 +724,7 @@ class DuaDetailRoute extends _i89.PageRouteInfo<DuaDetailRouteArgs> {
 
   static const String name = 'DuaDetailRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -742,7 +751,7 @@ class DuaDetailRouteArgs {
     this.recordProgress = true,
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int initialDuaId;
 
@@ -769,13 +778,13 @@ class DuaDetailRouteArgs {
 
 /// generated route for
 /// [_i16.DuaListPage]
-class DuaListRoute extends _i89.PageRouteInfo<void> {
-  const DuaListRoute({List<_i89.PageRouteInfo>? children})
+class DuaListRoute extends _i92.PageRouteInfo<void> {
+  const DuaListRoute({List<_i92.PageRouteInfo>? children})
     : super(DuaListRoute.name, initialChildren: children);
 
   static const String name = 'DuaListRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i16.DuaListPage();
@@ -785,11 +794,11 @@ class DuaListRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i17.DuaWallCreatePage]
-class DuaWallCreateRoute extends _i89.PageRouteInfo<DuaWallCreateRouteArgs> {
+class DuaWallCreateRoute extends _i92.PageRouteInfo<DuaWallCreateRouteArgs> {
   DuaWallCreateRoute({
-    _i90.Key? key,
-    _i91.DuaWallMyDuaModel? editing,
-    List<_i89.PageRouteInfo>? children,
+    _i93.Key? key,
+    _i94.DuaWallMyDuaModel? editing,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          DuaWallCreateRoute.name,
          args: DuaWallCreateRouteArgs(key: key, editing: editing),
@@ -798,7 +807,7 @@ class DuaWallCreateRoute extends _i89.PageRouteInfo<DuaWallCreateRouteArgs> {
 
   static const String name = 'DuaWallCreateRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<DuaWallCreateRouteArgs>(
@@ -812,9 +821,9 @@ class DuaWallCreateRoute extends _i89.PageRouteInfo<DuaWallCreateRouteArgs> {
 class DuaWallCreateRouteArgs {
   const DuaWallCreateRouteArgs({this.key, this.editing});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
-  final _i91.DuaWallMyDuaModel? editing;
+  final _i94.DuaWallMyDuaModel? editing;
 
   @override
   String toString() {
@@ -834,13 +843,13 @@ class DuaWallCreateRouteArgs {
 
 /// generated route for
 /// [_i18.DuaWallMinePage]
-class DuaWallMineRoute extends _i89.PageRouteInfo<void> {
-  const DuaWallMineRoute({List<_i89.PageRouteInfo>? children})
+class DuaWallMineRoute extends _i92.PageRouteInfo<void> {
+  const DuaWallMineRoute({List<_i92.PageRouteInfo>? children})
     : super(DuaWallMineRoute.name, initialChildren: children);
 
   static const String name = 'DuaWallMineRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i18.DuaWallMinePage();
@@ -850,13 +859,13 @@ class DuaWallMineRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i19.DuaWallPage]
-class DuaWallRoute extends _i89.PageRouteInfo<void> {
-  const DuaWallRoute({List<_i89.PageRouteInfo>? children})
+class DuaWallRoute extends _i92.PageRouteInfo<void> {
+  const DuaWallRoute({List<_i92.PageRouteInfo>? children})
     : super(DuaWallRoute.name, initialChildren: children);
 
   static const String name = 'DuaWallRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i19.DuaWallPage();
@@ -866,11 +875,11 @@ class DuaWallRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i20.DuaWallSharedPage]
-class DuaWallSharedRoute extends _i89.PageRouteInfo<DuaWallSharedRouteArgs> {
+class DuaWallSharedRoute extends _i92.PageRouteInfo<DuaWallSharedRouteArgs> {
   DuaWallSharedRoute({
-    _i90.Key? key,
-    required _i91.DuaWallMyDuaModel dua,
-    List<_i89.PageRouteInfo>? children,
+    _i93.Key? key,
+    required _i94.DuaWallMyDuaModel dua,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          DuaWallSharedRoute.name,
          args: DuaWallSharedRouteArgs(key: key, dua: dua),
@@ -879,7 +888,7 @@ class DuaWallSharedRoute extends _i89.PageRouteInfo<DuaWallSharedRouteArgs> {
 
   static const String name = 'DuaWallSharedRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<DuaWallSharedRouteArgs>();
@@ -891,9 +900,9 @@ class DuaWallSharedRoute extends _i89.PageRouteInfo<DuaWallSharedRouteArgs> {
 class DuaWallSharedRouteArgs {
   const DuaWallSharedRouteArgs({this.key, required this.dua});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
-  final _i91.DuaWallMyDuaModel dua;
+  final _i94.DuaWallMyDuaModel dua;
 
   @override
   String toString() {
@@ -913,11 +922,11 @@ class DuaWallSharedRouteArgs {
 
 /// generated route for
 /// [_i21.FamilyHubPage]
-class FamilyHubRoute extends _i89.PageRouteInfo<FamilyHubRouteArgs> {
+class FamilyHubRoute extends _i92.PageRouteInfo<FamilyHubRouteArgs> {
   FamilyHubRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     bool openInvite = false,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          FamilyHubRoute.name,
          args: FamilyHubRouteArgs(key: key, openInvite: openInvite),
@@ -927,7 +936,7 @@ class FamilyHubRoute extends _i89.PageRouteInfo<FamilyHubRouteArgs> {
 
   static const String name = 'FamilyHubRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final queryParams = data.queryParams;
@@ -944,7 +953,7 @@ class FamilyHubRoute extends _i89.PageRouteInfo<FamilyHubRouteArgs> {
 class FamilyHubRouteArgs {
   const FamilyHubRouteArgs({this.key, this.openInvite = false});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final bool openInvite;
 
@@ -966,12 +975,12 @@ class FamilyHubRouteArgs {
 
 /// generated route for
 /// [_i22.FamilyJoinPage]
-class FamilyJoinRoute extends _i89.PageRouteInfo<FamilyJoinRouteArgs> {
+class FamilyJoinRoute extends _i92.PageRouteInfo<FamilyJoinRouteArgs> {
   FamilyJoinRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     String? code,
     String entry = 'typed',
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          FamilyJoinRoute.name,
          args: FamilyJoinRouteArgs(key: key, code: code, entry: entry),
@@ -981,7 +990,7 @@ class FamilyJoinRoute extends _i89.PageRouteInfo<FamilyJoinRouteArgs> {
 
   static const String name = 'FamilyJoinRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final queryParams = data.queryParams;
@@ -1003,7 +1012,7 @@ class FamilyJoinRoute extends _i89.PageRouteInfo<FamilyJoinRouteArgs> {
 class FamilyJoinRouteArgs {
   const FamilyJoinRouteArgs({this.key, this.code, this.entry = 'typed'});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final String? code;
 
@@ -1027,13 +1036,13 @@ class FamilyJoinRouteArgs {
 
 /// generated route for
 /// [_i23.FamilyScanPage]
-class FamilyScanRoute extends _i89.PageRouteInfo<void> {
-  const FamilyScanRoute({List<_i89.PageRouteInfo>? children})
+class FamilyScanRoute extends _i92.PageRouteInfo<void> {
+  const FamilyScanRoute({List<_i92.PageRouteInfo>? children})
     : super(FamilyScanRoute.name, initialChildren: children);
 
   static const String name = 'FamilyScanRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i23.FamilyScanPage();
@@ -1043,13 +1052,13 @@ class FamilyScanRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i24.FavoriteReciterPage]
-class FavoriteReciterRoute extends _i89.PageRouteInfo<void> {
-  const FavoriteReciterRoute({List<_i89.PageRouteInfo>? children})
+class FavoriteReciterRoute extends _i92.PageRouteInfo<void> {
+  const FavoriteReciterRoute({List<_i92.PageRouteInfo>? children})
     : super(FavoriteReciterRoute.name, initialChildren: children);
 
   static const String name = 'FavoriteReciterRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i24.FavoriteReciterPage();
@@ -1059,13 +1068,13 @@ class FavoriteReciterRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i25.FavoritesPage]
-class FavoritesRoute extends _i89.PageRouteInfo<void> {
-  const FavoritesRoute({List<_i89.PageRouteInfo>? children})
+class FavoritesRoute extends _i92.PageRouteInfo<void> {
+  const FavoritesRoute({List<_i92.PageRouteInfo>? children})
     : super(FavoritesRoute.name, initialChildren: children);
 
   static const String name = 'FavoritesRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i25.FavoritesPage();
@@ -1076,11 +1085,11 @@ class FavoritesRoute extends _i89.PageRouteInfo<void> {
 /// generated route for
 /// [_i26.HadithCollectionDetailPage]
 class HadithCollectionDetailRoute
-    extends _i89.PageRouteInfo<HadithCollectionDetailRouteArgs> {
+    extends _i92.PageRouteInfo<HadithCollectionDetailRouteArgs> {
   HadithCollectionDetailRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int collectionId,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          HadithCollectionDetailRoute.name,
          args: HadithCollectionDetailRouteArgs(
@@ -1093,7 +1102,7 @@ class HadithCollectionDetailRoute
 
   static const String name = 'HadithCollectionDetailRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1113,7 +1122,7 @@ class HadithCollectionDetailRoute
 class HadithCollectionDetailRouteArgs {
   const HadithCollectionDetailRouteArgs({this.key, required this.collectionId});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int collectionId;
 
@@ -1135,13 +1144,13 @@ class HadithCollectionDetailRouteArgs {
 
 /// generated route for
 /// [_i27.HadithDetailPage]
-class HadithDetailRoute extends _i89.PageRouteInfo<HadithDetailRouteArgs> {
+class HadithDetailRoute extends _i92.PageRouteInfo<HadithDetailRouteArgs> {
   HadithDetailRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int collectionId,
     required int initialHadithId,
     bool recordProgress = true,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          HadithDetailRoute.name,
          args: HadithDetailRouteArgs(
@@ -1160,7 +1169,7 @@ class HadithDetailRoute extends _i89.PageRouteInfo<HadithDetailRouteArgs> {
 
   static const String name = 'HadithDetailRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1190,7 +1199,7 @@ class HadithDetailRouteArgs {
     this.recordProgress = true,
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int collectionId;
 
@@ -1223,13 +1232,13 @@ class HadithDetailRouteArgs {
 
 /// generated route for
 /// [_i28.HomePage]
-class HomeRoute extends _i89.PageRouteInfo<void> {
-  const HomeRoute({List<_i89.PageRouteInfo>? children})
+class HomeRoute extends _i92.PageRouteInfo<void> {
+  const HomeRoute({List<_i92.PageRouteInfo>? children})
     : super(HomeRoute.name, initialChildren: children);
 
   static const String name = 'HomeRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i28.HomePage();
@@ -1239,13 +1248,13 @@ class HomeRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i29.HomeRouterPage]
-class HomeRouterRoute extends _i89.PageRouteInfo<void> {
-  const HomeRouterRoute({List<_i89.PageRouteInfo>? children})
+class HomeRouterRoute extends _i92.PageRouteInfo<void> {
+  const HomeRouterRoute({List<_i92.PageRouteInfo>? children})
     : super(HomeRouterRoute.name, initialChildren: children);
 
   static const String name = 'HomeRouterRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i29.HomeRouterPage();
@@ -1255,13 +1264,13 @@ class HomeRouterRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i30.ImpactPage]
-class ImpactRoute extends _i89.PageRouteInfo<void> {
-  const ImpactRoute({List<_i89.PageRouteInfo>? children})
+class ImpactRoute extends _i92.PageRouteInfo<void> {
+  const ImpactRoute({List<_i92.PageRouteInfo>? children})
     : super(ImpactRoute.name, initialChildren: children);
 
   static const String name = 'ImpactRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i30.ImpactPage();
@@ -1272,11 +1281,11 @@ class ImpactRoute extends _i89.PageRouteInfo<void> {
 /// generated route for
 /// [_i31.ImpactProjectDetailPage]
 class ImpactProjectDetailRoute
-    extends _i89.PageRouteInfo<ImpactProjectDetailRouteArgs> {
+    extends _i92.PageRouteInfo<ImpactProjectDetailRouteArgs> {
   ImpactProjectDetailRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int projectId,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          ImpactProjectDetailRoute.name,
          args: ImpactProjectDetailRouteArgs(key: key, projectId: projectId),
@@ -1286,7 +1295,7 @@ class ImpactProjectDetailRoute
 
   static const String name = 'ImpactProjectDetailRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1305,7 +1314,7 @@ class ImpactProjectDetailRoute
 class ImpactProjectDetailRouteArgs {
   const ImpactProjectDetailRouteArgs({this.key, required this.projectId});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int projectId;
 
@@ -1327,13 +1336,13 @@ class ImpactProjectDetailRouteArgs {
 
 /// generated route for
 /// [_i32.ImpactRouterPage]
-class ImpactRouterRoute extends _i89.PageRouteInfo<void> {
-  const ImpactRouterRoute({List<_i89.PageRouteInfo>? children})
+class ImpactRouterRoute extends _i92.PageRouteInfo<void> {
+  const ImpactRouterRoute({List<_i92.PageRouteInfo>? children})
     : super(ImpactRouterRoute.name, initialChildren: children);
 
   static const String name = 'ImpactRouterRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i32.ImpactRouterPage();
@@ -1343,13 +1352,13 @@ class ImpactRouterRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i33.LanguagePage]
-class LanguageRoute extends _i89.PageRouteInfo<void> {
-  const LanguageRoute({List<_i89.PageRouteInfo>? children})
+class LanguageRoute extends _i92.PageRouteInfo<void> {
+  const LanguageRoute({List<_i92.PageRouteInfo>? children})
     : super(LanguageRoute.name, initialChildren: children);
 
   static const String name = 'LanguageRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i33.LanguagePage();
@@ -1359,13 +1368,13 @@ class LanguageRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i34.ManageSubscriptionPage]
-class ManageSubscriptionRoute extends _i89.PageRouteInfo<void> {
-  const ManageSubscriptionRoute({List<_i89.PageRouteInfo>? children})
+class ManageSubscriptionRoute extends _i92.PageRouteInfo<void> {
+  const ManageSubscriptionRoute({List<_i92.PageRouteInfo>? children})
     : super(ManageSubscriptionRoute.name, initialChildren: children);
 
   static const String name = 'ManageSubscriptionRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i34.ManageSubscriptionPage();
@@ -1376,11 +1385,11 @@ class ManageSubscriptionRoute extends _i89.PageRouteInfo<void> {
 /// generated route for
 /// [_i35.MosqueAdminCampaignFormPage]
 class MosqueAdminCampaignFormRoute
-    extends _i89.PageRouteInfo<MosqueAdminCampaignFormRouteArgs> {
+    extends _i92.PageRouteInfo<MosqueAdminCampaignFormRouteArgs> {
   MosqueAdminCampaignFormRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     int? campaignId,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          MosqueAdminCampaignFormRoute.name,
          args: MosqueAdminCampaignFormRouteArgs(
@@ -1393,7 +1402,7 @@ class MosqueAdminCampaignFormRoute
 
   static const String name = 'MosqueAdminCampaignFormRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final queryParams = data.queryParams;
@@ -1413,7 +1422,7 @@ class MosqueAdminCampaignFormRoute
 class MosqueAdminCampaignFormRouteArgs {
   const MosqueAdminCampaignFormRouteArgs({this.key, this.campaignId});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int? campaignId;
 
@@ -1436,11 +1445,11 @@ class MosqueAdminCampaignFormRouteArgs {
 /// generated route for
 /// [_i36.MosqueAdminCampaignPage]
 class MosqueAdminCampaignRoute
-    extends _i89.PageRouteInfo<MosqueAdminCampaignRouteArgs> {
+    extends _i92.PageRouteInfo<MosqueAdminCampaignRouteArgs> {
   MosqueAdminCampaignRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int campaignId,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          MosqueAdminCampaignRoute.name,
          args: MosqueAdminCampaignRouteArgs(key: key, campaignId: campaignId),
@@ -1450,7 +1459,7 @@ class MosqueAdminCampaignRoute
 
   static const String name = 'MosqueAdminCampaignRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1470,7 +1479,7 @@ class MosqueAdminCampaignRoute
 class MosqueAdminCampaignRouteArgs {
   const MosqueAdminCampaignRouteArgs({this.key, required this.campaignId});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int campaignId;
 
@@ -1492,13 +1501,13 @@ class MosqueAdminCampaignRouteArgs {
 
 /// generated route for
 /// [_i37.MosqueAdminCampaignsPage]
-class MosqueAdminCampaignsRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminCampaignsRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminCampaignsRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminCampaignsRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminCampaignsRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminCampaignsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i37.MosqueAdminCampaignsPage();
@@ -1508,13 +1517,13 @@ class MosqueAdminCampaignsRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i38.MosqueAdminCommunityPage]
-class MosqueAdminCommunityRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminCommunityRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminCommunityRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminCommunityRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminCommunityRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminCommunityRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i38.MosqueAdminCommunityPage();
@@ -1524,13 +1533,13 @@ class MosqueAdminCommunityRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i39.MosqueAdminCreatePostPage]
-class MosqueAdminCreatePostRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminCreatePostRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminCreatePostRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminCreatePostRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminCreatePostRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminCreatePostRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i39.MosqueAdminCreatePostPage();
@@ -1540,13 +1549,13 @@ class MosqueAdminCreatePostRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i40.MosqueAdminDashboardPage]
-class MosqueAdminDashboardRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminDashboardRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminDashboardRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminDashboardRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminDashboardRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminDashboardRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i40.MosqueAdminDashboardPage();
@@ -1556,13 +1565,13 @@ class MosqueAdminDashboardRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i41.MosqueAdminDonorsPage]
-class MosqueAdminDonorsRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminDonorsRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminDonorsRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminDonorsRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminDonorsRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminDonorsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i41.MosqueAdminDonorsPage();
@@ -1572,13 +1581,13 @@ class MosqueAdminDonorsRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i42.MosqueAdminEditProfilePage]
-class MosqueAdminEditProfileRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminEditProfileRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminEditProfileRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminEditProfileRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminEditProfileRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminEditProfileRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i42.MosqueAdminEditProfilePage();
@@ -1588,9 +1597,9 @@ class MosqueAdminEditProfileRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i43.MosqueAdminFundraisingSettingsPage]
-class MosqueAdminFundraisingSettingsRoute extends _i89.PageRouteInfo<void> {
+class MosqueAdminFundraisingSettingsRoute extends _i92.PageRouteInfo<void> {
   const MosqueAdminFundraisingSettingsRoute({
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          MosqueAdminFundraisingSettingsRoute.name,
          initialChildren: children,
@@ -1598,7 +1607,7 @@ class MosqueAdminFundraisingSettingsRoute extends _i89.PageRouteInfo<void> {
 
   static const String name = 'MosqueAdminFundraisingSettingsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i43.MosqueAdminFundraisingSettingsPage();
@@ -1608,13 +1617,13 @@ class MosqueAdminFundraisingSettingsRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i44.MosqueAdminMosquePage]
-class MosqueAdminMosqueRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminMosqueRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminMosqueRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminMosqueRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminMosqueRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminMosqueRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i44.MosqueAdminMosquePage();
@@ -1624,13 +1633,13 @@ class MosqueAdminMosqueRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i45.MosqueAdminNotificationsPage]
-class MosqueAdminNotificationsRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminNotificationsRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminNotificationsRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminNotificationsRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminNotificationsRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminNotificationsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i45.MosqueAdminNotificationsPage();
@@ -1641,12 +1650,12 @@ class MosqueAdminNotificationsRoute extends _i89.PageRouteInfo<void> {
 /// generated route for
 /// [_i46.MosqueAdminPostFormPage]
 class MosqueAdminPostFormRoute
-    extends _i89.PageRouteInfo<MosqueAdminPostFormRouteArgs> {
+    extends _i92.PageRouteInfo<MosqueAdminPostFormRouteArgs> {
   MosqueAdminPostFormRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required String type,
     int? postId,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          MosqueAdminPostFormRoute.name,
          args: MosqueAdminPostFormRouteArgs(
@@ -1660,7 +1669,7 @@ class MosqueAdminPostFormRoute
 
   static const String name = 'MosqueAdminPostFormRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1684,7 +1693,7 @@ class MosqueAdminPostFormRouteArgs {
     this.postId,
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final String type;
 
@@ -1709,11 +1718,11 @@ class MosqueAdminPostFormRouteArgs {
 /// generated route for
 /// [_i47.MosqueAdminReceiptsPage]
 class MosqueAdminReceiptsRoute
-    extends _i89.PageRouteInfo<MosqueAdminReceiptsRouteArgs> {
+    extends _i92.PageRouteInfo<MosqueAdminReceiptsRouteArgs> {
   MosqueAdminReceiptsRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     bool mine = false,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          MosqueAdminReceiptsRoute.name,
          args: MosqueAdminReceiptsRouteArgs(key: key, mine: mine),
@@ -1723,7 +1732,7 @@ class MosqueAdminReceiptsRoute
 
   static const String name = 'MosqueAdminReceiptsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final queryParams = data.queryParams;
@@ -1740,7 +1749,7 @@ class MosqueAdminReceiptsRoute
 class MosqueAdminReceiptsRouteArgs {
   const MosqueAdminReceiptsRouteArgs({this.key, this.mine = false});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final bool mine;
 
@@ -1762,13 +1771,13 @@ class MosqueAdminReceiptsRouteArgs {
 
 /// generated route for
 /// [_i48.MosqueAdminSadaqaSettingsPage]
-class MosqueAdminSadaqaSettingsRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminSadaqaSettingsRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminSadaqaSettingsRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminSadaqaSettingsRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminSadaqaSettingsRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminSadaqaSettingsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i48.MosqueAdminSadaqaSettingsPage();
@@ -1778,13 +1787,13 @@ class MosqueAdminSadaqaSettingsRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i49.MosqueAdminShellPage]
-class MosqueAdminShellRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminShellRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminShellRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminShellRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminShellRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminShellRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i49.MosqueAdminShellPage();
@@ -1794,13 +1803,13 @@ class MosqueAdminShellRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i50.MosqueAdminStripePage]
-class MosqueAdminStripeRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminStripeRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminStripeRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminStripeRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminStripeRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminStripeRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i50.MosqueAdminStripePage();
@@ -1810,13 +1819,13 @@ class MosqueAdminStripeRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i51.MosqueAdminTaxSettingsPage]
-class MosqueAdminTaxSettingsRoute extends _i89.PageRouteInfo<void> {
-  const MosqueAdminTaxSettingsRoute({List<_i89.PageRouteInfo>? children})
+class MosqueAdminTaxSettingsRoute extends _i92.PageRouteInfo<void> {
+  const MosqueAdminTaxSettingsRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueAdminTaxSettingsRoute.name, initialChildren: children);
 
   static const String name = 'MosqueAdminTaxSettingsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i51.MosqueAdminTaxSettingsPage();
@@ -1827,11 +1836,11 @@ class MosqueAdminTaxSettingsRoute extends _i89.PageRouteInfo<void> {
 /// generated route for
 /// [_i52.MosqueBecomeMemberPage]
 class MosqueBecomeMemberRoute
-    extends _i89.PageRouteInfo<MosqueBecomeMemberRouteArgs> {
+    extends _i92.PageRouteInfo<MosqueBecomeMemberRouteArgs> {
   MosqueBecomeMemberRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int mosqueId,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          MosqueBecomeMemberRoute.name,
          args: MosqueBecomeMemberRouteArgs(key: key, mosqueId: mosqueId),
@@ -1841,7 +1850,7 @@ class MosqueBecomeMemberRoute
 
   static const String name = 'MosqueBecomeMemberRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1860,7 +1869,7 @@ class MosqueBecomeMemberRoute
 class MosqueBecomeMemberRouteArgs {
   const MosqueBecomeMemberRouteArgs({this.key, required this.mosqueId});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int mosqueId;
 
@@ -1882,12 +1891,12 @@ class MosqueBecomeMemberRouteArgs {
 
 /// generated route for
 /// [_i53.MosqueCampaignPage]
-class MosqueCampaignRoute extends _i89.PageRouteInfo<MosqueCampaignRouteArgs> {
+class MosqueCampaignRoute extends _i92.PageRouteInfo<MosqueCampaignRouteArgs> {
   MosqueCampaignRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int mosqueId,
     required int campaignId,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          MosqueCampaignRoute.name,
          args: MosqueCampaignRouteArgs(
@@ -1901,7 +1910,7 @@ class MosqueCampaignRoute extends _i89.PageRouteInfo<MosqueCampaignRouteArgs> {
 
   static const String name = 'MosqueCampaignRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -1927,7 +1936,7 @@ class MosqueCampaignRouteArgs {
     required this.campaignId,
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int mosqueId;
 
@@ -1953,15 +1962,15 @@ class MosqueCampaignRouteArgs {
 
 /// generated route for
 /// [_i54.MosqueCheckoutPage]
-class MosqueCheckoutRoute extends _i89.PageRouteInfo<MosqueCheckoutRouteArgs> {
+class MosqueCheckoutRoute extends _i92.PageRouteInfo<MosqueCheckoutRouteArgs> {
   MosqueCheckoutRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int mosqueId,
     double amount = 10,
     String frequency = 'oneTime',
     int? campaignId,
     int? membershipId,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          MosqueCheckoutRoute.name,
          args: MosqueCheckoutRouteArgs(
@@ -1984,7 +1993,7 @@ class MosqueCheckoutRoute extends _i89.PageRouteInfo<MosqueCheckoutRouteArgs> {
 
   static const String name = 'MosqueCheckoutRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2020,7 +2029,7 @@ class MosqueCheckoutRouteArgs {
     this.membershipId,
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int mosqueId;
 
@@ -2061,13 +2070,13 @@ class MosqueCheckoutRouteArgs {
 
 /// generated route for
 /// [_i55.MosqueOnboardingPage]
-class MosqueOnboardingRoute extends _i89.PageRouteInfo<void> {
-  const MosqueOnboardingRoute({List<_i89.PageRouteInfo>? children})
+class MosqueOnboardingRoute extends _i92.PageRouteInfo<void> {
+  const MosqueOnboardingRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueOnboardingRoute.name, initialChildren: children);
 
   static const String name = 'MosqueOnboardingRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i55.MosqueOnboardingPage();
@@ -2077,13 +2086,13 @@ class MosqueOnboardingRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i56.MosqueProfilePage]
-class MosqueProfileRoute extends _i89.PageRouteInfo<MosqueProfileRouteArgs> {
+class MosqueProfileRoute extends _i92.PageRouteInfo<MosqueProfileRouteArgs> {
   MosqueProfileRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int mosqueId,
     String? tab,
     int? postId,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          MosqueProfileRoute.name,
          args: MosqueProfileRouteArgs(
@@ -2099,7 +2108,7 @@ class MosqueProfileRoute extends _i89.PageRouteInfo<MosqueProfileRouteArgs> {
 
   static const String name = 'MosqueProfileRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2129,7 +2138,7 @@ class MosqueProfileRouteArgs {
     this.postId,
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int mosqueId;
 
@@ -2159,13 +2168,13 @@ class MosqueProfileRouteArgs {
 
 /// generated route for
 /// [_i57.MosqueReviewPage]
-class MosqueReviewRoute extends _i89.PageRouteInfo<void> {
-  const MosqueReviewRoute({List<_i89.PageRouteInfo>? children})
+class MosqueReviewRoute extends _i92.PageRouteInfo<void> {
+  const MosqueReviewRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueReviewRoute.name, initialChildren: children);
 
   static const String name = 'MosqueReviewRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i57.MosqueReviewPage();
@@ -2175,15 +2184,15 @@ class MosqueReviewRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i58.MosqueRewardPage]
-class MosqueRewardRoute extends _i89.PageRouteInfo<MosqueRewardRouteArgs> {
+class MosqueRewardRoute extends _i92.PageRouteInfo<MosqueRewardRouteArgs> {
   MosqueRewardRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int mosqueId,
     double amount = 0,
     String frequency = 'oneTime',
     int? campaignId,
     int? membershipId,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          MosqueRewardRoute.name,
          args: MosqueRewardRouteArgs(
@@ -2206,7 +2215,7 @@ class MosqueRewardRoute extends _i89.PageRouteInfo<MosqueRewardRouteArgs> {
 
   static const String name = 'MosqueRewardRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2242,7 +2251,7 @@ class MosqueRewardRouteArgs {
     this.membershipId,
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int mosqueId;
 
@@ -2283,13 +2292,13 @@ class MosqueRewardRouteArgs {
 
 /// generated route for
 /// [_i59.MosqueSearchPage]
-class MosqueSearchRoute extends _i89.PageRouteInfo<void> {
-  const MosqueSearchRoute({List<_i89.PageRouteInfo>? children})
+class MosqueSearchRoute extends _i92.PageRouteInfo<void> {
+  const MosqueSearchRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueSearchRoute.name, initialChildren: children);
 
   static const String name = 'MosqueSearchRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i59.MosqueSearchPage();
@@ -2299,13 +2308,13 @@ class MosqueSearchRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i60.MosqueSettingsPage]
-class MosqueSettingsRoute extends _i89.PageRouteInfo<void> {
-  const MosqueSettingsRoute({List<_i89.PageRouteInfo>? children})
+class MosqueSettingsRoute extends _i92.PageRouteInfo<void> {
+  const MosqueSettingsRoute({List<_i92.PageRouteInfo>? children})
     : super(MosqueSettingsRoute.name, initialChildren: children);
 
   static const String name = 'MosqueSettingsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i60.MosqueSettingsPage();
@@ -2315,13 +2324,13 @@ class MosqueSettingsRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i61.MyDonationsPage]
-class MyDonationsRoute extends _i89.PageRouteInfo<void> {
-  const MyDonationsRoute({List<_i89.PageRouteInfo>? children})
+class MyDonationsRoute extends _i92.PageRouteInfo<void> {
+  const MyDonationsRoute({List<_i92.PageRouteInfo>? children})
     : super(MyDonationsRoute.name, initialChildren: children);
 
   static const String name = 'MyDonationsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i61.MyDonationsPage();
@@ -2331,13 +2340,13 @@ class MyDonationsRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i62.OnboardingPage]
-class OnboardingRoute extends _i89.PageRouteInfo<void> {
-  const OnboardingRoute({List<_i89.PageRouteInfo>? children})
+class OnboardingRoute extends _i92.PageRouteInfo<void> {
+  const OnboardingRoute({List<_i92.PageRouteInfo>? children})
     : super(OnboardingRoute.name, initialChildren: children);
 
   static const String name = 'OnboardingRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i62.OnboardingPage();
@@ -2347,12 +2356,12 @@ class OnboardingRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i63.PaywallPage]
-class PaywallRoute extends _i89.PageRouteInfo<PaywallRouteArgs> {
+class PaywallRoute extends _i92.PageRouteInfo<PaywallRouteArgs> {
   PaywallRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     String? ctx,
     bool fromGate = false,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          PaywallRoute.name,
          args: PaywallRouteArgs(key: key, ctx: ctx, fromGate: fromGate),
@@ -2362,7 +2371,7 @@ class PaywallRoute extends _i89.PageRouteInfo<PaywallRouteArgs> {
 
   static const String name = 'PaywallRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final queryParams = data.queryParams;
@@ -2384,7 +2393,7 @@ class PaywallRoute extends _i89.PageRouteInfo<PaywallRouteArgs> {
 class PaywallRouteArgs {
   const PaywallRouteArgs({this.key, this.ctx, this.fromGate = false});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final String? ctx;
 
@@ -2408,13 +2417,13 @@ class PaywallRouteArgs {
 
 /// generated route for
 /// [_i64.PrayerTimesPage]
-class PrayerTimesRoute extends _i89.PageRouteInfo<void> {
-  const PrayerTimesRoute({List<_i89.PageRouteInfo>? children})
+class PrayerTimesRoute extends _i92.PageRouteInfo<void> {
+  const PrayerTimesRoute({List<_i92.PageRouteInfo>? children})
     : super(PrayerTimesRoute.name, initialChildren: children);
 
   static const String name = 'PrayerTimesRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i64.PrayerTimesPage();
@@ -2424,11 +2433,11 @@ class PrayerTimesRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i65.PremiumWelcomePage]
-class PremiumWelcomeRoute extends _i89.PageRouteInfo<PremiumWelcomeRouteArgs> {
+class PremiumWelcomeRoute extends _i92.PageRouteInfo<PremiumWelcomeRouteArgs> {
   PremiumWelcomeRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     String? plan,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          PremiumWelcomeRoute.name,
          args: PremiumWelcomeRouteArgs(key: key, plan: plan),
@@ -2438,7 +2447,7 @@ class PremiumWelcomeRoute extends _i89.PageRouteInfo<PremiumWelcomeRouteArgs> {
 
   static const String name = 'PremiumWelcomeRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final queryParams = data.queryParams;
@@ -2454,7 +2463,7 @@ class PremiumWelcomeRoute extends _i89.PageRouteInfo<PremiumWelcomeRouteArgs> {
 class PremiumWelcomeRouteArgs {
   const PremiumWelcomeRouteArgs({this.key, this.plan});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final String? plan;
 
@@ -2476,13 +2485,13 @@ class PremiumWelcomeRouteArgs {
 
 /// generated route for
 /// [_i66.ProfilePage]
-class ProfileRoute extends _i89.PageRouteInfo<void> {
-  const ProfileRoute({List<_i89.PageRouteInfo>? children})
+class ProfileRoute extends _i92.PageRouteInfo<void> {
+  const ProfileRoute({List<_i92.PageRouteInfo>? children})
     : super(ProfileRoute.name, initialChildren: children);
 
   static const String name = 'ProfileRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i66.ProfilePage();
@@ -2492,13 +2501,13 @@ class ProfileRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i67.ProfileStatisticsPage]
-class ProfileStatisticsRoute extends _i89.PageRouteInfo<void> {
-  const ProfileStatisticsRoute({List<_i89.PageRouteInfo>? children})
+class ProfileStatisticsRoute extends _i92.PageRouteInfo<void> {
+  const ProfileStatisticsRoute({List<_i92.PageRouteInfo>? children})
     : super(ProfileStatisticsRoute.name, initialChildren: children);
 
   static const String name = 'ProfileStatisticsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i67.ProfileStatisticsPage();
@@ -2508,13 +2517,13 @@ class ProfileStatisticsRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i68.ProfileTypePage]
-class ProfileTypeRoute extends _i89.PageRouteInfo<void> {
-  const ProfileTypeRoute({List<_i89.PageRouteInfo>? children})
+class ProfileTypeRoute extends _i92.PageRouteInfo<void> {
+  const ProfileTypeRoute({List<_i92.PageRouteInfo>? children})
     : super(ProfileTypeRoute.name, initialChildren: children);
 
   static const String name = 'ProfileTypeRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i68.ProfileTypePage();
@@ -2524,13 +2533,13 @@ class ProfileTypeRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i69.PushSettingsPage]
-class PushSettingsRoute extends _i89.PageRouteInfo<void> {
-  const PushSettingsRoute({List<_i89.PageRouteInfo>? children})
+class PushSettingsRoute extends _i92.PageRouteInfo<void> {
+  const PushSettingsRoute({List<_i92.PageRouteInfo>? children})
     : super(PushSettingsRoute.name, initialChildren: children);
 
   static const String name = 'PushSettingsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i69.PushSettingsPage();
@@ -2540,13 +2549,13 @@ class PushSettingsRoute extends _i89.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i70.QiblaFinderPage]
-class QiblaFinderRoute extends _i89.PageRouteInfo<void> {
-  const QiblaFinderRoute({List<_i89.PageRouteInfo>? children})
+class QiblaFinderRoute extends _i92.PageRouteInfo<void> {
+  const QiblaFinderRoute({List<_i92.PageRouteInfo>? children})
     : super(QiblaFinderRoute.name, initialChildren: children);
 
   static const String name = 'QiblaFinderRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       return const _i70.QiblaFinderPage();
@@ -2555,46 +2564,166 @@ class QiblaFinderRoute extends _i89.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i71.QuizPage]
-class QuizRoute extends _i89.PageRouteInfo<void> {
-  const QuizRoute({List<_i89.PageRouteInfo>? children})
+/// [_i71.QuizHistoryGamePage]
+class QuizHistoryGameRoute
+    extends _i92.PageRouteInfo<QuizHistoryGameRouteArgs> {
+  QuizHistoryGameRoute({
+    _i93.Key? key,
+    required _i95.QhAttempt attempt,
+    List<_i92.PageRouteInfo>? children,
+  }) : super(
+         QuizHistoryGameRoute.name,
+         args: QuizHistoryGameRouteArgs(key: key, attempt: attempt),
+         initialChildren: children,
+       );
+
+  static const String name = 'QuizHistoryGameRoute';
+
+  static _i92.PageInfo page = _i92.PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<QuizHistoryGameRouteArgs>();
+      return _i71.QuizHistoryGamePage(key: args.key, attempt: args.attempt);
+    },
+  );
+}
+
+class QuizHistoryGameRouteArgs {
+  const QuizHistoryGameRouteArgs({this.key, required this.attempt});
+
+  final _i93.Key? key;
+
+  final _i95.QhAttempt attempt;
+
+  @override
+  String toString() {
+    return 'QuizHistoryGameRouteArgs{key: $key, attempt: $attempt}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! QuizHistoryGameRouteArgs) return false;
+    return key == other.key && attempt == other.attempt;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ attempt.hashCode;
+}
+
+/// generated route for
+/// [_i72.QuizHistoryMapPage]
+class QuizHistoryMapRoute extends _i92.PageRouteInfo<QuizHistoryMapRouteArgs> {
+  QuizHistoryMapRoute({
+    _i96.Key? key,
+    required String universeId,
+    List<_i92.PageRouteInfo>? children,
+  }) : super(
+         QuizHistoryMapRoute.name,
+         args: QuizHistoryMapRouteArgs(key: key, universeId: universeId),
+         rawPathParams: {'universe': universeId},
+         initialChildren: children,
+       );
+
+  static const String name = 'QuizHistoryMapRoute';
+
+  static _i92.PageInfo page = _i92.PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<QuizHistoryMapRouteArgs>(
+        orElse: () => QuizHistoryMapRouteArgs(
+          universeId: pathParams.getString('universe'),
+        ),
+      );
+      return _i72.QuizHistoryMapPage(
+        key: args.key,
+        universeId: args.universeId,
+      );
+    },
+  );
+}
+
+class QuizHistoryMapRouteArgs {
+  const QuizHistoryMapRouteArgs({this.key, required this.universeId});
+
+  final _i96.Key? key;
+
+  final String universeId;
+
+  @override
+  String toString() {
+    return 'QuizHistoryMapRouteArgs{key: $key, universeId: $universeId}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! QuizHistoryMapRouteArgs) return false;
+    return key == other.key && universeId == other.universeId;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ universeId.hashCode;
+}
+
+/// generated route for
+/// [_i73.QuizHistoryUniversesPage]
+class QuizHistoryUniversesRoute extends _i92.PageRouteInfo<void> {
+  const QuizHistoryUniversesRoute({List<_i92.PageRouteInfo>? children})
+    : super(QuizHistoryUniversesRoute.name, initialChildren: children);
+
+  static const String name = 'QuizHistoryUniversesRoute';
+
+  static _i92.PageInfo page = _i92.PageInfo(
+    name,
+    builder: (data) {
+      return const _i73.QuizHistoryUniversesPage();
+    },
+  );
+}
+
+/// generated route for
+/// [_i74.QuizPage]
+class QuizRoute extends _i92.PageRouteInfo<void> {
+  const QuizRoute({List<_i92.PageRouteInfo>? children})
     : super(QuizRoute.name, initialChildren: children);
 
   static const String name = 'QuizRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i71.QuizPage();
+      return const _i74.QuizPage();
     },
   );
 }
 
 /// generated route for
-/// [_i72.RemindersPage]
-class RemindersRoute extends _i89.PageRouteInfo<void> {
-  const RemindersRoute({List<_i89.PageRouteInfo>? children})
+/// [_i75.RemindersPage]
+class RemindersRoute extends _i92.PageRouteInfo<void> {
+  const RemindersRoute({List<_i92.PageRouteInfo>? children})
     : super(RemindersRoute.name, initialChildren: children);
 
   static const String name = 'RemindersRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i72.RemindersPage();
+      return const _i75.RemindersPage();
     },
   );
 }
 
 /// generated route for
-/// [_i73.RewardDailyDhikrPage]
+/// [_i76.RewardDailyDhikrPage]
 class RewardDailyDhikrRoute
-    extends _i89.PageRouteInfo<RewardDailyDhikrRouteArgs> {
+    extends _i92.PageRouteInfo<RewardDailyDhikrRouteArgs> {
   RewardDailyDhikrRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     int dhikrCompleted = 0,
     int ajrEarned = 0,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          RewardDailyDhikrRoute.name,
          args: RewardDailyDhikrRouteArgs(
@@ -2611,7 +2740,7 @@ class RewardDailyDhikrRoute
 
   static const String name = 'RewardDailyDhikrRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final queryParams = data.queryParams;
@@ -2621,7 +2750,7 @@ class RewardDailyDhikrRoute
           ajrEarned: queryParams.getInt('ajrEarned', 0),
         ),
       );
-      return _i73.RewardDailyDhikrPage(
+      return _i76.RewardDailyDhikrPage(
         key: args.key,
         dhikrCompleted: args.dhikrCompleted,
         ajrEarned: args.ajrEarned,
@@ -2637,7 +2766,7 @@ class RewardDailyDhikrRouteArgs {
     this.ajrEarned = 0,
   });
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int dhikrCompleted;
 
@@ -2663,12 +2792,12 @@ class RewardDailyDhikrRouteArgs {
 }
 
 /// generated route for
-/// [_i74.RewardStreakPage]
-class RewardStreakRoute extends _i89.PageRouteInfo<RewardStreakRouteArgs> {
+/// [_i77.RewardStreakPage]
+class RewardStreakRoute extends _i92.PageRouteInfo<RewardStreakRouteArgs> {
   RewardStreakRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     int streakDay = 1,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          RewardStreakRoute.name,
          args: RewardStreakRouteArgs(key: key, streakDay: streakDay),
@@ -2678,7 +2807,7 @@ class RewardStreakRoute extends _i89.PageRouteInfo<RewardStreakRouteArgs> {
 
   static const String name = 'RewardStreakRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final queryParams = data.queryParams;
@@ -2687,7 +2816,7 @@ class RewardStreakRoute extends _i89.PageRouteInfo<RewardStreakRouteArgs> {
           streakDay: queryParams.getInt('streakDay', 1),
         ),
       );
-      return _i74.RewardStreakPage(key: args.key, streakDay: args.streakDay);
+      return _i77.RewardStreakPage(key: args.key, streakDay: args.streakDay);
     },
   );
 }
@@ -2695,7 +2824,7 @@ class RewardStreakRoute extends _i89.PageRouteInfo<RewardStreakRouteArgs> {
 class RewardStreakRouteArgs {
   const RewardStreakRouteArgs({this.key, this.streakDay = 1});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int streakDay;
 
@@ -2716,44 +2845,44 @@ class RewardStreakRouteArgs {
 }
 
 /// generated route for
-/// [_i75.RootPage]
-class RootRoute extends _i89.PageRouteInfo<void> {
-  const RootRoute({List<_i89.PageRouteInfo>? children})
+/// [_i78.RootPage]
+class RootRoute extends _i92.PageRouteInfo<void> {
+  const RootRoute({List<_i92.PageRouteInfo>? children})
     : super(RootRoute.name, initialChildren: children);
 
   static const String name = 'RootRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i75.RootPage();
+      return const _i78.RootPage();
     },
   );
 }
 
 /// generated route for
-/// [_i76.SettingsPage]
-class SettingsRoute extends _i89.PageRouteInfo<void> {
-  const SettingsRoute({List<_i89.PageRouteInfo>? children})
+/// [_i79.SettingsPage]
+class SettingsRoute extends _i92.PageRouteInfo<void> {
+  const SettingsRoute({List<_i92.PageRouteInfo>? children})
     : super(SettingsRoute.name, initialChildren: children);
 
   static const String name = 'SettingsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i76.SettingsPage();
+      return const _i79.SettingsPage();
     },
   );
 }
 
 /// generated route for
-/// [_i77.SignInPage]
-class SignInRoute extends _i89.PageRouteInfo<SignInRouteArgs> {
+/// [_i80.SignInPage]
+class SignInRoute extends _i92.PageRouteInfo<SignInRouteArgs> {
   SignInRoute({
-    _i90.Key? key,
-    _i92.SignInReason reason = _i92.SignInReason.generic,
-    List<_i89.PageRouteInfo>? children,
+    _i93.Key? key,
+    _i97.SignInReason reason = _i97.SignInReason.generic,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          SignInRoute.name,
          args: SignInRouteArgs(key: key, reason: reason),
@@ -2762,23 +2891,23 @@ class SignInRoute extends _i89.PageRouteInfo<SignInRouteArgs> {
 
   static const String name = 'SignInRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SignInRouteArgs>(
         orElse: () => const SignInRouteArgs(),
       );
-      return _i77.SignInPage(key: args.key, reason: args.reason);
+      return _i80.SignInPage(key: args.key, reason: args.reason);
     },
   );
 }
 
 class SignInRouteArgs {
-  const SignInRouteArgs({this.key, this.reason = _i92.SignInReason.generic});
+  const SignInRouteArgs({this.key, this.reason = _i97.SignInReason.generic});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
-  final _i92.SignInReason reason;
+  final _i97.SignInReason reason;
 
   @override
   String toString() {
@@ -2797,60 +2926,60 @@ class SignInRouteArgs {
 }
 
 /// generated route for
-/// [_i78.SignUpPage]
-class SignUpRoute extends _i89.PageRouteInfo<void> {
-  const SignUpRoute({List<_i89.PageRouteInfo>? children})
+/// [_i81.SignUpPage]
+class SignUpRoute extends _i92.PageRouteInfo<void> {
+  const SignUpRoute({List<_i92.PageRouteInfo>? children})
     : super(SignUpRoute.name, initialChildren: children);
 
   static const String name = 'SignUpRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i78.SignUpPage();
+      return const _i81.SignUpPage();
     },
   );
 }
 
 /// generated route for
-/// [_i79.SourcePage]
-class SourceRoute extends _i89.PageRouteInfo<void> {
-  const SourceRoute({List<_i89.PageRouteInfo>? children})
+/// [_i82.SourcePage]
+class SourceRoute extends _i92.PageRouteInfo<void> {
+  const SourceRoute({List<_i92.PageRouteInfo>? children})
     : super(SourceRoute.name, initialChildren: children);
 
   static const String name = 'SourceRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i79.SourcePage();
+      return const _i82.SourcePage();
     },
   );
 }
 
 /// generated route for
-/// [_i80.SourceRouterPage]
-class SourceRouterRoute extends _i89.PageRouteInfo<void> {
-  const SourceRouterRoute({List<_i89.PageRouteInfo>? children})
+/// [_i83.SourceRouterPage]
+class SourceRouterRoute extends _i92.PageRouteInfo<void> {
+  const SourceRouterRoute({List<_i92.PageRouteInfo>? children})
     : super(SourceRouterRoute.name, initialChildren: children);
 
   static const String name = 'SourceRouterRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i80.SourceRouterPage();
+      return const _i83.SourceRouterPage();
     },
   );
 }
 
 /// generated route for
-/// [_i81.SurahDetailPage]
-class SurahDetailRoute extends _i89.PageRouteInfo<SurahDetailRouteArgs> {
+/// [_i84.SurahDetailPage]
+class SurahDetailRoute extends _i92.PageRouteInfo<SurahDetailRouteArgs> {
   SurahDetailRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     required int surahNumber,
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          SurahDetailRoute.name,
          args: SurahDetailRouteArgs(key: key, surahNumber: surahNumber),
@@ -2860,7 +2989,7 @@ class SurahDetailRoute extends _i89.PageRouteInfo<SurahDetailRouteArgs> {
 
   static const String name = 'SurahDetailRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final pathParams = data.inheritedPathParams;
@@ -2868,7 +2997,7 @@ class SurahDetailRoute extends _i89.PageRouteInfo<SurahDetailRouteArgs> {
         orElse: () =>
             SurahDetailRouteArgs(surahNumber: pathParams.getInt('surahId')),
       );
-      return _i81.SurahDetailPage(key: args.key, surahNumber: args.surahNumber);
+      return _i84.SurahDetailPage(key: args.key, surahNumber: args.surahNumber);
     },
   );
 }
@@ -2876,7 +3005,7 @@ class SurahDetailRoute extends _i89.PageRouteInfo<SurahDetailRouteArgs> {
 class SurahDetailRouteArgs {
   const SurahDetailRouteArgs({this.key, required this.surahNumber});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final int surahNumber;
 
@@ -2897,45 +3026,45 @@ class SurahDetailRouteArgs {
 }
 
 /// generated route for
-/// [_i82.ToolsPage]
-class ToolsRoute extends _i89.PageRouteInfo<void> {
-  const ToolsRoute({List<_i89.PageRouteInfo>? children})
+/// [_i85.ToolsPage]
+class ToolsRoute extends _i92.PageRouteInfo<void> {
+  const ToolsRoute({List<_i92.PageRouteInfo>? children})
     : super(ToolsRoute.name, initialChildren: children);
 
   static const String name = 'ToolsRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i82.ToolsPage();
+      return const _i85.ToolsPage();
     },
   );
 }
 
 /// generated route for
-/// [_i83.ToolsRouterPage]
-class ToolsRouterRoute extends _i89.PageRouteInfo<void> {
-  const ToolsRouterRoute({List<_i89.PageRouteInfo>? children})
+/// [_i86.ToolsRouterPage]
+class ToolsRouterRoute extends _i92.PageRouteInfo<void> {
+  const ToolsRouterRoute({List<_i92.PageRouteInfo>? children})
     : super(ToolsRouterRoute.name, initialChildren: children);
 
   static const String name = 'ToolsRouterRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i83.ToolsRouterPage();
+      return const _i86.ToolsRouterPage();
     },
   );
 }
 
 /// generated route for
-/// [_i84.WebViewPage]
-class WebViewRoute extends _i89.PageRouteInfo<WebViewRouteArgs> {
+/// [_i87.WebViewPage]
+class WebViewRoute extends _i92.PageRouteInfo<WebViewRouteArgs> {
   WebViewRoute({
-    _i90.Key? key,
+    _i93.Key? key,
     String url = '',
     String title = '',
-    List<_i89.PageRouteInfo>? children,
+    List<_i92.PageRouteInfo>? children,
   }) : super(
          WebViewRoute.name,
          args: WebViewRouteArgs(key: key, url: url, title: title),
@@ -2945,7 +3074,7 @@ class WebViewRoute extends _i89.PageRouteInfo<WebViewRouteArgs> {
 
   static const String name = 'WebViewRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
       final queryParams = data.queryParams;
@@ -2955,7 +3084,7 @@ class WebViewRoute extends _i89.PageRouteInfo<WebViewRouteArgs> {
           title: queryParams.getString('title', ''),
         ),
       );
-      return _i84.WebViewPage(key: args.key, url: args.url, title: args.title);
+      return _i87.WebViewPage(key: args.key, url: args.url, title: args.title);
     },
   );
 }
@@ -2963,7 +3092,7 @@ class WebViewRoute extends _i89.PageRouteInfo<WebViewRouteArgs> {
 class WebViewRouteArgs {
   const WebViewRouteArgs({this.key, this.url = '', this.title = ''});
 
-  final _i90.Key? key;
+  final _i93.Key? key;
 
   final String url;
 
@@ -2986,65 +3115,65 @@ class WebViewRouteArgs {
 }
 
 /// generated route for
-/// [_i85.WelcomePage]
-class WelcomeRoute extends _i89.PageRouteInfo<void> {
-  const WelcomeRoute({List<_i89.PageRouteInfo>? children})
+/// [_i88.WelcomePage]
+class WelcomeRoute extends _i92.PageRouteInfo<void> {
+  const WelcomeRoute({List<_i92.PageRouteInfo>? children})
     : super(WelcomeRoute.name, initialChildren: children);
 
   static const String name = 'WelcomeRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i85.WelcomePage();
+      return const _i88.WelcomePage();
     },
   );
 }
 
 /// generated route for
-/// [_i86.ZakatCalculatorPage]
-class ZakatCalculatorRoute extends _i89.PageRouteInfo<void> {
-  const ZakatCalculatorRoute({List<_i89.PageRouteInfo>? children})
+/// [_i89.ZakatCalculatorPage]
+class ZakatCalculatorRoute extends _i92.PageRouteInfo<void> {
+  const ZakatCalculatorRoute({List<_i92.PageRouteInfo>? children})
     : super(ZakatCalculatorRoute.name, initialChildren: children);
 
   static const String name = 'ZakatCalculatorRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i86.ZakatCalculatorPage();
+      return const _i89.ZakatCalculatorPage();
     },
   );
 }
 
 /// generated route for
-/// [_i87.ZakatCheckoutPage]
-class ZakatCheckoutRoute extends _i89.PageRouteInfo<void> {
-  const ZakatCheckoutRoute({List<_i89.PageRouteInfo>? children})
+/// [_i90.ZakatCheckoutPage]
+class ZakatCheckoutRoute extends _i92.PageRouteInfo<void> {
+  const ZakatCheckoutRoute({List<_i92.PageRouteInfo>? children})
     : super(ZakatCheckoutRoute.name, initialChildren: children);
 
   static const String name = 'ZakatCheckoutRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i87.ZakatCheckoutPage();
+      return const _i90.ZakatCheckoutPage();
     },
   );
 }
 
 /// generated route for
-/// [_i88.ZakatRewardPage]
-class ZakatRewardRoute extends _i89.PageRouteInfo<void> {
-  const ZakatRewardRoute({List<_i89.PageRouteInfo>? children})
+/// [_i91.ZakatRewardPage]
+class ZakatRewardRoute extends _i92.PageRouteInfo<void> {
+  const ZakatRewardRoute({List<_i92.PageRouteInfo>? children})
     : super(ZakatRewardRoute.name, initialChildren: children);
 
   static const String name = 'ZakatRewardRoute';
 
-  static _i89.PageInfo page = _i89.PageInfo(
+  static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i88.ZakatRewardPage();
+      return const _i91.ZakatRewardPage();
     },
   );
 }

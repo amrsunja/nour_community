@@ -5303,4 +5303,179 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get error_api_dua_wall_action_failed =>
       'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get nav_play => 'کھیلیں';
+
+  @override
+  String get qh_universes_title => 'کائناتیں';
+
+  @override
+  String get qh_universes_subtitle =>
+      'ایک کائنات منتخب کریں اور اپنا سفر شروع کریں';
+
+  @override
+  String qh_universe_levels(int passed, int total) {
+    return '$passed/$total لیولز';
+  }
+
+  @override
+  String qh_universe_chapters(int count) {
+    return '$count ابواب';
+  }
+
+  @override
+  String get qh_enter => 'داخل ہوں';
+
+  @override
+  String get qh_continue => 'جاری رکھیں';
+
+  @override
+  String get qh_coming_soon => 'مزید کائناتیں جلد آرہی ہیں';
+
+  @override
+  String get qh_offline =>
+      'آپ آف لائن ہیں۔ اپنا کنکشن چیک کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String qh_chapter(int number) {
+    return 'باب $number';
+  }
+
+  @override
+  String qh_level(int number) {
+    return 'لیول $number';
+  }
+
+  @override
+  String qh_question_of(int current, int total) {
+    return 'سوال $current/$total';
+  }
+
+  @override
+  String qh_begin_ajr(int ajr) {
+    return 'شروع کریں · +$ajr اجر';
+  }
+
+  @override
+  String qh_continue_ajr(int ajr) {
+    return 'جاری رکھیں · +$ajr اجر';
+  }
+
+  @override
+  String get qh_replay => 'دوبارہ کھیلیں';
+
+  @override
+  String qh_pass_hint(int ajr) {
+    return 'اگلا لیول کھولنے کے لیے $ajr اجر حاصل کریں';
+  }
+
+  @override
+  String get qh_locked_hint => 'اسے کھولنے کے لیے پچھلا لیول پاس کریں';
+
+  @override
+  String get qh_no_energy_title => 'توانائی ختم ہو گئی';
+
+  @override
+  String get qh_no_energy_body =>
+      'آپ کی توانائی خود بخود بھر جاتی ہے۔ کھیل جاری رکھنے کے لیے جلد واپس آئیں۔';
+
+  @override
+  String qh_no_energy_next(String time) {
+    return 'اگلی توانائی $time میں';
+  }
+
+  @override
+  String get qh_energy_full => 'توانائی مکمل';
+
+  @override
+  String get qh_got_it => 'سمجھ گیا';
+
+  @override
+  String get qh_quit_title => 'کیا یہ لیول چھوڑنا ہے؟';
+
+  @override
+  String get qh_quit_body =>
+      'آپ کے جوابات محفوظ ہیں۔ آپ بعد میں توانائی خرچ کیے بغیر جاری رکھ سکتے ہیں۔';
+
+  @override
+  String get qh_quit_confirm => 'چھوڑیں';
+
+  @override
+  String get qh_quit_cancel => 'کھیلتے رہیں';
+
+  @override
+  String get qh_listen => 'سنیں';
+
+  @override
+  String get qh_result_passed_title => 'لیول مکمل!';
+
+  @override
+  String get qh_result_failed_title => 'بس تھوڑا سا اور';
+
+  @override
+  String qh_result_failed_body(int ajr) {
+    return 'یہ لیول پاس کرنے کے لیے $ajr اجر درکار ہے۔ دوبارہ کوشش کریں!';
+  }
+
+  @override
+  String qh_result_correct(int correct, int total) {
+    return '$correct/$total درست جوابات';
+  }
+
+  @override
+  String get qh_result_score => 'اسکور';
+
+  @override
+  String get qh_result_ajr_label => 'حاصل اجر';
+
+  @override
+  String get qh_result_no_new_ajr =>
+      'اس لیول پر مزید اجر کے لیے اپنا بہترین اسکور بہتر کریں۔';
+
+  @override
+  String get qh_back_to_map => 'نقشے پر واپس';
+
+  @override
+  String get qh_chapter_completed => 'باب مکمل!';
+
+  @override
+  String get error_api_qh_disabled => 'Quiz History ابھی دستیاب نہیں ہے۔';
+
+  @override
+  String get error_api_qh_not_found => 'یہ لیول اب دستیاب نہیں ہے۔';
+
+  @override
+  String get error_api_qh_level_locked =>
+      'اسے کھولنے کے لیے پچھلا لیول پاس کریں۔';
+
+  @override
+  String get error_api_qh_no_energy =>
+      'آپ کی توانائی ختم ہو گئی ہے۔ یہ خود بخود بھر جائے گی۔';
+
+  @override
+  String get error_api_qh_attempt_closed =>
+      'یہ گیم ختم ہو چکی ہے۔ نقشے سے لیول دوبارہ شروع کریں۔';
+
+  @override
+  String get error_api_qh_load_failed =>
+      'نقشہ لوڈ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get error_api_qh_action_failed =>
+      'کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get paywall_title_quiz_history => 'انبیاء کی کہانیوں کو جیئیں';
+
+  @override
+  String get paywall_subtitle_quiz_history =>
+      'Quiz History کے تمام لیولز کھولیں اور اپنا سفر جاری رکھیں۔';
+
+  @override
+  String get paywall_benefit_quiz_history => 'Quiz History';
+
+  @override
+  String get paywall_benefit_quiz_history_desc =>
+      'انبیاء کی کہانیوں کے تمام ابواب، لیول بہ لیول';
 }

@@ -389,6 +389,21 @@ class ServerFailure extends Failure {
         return l.error_api_dua_wall_load_failed;
       case ApiErrorKey.duaWallActionFailed:
         return l.error_api_dua_wall_action_failed;
+      // Quiz History (Devis AD202610-13)
+      case ApiErrorKey.qhDisabled:
+        return l.error_api_qh_disabled;
+      case ApiErrorKey.qhNotFound:
+        return l.error_api_qh_not_found;
+      case ApiErrorKey.qhLevelLocked:
+        return l.error_api_qh_level_locked;
+      case ApiErrorKey.qhNoEnergy:
+        return l.error_api_qh_no_energy;
+      case ApiErrorKey.qhAttemptClosed:
+        return l.error_api_qh_attempt_closed;
+      case ApiErrorKey.qhLoadFailed:
+        return l.error_api_qh_load_failed;
+      case ApiErrorKey.qhActionFailed:
+        return l.error_api_qh_action_failed;
     }
   }
 }

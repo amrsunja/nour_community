@@ -5257,4 +5257,174 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get error_api_dua_wall_action_failed => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get nav_play => 'العب';
+
+  @override
+  String get qh_universes_title => 'العوالم';
+
+  @override
+  String get qh_universes_subtitle => 'اختر عالمًا وابدأ رحلتك';
+
+  @override
+  String qh_universe_levels(int passed, int total) {
+    return '$passed/$total مستويات';
+  }
+
+  @override
+  String qh_universe_chapters(int count) {
+    return '$count فصول';
+  }
+
+  @override
+  String get qh_enter => 'ادخل';
+
+  @override
+  String get qh_continue => 'تابع';
+
+  @override
+  String get qh_coming_soon => 'عوالم أخرى قريبًا';
+
+  @override
+  String get qh_offline => 'أنت غير متصل. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String qh_chapter(int number) {
+    return 'الفصل $number';
+  }
+
+  @override
+  String qh_level(int number) {
+    return 'المستوى $number';
+  }
+
+  @override
+  String qh_question_of(int current, int total) {
+    return 'السؤال $current/$total';
+  }
+
+  @override
+  String qh_begin_ajr(int ajr) {
+    return 'ابدأ · +$ajr أجر';
+  }
+
+  @override
+  String qh_continue_ajr(int ajr) {
+    return 'تابع · +$ajr أجر';
+  }
+
+  @override
+  String get qh_replay => 'العب مجددًا';
+
+  @override
+  String qh_pass_hint(int ajr) {
+    return 'اجمع $ajr أجر لفتح المستوى التالي';
+  }
+
+  @override
+  String get qh_locked_hint => 'اجتز المستوى السابق لفتح هذا المستوى';
+
+  @override
+  String get qh_no_energy_title => 'نفدت الطاقة';
+
+  @override
+  String get qh_no_energy_body =>
+      'تُشحن طاقتك تلقائيًا. عد قريبًا لمواصلة اللعب.';
+
+  @override
+  String qh_no_energy_next(String time) {
+    return 'الطاقة التالية بعد $time';
+  }
+
+  @override
+  String get qh_energy_full => 'الطاقة ممتلئة';
+
+  @override
+  String get qh_got_it => 'حسنًا';
+
+  @override
+  String get qh_quit_title => 'مغادرة هذا المستوى؟';
+
+  @override
+  String get qh_quit_body =>
+      'إجاباتك محفوظة. يمكنك المتابعة لاحقًا دون استهلاك طاقة.';
+
+  @override
+  String get qh_quit_confirm => 'مغادرة';
+
+  @override
+  String get qh_quit_cancel => 'واصل اللعب';
+
+  @override
+  String get qh_listen => 'استمع';
+
+  @override
+  String get qh_result_passed_title => 'اكتمل المستوى!';
+
+  @override
+  String get qh_result_failed_title => 'اقتربت';
+
+  @override
+  String qh_result_failed_body(int ajr) {
+    return 'تحتاج إلى $ajr أجر لاجتياز هذا المستوى. حاول مجددًا!';
+  }
+
+  @override
+  String qh_result_correct(int correct, int total) {
+    return '$correct/$total إجابات صحيحة';
+  }
+
+  @override
+  String get qh_result_score => 'النتيجة';
+
+  @override
+  String get qh_result_ajr_label => 'الأجر المكتسب';
+
+  @override
+  String get qh_result_no_new_ajr =>
+      'تجاوز أفضل نتيجة لك لتكسب أجرًا إضافيًا في هذا المستوى.';
+
+  @override
+  String get qh_back_to_map => 'العودة إلى الخريطة';
+
+  @override
+  String get qh_chapter_completed => 'اكتمل الفصل!';
+
+  @override
+  String get error_api_qh_disabled => 'اختبار القصص غير متاح حاليًا.';
+
+  @override
+  String get error_api_qh_not_found => 'هذا المستوى لم يعد متاحًا.';
+
+  @override
+  String get error_api_qh_level_locked =>
+      'اجتز المستوى السابق لفتح هذا المستوى.';
+
+  @override
+  String get error_api_qh_no_energy => 'نفدت طاقتك. ستُشحن تلقائيًا.';
+
+  @override
+  String get error_api_qh_attempt_closed =>
+      'انتهت هذه الجولة. ابدأ المستوى من جديد من الخريطة.';
+
+  @override
+  String get error_api_qh_load_failed => 'تعذر تحميل الخريطة. حاول مرة أخرى.';
+
+  @override
+  String get error_api_qh_action_failed => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get paywall_title_quiz_history => 'عِش قصص الأنبياء';
+
+  @override
+  String get paywall_subtitle_quiz_history =>
+      'افتح جميع مستويات اختبار القصص وواصل رحلتك.';
+
+  @override
+  String get paywall_benefit_quiz_history => 'اختبار القصص';
+
+  @override
+  String get paywall_benefit_quiz_history_desc =>
+      'جميع فصول قصص الأنبياء، مستوى بعد مستوى';
 }

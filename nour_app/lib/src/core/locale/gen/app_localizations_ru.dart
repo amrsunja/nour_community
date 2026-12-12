@@ -5341,4 +5341,180 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get error_api_dua_wall_action_failed =>
       'Что-то пошло не так. Попробуйте ещё раз.';
+
+  @override
+  String get nav_play => 'Играть';
+
+  @override
+  String get qh_universes_title => 'Вселенные';
+
+  @override
+  String get qh_universes_subtitle =>
+      'Выберите вселенную и начните путешествие';
+
+  @override
+  String qh_universe_levels(int passed, int total) {
+    return 'Уровни: $passed/$total';
+  }
+
+  @override
+  String qh_universe_chapters(int count) {
+    return 'Главы: $count';
+  }
+
+  @override
+  String get qh_enter => 'Войти';
+
+  @override
+  String get qh_continue => 'Продолжить';
+
+  @override
+  String get qh_coming_soon => 'Скоро появятся новые вселенные';
+
+  @override
+  String get qh_offline =>
+      'Нет подключения. Проверьте соединение и попробуйте снова.';
+
+  @override
+  String qh_chapter(int number) {
+    return 'Глава $number';
+  }
+
+  @override
+  String qh_level(int number) {
+    return 'Уровень $number';
+  }
+
+  @override
+  String qh_question_of(int current, int total) {
+    return 'Вопрос $current/$total';
+  }
+
+  @override
+  String qh_begin_ajr(int ajr) {
+    return 'Начать · +$ajr Аджр';
+  }
+
+  @override
+  String qh_continue_ajr(int ajr) {
+    return 'Продолжить · +$ajr Аджр';
+  }
+
+  @override
+  String get qh_replay => 'Сыграть ещё';
+
+  @override
+  String qh_pass_hint(int ajr) {
+    return 'Наберите $ajr Аджр, чтобы открыть следующий уровень';
+  }
+
+  @override
+  String get qh_locked_hint =>
+      'Пройдите предыдущий уровень, чтобы открыть этот';
+
+  @override
+  String get qh_no_energy_title => 'Энергия закончилась';
+
+  @override
+  String get qh_no_energy_body =>
+      'Энергия восстанавливается сама. Возвращайтесь скоро, чтобы продолжить игру.';
+
+  @override
+  String qh_no_energy_next(String time) {
+    return 'Следующая энергия через $time';
+  }
+
+  @override
+  String get qh_energy_full => 'Энергия заполнена';
+
+  @override
+  String get qh_got_it => 'Понятно';
+
+  @override
+  String get qh_quit_title => 'Покинуть уровень?';
+
+  @override
+  String get qh_quit_body =>
+      'Ваши ответы сохранены. Можно продолжить позже, не тратя энергию.';
+
+  @override
+  String get qh_quit_confirm => 'Выйти';
+
+  @override
+  String get qh_quit_cancel => 'Продолжить игру';
+
+  @override
+  String get qh_listen => 'Слушать';
+
+  @override
+  String get qh_result_passed_title => 'Уровень пройден!';
+
+  @override
+  String get qh_result_failed_title => 'Почти получилось';
+
+  @override
+  String qh_result_failed_body(int ajr) {
+    return 'Чтобы пройти уровень, нужно $ajr Аджр. Попробуйте ещё раз!';
+  }
+
+  @override
+  String qh_result_correct(int correct, int total) {
+    return 'Правильных ответов: $correct/$total';
+  }
+
+  @override
+  String get qh_result_score => 'Счёт';
+
+  @override
+  String get qh_result_ajr_label => 'Получено Аджр';
+
+  @override
+  String get qh_result_no_new_ajr =>
+      'Побейте свой лучший результат, чтобы получить больше Аджр на этом уровне.';
+
+  @override
+  String get qh_back_to_map => 'Вернуться к карте';
+
+  @override
+  String get qh_chapter_completed => 'Глава пройдена!';
+
+  @override
+  String get error_api_qh_disabled => 'Quiz History сейчас недоступен.';
+
+  @override
+  String get error_api_qh_not_found => 'Этот уровень больше недоступен.';
+
+  @override
+  String get error_api_qh_level_locked =>
+      'Пройдите предыдущий уровень, чтобы открыть этот.';
+
+  @override
+  String get error_api_qh_no_energy =>
+      'Энергия закончилась. Она восстановится сама.';
+
+  @override
+  String get error_api_qh_attempt_closed =>
+      'Эта игра завершена. Начните уровень заново с карты.';
+
+  @override
+  String get error_api_qh_load_failed =>
+      'Не удалось загрузить карту. Попробуйте снова.';
+
+  @override
+  String get error_api_qh_action_failed =>
+      'Что-то пошло не так. Попробуйте снова.';
+
+  @override
+  String get paywall_title_quiz_history => 'Проживите истории пророков';
+
+  @override
+  String get paywall_subtitle_quiz_history =>
+      'Откройте все уровни Quiz History и продолжайте путешествие.';
+
+  @override
+  String get paywall_benefit_quiz_history => 'Quiz History';
+
+  @override
+  String get paywall_benefit_quiz_history_desc =>
+      'Все главы историй пророков, уровень за уровнем';
 }

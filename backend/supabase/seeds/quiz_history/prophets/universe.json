@@ -1,0 +1,58 @@
+{
+  "id": "prophets",
+  "sort_order": 0,
+  "title": {
+    "en": "The Prophets",
+    "fr": "Les Prophètes",
+    "ar": "قصص الأنبياء",
+    "de": "Die Propheten",
+    "nl": "De Profeten",
+    "tr": "Peygamberler",
+    "id": "Para Nabi",
+    "ur": "انبیاء",
+    "bn": "নবীগণ",
+    "ms": "Para Nabi",
+    "ru": "Пророки"
+  },
+  "subtitle": {
+    "en": "From Adam to Muhammad ﷺ",
+    "fr": "D'Adam à Muhammad ﷺ",
+    "ar": "من آدم إلى محمد ﷺ",
+    "de": "Von Adam bis Muhammad ﷺ",
+    "nl": "Van Adam tot Mohammed ﷺ",
+    "tr": "Hz. Âdem'den Hz. Muhammed'e ﷺ",
+    "id": "Dari Adam hingga Muhammad ﷺ",
+    "ur": "آدم سے محمد ﷺ تک",
+    "bn": "আদম থেকে মুহাম্মাদ ﷺ পর্যন্ত",
+    "ms": "Dari Adam hingga Muhammad ﷺ",
+    "ru": "От Адама до Мухаммада ﷺ"
+  },
+  "theme": {
+    "island": ["mountains_snow", "ruins_arch", "tree", "waterfall"],
+    "sky": "#272E22",
+    "ground": "#87936B"
+  },
+  "map": "maps/universe.json",
+  "chapters": [
+    {
+      "number": 1,
+      "title": {
+        "en": "The origins: Adam & Hawwa",
+        "fr": "Les origines : Adam & Hawwa",
+        "ar": "البدايات: آدم وحواء"
+      },
+      "subtitle": { "en": "Adam", "fr": "Adam", "ar": "آدم" },
+      "map": "maps/ch01_adam.json"
+    },
+    {
+      "number": 2,
+      "title": {
+        "en": "The flood: Nuh",
+        "fr": "Le déluge : Nuh",
+        "ar": "الطوفان: نوح"
+      },
+      "subtitle": { "en": "Nuh", "fr": "Nuh", "ar": "نوح" },
+      "map": "maps/ch02_nuh.json"
+    }
+  ]
+}

@@ -142,6 +142,12 @@ abstract class RoutePaths {
   // Quiz
   static const quiz = 'quiz';
 
+  // Quiz History (Devis AD202610-13): universes → map → level
+  static const quizHistory = 'quiz-history';
+  /// `quiz-history/universe/prophets` — `:universe` is the universe id.
+  static String quizHistoryMap({String? universe}) => 'quiz-history/universe/${universe ?? ':universe'}';
+  static const quizHistoryGame = 'quiz-history/play';
+
   // Tools
   static const prayerTimes = 'prayer-times';
   static const hijriCalendar = 'hijri-calendar';

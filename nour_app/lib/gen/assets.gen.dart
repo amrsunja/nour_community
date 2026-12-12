@@ -257,6 +257,9 @@ class $AssetsImagesGen {
   AssetGenImage get duaWallThuluth =>
       const AssetGenImage('assets/images/dua_wall_thuluth.png');
 
+  /// File path: assets/images/energy.png
+  AssetGenImage get energy => const AssetGenImage('assets/images/energy.png');
+
   /// File path: assets/images/google.png
   AssetGenImage get google => const AssetGenImage('assets/images/google.png');
 
@@ -515,6 +518,7 @@ class $AssetsImagesGen {
     duaWallHands,
     duaWallMoon,
     duaWallThuluth,
+    energy,
     google,
     illustration1,
     illustration10,
