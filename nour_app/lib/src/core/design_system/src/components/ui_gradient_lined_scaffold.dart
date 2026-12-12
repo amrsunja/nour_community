@@ -85,17 +85,7 @@ class UIGradientLinedScaffold extends StatelessWidget {
                               Color(0xff2B3326),
                               Colors.transparent
                             ],
-                            child: FittedBox(
-                              fit: .fitWidth,
-                              alignment: .topCenter,
-                              child: bgArabicText == null ? null : Text(
-                                bgArabicText!,
-                                style: TextStyle(
-                                  fontFamily: FontFamily.aThuluth,
-                                  color: UIColorsToken.yellow.withValues(alpha: 0.07)
-                                ),
-                              ),
-                            )
+                            child: _BgArabicFillText(text: bgArabicText!),
                           ),
                         ],
                       );
@@ -133,6 +123,102 @@ class UIGradientLinedScaffold extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Decorative Arabic text behind the top bar.
+///
+/// Short text is scaled to fill the width on a single line. Text that would
+/// get smaller than [minFontFactor] × box height that way wraps instead, at
+/// the smallest size whose lines cover the whole box height, and whatever
+/// runs past the bottom is clipped.
+class _BgArabicFillText extends StatelessWidget {
+  const _BgArabicFillText({required this.text});
+
+  final String text;
+
+  /// Smallest font size allowed, as a fraction of the box height.
+  static const double minFontFactor = 0.3;
+
+  @override
+  Widget build(BuildContext context) {
+    if (text.trim().isEmpty) return const SizedBox.shrink();
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final height = constraints.maxHeight;
+        if (!width.isFinite || !height.isFinite || width <= 0 || height <= 0) {
+          return const SizedBox.shrink();
+        }
+
+        final textDirection = TextDirection.rtl;
+        final textScaler = MediaQuery.textScalerOf(context);
+        TextStyle styleFor(double size) => TextStyle(
+              fontFamily: FontFamily.aThuluth,
+              fontSize: size,
+              color: UIColorsToken.yellow.withValues(alpha: 0.07),
+            );
+
+        Size measure(double size, {double maxWidth = double.infinity}) {
+          final painter = TextPainter(
+            text: TextSpan(text: text, style: styleFor(size)),
+            textDirection: textDirection,
+            textAlign: TextAlign.center,
+            textScaler: textScaler,
+          )..layout(maxWidth: maxWidth);
+          final measured = painter.size;
+          painter.dispose();
+          return measured;
+        }
+
+        // Size that makes the text exactly one line as wide as the box.
+        const probe = 100.0;
+        final singleLineWidth = measure(probe).width;
+        final fitWidthSize = singleLineWidth <= 0 ? probe : probe * width / singleLineWidth;
+        final minSize = height * minFontFactor;
+
+        // Short text: keep the one-line, fill-the-width look.
+        if (fitWidthSize >= minSize) {
+          return FittedBox(
+            fit: BoxFit.fitWidth,
+            alignment: Alignment.topCenter,
+            child: Text(text, textDirection: textDirection, style: styleFor(probe)),
+          );
+        }
+
+        // Long text: wrap, and grow the size until the lines fill the height.
+        var low = minSize;
+        var high = height;
+        if (measure(low, maxWidth: width).height < height) {
+          for (var i = 0; i < 12; i++) {
+            final mid = (low + high) / 2;
+            if (measure(mid, maxWidth: width).height >= height) {
+              high = mid;
+            } else {
+              low = mid;
+            }
+          }
+          low = high;
+        }
+
+        return ClipRect(
+          child: OverflowBox(
+            alignment: Alignment.topCenter,
+            minWidth: width,
+            maxWidth: width,
+            minHeight: 0,
+            maxHeight: double.infinity,
+            child: Text(
+              text,
+              textDirection: textDirection,
+              textAlign: TextAlign.center,
+              style: styleFor(low),
+            ),
+          ),
+        );
+      },
     );
   }
 }
