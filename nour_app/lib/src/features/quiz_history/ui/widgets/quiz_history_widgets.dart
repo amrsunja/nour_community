@@ -4,12 +4,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:nour/gen/assets.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 
 import '../../data/models/quiz_history_models.dart';
 
-/// Colours of the Quiz History screens (Figma "Nour carte").
 /// Colours of the Quiz History screens: the app's own dark greens and golds
 /// (nav bar Dhikr button, UIGradientLinedScaffold, UIColorsToken). The map
 /// ground keeps the Figma "Nour carte" colours.
@@ -28,9 +28,18 @@ abstract final class QhColors {
   static const goldDark = Color(0xFF8D7034);
   static const brown = Color(0xFF553F13);
 
-  /// Cards and popovers (UIColorsToken.bgSecondaryGreen).
-  static const panel = UIColorsToken.bgSecondaryGreen;
+  /// Black surface of the overlaid cards, pills and buttons (Figma map).
+  static const panel = Color(0xFF121212);
+
+  /// Gold-brown lip under the chapter and universe cards.
+  static const panelEdge = Color(0xFF6B5631);
+
+  /// Warm glow in the top corner of the cards.
+  static const panelGlow = Color(0x55C59F54);
   static const panelBorder = Color(0x33E8C570);
+
+  /// Soft drop shadow of the Dua Wall buttons: `0 0 16 rgba(0,0,0,0.25)`.
+  static const shadow = BoxShadow(color: Color(0x40000000), blurRadius: 16);
 }
 
 /// "1:23:45" / "12:05".
@@ -50,6 +59,158 @@ DateTime useQhNow() {
   return now.value;
 }
 
+/// Black card of the Figma map: rounded, a gold-brown lip along the bottom
+/// edge and a warm glow in the top-end corner.
+class QhPanel extends StatelessWidget {
+  const QhPanel({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(20),
+    this.radius = 24,
+    this.edge = 3,
+    this.glow = true,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final double radius;
+
+  /// Height of the gold lip; 0 = none.
+  final double edge;
+  final bool glow;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = BorderRadius.circular(radius);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: edge > 0 ? QhColors.panelEdge : QhColors.panel,
+        borderRadius: r,
+        boxShadow: const [QhColors.shadow],
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(bottom: edge),
+        child: ClipRRect(
+          borderRadius: r,
+          child: Stack(
+            children: [
+              const Positioned.fill(child: ColoredBox(color: QhColors.panel)),
+              if (glow)
+                const PositionedDirectional(
+                  top: -90,
+                  end: -70,
+                  child: IgnorePointer(
+                    child: SizedBox.square(
+                      dimension: 220,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: RadialGradient(colors: [QhColors.panelGlow, Color(0x00C59F54)]),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              Padding(padding: padding, child: child),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Status pill of the map header (ajr, energy, streak): black, radius 12,
+/// an icon and a gold value.
+class QhStatPill extends StatelessWidget {
+  const QhStatPill({super.key, required this.icon, required this.value, this.trailing, this.onTap, this.semanticLabel});
+
+  final Widget icon;
+  final String value;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final typo = UITheme.of(context).typo.inter;
+    return Semantics(
+      button: onTap != null,
+      label: semanticLabel,
+      child: UITap(
+        onTap: onTap,
+        child: Container(
+          height: 44,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          decoration: BoxDecoration(
+            color: QhColors.panel,
+            borderRadius: BorderRadius.circular(8),
+            boxShadow: const [QhColors.shadow],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox.square(dimension: 24, child: Center(child: icon)),
+              const SizedBox(width: 8),
+              Text(
+                value,
+                style: typo.headline.copyWith(
+                  color: UIColorsToken.textYellow,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              if (trailing != null) ...[const SizedBox(width: 6), trailing!],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Earned ajr: the gold heart + the balance.
+class QhAjrPill extends StatelessWidget {
+  const QhAjrPill({super.key, required this.ajr});
+
+  final int ajr;
+
+  @override
+  Widget build(BuildContext context) {
+    return QhStatPill(
+      icon: Assets.images.illustration5.image(width: 26, fit: BoxFit.contain),
+      value: '$ajr',
+      semanticLabel: AppLocale.of(context).qh_result_ajr_label,
+    );
+  }
+}
+
+/// Daily streak: the flame + "2/7".
+class QhStreakPill extends StatelessWidget {
+  const QhStreakPill({super.key, required this.streak, this.total = 7});
+
+  final int streak;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    return QhStatPill(
+      icon: Assets.images.illustration10.image(height: 22, fit: BoxFit.contain),
+      value: '$streak/$total',
+    );
+  }
+}
+
+/// Energy glyph (assets/images/energy.png), at the asset's own size.
+class QhEnergyIcon extends StatelessWidget {
+  const QhEnergyIcon({super.key, this.height = 18});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) =>
+      Assets.images.energy.image(height: height, fit: BoxFit.contain, filterQuality: FilterQuality.medium);
+}
+
 /// Energy pill of the map header and the game top bar: battery + "2/3", and
 /// the time to the next point while not full.
 class QhEnergyPill extends HookWidget {
@@ -65,39 +226,22 @@ class QhEnergyPill extends HookWidget {
     final now = useQhNow();
     final value = energy.at(now);
     final next = energy.untilNext(now);
-    return UITap(
+    return QhStatPill(
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-        decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.35),
-          borderRadius: BorderRadius.circular(100),
-          border: Border.all(color: QhColors.panelBorder),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            UIBatteryIcon(level: energy.max == 0 ? 0 : value / energy.max, size: 20),
-            const SizedBox(width: 6),
-            Text(
-              '$value/${energy.max}',
-              style: typo.bodyMedium.copyWith(color: UIColorsToken.textYellow, fontWeight: FontWeight.w700),
-            ),
-            if (!compact && next != null) ...[
-              const SizedBox(width: 6),
-              Text(
-                qhFormatDuration(next),
-                style: typo.caption.copyWith(color: UIColorsToken.white.withValues(alpha: 0.7)),
-              ),
-            ],
-          ],
-        ),
-      ),
+      icon: const QhEnergyIcon(),
+      value: '$value/${energy.max}',
+      trailing: !compact && next != null
+          ? Text(
+              qhFormatDuration(next),
+              style: typo.caption.copyWith(color: UIColorsToken.textParagraph),
+            )
+          : null,
     );
   }
 }
 
-/// Round dark button with a gold icon (back / close).
+/// Square dark button with a gold icon (back / close), same surface as the
+/// status pills.
 class QhRoundButton extends StatelessWidget {
   const QhRoundButton({super.key, required this.icon, required this.onTap, required this.semanticLabel});
 
@@ -107,99 +251,39 @@ class QhRoundButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final glyph = Icon(icon, size: 26, color: UIColorsToken.textYellow);
     return Semantics(
       button: true,
       label: semanticLabel,
       child: UITap(
         onTap: onTap,
         child: Container(
-          width: 40,
-          height: 40,
+          width: 44,
+          height: 44,
+          alignment: Alignment.center,
           decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.black.withValues(alpha: 0.35),
-            border: Border.all(color: QhColors.panelBorder),
+            color: QhColors.panel,
+            borderRadius: BorderRadius.circular(8),
+            boxShadow: const [QhColors.shadow],
           ),
-          child: Icon(icon, size: 20, color: UIColorsToken.textYellow),
+          child: rtl && icon == Icons.arrow_back_ios_new_rounded ? Transform.flip(flipX: true, child: glyph) : glyph,
         ),
       ),
     );
   }
 }
 
-/// Gold gradient call to action ("Begin · +40 ajr", "Validate").
-class QhGoldButton extends StatelessWidget {
-  const QhGoldButton({
-    super.key,
-    required this.label,
-    required this.onTap,
-    this.busy = false,
-    this.enabled = true,
-    this.trailing,
-  });
-
-  final String label;
-  final VoidCallback? onTap;
-  final bool busy;
-  final bool enabled;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) {
-    final typo = UITheme.of(context).typo.inter;
-    return AnimatedOpacity(
-      duration: const Duration(milliseconds: 200),
-      opacity: enabled ? 1 : 0.45,
-      child: IgnorePointer(
-        ignoring: !enabled || busy,
-        child: UITap(
-          onTap: onTap,
-          child: Container(
-            height: 52,
-            alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(100),
-              gradient: const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFFF2D68D), Color(0xFFC59F54)],
-              ),
-              boxShadow: const [BoxShadow(color: Color(0x66C59F54), blurRadius: 18, offset: Offset(0, 6))],
-            ),
-            child: busy
-                ? const SizedBox.square(
-                    dimension: 22,
-                    child: CircularProgressIndicator(strokeWidth: 2.4, color: Color(0xFF2B2108)),
-                  )
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: typo.buttonLabel.copyWith(color: const Color(0xFF2B2108), fontWeight: FontWeight.w700),
-                        ),
-                      ),
-                      if (trailing != null) ...[const SizedBox(width: 8), trailing!],
-                    ],
-                  ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Map header: back, current chapter (follows the scroll), energy.
+/// Map header (Figma): close and the status pills (ajr, energy, streak) on
+/// one line, then the current chapter card (follows the scroll).
 class QhMapHeader extends StatelessWidget {
   const QhMapHeader({
     super.key,
     required this.chapterLabel,
     required this.chapterTitle,
     required this.energy,
+    required this.ajr,
+    required this.streak,
     required this.onBack,
     required this.backLabel,
     this.onEnergyTap,
@@ -208,6 +292,8 @@ class QhMapHeader extends StatelessWidget {
   final String chapterLabel;
   final String chapterTitle;
   final QhEnergy? energy;
+  final int? ajr;
+  final int? streak;
   final VoidCallback onBack;
   final String backLabel;
   final VoidCallback? onEnergyTap;
@@ -215,55 +301,66 @@ class QhMapHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final typo = UITheme.of(context).typo.inter;
-    return Row(
+    final pills = <Widget>[
+      if (ajr != null) QhAjrPill(ajr: ajr!),
+      if (energy != null) QhEnergyPill(energy: energy!, onTap: onEnergyTap, compact: true),
+      if (streak != null) QhStreakPill(streak: streak!),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        QhRoundButton(icon: Icons.arrow_back_ios_new_rounded, onTap: onBack, semanticLabel: backLabel),
-        const SizedBox(width: 10),
-        Expanded(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
-            transitionBuilder: (child, a) => FadeTransition(
-              opacity: a,
-              child: SlideTransition(
-                position: Tween(begin: const Offset(0, 0.3), end: Offset.zero).animate(a),
-                child: child,
+        Row(
+          children: [
+            QhRoundButton(icon: Icons.close_rounded, onTap: onBack, semanticLabel: backLabel),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var i = 0; i < pills.length; i++) ...[if (i > 0) const SizedBox(width: 8), pills[i]],
+                    ],
+                  ),
+                ),
               ),
             ),
-            child: Container(
-              key: ValueKey(chapterLabel),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.35),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: QhColors.panelBorder),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    chapterLabel.toUpperCase(),
-                    style: typo.caption.copyWith(
-                      color: UIColorsToken.textYellow,
-                      letterSpacing: 1.2,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  Text(
-                    chapterTitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: typo.bodyMedium.copyWith(color: UIColorsToken.white, fontWeight: FontWeight.w600),
-                  ),
-                ],
-              ),
+          ],
+        ).animate().fadeIn(duration: 350.ms).slideY(begin: -0.2, end: 0, curve: Curves.easeOutCubic),
+        const SizedBox(height: 14),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          transitionBuilder: (child, a) => FadeTransition(
+            opacity: a,
+            child: SlideTransition(
+              position: Tween(begin: const Offset(0, 0.15), end: Offset.zero).animate(a),
+              child: child,
+            ),
+          ),
+          child: QhPanel(
+            key: ValueKey(chapterLabel),
+            radius: 14,
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(chapterLabel, style: typo.caption.copyWith(color: UIColorsToken.textParagraph)),
+                const SizedBox(height: 4),
+                Text(
+                  chapterTitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: typo.titleMedium.copyWith(color: UIColorsToken.white),
+                ),
+              ],
             ),
           ),
         ),
-        if (energy != null) ...[
-          const SizedBox(width: 10),
-          QhEnergyPill(energy: energy!, onTap: onEnergyTap, compact: true),
-        ],
       ],
     );
   }
@@ -282,8 +379,11 @@ class QhLevelPopover extends StatelessWidget {
     required this.arrowX,
   });
 
-  static const double width = 280;
-  static const double arrowHeight = 10;
+  static const double width = 300;
+  static const double arrowHeight = 12;
+
+  /// Tallest it gets (two-line title, stars or hint, CTA), arrow included.
+  static const double maxHeight = 220;
 
   final QhLevel level;
   final AppLocale l10n;
@@ -298,7 +398,7 @@ class QhLevelPopover extends StatelessWidget {
   Widget build(BuildContext context) {
     final typo = UITheme.of(context).typo.inter;
     final running = level.attempt;
-    final current = running == null ? 1 : (running.answered + 1).clamp(1, math.max(1, running.total)).toInt();
+    final current = running == null ? 0 : running.answered.clamp(0, math.max(0, running.total)).toInt();
     final total = running?.total ?? level.questionCount;
     final title = level.title.of(languageCode);
     final cta = running != null
@@ -307,82 +407,77 @@ class QhLevelPopover extends StatelessWidget {
         ? l10n.qh_replay
         : l10n.qh_begin_ajr(level.maxAjr);
 
-    final card = Container(
+    final card = SizedBox(
       width: width,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-      decoration: BoxDecoration(
-        color: QhColors.panel,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: QhColors.panelBorder),
-        boxShadow: const [BoxShadow(color: Color(0x80000000), blurRadius: 24, offset: Offset(0, 10))],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title.isEmpty ? l10n.qh_level(level.number) : title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: typo.title.copyWith(color: UIColorsToken.white, fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.qh_question_of(current, total),
-                      style: typo.bodySmall.copyWith(color: UIColorsToken.textYellow),
-                    ),
-                  ],
-                ),
-              ),
-              if (running == null) ...[
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.3),
-                    borderRadius: BorderRadius.circular(100),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
+      child: QhPanel(
+        edge: 0,
+        glow: false,
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '-${level.energyCost}',
-                        style: typo.bodyMedium.copyWith(color: UIColorsToken.textYellow, fontWeight: FontWeight.w700),
+                        title.isEmpty ? l10n.qh_level(level.number) : title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: typo.titleMedium.copyWith(color: UIColorsToken.white),
                       ),
-                      const SizedBox(width: 5),
-                      const UIBatteryIcon(size: 18),
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.qh_question_of(current, total),
+                        style: typo.bodySmall.copyWith(color: UIColorsToken.textYellow),
+                      ),
                     ],
                   ),
                 ),
-              ],
-            ],
-          ),
-          if (level.bestStars > 0) ...[
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                for (var i = 0; i < 3; i++) ...[
-                  UIStarIcon(size: 16, filled: i < level.bestStars),
-                  const SizedBox(width: 4),
+                if (running == null) ...[
+                  const SizedBox(width: 8),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const QhEnergyIcon(),
+                        const SizedBox(width: 6),
+                        Text(
+                          '-${level.energyCost}',
+                          style: typo.headline.copyWith(color: UIColorsToken.textYellow),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ],
             ),
-          ] else if (!level.passed) ...[
-            const SizedBox(height: 8),
-            Text(
-              l10n.qh_pass_hint(level.passAjr),
-              style: typo.caption.copyWith(color: UIColorsToken.white.withValues(alpha: 0.65)),
-            ),
+            if (level.bestStars > 0) ...[
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  for (var i = 0; i < 3; i++) ...[
+                    UIStarIcon(size: 16, filled: i < level.bestStars),
+                    const SizedBox(width: 4),
+                  ],
+                ],
+              ),
+            ] else if (!level.passed) ...[
+              const SizedBox(height: 8),
+              Text(
+                l10n.qh_pass_hint(level.passAjr),
+                style: typo.caption.copyWith(color: UIColorsToken.textParagraph),
+              ),
+            ],
+            const SizedBox(height: 18),
+            UIButton.primary(label: cta, fullWidth: true, isBusy: busy, onTap: onStart),
           ],
-          const SizedBox(height: 14),
-          QhGoldButton(label: cta, busy: busy, onTap: onStart),
-        ],
+        ),
       ),
     );
 
@@ -391,8 +486,8 @@ class QhLevelPopover extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.only(left: (arrowX - 10).clamp(16, width - 36)),
-          child: CustomPaint(size: const Size(20, arrowHeight), painter: _ArrowPainter()),
+          padding: EdgeInsets.only(left: (arrowX - 12).clamp(24, width - 48)),
+          child: CustomPaint(size: const Size(24, arrowHeight), painter: _ArrowPainter()),
         ),
         card,
       ],
@@ -405,19 +500,11 @@ class _ArrowPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final path = Path()
       ..moveTo(0, size.height + 1)
-      ..lineTo(size.width / 2, 0)
+      ..lineTo(size.width / 2 - 3, 2)
+      ..quadraticBezierTo(size.width / 2, -1, size.width / 2 + 3, 2)
       ..lineTo(size.width, size.height + 1)
       ..close();
     canvas.drawPath(path, Paint()..color = QhColors.panel);
-    canvas.drawPath(
-      Path()
-        ..moveTo(0, size.height)
-        ..lineTo(size.width / 2, 0)
-        ..lineTo(size.width, size.height),
-      Paint()
-        ..color = QhColors.panelBorder
-        ..style = PaintingStyle.stroke,
-    );
   }
 
   @override

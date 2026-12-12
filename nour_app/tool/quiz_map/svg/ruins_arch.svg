@@ -1,13 +1,33 @@
-<svg width="82.97" height="68.78" viewBox="0 0 82.97 68.78" xmlns="http://www.w3.org/2000/svg">
-<path d="M2 26C14 2 69 2 81 26V33H68C61 16 22 16 15 33H2Z" fill="#E7CF9E"/>
-<path d="M2 26C14 2 69 2 81 26L78 27C66 6 17 6 5 27Z" fill="#F5E1B6"/>
-<path d="M4 31H17V66H4Z" fill="#E7CF9E"/>
-<path d="M4 31H9V66H4Z" fill="#F5E1B6"/>
-<path d="M14 31H17V66H14Z" fill="#C9B18A"/>
-<path d="M66 31H79V66H66Z" fill="#E7CF9E"/>
-<path d="M66 31H71V66H66Z" fill="#F5E1B6"/>
-<path d="M76 31H79V66H76Z" fill="#C9B18A"/>
-<path d="M0 64H21V68.78H0ZM62 64H82.97V68.78H62Z" fill="#C9B18A"/>
-<path d="M1 28H20V32H1ZM63 28H82V32H63Z" fill="#F5E1B6"/>
-<path d="M38 2L45 2L44 8L39 8Z" fill="#C9B18A"/>
+<svg width="110" height="90" viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg">
+<!-- Pointed gate (Figma "Nour carte"): thick arch band, two pillars with capitals and bases, four gold studs. Light comes from the left. -->
+<path d="M9.5 26V18C14 9 40 6 55 0C70 6 96 9 100.5 18V26H87.5V40C87.5 28 68 24 55 17C42 24 22.5 28 22.5 40V26Z" fill="#F2DFB8"/>
+<path d="M9.5 18C14 9 40 6 55 0C70 6 96 9 100.5 18H98C93.5 11.5 69 8.7 55 3C41 8.7 16.5 11.5 12 18Z" fill="#F8EBCD"/>
+<path d="M55 17C68 24 87.5 28 87.5 40H84.5C84.5 31 66 26.5 55 20Z" fill="#D3BC8F"/>
+<path d="M55 17C42 24 22.5 28 22.5 40H24C24 30 41.5 25.5 55 18.6Z" fill="#E2CB9F"/>
+<path d="M9.5 18H22.5V26H9.5Z" fill="#ECD7AC"/>
+<path d="M19 18H22.5V26H19Z" fill="#D3BC8F"/>
+<path d="M87.5 18H100.5V26H87.5Z" fill="#ECD7AC"/>
+<path d="M97 18H100.5V26H97Z" fill="#D3BC8F"/>
+<path d="M9.5 33H22.5V80H9.5Z" fill="#ECD7AC"/>
+<path d="M19 33H22.5V80H19Z" fill="#D3BC8F"/>
+<path d="M87.5 33H100.5V80H87.5Z" fill="#ECD7AC"/>
+<path d="M97 33H100.5V80H97Z" fill="#D3BC8F"/>
+<path d="M5.5 26H26.5V33H5.5Z" fill="#F6E7C6"/>
+<path d="M5.5 31.3H26.5V33H5.5Z" fill="#DCC79C"/>
+<path d="M83.5 26H104.5V33H83.5Z" fill="#F6E7C6"/>
+<path d="M83.5 31.3H104.5V33H83.5Z" fill="#DCC79C"/>
+<path d="M5 80H27V89H5Z" fill="#F2DFB8"/>
+<path d="M23 80H27V89H23Z" fill="#D6BF93"/>
+<path d="M5 80H27V81.6H5Z" fill="#F8EBCD"/>
+<path d="M83 80H105V89H83Z" fill="#F2DFB8"/>
+<path d="M101 80H105V89H101Z" fill="#D6BF93"/>
+<path d="M83 80H105V81.6H83Z" fill="#F8EBCD"/>
+<circle cx="2" cy="29.5" r="1.3" fill="#A88947"/>
+<circle cx="108" cy="29.5" r="1.3" fill="#A88947"/>
+<circle cx="2" cy="84.5" r="1.3" fill="#A88947"/>
+<circle cx="108" cy="84.5" r="1.3" fill="#A88947"/>
+<circle cx="1.6" cy="29.1" r="0.55" fill="#E8C570"/>
+<circle cx="107.6" cy="29.1" r="0.55" fill="#E8C570"/>
+<circle cx="1.6" cy="84.1" r="0.55" fill="#E8C570"/>
+<circle cx="107.6" cy="84.1" r="0.55" fill="#E8C570"/>
 </svg>

@@ -16,6 +16,7 @@ import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/analytics/data/constants/analytics_events.dart';
 import 'package:nour/src/features/premium/domain/premium_features.dart';
 import 'package:nour/src/features/premium/ui/widgets/premium_gate.dart';
+import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 
 import '../../data/models/quiz_history_models.dart';
 import '../state_management/quiz_history_providers.dart';
@@ -300,6 +301,9 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
     final presenter = ref.read(qhMapProvider(widget.universeId).notifier);
     final lang = Localizations.localeOf(context).languageCode;
     final map = state.map;
+    // Live profile row (realtime): the ajr balance and streak follow the
+    // server as levels award ajr.
+    final profile = ref.watch(profileProvider).profile;
 
     final Widget body;
     if (map == null) {
@@ -314,10 +318,31 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
       body = LayoutBuilder(
         builder: (context, c) {
           _viewport = c.maxHeight;
-          final layout = _layout = _MapLayout.of(map, c.maxWidth, previous: _layout);
+          // Room needed under level 1 for its popover: gap to the pad, the
+          // popover, the home indicator and a small margin.
+          final clearance =
+              16 * c.maxWidth / UIMapScene.designWidth +
+              QhLevelPopover.maxHeight +
+              MediaQuery.paddingOf(context).bottom +
+              16;
+          final layout = _layout = _MapLayout.of(map, c.maxWidth, clearance, previous: _layout);
           _maybeRunSequence(map);
           return Stack(
             children: [
+              // Seen only while bouncing past an end: sky above the sky cap,
+              // ground under chapter 1.
+              const Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [QhColors.sky, QhColors.sky, QhColors.ground, QhColors.ground],
+                      stops: [0, 0.5, 0.5, 1],
+                    ),
+                  ),
+                ),
+              ),
               NotificationListener<ScrollStartNotification>(
                 onNotification: (n) {
                   if (n.dragDetails != null) _deselect();
@@ -330,11 +355,19 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
                     controller: _scroll,
                     reverse: true,
                     padding: EdgeInsets.zero,
-                    physics: const ClampingScrollPhysics(),
-                    itemCount: layout.tiles.length + (layout.cap == null ? 0 : 1),
-                    itemExtentBuilder: (i, _) => i < layout.tiles.length ? layout.tiles[i].height : layout.capHeight,
-                    itemBuilder: (context, i) =>
-                        i < layout.tiles.length ? _chapterTile(map, layout, i) : _capTile(layout),
+                    physics: const BouncingScrollPhysics(),
+                    // 0 = ground under chapter 1, then the chapters, then the sky cap.
+                    itemCount: 1 + layout.tiles.length + (layout.cap == null ? 0 : 1),
+                    itemExtentBuilder: (i, _) => i == 0
+                        ? layout.inset
+                        : i <= layout.tiles.length
+                        ? layout.tiles[i - 1].height
+                        : layout.capHeight,
+                    itemBuilder: (context, i) => i == 0
+                        ? const CustomPaint(painter: _GroundPainter())
+                        : i <= layout.tiles.length
+                        ? _chapterTile(map, layout, i - 1)
+                        : _capTile(layout),
                   ),
                 ),
               ),
@@ -351,27 +384,6 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
         fit: StackFit.expand,
         children: [
           Positioned.fill(child: body),
-          // Header over a soft fade so it stays readable on any art.
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: IgnorePointer(
-              child: Container(
-                height: MediaQuery.paddingOf(context).top + 90,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      UIColorsToken.bgPrimary.withValues(alpha: 0.85),
-                      UIColorsToken.bgPrimary.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
           // Positioned: a non-positioned child would make the Stack (and so
           // the map) only as tall as the header.
           Positioned(
@@ -392,6 +404,8 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
                       chapterLabel: chapter == null ? map?.title.of(lang) ?? '' : l10n.qh_chapter(chapter.number),
                       chapterTitle: chapter?.title.of(lang) ?? map?.subtitle.of(lang) ?? '',
                       energy: map?.energy,
+                      ajr: profile?.earnedAjrCount,
+                      streak: profile?.currentStreak,
                       backLabel: l10n.common_close,
                       onBack: () => context.router.maybePop(),
                       onEnergyTap: map == null
@@ -483,6 +497,21 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
   };
 }
 
+/// Ground under chapter 1, bleeding under it like the tiles do
+/// ([UIMapTile.bleed]) so no hairline shows where they meet.
+class _GroundPainter extends CustomPainter {
+  const _GroundPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawRect(
+    Rect.fromLTRB(0, -UIMapTile.bleed, size.width, size.height),
+    Paint()..color = QhColors.ground,
+  );
+
+  @override
+  bool shouldRepaint(_GroundPainter old) => false;
+}
+
 /// Map-wide cloud line seen from one tile: px from the tile top.
 class _TileCloudLine implements ValueListenable<double> {
   _TileCloudLine(this.source, this.bottom, this.height);
@@ -529,13 +558,21 @@ class _PadInfo {
 
 /// Where every chapter and level sits, for one map at one width.
 class _MapLayout {
-  _MapLayout._(this.map, this.width, this.tiles, this.cap, this.capHeight, this.pads);
+  _MapLayout._(this.map, this.width, this.clearance, this.inset, this.tiles, this.cap, this.capHeight, this.pads);
 
-  factory _MapLayout.of(QhMap map, double width, {_MapLayout? previous}) {
-    if (previous != null && identical(previous.map, map) && previous.width == width) return previous;
+  /// [clearance]: space the lowest level needs below it (its popover). When
+  /// chapter 1 leaves less, [inset] px of ground are added under it; every
+  /// position below counts them.
+  factory _MapLayout.of(QhMap map, double width, double clearance, {_MapLayout? previous}) {
+    if (previous != null &&
+        identical(previous.map, map) &&
+        previous.width == width &&
+        previous.clearance == clearance) {
+      return previous;
+    }
     final scale = width / UIMapScene.designWidth;
-    final tiles = <_TileInfo>[];
-    final pads = <int, _PadInfo>{};
+    var tiles = <_TileInfo>[];
+    var pads = <int, _PadInfo>{};
     var bottom = 0.0;
     for (final c in map.chapters) {
       // Reuse parsed scenes (and their cached paths) across reloads.
@@ -550,13 +587,21 @@ class _MapLayout {
       }
       bottom += h;
     }
+    final lowest = pads.values.fold<double?>(null, (m, p) => m == null || p.fromBottom < m ? p.fromBottom : m);
+    final inset = lowest == null ? 0.0 : math.max(0.0, clearance - lowest).ceilToDouble();
+    if (inset > 0) {
+      tiles = [for (final t in tiles) _TileInfo(t.chapter, t.scene, t.bottom + inset, t.height)];
+      pads = {for (final e in pads.entries) e.key: _PadInfo(e.value.level, e.value.x, e.value.fromBottom + inset)};
+    }
     final universe = UIMapUniverseScene.fromJson(map.universeMap);
     final cap = universe.top;
-    return _MapLayout._(map, width, tiles, cap, cap == null ? 0 : cap.height * scale, pads);
+    return _MapLayout._(map, width, clearance, inset, tiles, cap, cap == null ? 0 : cap.height * scale, pads);
   }
 
   final QhMap map;
   final double width;
+  final double clearance;
+  final double inset;
   final List<_TileInfo> tiles;
   final UIMapScene? cap;
   final double capHeight;
@@ -565,7 +610,7 @@ class _MapLayout {
   final Map<int, _PadInfo> pads;
 
   double get scale => width / UIMapScene.designWidth;
-  double get total => (tiles.isEmpty ? 0 : tiles.last.bottom + tiles.last.height) + capHeight;
+  double get total => (tiles.isEmpty ? inset : tiles.last.bottom + tiles.last.height) + capHeight;
 }
 
 class _MapMessage extends StatelessWidget {

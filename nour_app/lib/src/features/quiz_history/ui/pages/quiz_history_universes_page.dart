@@ -11,6 +11,7 @@ import 'package:nour/src/core/providers/routing/navigation_services_provider.dar
 import 'package:nour/src/core/utils/app_vibrations.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/analytics/data/constants/analytics_events.dart';
+import 'package:nour/src/features/dua_wall/ui/widgets/dua_wall_widgets.dart' show DuaWallColors, DuaWallGlow;
 
 import '../../data/models/quiz_history_models.dart';
 import '../state_management/quiz_history_providers.dart';
@@ -106,49 +107,56 @@ class _QuizHistoryUniversesPageState extends ConsumerState<QuizHistoryUniversesP
         ),
       );
     } else {
-      content = ListView(
-        physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
-        children: [
-          for (var i = 0; i < state.items.length; i++)
-            _UniverseCard(
-              universe: state.items[i],
-              l10n: l10n,
-              lang: lang,
-              index: i,
-              onOpen: _open,
+      // Centred on screen while it fits (one universe today), scrolls after.
+      content = LayoutBuilder(
+        builder: (context, c) => SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: math.max(0, c.maxHeight - 40)),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < state.items.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 28),
+                  _UniverseCard(
+                    universe: state.items[i],
+                    l10n: l10n,
+                    lang: lang,
+                    index: i,
+                    onOpen: _open,
+                  ),
+                ],
+                const SizedBox(height: 28),
+                _ComingSoon(label: l10n.qh_coming_soon).animate().fadeIn(delay: 900.ms),
+              ],
             ),
-          const SizedBox(height: 28),
-          _ComingSoon(label: l10n.qh_coming_soon).animate().fadeIn(delay: 900.ms),
-        ],
+          ),
+        ),
       );
     }
 
     return Scaffold(
-      backgroundColor: QhColors.skyDeep,
+      backgroundColor: UIColorsToken.bgPrimary,
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Night sky, orbits and stars.
+          // Dua Wall backdrop (#101010 + tall green glow), then orbits and stars.
+          const Positioned.fill(child: _WallGlow()),
+          // The orbits are wider than the screen and CustomPaint doesn't clip:
+          // without the ClipRect they paint over the previous page while this
+          // one slides away.
           Positioned.fill(
-            child: DecoratedBox(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [QhColors.skyLight, QhColors.sky, QhColors.skyDeep],
-                  stops: [0, 0.45, 1],
-                ),
-              ),
-              child: CustomPaint(painter: _OrbitsPainter(_orbit)),
-            ),
+            child: ClipRect(child: CustomPaint(painter: _OrbitsPainter(_orbit))),
           ),
           Positioned.fill(
             child: IgnorePointer(
-              child: UiRepeatingStarsAnimation(
-                starCount: 40,
-                color: UIColorsToken.yellow,
-                child: const SizedBox.expand(),
+              child: ClipRect(
+                child: UiRepeatingStarsAnimation(
+                  starCount: 40,
+                  color: UIColorsToken.yellow,
+                  child: const SizedBox.expand(),
+                ),
               ),
             ),
           ),
@@ -170,23 +178,6 @@ class _QuizHistoryUniversesPageState extends ConsumerState<QuizHistoryUniversesP
                       const UIUniverseIcon(size: 28, color: UIColorsToken.textYellow),
                     ],
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 4),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.qh_universes_title,
-                        style: typo.display.copyWith(color: UIColorsToken.white, fontWeight: FontWeight.w700),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.qh_universes_subtitle,
-                        style: typo.body.copyWith(color: UIColorsToken.white.withValues(alpha: 0.7)),
-                      ),
-                    ],
-                  ).animate().fadeIn(duration: 400.ms).slideY(begin: -0.15, end: 0),
                 ),
                 Expanded(child: content),
               ],
@@ -259,63 +250,49 @@ class _UniverseCardState extends State<_UniverseCard> {
               .fadeIn(duration: 600.ms)
               .scaleXY(begin: 0.85, end: 1, duration: 700.ms, curve: Curves.easeOutBack),
           const SizedBox(height: 4),
-          Container(
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-            decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: QhColors.panelBorder),
-            ),
+          QhPanel(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   u.title.of(widget.lang),
-                  style: typo.largeTitle.copyWith(color: UIColorsToken.white, fontWeight: FontWeight.w700),
+                  style: typo.largeTitle.copyWith(color: UIColorsToken.white, fontWeight: FontWeight.w600),
                 ),
                 if (!u.subtitle.isEmpty) ...[
                   const SizedBox(height: 4),
-                  Text(
-                    u.subtitle.of(widget.lang),
-                    style: typo.bodySmall.copyWith(color: UIColorsToken.white.withValues(alpha: 0.7)),
-                  ),
+                  Text(u.subtitle.of(widget.lang), style: typo.bodyMedium.copyWith(color: UIColorsToken.textParagraph)),
                 ],
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 Row(
                   children: [
                     Text(
                       l10n.qh_universe_levels(u.levelsPassed, u.levelCount),
-                      style: typo.bodySmall.copyWith(color: UIColorsToken.textYellow, fontWeight: FontWeight.w600),
+                      style: typo.title.copyWith(color: UIColorsToken.textYellow),
                     ),
                     const SizedBox(width: 6),
-                    Text('·', style: typo.bodySmall.copyWith(color: UIColorsToken.white.withValues(alpha: 0.5))),
+                    Text('·', style: typo.title.copyWith(color: UIColorsToken.textParagraph)),
                     const SizedBox(width: 6),
-                    Text(
-                      l10n.qh_universe_chapters(u.chapterCount),
-                      style: typo.bodySmall.copyWith(color: UIColorsToken.white.withValues(alpha: 0.7)),
+                    Flexible(
+                      child: Text(
+                        l10n.qh_universe_chapters(u.chapterCount),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: typo.title.copyWith(color: UIColorsToken.textParagraph),
+                      ),
                     ),
                     const Spacer(),
-                    const UIStarIcon(size: 14),
+                    const UIStarIcon(size: 16),
                     const SizedBox(width: 4),
-                    Text(
-                      '${u.stars}',
-                      style: typo.bodySmall.copyWith(color: UIColorsToken.textYellow, fontWeight: FontWeight.w700),
-                    ),
+                    Text('${u.stars}', style: typo.title.copyWith(color: UIColorsToken.textYellow)),
                   ],
                 ),
-                const SizedBox(height: 8),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(100),
-                  child: LinearProgressIndicator(
-                    value: u.progress,
-                    minHeight: 6,
-                    backgroundColor: Colors.white.withValues(alpha: 0.08),
-                    color: UIColorsToken.yellow,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                QhGoldButton(
+                const SizedBox(height: 10),
+                _GoldProgress(value: u.progress),
+                const SizedBox(height: 18),
+                UIButton.primary(
                   label: u.levelsPassed == 0 ? l10n.qh_enter : l10n.qh_continue,
+                  fullWidth: true,
                   onTap: () => widget.onOpen(u, _islandKey),
                 ),
               ],
@@ -360,6 +337,67 @@ class _ComingSoon extends StatelessWidget {
         const SizedBox(width: 10),
         Text(label, style: typo.bodySmall.copyWith(color: UIColorsToken.white.withValues(alpha: 0.6))),
       ],
+    );
+  }
+}
+
+/// Dua Wall backdrop glow (Ellipse 54): a tall blurred green oval down the
+/// middle of the #101010 page, Figma positions on the 393×852 frame.
+class _WallGlow extends StatelessWidget {
+  const _WallGlow();
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        final sy = c.maxHeight / 852;
+        const glowW = 245.0, glowH = 825.0, sigma = 62.0;
+        final glowCenterY = (29 + glowH / 2) * sy;
+        return Stack(
+          clipBehavior: Clip.hardEdge,
+          children: [
+            Positioned(
+              left: c.maxWidth / 2 - glowW / 2 - sigma * 3,
+              top: glowCenterY - glowH / 2 - sigma * 3,
+              child: const DuaWallGlow(width: glowW, height: glowH, color: DuaWallColors.wallGlow, sigma: sigma),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Thin gold progress bar of the universe card.
+class _GoldProgress extends StatelessWidget {
+  const _GoldProgress({required this.value});
+
+  final double value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 6,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(100),
+      ),
+      alignment: AlignmentDirectional.centerStart,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: value.clamp(0, 1).toDouble()),
+        duration: const Duration(milliseconds: 900),
+        curve: Curves.easeOutCubic,
+        builder: (context, v, _) => FractionallySizedBox(
+          widthFactor: v,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(100),
+              gradient: UIColorsToken.bgPriYellow,
+              boxShadow: UIShadowToken.sliderBull,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

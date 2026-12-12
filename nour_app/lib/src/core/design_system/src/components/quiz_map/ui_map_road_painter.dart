@@ -7,12 +7,17 @@ class UIMapRoadPainter extends CustomPainter {
     required this.path,
     required this.pads,
     required this.scale,
+    this.cutStart = false,
   });
 
   /// Road centre line in design units (already smoothed and trimmed).
   final Path path;
   final List<Offset> pads;
   final double scale;
+
+  /// Cuts the start of the road square (perpendicular to the road) instead of
+  /// rounding it: a road that begins inside the tile, e.g. in a gate.
+  final bool cutStart;
 
   static const double roadWidth = 28;
   static const Size padSize = Size(63, 42);
@@ -38,12 +43,33 @@ class UIMapRoadPainter extends CustomPainter {
       ..isAntiAlias = true
       ..color = c;
 
+    // Half-plane ahead of the start line: clipping to it squares the start
+    // cap. Each layer shifts it with itself, so the edge shows as the road's
+    // thickness under the cut, like along its sides.
+    Path? keep;
+    final start = cutStart ? path.computeMetrics().firstOrNull?.getTangentForOffset(0) : null;
+    if (start != null) {
+      const big = 4000.0;
+      final p = start.position, v = start.vector, n = Offset(-v.dy, v.dx);
+      keep = Path()
+        ..moveTo((p + n * big).dx, (p + n * big).dy)
+        ..lineTo((p + n * big + v * big).dx, (p + n * big + v * big).dy)
+        ..lineTo((p - n * big + v * big).dx, (p - n * big + v * big).dy)
+        ..lineTo((p - n * big).dx, (p - n * big).dy)
+        ..close();
+    }
+
     for (final (color, offset) in [
       (shadow.withValues(alpha: 0.55), _shadowOffset),
       (edge, _edgeOffset),
       (surface, Offset.zero),
     ]) {
+      if (keep != null) {
+        canvas.save();
+        canvas.clipPath(keep.shift(offset));
+      }
       canvas.drawPath(path.shift(offset), stroke(color));
+      if (keep != null) canvas.restore();
       for (final p in pads) {
         canvas.drawOval(
           Rect.fromCenter(center: p + offset, width: padSize.width, height: padSize.height),
@@ -56,5 +82,5 @@ class UIMapRoadPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(UIMapRoadPainter old) =>
-      old.path != path || old.pads != pads || old.scale != scale;
+      old.path != path || old.pads != pads || old.scale != scale || old.cutStart != cutStart;
 }
