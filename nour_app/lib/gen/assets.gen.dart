@@ -585,6 +585,16 @@ class $AssetsImagesGen {
   ];
 }
 
+class $AssetsLicensesGen {
+  const $AssetsLicensesGen();
+
+  /// File path: assets/licenses/AmiriQuran-OFL.txt
+  String get amiriQuranOFL => 'assets/licenses/AmiriQuran-OFL.txt';
+
+  /// List of all assets
+  List<String> get values => [amiriQuranOFL];
+}
+
 class $AssetsLottiesGen {
   const $AssetsLottiesGen();
 
@@ -665,6 +675,7 @@ class Assets {
   static const String aEnv = '.env';
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
+  static const $AssetsLicensesGen licenses = $AssetsLicensesGen();
   static const $AssetsLottiesGen lotties = $AssetsLottiesGen();
   static const $AssetsSoundsGen sounds = $AssetsSoundsGen();
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 
 import '../../data/models/ayah_model.dart';
@@ -45,6 +46,7 @@ class QuranAyahCardWidget extends StatelessWidget {
             textDirection: TextDirection.rtl,
             textAlign: TextAlign.right,
             style: typo.inter.bodyLarge.copyWith(
+              fontFamily: FontFamily.amiriQuran,
               color: UIColorsToken.white,
               height: 1.9,
             ),

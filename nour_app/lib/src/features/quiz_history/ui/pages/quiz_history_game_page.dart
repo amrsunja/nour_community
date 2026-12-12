@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -331,7 +332,7 @@ class _QuestionView extends StatelessWidget {
               question.arabicText!,
               textAlign: TextAlign.center,
               textDirection: TextDirection.rtl,
-              style: typo.hero.copyWith(color: UIColorsToken.white, fontWeight: FontWeight.w600),
+              style: typo.hero.copyWith(fontFamily: FontFamily.amiriQuran, color: UIColorsToken.white, fontWeight: FontWeight.w600),
             ),
           ],
           if (question.transliteration != null || question.audioUrl != null) ...[

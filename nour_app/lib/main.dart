@@ -4,7 +4,9 @@ import 'dart:ui';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_stripe/flutter_stripe.dart' as stripe;
 import 'package:just_audio_background/just_audio_background.dart';
@@ -24,6 +26,13 @@ void main() {
 	runZonedGuarded<Future<void>>(
 		() async {
 			WidgetsFlutterBinding.ensureInitialized();
+
+			// Bundled Amiri Quran font (ayah text) is SIL OFL licensed: show its
+			// licence on the app's licences page.
+			LicenseRegistry.addLicense(() async* {
+				final license = await rootBundle.loadString('assets/licenses/AmiriQuran-OFL.txt');
+				yield LicenseEntryWithLineBreaks(['Amiri Quran font'], license);
+			});
 
 			// init env
 			await dotenv.load();

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 
@@ -54,6 +55,7 @@ class QuizQuestionCard extends StatelessWidget {
               textAlign: TextAlign.center,
               textDirection: TextDirection.rtl,
               style: typo.inter.hero.copyWith(
+                fontFamily: FontFamily.amiriQuran,
                 color: UIColorsToken.white,
                 fontWeight: FontWeight.w600,
               ),

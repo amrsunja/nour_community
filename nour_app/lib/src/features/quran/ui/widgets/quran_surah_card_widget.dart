@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:nour/gen/assets.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
@@ -64,6 +65,7 @@ class QuranSurahCardWidget extends StatelessWidget {
             surah.nameArabic,
             textDirection: TextDirection.rtl,
             style: typo.inter.title.copyWith(
+              fontFamily: FontFamily.amiriQuran,
               color: UIColorsToken.white,
               fontWeight: FontWeight.w700,
             ),

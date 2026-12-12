@@ -153,6 +153,7 @@ flutter:
     - assets/icons/
     - assets/lotties/
     - assets/sounds/
+    - assets/licenses/
     - .env
 
   fonts:
@@ -191,3 +192,6 @@ flutter:
     - family: AThuluth
       fonts:
         - asset: assets/fonts/AThuluth-Regular.ttf
+    - family: AmiriQuran
+      fonts:
+        - asset: assets/fonts/AmiriQuran-Regular.ttf
