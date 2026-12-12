@@ -646,6 +646,7 @@ class _Skeleton extends StatelessWidget {
       baseColor: UIColorsToken.bgSurface,
       highlightColor: UIColorsToken.bgTertiaryGreen,
       child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
         padding: const EdgeInsets.all(kPageHorzPadding),
         children: [
           const UISpace.vert(40),
