@@ -10,9 +10,7 @@ import '../secure_storage/secure_storage_services.dart';
 import 'sqlite_config.dart';
 
 final sqliteServicesProvider = Provider<SQLiteServices>((ref) {
-  return SQLiteServicesImpl(
-    secureStorage: SecureStorageServicesImpl(),
-  );
+  return SQLiteServicesImpl(secureStorage: SecureStorageServicesImpl());
 });
 
 const int _dbVersion = 6;
@@ -26,19 +24,16 @@ abstract class SQLiteServices {
 class SQLiteServicesImpl implements SQLiteServices {
   final SecureStorageServices secureStorage;
 
-  SQLiteServicesImpl({
-    required this.secureStorage,
-  }); 
+  SQLiteServicesImpl({required this.secureStorage});
 
   Database? _database;
-
 
   @override
   Database get db {
     if (_database == null) {
       throw ex.DatabaseException(
         type: ex.DatabaseExceptionType.read,
-        message: 'The database is not initialized'
+        message: 'The database is not initialized',
       );
     }
     return _database!;
@@ -63,7 +58,7 @@ class SQLiteServicesImpl implements SQLiteServices {
         password: password,
         version: _dbVersion,
         onCreate: (db, version) async {
-           // Settings table
+          // Settings table
           await db.execute('''
             CREATE TABLE ${SQLiteConfig.settingsTableName} (
               id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -90,33 +85,45 @@ class SQLiteServicesImpl implements SQLiteServices {
         },
         onUpgrade: (db, oldVersion, newVersion) async {
           if (oldVersion < 2) {
-            await db.execute(
-              'ALTER TABLE ${SQLiteConfig.settingsTableName} '
-              'ADD COLUMN ${SQLiteConfig.notifPrayersKey} INTEGER NOT NULL DEFAULT 0;',
+            await _addColumnIfMissing(
+              db,
+              SQLiteConfig.settingsTableName,
+              SQLiteConfig.notifPrayersKey,
+              'INTEGER NOT NULL DEFAULT 0',
             );
-            await db.execute(
-              'ALTER TABLE ${SQLiteConfig.settingsTableName} '
-              'ADD COLUMN ${SQLiteConfig.notifMorningAdhkarKey} INTEGER NOT NULL DEFAULT 0;',
+            await _addColumnIfMissing(
+              db,
+              SQLiteConfig.settingsTableName,
+              SQLiteConfig.notifMorningAdhkarKey,
+              'INTEGER NOT NULL DEFAULT 0',
             );
-            await db.execute(
-              'ALTER TABLE ${SQLiteConfig.settingsTableName} '
-              'ADD COLUMN ${SQLiteConfig.notifEveningAdhkarKey} INTEGER NOT NULL DEFAULT 0;',
+            await _addColumnIfMissing(
+              db,
+              SQLiteConfig.settingsTableName,
+              SQLiteConfig.notifEveningAdhkarKey,
+              'INTEGER NOT NULL DEFAULT 0',
             );
-            await db.execute(
-              'ALTER TABLE ${SQLiteConfig.settingsTableName} '
-              'ADD COLUMN ${SQLiteConfig.notifDailyAyahKey} INTEGER NOT NULL DEFAULT 0;',
+            await _addColumnIfMissing(
+              db,
+              SQLiteConfig.settingsTableName,
+              SQLiteConfig.notifDailyAyahKey,
+              'INTEGER NOT NULL DEFAULT 0',
             );
           }
           if (oldVersion < 3) {
-            await db.execute(
-              'ALTER TABLE ${SQLiteConfig.settingsTableName} '
-              'ADD COLUMN ${SQLiteConfig.favoriteReciterKey} TEXT;',
+            await _addColumnIfMissing(
+              db,
+              SQLiteConfig.settingsTableName,
+              SQLiteConfig.favoriteReciterKey,
+              'TEXT',
             );
           }
           if (oldVersion < 4) {
-            await db.execute(
-              'ALTER TABLE ${SQLiteConfig.settingsTableName} '
-              'ADD COLUMN ${SQLiteConfig.prayerSettingsKey} TEXT;',
+            await _addColumnIfMissing(
+              db,
+              SQLiteConfig.settingsTableName,
+              SQLiteConfig.prayerSettingsKey,
+              'TEXT',
             );
           }
           if (oldVersion < 5) {
@@ -130,19 +137,29 @@ class SQLiteServicesImpl implements SQLiteServices {
               SQLiteConfig.notifPrayerMaghribKey,
               SQLiteConfig.notifPrayerIshaKey,
             ]) {
-              await db.execute(
-                'ALTER TABLE ${SQLiteConfig.settingsTableName} '
-                'ADD COLUMN $column INTEGER NOT NULL DEFAULT 0;',
+              await _addColumnIfMissing(
+                db,
+                SQLiteConfig.settingsTableName,
+                column,
+                'INTEGER NOT NULL DEFAULT 0',
               );
             }
-            await db.execute(
-              'UPDATE ${SQLiteConfig.settingsTableName} SET '
-              '${SQLiteConfig.notifPrayerFajrKey} = ${SQLiteConfig.notifPrayersKey}, '
-              '${SQLiteConfig.notifPrayerDhuhrKey} = ${SQLiteConfig.notifPrayersKey}, '
-              '${SQLiteConfig.notifPrayerAsrKey} = ${SQLiteConfig.notifPrayersKey}, '
-              '${SQLiteConfig.notifPrayerMaghribKey} = ${SQLiteConfig.notifPrayersKey}, '
-              '${SQLiteConfig.notifPrayerIshaKey} = ${SQLiteConfig.notifPrayersKey};',
+            final settingsColumns = await db.rawQuery(
+              'PRAGMA table_info(${SQLiteConfig.settingsTableName});',
             );
+            final hasLegacyFlag = settingsColumns.any(
+              (c) => c['name'] == SQLiteConfig.notifPrayersKey,
+            );
+            if (hasLegacyFlag) {
+              await db.execute(
+                'UPDATE ${SQLiteConfig.settingsTableName} SET '
+                '${SQLiteConfig.notifPrayerFajrKey} = ${SQLiteConfig.notifPrayersKey}, '
+                '${SQLiteConfig.notifPrayerDhuhrKey} = ${SQLiteConfig.notifPrayersKey}, '
+                '${SQLiteConfig.notifPrayerAsrKey} = ${SQLiteConfig.notifPrayersKey}, '
+                '${SQLiteConfig.notifPrayerMaghribKey} = ${SQLiteConfig.notifPrayersKey}, '
+                '${SQLiteConfig.notifPrayerIshaKey} = ${SQLiteConfig.notifPrayersKey};',
+              );
+            }
           }
           if (oldVersion < 6) {
             // Premium: display cache, home banner dismissal, one-time notices.
@@ -151,8 +168,11 @@ class SQLiteServicesImpl implements SQLiteServices {
               SQLiteConfig.premiumBannerDismissedAtKey,
               SQLiteConfig.premiumNoticesKey,
             ]) {
-              await db.execute(
-                'ALTER TABLE ${SQLiteConfig.settingsTableName} ADD COLUMN $column TEXT;',
+              await _addColumnIfMissing(
+                db,
+                SQLiteConfig.settingsTableName,
+                column,
+                'TEXT',
               );
             }
           }
@@ -163,22 +183,37 @@ class SQLiteServicesImpl implements SQLiteServices {
           // `UPDATE ... WHERE id = 1` (language, reciter, etc.) silently
           // affects 0 rows and reads fall back to defaults. Runs after
           // onCreate/onUpgrade and is idempotent (INSERT OR IGNORE).
-          await db.insert(
-            SQLiteConfig.settingsTableName,
-            {
-              'id': 1,
-              SQLiteConfig.themeModeKey: 'system',
-            },
-            conflictAlgorithm: ConflictAlgorithm.ignore,
-          );
+          await db.insert(SQLiteConfig.settingsTableName, {
+            'id': 1,
+            SQLiteConfig.themeModeKey: 'system',
+          }, conflictAlgorithm: ConflictAlgorithm.ignore);
         },
       );
     } catch (e) {
       throw ex.DatabaseException(
         message: 'Error when we try to open database',
-        type: ex.DatabaseExceptionType.read
+        type: ex.DatabaseExceptionType.read,
       );
     }
+  }
+
+  /// `ALTER TABLE ... ADD COLUMN` that is a no-op when the column already
+  /// exists. Keeps upgrades safe when a device's schema is ahead of its
+  /// `user_version` (otherwise SQLite throws "duplicate column name" and the
+  /// database can never be opened again).
+  Future<void> _addColumnIfMissing(
+    DatabaseExecutor db,
+    String table,
+    String column,
+    String definition,
+  ) async {
+    final columns = await db.rawQuery('PRAGMA table_info($table);');
+    final exists = columns.any((c) => c['name'] == column);
+    if (exists) {
+      talker.debug('Column $table.$column already exists, skipping migration');
+      return;
+    }
+    await db.execute('ALTER TABLE $table ADD COLUMN $column $definition;');
   }
 
   Future<String> _getOrCreateDbPassword() async {
