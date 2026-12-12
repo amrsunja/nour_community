@@ -27,6 +27,7 @@ class UIMapCloudsPainter extends CustomPainter {
   /// Lower edge of the clouds, px from the top of this tile (<= 0: none).
   final ValueListenable<double> line;
   final Animation<double> clock;
+  /// Same for every tile of a map, so the clouds join where tiles meet.
   final int seed;
   final double scale;
 
@@ -36,10 +37,16 @@ class UIMapCloudsPainter extends CustomPainter {
 
   static const _tau = math.pi * 2;
 
+  /// How far the rolling edge (puffs + shadow) hangs below [line], at scale 1.
+  static const double _overhang = 50;
+
   @override
   void paint(Canvas canvas, Size size) {
-    final edge = math.min(line.value, size.height + 200 * scale);
-    if (edge <= 0) return;
+    final edge = line.value;
+    // The edge puffs hang below the line. When the line sits just above this
+    // tile's top, the tile above clips them at its bottom, so this tile paints
+    // the part that hangs into it.
+    if (edge <= -_overhang * scale) return;
     final t = clock.value;
     final rnd = math.Random(seed);
     final w = size.width;
@@ -54,19 +61,26 @@ class UIMapCloudsPainter extends CustomPainter {
     // Solid body.
     final bodyBottom = edge - 30 * scale;
     if (bodyBottom > ceil) {
-      canvas.drawRect(Rect.fromLTRB(0, ceil, w, bodyBottom), Paint()..color = mid);
+      canvas.drawRect(Rect.fromLTRB(0, ceil, w, math.min(bodyBottom, size.height)), midPaint);
     }
 
-    // Puffs inside the body give it a cumulus texture.
+    // Puffs inside the body give it a cumulus texture. Rows start at the line
+    // and go up, so two tiles with the same [seed] draw the same puffs where
+    // they meet. Rows below the tile still use their random numbers.
     final rowGap = 64 * scale;
+    final reach = 80 * scale;
     for (var y = bodyBottom - rowGap * 0.6; y > ceil + rowGap * 0.3; y -= rowGap) {
+      if (y + reach < -bleed) break;
+      final visible = y - reach < size.height;
       final count = 5 + rnd.nextInt(2);
       for (var i = 0; i < count; i++) {
         final r = (34 + rnd.nextDouble() * 26) * scale;
         final phase = rnd.nextDouble();
-        final x = (i + rnd.nextDouble() * 0.6) * w / (count - 0.4) +
-            math.sin(_tau * (t + phase)) * 5 * scale;
-        final cy = y + (rnd.nextDouble() - 0.5) * 18 * scale;
+        final jx = rnd.nextDouble();
+        final jy = rnd.nextDouble();
+        if (!visible) continue;
+        final x = (i + jx * 0.6) * w / (count - 0.4) + math.sin(_tau * (t + phase)) * 5 * scale;
+        final cy = y + (jy - 0.5) * 18 * scale;
         canvas.drawCircle(Offset(x, cy + 6 * scale), r, midPaint);
         canvas.drawCircle(Offset(x, cy), r * 0.86, lightPaint);
       }
@@ -76,7 +90,8 @@ class UIMapCloudsPainter extends CustomPainter {
     final step = 44 * scale;
     final edgeRnd = math.Random(seed * 31 + 7);
     final puffs = <(Offset, double)>[];
-    for (var x = -step / 2; x < w + step; x += step) {
+    final edgeVisible = edge - 100 * scale < size.height;
+    for (var x = -step / 2; edgeVisible && x < w + step; x += step) {
       final r = (34 + edgeRnd.nextDouble() * 20) * scale;
       final phase = edgeRnd.nextDouble();
       final dx = x + math.sin(_tau * (t + phase)) * 6 * scale;

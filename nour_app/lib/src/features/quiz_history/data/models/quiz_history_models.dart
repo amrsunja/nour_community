@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:equatable/equatable.dart';
 import 'package:nour/src/core/utils/typedefs.dart';
 
@@ -288,6 +290,7 @@ class QhMap extends Equatable {
     required this.universeMap,
     required this.isPremium,
     required this.freeLevels,
+    this.previewLevels = 3,
     required this.totalLevels,
     required this.frontier,
     required this.revealUntil,
@@ -304,6 +307,7 @@ class QhMap extends Equatable {
       universeMap: _m(u['map']),
       isPremium: json['is_premium'] == true,
       freeLevels: _i(json['free_levels'], 3),
+      previewLevels: _i(json['preview_levels'], 3),
       totalLevels: _i(json['total_levels']),
       frontier: _i(json['frontier'], 1),
       revealUntil: _i(json['reveal_until']),
@@ -320,13 +324,30 @@ class QhMap extends Equatable {
   final Json universeMap;
   final bool isPremium;
   final int freeLevels;
+
+  /// Greyed levels shown to free users after the free ones.
+  final int previewLevels;
   final int totalLevels;
 
   /// Global index of the first level not passed yet (total + 1 when done).
   final int frontier;
 
-  /// Levels 1..revealUntil are out of the clouds.
+  /// Levels 1..revealUntil are revealed by the server (playable ones and a
+  /// few locked ones ahead). Moves one level at a time.
   final int revealUntil;
+
+  /// Levels the clouds part for at once.
+  static const int cloudStep = 3;
+
+  /// Levels 1..cloudsUntil are out of the clouds: [revealUntil] rounded up so
+  /// that, past the free + preview levels, the clouds move [cloudStep] levels
+  /// at a time instead of one by one. The extra levels stay locked.
+  int get cloudsUntil {
+    final base = freeLevels + previewLevels;
+    if (revealUntil <= base) return revealUntil;
+    final steps = ((revealUntil - base) / cloudStep).ceil();
+    return math.min(totalLevels, base + steps * cloudStep);
+  }
   final QhEnergy energy;
   final List<QhChapter> chapters;
 
@@ -353,6 +374,7 @@ class QhMap extends Equatable {
     universeMap: universeMap,
     isPremium: isPremium,
     freeLevels: freeLevels,
+    previewLevels: previewLevels,
     totalLevels: totalLevels,
     frontier: frontier,
     revealUntil: revealUntil,
@@ -368,6 +390,7 @@ class QhMap extends Equatable {
     universeMap,
     isPremium,
     freeLevels,
+    previewLevels,
     totalLevels,
     frontier,
     revealUntil,

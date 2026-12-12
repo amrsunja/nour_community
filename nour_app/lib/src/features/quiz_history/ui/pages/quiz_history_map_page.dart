@@ -27,8 +27,8 @@ import '../widgets/quiz_history_widgets.dart';
 ///
 /// Chapter 1 is at the bottom and the road climbs up (`ListView(reverse)`).
 /// The first time, the map scrolls from the sky down to level 1, then clouds
-/// roll in over what isn't revealed yet. Each time the server reveals more
-/// levels (`reveal_until`), the clouds part once.
+/// roll in over what isn't revealed yet. Each time the clouds move
+/// ([QhMap.cloudsUntil], a few levels at a time), they part once.
 @RoutePage()
 class QuizHistoryMapPage extends ConsumerStatefulWidget {
   const QuizHistoryMapPage({super.key, @PathParam('universe') required this.universeId});
@@ -44,6 +44,9 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
   late final AnimationController _clock = AnimationController(vsync: this, duration: UIMapClock.period)..repeat();
   late final AnimationController _cloudCtrl = AnimationController(vsync: this);
 
+  /// One seed for every tile, so the clouds join where two tiles meet.
+  static const _cloudSeed = 7;
+
   /// Lower edge of the clouds, in px from the bottom of the map.
   final _cloud = ValueNotifier<double>(double.infinity);
   final _chapterIndex = ValueNotifier<int>(0);
@@ -52,7 +55,7 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
   double _viewport = 0;
   int? _selectedLevelId;
 
-  /// `reveal_until` / `frontier` the last sequence ran for.
+  /// [QhMap.cloudsUntil] / `frontier` the last sequence ran for.
   (int, int)? _sequencedFor;
   bool _sequenceRunning = false;
   QhFinishResult? _lastResult;
@@ -98,10 +101,10 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
     return (fromBottom - _viewport * (1 - fromTop)).clamp(0, max).toDouble();
   }
 
-  /// Cloud line hiding the levels after [revealUntil].
-  double _boundaryFor(_MapLayout l, int revealUntil) {
-    final a = l.pads[revealUntil];
-    final b = l.pads[revealUntil + 1];
+  /// Cloud line hiding the levels after [cloudsUntil].
+  double _boundaryFor(_MapLayout l, int cloudsUntil) {
+    final a = l.pads[cloudsUntil];
+    final b = l.pads[cloudsUntil + 1];
     if (b == null) return l.total + 2000;
     if (a == null) return b.fromBottom - 60 * l.scale;
     return a.fromBottom + (b.fromBottom - a.fromBottom) * 0.6;
@@ -131,7 +134,7 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
   // ─── Sequences (intro, clouds parting) ─────────────────────────────────────
 
   void _maybeRunSequence(QhMap map) {
-    final key = (map.revealUntil, map.frontier);
+    final key = (map.cloudsUntil, map.frontier);
     if (_sequenceRunning || _sequencedFor == key || _layout == null) return;
     _sequencedFor = key;
     WidgetsBinding.instance.addPostFrameCallback((_) => _runSequence(map));
@@ -142,7 +145,7 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
     if (l == null || !mounted || !_scroll.hasClients) return;
     _sequenceRunning = true;
     final u = map.universeId;
-    final target = _boundaryFor(l, map.revealUntil);
+    final target = _boundaryFor(l, map.cloudsUntil);
     final frontier = l.pads[math.min(map.frontier, map.totalLevels)];
     final frontierOffset = frontier == null ? 0.0 : _offsetFor(frontier.fromBottom);
 
@@ -163,7 +166,7 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
         // 2. Clouds roll in over everything not revealed yet.
         await _animateCloud(l.total + 300, target, const Duration(milliseconds: 1800), Curves.easeOutCubic);
         await QhMapMemory.setIntroSeen(u);
-      } else if (shown != null && shown < map.revealUntil) {
+      } else if (shown != null && shown < map.cloudsUntil) {
         // Newly revealed levels: part the clouds where they were.
         final old = _boundaryFor(l, shown);
         _cloud.value = old;
@@ -181,7 +184,7 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
           await _scrollTo(frontierOffset);
         }
       }
-      await QhMapMemory.setRevealShown(u, map.revealUntil);
+      await QhMapMemory.setRevealShown(u, map.cloudsUntil);
       if (!mounted) return;
 
       // Open the popover of the level to play.
@@ -249,11 +252,11 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
         if (!mounted) return;
         _lastResult = result;
         _deselect();
-        // Same reveal/frontier → no parting; still refresh stars, energy…
+        // Same clouds/frontier → no parting; still refresh stars, energy…
         await presenter.load();
         if (mounted && result != null) {
           final map = ref.read(qhMapProvider(widget.universeId)).map;
-          if (map != null && _sequencedFor == (map.revealUntil, map.frontier)) {
+          if (map != null && _sequencedFor == (map.cloudsUntil, map.frontier)) {
             _sequencedFor = null;
             _maybeRunSequence(map);
           }
@@ -430,7 +433,7 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
         scene: tile.scene,
         width: layout.width,
         clock: _clock,
-        seed: tile.chapter.number,
+        seed: _cloudSeed,
         trimRoad: i == layout.tiles.length - 1,
         cloudLine: _TileCloudLine(_cloud, tile.bottom, tile.height),
         pads: [
@@ -441,7 +444,7 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
               stars: level.bestStars,
               scale: layout.scale,
               selected: level.id == _selectedLevelId,
-              onTap: level.globalIndex > map.revealUntil ? null : () => _onPadTap(level),
+              onTap: level.globalIndex > map.cloudsUntil ? null : () => _onPadTap(level),
             ),
         ],
       ),
@@ -455,7 +458,7 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
         scene: layout.cap!,
         width: layout.width,
         clock: _clock,
-        seed: 999,
+        seed: _cloudSeed,
         cloudLine: _TileCloudLine(_cloud, bottom, layout.capHeight),
         cloudTop: layout.capHeight * 0.45,
       ),
