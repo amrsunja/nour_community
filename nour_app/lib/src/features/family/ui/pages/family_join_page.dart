@@ -138,6 +138,7 @@ class _CodeStep extends ConsumerWidget {
     final typo = UITheme.of(context).typo;
     return SingleChildScrollView(
       key: const ValueKey('code'),
+      physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
       child: Column(
         children: [
@@ -235,6 +236,7 @@ class _PreviewStep extends ConsumerWidget {
       children: [
         Expanded(
           child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(kPageHorzPadding + 8, 0, kPageHorzPadding + 8, 16),
             child: Column(
               children: [

@@ -174,8 +174,7 @@ class FamilyHeroStar extends StatelessWidget {
   }
 }
 
-/// Section title with a small gold star in front and an optional trailing
-/// action.
+/// Section title with an optional trailing action.
 class FamilySectionTitle extends StatelessWidget {
   const FamilySectionTitle({super.key, required this.title, this.trailing});
   final String title;
@@ -188,8 +187,6 @@ class FamilySectionTitle extends StatelessWidget {
       padding: const EdgeInsets.only(top: 32, bottom: 14),
       child: Row(
         children: [
-          Assets.images.premiumStar.image(width: 18, filterQuality: FilterQuality.medium),
-          const UISpace.horz(8),
           Expanded(
             child: Text(title, style: typo.inter.title.copyWith(color: UIColorsToken.white)),
           ),
