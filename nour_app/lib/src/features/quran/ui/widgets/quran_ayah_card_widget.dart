@@ -48,7 +48,7 @@ class QuranAyahCardWidget extends StatelessWidget {
             style: typo.inter.bodyLarge.copyWith(
               fontFamily: FontFamily.amiriQuran,
               color: UIColorsToken.white,
-              height: 1.9,
+              height: 2.3,
             ),
           ),
           const UISpace.vert(10),

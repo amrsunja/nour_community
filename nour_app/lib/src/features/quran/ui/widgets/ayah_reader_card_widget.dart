@@ -122,7 +122,7 @@ class AyahReaderCardWidget extends StatelessWidget {
             style: typo.inter.bodyLarge.copyWith(
               fontFamily: FontFamily.amiriQuran,
               color: UIColorsToken.black,
-              height: 2.0,
+              height: 2.4,
               fontWeight: FontWeight.w500,
             ),
           ),
