@@ -14,7 +14,11 @@ class UIMapCloudsPainter extends CustomPainter {
     required this.seed,
     required this.scale,
     this.top,
+    this.bleed = 0,
   }) : super(repaint: Listenable.merge([line, clock]));
+
+  /// Extra px painted above the tile top (see [UIMapTile.bleed]).
+  final double bleed;
 
   /// Upper edge of the clouds in px from the tile top (null = tile top). Used
   /// on the sky cap so the clouds end in a puffy bank under the stars.
@@ -39,7 +43,7 @@ class UIMapCloudsPainter extends CustomPainter {
     final t = clock.value;
     final rnd = math.Random(seed);
     final w = size.width;
-    canvas.clipRect(Offset.zero & size);
+    canvas.clipRect(Rect.fromLTRB(0, -bleed, w, size.height));
     final ceil = top ?? -200 * scale;
     if (edge <= ceil) return;
 
@@ -107,5 +111,5 @@ class UIMapCloudsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(UIMapCloudsPainter old) =>
-      old.line != line || old.clock != clock || old.seed != seed || old.scale != scale || old.top != top;
+      old.line != line || old.clock != clock || old.seed != seed || old.scale != scale || old.top != top || old.bleed != bleed;
 }

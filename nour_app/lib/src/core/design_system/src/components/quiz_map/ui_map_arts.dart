@@ -33,8 +33,8 @@ abstract final class UIMapArts {
   static final UIMapArt riverNuh = UIMapArt(key: 'river_nuh', width: 393.0, height: 614.3, build: _riverNuh);
   /// `rock` (49.29 × 31.52)
   static final UIMapArt rock = UIMapArt(key: 'rock', width: 49.29, height: 31.52, build: _rock);
-  /// `ruins_arch` (82.97 × 68.78)
-  static final UIMapArt ruinsArch = UIMapArt(key: 'ruins_arch', width: 82.97, height: 68.78, build: _ruinsArch);
+  /// `ruins_arch` (110.0 × 90.0)
+  static final UIMapArt ruinsArch = UIMapArt(key: 'ruins_arch', width: 110.0, height: 90.0, build: _ruinsArch);
   /// `sparkle` (12.0 × 12.0)
   static final UIMapArt sparkle = UIMapArt(key: 'sparkle', width: 12.0, height: 12.0, build: _sparkle);
   /// `tree` (97.0 × 105.0)
@@ -713,115 +713,250 @@ List<UIMapShape> _rock() => [
 
 List<UIMapShape> _ruinsArch() => [
     UIMapShape(
-      0xFFE7CF9E,
+      0xFFF2DFB8,
       Path()
-        ..moveTo(2.0, 26.0)
-        ..cubicTo(14.0, 2.0, 69.0, 2.0, 81.0, 26.0)
-        ..lineTo(81.0, 33.0)
-        ..lineTo(68.0, 33.0)
-        ..cubicTo(61.0, 16.0, 22.0, 16.0, 15.0, 33.0)
-        ..lineTo(2.0, 33.0)
+        ..moveTo(9.5, 26.0)
+        ..lineTo(9.5, 18.0)
+        ..cubicTo(14.0, 9.0, 40.0, 6.0, 55.0, 0.0)
+        ..cubicTo(70.0, 6.0, 96.0, 9.0, 100.5, 18.0)
+        ..lineTo(100.5, 26.0)
+        ..lineTo(87.5, 26.0)
+        ..lineTo(87.5, 40.0)
+        ..cubicTo(87.5, 28.0, 68.0, 24.0, 55.0, 17.0)
+        ..cubicTo(42.0, 24.0, 22.5, 28.0, 22.5, 40.0)
+        ..lineTo(22.5, 26.0)
         ..close(),
     ),
     UIMapShape(
-      0xFFF5E1B6,
+      0xFFF8EBCD,
       Path()
-        ..moveTo(2.0, 26.0)
-        ..cubicTo(14.0, 2.0, 69.0, 2.0, 81.0, 26.0)
-        ..lineTo(78.0, 27.0)
-        ..cubicTo(66.0, 6.0, 17.0, 6.0, 5.0, 27.0)
+        ..moveTo(9.5, 18.0)
+        ..cubicTo(14.0, 9.0, 40.0, 6.0, 55.0, 0.0)
+        ..cubicTo(70.0, 6.0, 96.0, 9.0, 100.5, 18.0)
+        ..lineTo(98.0, 18.0)
+        ..cubicTo(93.5, 11.5, 69.0, 8.7, 55.0, 3.0)
+        ..cubicTo(41.0, 8.7, 16.5, 11.5, 12.0, 18.0)
         ..close(),
     ),
     UIMapShape(
-      0xFFE7CF9E,
+      0xFFD3BC8F,
       Path()
-        ..moveTo(4.0, 31.0)
-        ..lineTo(17.0, 31.0)
-        ..lineTo(17.0, 66.0)
-        ..lineTo(4.0, 66.0)
+        ..moveTo(55.0, 17.0)
+        ..cubicTo(68.0, 24.0, 87.5, 28.0, 87.5, 40.0)
+        ..lineTo(84.5, 40.0)
+        ..cubicTo(84.5, 31.0, 66.0, 26.5, 55.0, 20.0)
         ..close(),
     ),
     UIMapShape(
-      0xFFF5E1B6,
+      0xFFE2CB9F,
       Path()
-        ..moveTo(4.0, 31.0)
-        ..lineTo(9.0, 31.0)
-        ..lineTo(9.0, 66.0)
-        ..lineTo(4.0, 66.0)
+        ..moveTo(55.0, 17.0)
+        ..cubicTo(42.0, 24.0, 22.5, 28.0, 22.5, 40.0)
+        ..lineTo(24.0, 40.0)
+        ..cubicTo(24.0, 30.0, 41.5, 25.5, 55.0, 18.6)
         ..close(),
     ),
     UIMapShape(
-      0xFFC9B18A,
+      0xFFECD7AC,
       Path()
-        ..moveTo(14.0, 31.0)
-        ..lineTo(17.0, 31.0)
-        ..lineTo(17.0, 66.0)
-        ..lineTo(14.0, 66.0)
+        ..moveTo(9.5, 18.0)
+        ..lineTo(22.5, 18.0)
+        ..lineTo(22.5, 26.0)
+        ..lineTo(9.5, 26.0)
         ..close(),
     ),
     UIMapShape(
-      0xFFE7CF9E,
+      0xFFD3BC8F,
       Path()
-        ..moveTo(66.0, 31.0)
-        ..lineTo(79.0, 31.0)
-        ..lineTo(79.0, 66.0)
-        ..lineTo(66.0, 66.0)
+        ..moveTo(19.0, 18.0)
+        ..lineTo(22.5, 18.0)
+        ..lineTo(22.5, 26.0)
+        ..lineTo(19.0, 26.0)
         ..close(),
     ),
     UIMapShape(
-      0xFFF5E1B6,
+      0xFFECD7AC,
       Path()
-        ..moveTo(66.0, 31.0)
-        ..lineTo(71.0, 31.0)
-        ..lineTo(71.0, 66.0)
-        ..lineTo(66.0, 66.0)
+        ..moveTo(87.5, 18.0)
+        ..lineTo(100.5, 18.0)
+        ..lineTo(100.5, 26.0)
+        ..lineTo(87.5, 26.0)
         ..close(),
     ),
     UIMapShape(
-      0xFFC9B18A,
+      0xFFD3BC8F,
       Path()
-        ..moveTo(76.0, 31.0)
-        ..lineTo(79.0, 31.0)
-        ..lineTo(79.0, 66.0)
-        ..lineTo(76.0, 66.0)
+        ..moveTo(97.0, 18.0)
+        ..lineTo(100.5, 18.0)
+        ..lineTo(100.5, 26.0)
+        ..lineTo(97.0, 26.0)
         ..close(),
     ),
     UIMapShape(
-      0xFFC9B18A,
+      0xFFECD7AC,
       Path()
-        ..moveTo(0.0, 64.0)
-        ..lineTo(21.0, 64.0)
-        ..lineTo(21.0, 68.78)
-        ..lineTo(0.0, 68.78)
-        ..close()
-        ..moveTo(62.0, 64.0)
-        ..lineTo(82.97, 64.0)
-        ..lineTo(82.97, 68.78)
-        ..lineTo(62.0, 68.78)
+        ..moveTo(9.5, 33.0)
+        ..lineTo(22.5, 33.0)
+        ..lineTo(22.5, 80.0)
+        ..lineTo(9.5, 80.0)
         ..close(),
     ),
     UIMapShape(
-      0xFFF5E1B6,
+      0xFFD3BC8F,
       Path()
-        ..moveTo(1.0, 28.0)
-        ..lineTo(20.0, 28.0)
-        ..lineTo(20.0, 32.0)
-        ..lineTo(1.0, 32.0)
-        ..close()
-        ..moveTo(63.0, 28.0)
-        ..lineTo(82.0, 28.0)
-        ..lineTo(82.0, 32.0)
-        ..lineTo(63.0, 32.0)
+        ..moveTo(19.0, 33.0)
+        ..lineTo(22.5, 33.0)
+        ..lineTo(22.5, 80.0)
+        ..lineTo(19.0, 80.0)
         ..close(),
     ),
     UIMapShape(
-      0xFFC9B18A,
+      0xFFECD7AC,
       Path()
-        ..moveTo(38.0, 2.0)
-        ..lineTo(45.0, 2.0)
-        ..lineTo(44.0, 8.0)
-        ..lineTo(39.0, 8.0)
+        ..moveTo(87.5, 33.0)
+        ..lineTo(100.5, 33.0)
+        ..lineTo(100.5, 80.0)
+        ..lineTo(87.5, 80.0)
         ..close(),
+    ),
+    UIMapShape(
+      0xFFD3BC8F,
+      Path()
+        ..moveTo(97.0, 33.0)
+        ..lineTo(100.5, 33.0)
+        ..lineTo(100.5, 80.0)
+        ..lineTo(97.0, 80.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFF6E7C6,
+      Path()
+        ..moveTo(5.5, 26.0)
+        ..lineTo(26.5, 26.0)
+        ..lineTo(26.5, 33.0)
+        ..lineTo(5.5, 33.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFDCC79C,
+      Path()
+        ..moveTo(5.5, 31.3)
+        ..lineTo(26.5, 31.3)
+        ..lineTo(26.5, 33.0)
+        ..lineTo(5.5, 33.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFF6E7C6,
+      Path()
+        ..moveTo(83.5, 26.0)
+        ..lineTo(104.5, 26.0)
+        ..lineTo(104.5, 33.0)
+        ..lineTo(83.5, 33.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFDCC79C,
+      Path()
+        ..moveTo(83.5, 31.3)
+        ..lineTo(104.5, 31.3)
+        ..lineTo(104.5, 33.0)
+        ..lineTo(83.5, 33.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFF2DFB8,
+      Path()
+        ..moveTo(5.0, 80.0)
+        ..lineTo(27.0, 80.0)
+        ..lineTo(27.0, 89.0)
+        ..lineTo(5.0, 89.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFD6BF93,
+      Path()
+        ..moveTo(23.0, 80.0)
+        ..lineTo(27.0, 80.0)
+        ..lineTo(27.0, 89.0)
+        ..lineTo(23.0, 89.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFF8EBCD,
+      Path()
+        ..moveTo(5.0, 80.0)
+        ..lineTo(27.0, 80.0)
+        ..lineTo(27.0, 81.6)
+        ..lineTo(5.0, 81.6)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFF2DFB8,
+      Path()
+        ..moveTo(83.0, 80.0)
+        ..lineTo(105.0, 80.0)
+        ..lineTo(105.0, 89.0)
+        ..lineTo(83.0, 89.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFD6BF93,
+      Path()
+        ..moveTo(101.0, 80.0)
+        ..lineTo(105.0, 80.0)
+        ..lineTo(105.0, 89.0)
+        ..lineTo(101.0, 89.0)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFF8EBCD,
+      Path()
+        ..moveTo(83.0, 80.0)
+        ..lineTo(105.0, 80.0)
+        ..lineTo(105.0, 81.6)
+        ..lineTo(83.0, 81.6)
+        ..close(),
+    ),
+    UIMapShape(
+      0xFFA88947,
+      Path()
+        ..addOval(Rect.fromCircle(center: Offset(2.0, 29.5), radius: 1.3)),
+    ),
+    UIMapShape(
+      0xFFA88947,
+      Path()
+        ..addOval(Rect.fromCircle(center: Offset(108.0, 29.5), radius: 1.3)),
+    ),
+    UIMapShape(
+      0xFFA88947,
+      Path()
+        ..addOval(Rect.fromCircle(center: Offset(2.0, 84.5), radius: 1.3)),
+    ),
+    UIMapShape(
+      0xFFA88947,
+      Path()
+        ..addOval(Rect.fromCircle(center: Offset(108.0, 84.5), radius: 1.3)),
+    ),
+    UIMapShape(
+      0xFFE8C570,
+      Path()
+        ..addOval(Rect.fromCircle(center: Offset(1.6, 29.1), radius: 0.55)),
+    ),
+    UIMapShape(
+      0xFFE8C570,
+      Path()
+        ..addOval(Rect.fromCircle(center: Offset(107.6, 29.1), radius: 0.55)),
+    ),
+    UIMapShape(
+      0xFFE8C570,
+      Path()
+        ..addOval(Rect.fromCircle(center: Offset(1.6, 84.1), radius: 0.55)),
+    ),
+    UIMapShape(
+      0xFFE8C570,
+      Path()
+        ..addOval(Rect.fromCircle(center: Offset(107.6, 84.1), radius: 0.55)),
     ),
     ];
 

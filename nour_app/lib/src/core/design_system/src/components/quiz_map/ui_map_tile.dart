@@ -43,6 +43,13 @@ class UIMapTile extends StatelessWidget {
   final double? cloudTop;
   final int seed;
 
+  /// Px the tile paints above its own top. Tile heights are fractional, so
+  /// two tiles share a half-covered pixel row where they meet, and the page
+  /// background showed through as a dark hairline. The tile above is painted
+  /// after this one (list order) and covers the bleed, except that shared row,
+  /// which now blends with map instead of the background.
+  static const double bleed = 2;
+
   double get scale => width / UIMapScene.designWidth;
   double get height => scene.height * scale;
 
@@ -66,15 +73,23 @@ class UIMapTile extends StatelessWidget {
       width: width,
       height: height,
       child: ClipRect(
+        clipper: const _BleedClipper(bleed),
         child: Stack(
           clipBehavior: Clip.none,
           children: [
-            Positioned.fill(child: ColoredBox(color: scene.background)),
+            Positioned(left: 0, right: 0, top: -bleed, bottom: 0, child: ColoredBox(color: scene.background)),
             ..._propRuns(back, s),
             Positioned.fill(
               child: RepaintBoundary(
                 child: CustomPaint(
-                  painter: UIMapRoadPainter(path: road, pads: positions, scale: s),
+                  painter: UIMapRoadPainter(
+                    path: road,
+                    pads: positions,
+                    scale: s,
+                    // A road starting inside the tile (not at its edge, where
+                    // it joins the next chapter) starts with a square cut.
+                    cutStart: scene.path.isNotEmpty && scene.path.first.dy < scene.height - 0.5 && scene.path.first.dy > 0.5,
+                  ),
                 ),
               ),
             ),
@@ -97,6 +112,7 @@ class UIMapTile extends StatelessWidget {
                       seed: seed,
                       scale: s,
                       top: cloudTop,
+                      bleed: bleed,
                     ),
                   ),
                 ),
@@ -143,4 +159,17 @@ class UIMapTile extends StatelessWidget {
 List<Offset> uiMapPadCenters(UIMapScene scene, int count, double width) {
   final s = width / UIMapScene.designWidth;
   return [for (final p in scene.padsFor(count)) p * s];
+}
+
+/// The tile's own rect, grown by [top] px upwards.
+class _BleedClipper extends CustomClipper<Rect> {
+  const _BleedClipper(this.top);
+
+  final double top;
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(0, -top, size.width, size.height);
+
+  @override
+  bool shouldReclip(_BleedClipper old) => old.top != top;
 }
