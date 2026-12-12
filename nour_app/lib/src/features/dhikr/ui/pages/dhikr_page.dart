@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/audio/app_sound.dart';
@@ -135,7 +136,7 @@ class DhikrPage extends HookConsumerWidget {
                   dhikr.arabicText,
                   textDirection: TextDirection.rtl,
                   textAlign: TextAlign.center,
-                  style: UITheme.of(context).typo.inter.hero,
+                  style: UITheme.of(context).typo.inter.hero.copyWith(fontFamily: FontFamily.amiriQuran),
                 ),
                 const UISpace.vert(8),
                 Text(
@@ -402,6 +403,7 @@ class _SelectorTile extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: typo.inter.title.copyWith(
+                  fontFamily: FontFamily.amiriQuran,
                   fontWeight: FontWeight.w700,
                 ),
               ),

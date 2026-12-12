@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
@@ -72,7 +73,7 @@ class SurahDetailPage extends HookConsumerWidget {
                     Text(
                       surah.nameArabic,
                       textDirection: TextDirection.rtl,
-                      style: typo.inter.hero.copyWith(color: UIColorsToken.textYellow),
+                      style: typo.inter.hero.copyWith(fontFamily: FontFamily.amiriQuran, color: UIColorsToken.textYellow),
                     ),
                     const UISpace.vert(8),
                     Text(
