@@ -188,3 +188,6 @@ flutter:
         - asset: assets/fonts/Saans-TRIAL-HeavyItalic.otf
           weight: 800
           style: italic
+    - family: AThuluth
+      fonts:
+        - asset: assets/fonts/AThuluth-Regular.ttf
