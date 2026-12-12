@@ -1,0 +1,20 @@
+<svg width="140" height="96" viewBox="0 0 140 96" xmlns="http://www.w3.org/2000/svg">
+<!-- Musa: the sea parted in two walls of water, a dry path between them and his staff standing on it. Light comes from the left. -->
+<ellipse cx="70" cy="89" rx="70" ry="7" fill="#3AA6B5"/>
+<path d="M8 90C14 87 20 91 26 88.5M114 90C120 87 126 91 132 88.5" stroke="#CDEDEF" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M56 96L66 34H74L84 96Z" fill="#E2CB9F"/>
+<path d="M74 34L84 96H78L72 34Z" fill="#D3BC8F"/>
+<path d="M0 90V60C0 44 14 30 30 20C40 14 48 11 54 15L60 90Z" fill="#3AA6B5"/>
+<path d="M47 12C50 12.5 52.5 13.5 54 15L60 90H50Z" fill="#4FB3C0"/>
+<path d="M15 44L18 41V84H15ZM29 30L32 28V86H29ZM41 21L44 19V86H41Z" fill="#5DB8C3"/>
+<path d="M2 54C6 42 16 31 30 22C40 15.5 47 12 54 15C50 17 46 17 43 20C40 18.5 36 22 32 24.5C28 23 22 30 18 32C13 33 7 44 2 54Z" fill="#CDEDEF"/>
+<path d="M140 90V60C140 44 126 30 110 20C100 14 92 11 86 15L80 90Z" fill="#3AA6B5"/>
+<path d="M93 12C90 12.5 87.5 13.5 86 15L80 90H90Z" fill="#2F8F9C"/>
+<path d="M125 44L122 41V84H125ZM111 30L108 28V86H111ZM99 21L96 19V86H99Z" fill="#4FB3C0"/>
+<path d="M138 54C134 42 124 31 110 22C100 15.5 93 12 86 15C90 17 94 17 97 20C100 18.5 104 22 108 24.5C112 23 118 30 122 32C127 33 133 44 138 54Z" fill="#BFE6EA"/>
+<ellipse cx="70.5" cy="84.5" rx="5" ry="1.5" fill="#C2A878"/>
+<path d="M70 84V36C70 30 76.5 30 76.5 35" stroke="#8A6238" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M69.2 84V38" stroke="#A8794A" stroke-width="1" stroke-linecap="round" fill="none"/>
+<path d="M82 16L83.5 20.5L88 22L83.5 23.5L82 28L80.5 23.5L76 22L80.5 20.5Z" fill="#E8C570"/>
+<circle cx="61" cy="27" r="1.4" fill="#E8C570"/>
+</svg>
