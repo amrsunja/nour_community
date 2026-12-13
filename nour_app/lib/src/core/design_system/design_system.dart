@@ -59,6 +59,7 @@ export 'src/components/painters/ui_gradient_rays_painter.dart';
 //--------------------- ANIMATIONS ---------------------
 export 'src/components/animations/ui_repeat_shimer_animation.dart';
 export 'src/components/animations/ui_repeating_stars_animation.dart';
+export 'src/components/animations/ui_nour_star_illustration.dart';
 
 //--------------------- QUIZ MAP ---------------------
 export 'src/components/quiz_map/ui_map_art.dart';
