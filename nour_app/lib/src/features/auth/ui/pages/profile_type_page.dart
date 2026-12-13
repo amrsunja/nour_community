@@ -7,7 +7,6 @@ import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/features/family/ui/widgets/family_code_entry_sheet.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
-import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/auth/ui/state_management/auth_provider.dart';
 import 'package:nour/src/features/onboarding/domain/onboarding_step.dart';
@@ -112,7 +111,8 @@ class ProfileTypePage extends HookConsumerWidget {
             // Worshipper path: a family invite code typed here replaces
             // deferred deep links (05 §6.4, 06 §2.5). Stored only; the join
             // preview opens after onboarding + account link.
-            if (selected.value == _ProfileType.worshipper)
+            if (selected.value == _ProfileType.worshipper) ...[
+              const UISpace.vert(16),
               UIButton.textual(
                 label: l10n.family_have_code,
                 fullWidth: true,
@@ -123,6 +123,7 @@ class ProfileTypePage extends HookConsumerWidget {
                         if (saved) await onStart();
                       },
               ),
+            ],
             const UISpace.vert(10),
           ],
         ),
