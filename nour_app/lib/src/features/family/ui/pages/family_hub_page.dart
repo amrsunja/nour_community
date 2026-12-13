@@ -69,7 +69,7 @@ class FamilyHubPage extends HookConsumerWidget {
     useEffect(() {
       if (hubState == FamilyHubState.loading) return null;
       ref.read(analyticsRepoProvider).trackFamily(AnalyticsEvents.familyHubViewed, {'role': overview?.myRole?.name ?? 'none', 'state': hubState.name});
-      if (openInvite && !invitedOnce.value && (overview?.isOwner ?? false) && !(overview?.isFull ?? true)) {
+      if (openInvite && !invitedOnce.value && hubState == FamilyHubState.ownerActive) {
         invitedOnce.value = true;
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (context.mounted) FamilyInviteSheet.show(context, initial: overview?.latestInvite);
@@ -321,7 +321,8 @@ class _InFamily extends ConsumerWidget {
               ),
             ],
           ),
-          if (isOwner) ...[
+          // Hidden once the Family plan lapsed: the owner can't invite anyone.
+          if (isOwner && !inactive) ...[
             const UISpace.vert(24),
             enter(
               UIButton.primary(
@@ -330,7 +331,7 @@ class _InFamily extends ConsumerWidget {
                 iconAxis: UIButtonIconAxis.leading,
                 fullWidth: true,
                 isBusy: busy == 'invite',
-                onTap: inactive || full || busy != null ? null : invite,
+                onTap: full || busy != null ? null : invite,
               ),
             ),
           ],
@@ -343,7 +344,7 @@ class _InFamily extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Expanded(
-                    child: _StatTile(value: ajrToday, prefix: '+', label: l10n.family_stats_ajr_today, star: true),
+                    child: _StatTile(value: ajrToday, prefix: '+', label: l10n.family_stats_ajr_today, ajrIcon: true),
                   ),
                   const UISpace.horz(12),
                   Expanded(
@@ -593,12 +594,12 @@ class _SeatsPill extends ConsumerWidget {
 
 /// Glass stat tile with a count-up number.
 class _StatTile extends StatelessWidget {
-  const _StatTile({required this.value, required this.label, this.prefix = '', this.suffix = '', this.star = false});
+  const _StatTile({required this.value, required this.label, this.prefix = '', this.suffix = '', this.ajrIcon = false});
   final int value;
   final String label;
   final String prefix;
   final String suffix;
-  final bool star;
+  final bool ajrIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -611,8 +612,8 @@ class _StatTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              if (star) ...[
-                Assets.images.premiumStar.image(width: 18, filterQuality: FilterQuality.medium),
+              if (ajrIcon) ...[
+                Assets.images.illustration5.image(width: 20, fit: BoxFit.contain, filterQuality: FilterQuality.medium),
                 const UISpace.horz(6),
               ] else ...[
                 const Icon(Icons.groups_rounded, size: 20, color: UIColorsToken.textYellow),

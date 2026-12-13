@@ -81,7 +81,7 @@ class FamilyMemberCard extends ConsumerWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Assets.images.premiumStar.image(width: 14, filterQuality: FilterQuality.medium),
+                  Assets.images.illustration5.image(width: 16, fit: BoxFit.contain, filterQuality: FilterQuality.medium),
                   const UISpace.horz(4),
                   TweenAnimationBuilder<double>(
                     tween: Tween(begin: 0, end: member.ajrToday.toDouble()),
