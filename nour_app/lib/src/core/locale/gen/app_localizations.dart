@@ -9701,6 +9701,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every chapter of the Prophets\' stories, level by level'**
   String get paywall_benefit_quiz_history_desc;
+
+  /// No description provided for @onboarding_reciter_pick_title.
+  ///
+  /// In en, this message translates to:
+  /// **'{reciter} is a Premium voice'**
+  String onboarding_reciter_pick_title(String reciter);
+
+  /// No description provided for @onboarding_reciter_pick_desc_trial.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose him now. At the end of setup you can start your {days}-day free trial. Nothing to pay today.'**
+  String onboarding_reciter_pick_desc_trial(int days);
+
+  /// No description provided for @onboarding_reciter_pick_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose him now. You can unlock him at the end of setup. Nothing to pay today.'**
+  String get onboarding_reciter_pick_desc;
+
+  /// No description provided for @onboarding_reciter_pick_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {reciter}'**
+  String onboarding_reciter_pick_cta(String reciter);
+
+  /// No description provided for @onboarding_reciter_pick_keep_free.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a free voice'**
+  String get onboarding_reciter_pick_keep_free;
+
+  /// No description provided for @reciter_your_pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pick'**
+  String get reciter_your_pick;
+
+  /// No description provided for @paywall_title_onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Nour is ready'**
+  String get paywall_title_onboarding;
+
+  /// No description provided for @paywall_title_onboarding_reciter.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen with {reciter} on Nour Premium'**
+  String paywall_title_onboarding_reciter(String reciter);
+
+  /// No description provided for @paywall_subtitle_onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey is set up. Try Premium for free and enjoy all of Nour from today.'**
+  String get paywall_subtitle_onboarding;
+
+  /// No description provided for @paywall_plan_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey'**
+  String get paywall_plan_title;
+
+  /// No description provided for @paywall_plan_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reciter'**
+  String get paywall_plan_voice;
+
+  /// No description provided for @paywall_plan_goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get paywall_plan_goal;
+
+  /// No description provided for @paywall_plan_goal_value.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min a day'**
+  String paywall_plan_goal_value(int minutes);
+
+  /// No description provided for @paywall_plan_mosque.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mosque'**
+  String get paywall_plan_mosque;
+
+  /// No description provided for @paywall_plan_in_trial.
+  ///
+  /// In en, this message translates to:
+  /// **'In your trial'**
+  String get paywall_plan_in_trial;
+
+  /// No description provided for @paywall_timeline_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get paywall_timeline_today;
+
+  /// No description provided for @paywall_timeline_today_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Full access to Nour Premium'**
+  String get paywall_timeline_today_desc;
+
+  /// No description provided for @paywall_timeline_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String paywall_timeline_day(int day);
+
+  /// No description provided for @paywall_timeline_reminder_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'We send you a reminder'**
+  String get paywall_timeline_reminder_desc;
+
+  /// No description provided for @paywall_timeline_billing_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription starts. Cancel anytime before.'**
+  String get paywall_timeline_billing_desc;
 }
 
 class _AppLocalizationsDelegate

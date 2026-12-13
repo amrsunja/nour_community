@@ -5483,4 +5483,80 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'Peygamber kıssalarının tüm bölümleri, seviye seviye';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter bir Premium ses';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'Onu şimdi seç. Kurulumun sonunda $days günlük ücretsiz denemeni başlatabilirsin. Bugün hiçbir şey ödemezsin.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'Onu şimdi seç. Kurulumun sonunda kilidini açabilirsin. Bugün hiçbir şey ödemezsin.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return '$reciter seç';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'Ücretsiz bir sesle devam et';
+
+  @override
+  String get reciter_your_pick => 'Senin seçimin';
+
+  @override
+  String get paywall_title_onboarding => 'Nour\'un hazır';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return '$reciter sesini Nour Premium ile dinle';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'Yolculuğun hazır. Premium\'u ücretsiz dene ve bugünden itibaren Nour\'un tamamının tadını çıkar.';
+
+  @override
+  String get paywall_plan_title => 'Yolculuğun';
+
+  @override
+  String get paywall_plan_voice => 'Kâriniz';
+
+  @override
+  String get paywall_plan_goal => 'Günlük hedef';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return 'Günde $minutes dk';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'Camin';
+
+  @override
+  String get paywall_plan_in_trial => 'Denemeye dahil';
+
+  @override
+  String get paywall_timeline_today => 'Bugün';
+
+  @override
+  String get paywall_timeline_today_desc => 'Nour Premium\'a tam erişim';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return '$day. gün';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc =>
+      'Sana bir hatırlatma gönderiyoruz';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'Aboneliğin başlar. Öncesinde istediğin zaman iptal et.';
 }

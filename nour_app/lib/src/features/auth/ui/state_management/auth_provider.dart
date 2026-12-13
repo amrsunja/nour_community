@@ -16,10 +16,13 @@ import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/mosque_onboarding/data/datasources/mosque_onboarding_local_datasource.dart';
 import 'package:nour/src/features/mosque_onboarding/data/models/mosque_onboarding_draft.dart';
 import 'package:nour/src/features/mosques/data/mosque_repo.dart';
+import 'package:nour/src/features/family/ui/state_management/family_provider.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
+import 'package:nour/src/features/mosques/ui/state_management/my_mosques_provider.dart';
 import 'package:nour/src/features/notifications/ui/state_management/push_provider.dart';
 import 'package:nour/src/features/onboarding/domain/onboarding_step.dart';
 import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
+import 'package:nour/src/features/premium/ui/state_management/reciter_wish_provider.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 
@@ -227,6 +230,13 @@ class AuthPresenter extends Presenter<AuthState> {
         ref.read(analyticsRepoProvider).trackLogout();
         ref.read(analyticsRepoProvider).identifyUser(userId: null);
         ref.read(myMosqueProvider.notifier).clear();
+        // Nothing of the previous user may survive the session: guards and
+        // the onboarding would otherwise act on a profile that no longer
+        // has a session behind it ("not connected" on every save).
+        ref.read(profileProvider.notifier).clear();
+        ref.read(myMosquesProvider.notifier).clear();
+        ref.read(familyProvider.notifier).clear();
+        ref.invalidate(reciterWishProvider);
         state = state.copyWith(isAuthenticated: false);
         return true;
       },
@@ -265,6 +275,9 @@ class AuthPresenter extends Presenter<AuthState> {
     final profile = ref.read(profileProvider).profile;
     if (profile?.isMosqueAccount ?? false) return;
     unawaited(ref.read(premiumProvider.notifier).start());
+    // Alive for the session: applies an onboarding reciter pick as soon as
+    // the server confirms Premium, from any paywall.
+    ref.read(reciterWishProvider);
   }
 
   /// Post-login routing (§3.1). Called after every successful sign-in / link.
@@ -421,9 +434,9 @@ class AuthPresenter extends Presenter<AuthState> {
     throw UnimplementedError();
   }
 
-  /// Signs the user out of their permanent account and bounces back to
-  /// [RootRoute], whose bootstrap re-runs [authorization] and provisions a
-  /// fresh anonymous session.
+  /// Signs the user out and clears every per-user state. No session is
+  /// created: the caller sends the user to Welcome, where picking
+  /// "worshipper" starts a fresh anonymous session ([startAsWorshipper]).
   Future<bool> logout() async {
     if (state.isLoading) return false;
     state = state.copyWith(isLoading: true);
@@ -433,9 +446,8 @@ class AuthPresenter extends Presenter<AuthState> {
   }
 
   /// Permanently deletes the user's account (all owned data is cascade-deleted
-  /// server-side) and clears the local session. Mirrors [logout]: the caller is
-  /// expected to re-run [authorization] and bounce to [RootRoute], which
-  /// provisions a fresh anonymous session and routes to onboarding.
+  /// server-side) and clears the local session and per-user state. Mirrors
+  /// [logout]: the caller sends the user to Welcome.
   Future<bool> deleteUser() async {
     if (state.isLoading) return false;
     state = state.copyWith(isLoading: true);

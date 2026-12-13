@@ -68,10 +68,25 @@ OnboardingScreen9 (name / gender) → markOnboardingCompleted()
         fn_mark_onboarding_paywall_shown()          // BEFORE showing: never shown twice, even after crash/reinstall
         nav.toPaywall(ctx: onboarding, replaceStack: Home underneath)
           ├─ user starts trial → if anonymous → SignIn (required) → purchase → Welcome → Home
-          └─ user closes      → Home (+ existing SignIn prompt if anonymous, as today: toHome(openSignIn: email == null))
+          └─ user closes      → Home (no SignIn prompt right after a "no": one ask at a time)
      else:
         nav.toHome(openSignIn: email == null)        // unchanged current behaviour
 ```
+
+### 4.1.1 Premium reciter picked during onboarding ("choose now, unlock at the end")
+
+- The onboarding never opens `PaywallRoute`: it lives under Home behind `AuthGuard`, which bounces an
+  incomplete onboarding back to `OnboardingRoute` (splash flash, lost position). `PremiumGateController.run`
+  returns `false` while `!profile.onboardingCompleted`.
+- On the reciter step, a free user can pick a Premium reciter through `PremiumReciterPickSheet`
+  ("<Reciter> is a Premium voice — choose him now, start your free trial at the end, nothing to pay today").
+- The pick is stored as the **reciter wish** (`reciterWishProvider`, SharedPreferences). The favourite stays a
+  free reciter. The wish grants nothing: it is UX only (soft gate, §5.3).
+- A wish brings the end-of-onboarding paywall back even if `onboarding_paywall_shown_at` is already set.
+  The paywall then leads with it (title, "Your journey" card, trial timeline Today → reminder → billing).
+- As soon as the server confirms Premium (`isPremiumProvider`, from any paywall), the wish becomes the
+  favourite and is cleared. Declining keeps the wish; Settings › Favourite reciter labels it "Your pick",
+  and any explicit choice there replaces it. Logout / account deletion clear it.
 
 The paywall is the last thing after onboarding. Don't add any onboarding step in this project; the widgets step comes with the widgets project.
 
