@@ -5427,4 +5427,79 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'جميع فصول قصص الأنبياء، مستوى بعد مستوى';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter صوت مميز (Premium)';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'اختره الآن. في نهاية الإعداد يمكنك بدء تجربتك المجانية لمدة $days أيام. لا شيء تدفعه اليوم.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'اختره الآن. يمكنك فتحه في نهاية الإعداد. لا شيء تدفعه اليوم.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return 'اختر $reciter';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'الاحتفاظ بصوت مجاني';
+
+  @override
+  String get reciter_your_pick => 'اختيارك';
+
+  @override
+  String get paywall_title_onboarding => 'نور جاهز لك';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'استمع إلى $reciter مع نور بريميوم';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'رحلتك جاهزة. جرّب بريميوم مجانًا واستمتع بكل ميزات نور من اليوم.';
+
+  @override
+  String get paywall_plan_title => 'رحلتك';
+
+  @override
+  String get paywall_plan_voice => 'قارئك';
+
+  @override
+  String get paywall_plan_goal => 'الهدف اليومي';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return '$minutes دقيقة يوميًا';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'مسجدك';
+
+  @override
+  String get paywall_plan_in_trial => 'ضمن التجربة';
+
+  @override
+  String get paywall_timeline_today => 'اليوم';
+
+  @override
+  String get paywall_timeline_today_desc => 'وصول كامل إلى نور بريميوم';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'اليوم $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'نرسل لك تذكيرًا';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'يبدأ اشتراكك. يمكنك الإلغاء في أي وقت قبل ذلك.';
 }

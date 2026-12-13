@@ -52,8 +52,7 @@ class ProfilePage extends HookConsumerWidget {
         final auth = ref.read(authProvider.notifier);
         if (!await auth.logout()) return;
 
-        await auth.authorization();
-        ref.read(navigationServicesProvider).toRoot();
+        ref.read(navigationServicesProvider).toWelcome();
       } finally {
         if (context.mounted) isLoggingOut.value = false;
       }
@@ -67,10 +66,9 @@ class ProfilePage extends HookConsumerWidget {
       final ok = await auth.deleteUser();
       if (!ok) return;
 
-      // Same re-auth bounce as logout: provisions a fresh anonymous session and
-      // RootRoute routes the (incomplete) profile to onboarding.
-      await auth.authorization();
-      ref.read(navigationServicesProvider).toRoot();
+      // No session any more: start over from Welcome (a fresh anonymous
+      // session is created only when "worshipper" is picked again).
+      ref.read(navigationServicesProvider).toWelcome();
     }
 
     return Scaffold(

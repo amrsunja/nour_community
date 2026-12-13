@@ -48,8 +48,7 @@ class MosqueSettingsPage extends HookConsumerWidget {
       await auth.logout().then((value) async {
         if (!value) return;
 
-        await auth.authorization();
-        ref.read(navigationServicesProvider).toRoot();
+        ref.read(navigationServicesProvider).toWelcome();
       });
     }
 
@@ -61,8 +60,7 @@ class MosqueSettingsPage extends HookConsumerWidget {
       final ok = await auth.deleteUser();
       if (!ok) return;
 
-      await auth.authorization();
-      ref.read(navigationServicesProvider).toRoot();
+      ref.read(navigationServicesProvider).toWelcome();
     }
 
     return Scaffold(

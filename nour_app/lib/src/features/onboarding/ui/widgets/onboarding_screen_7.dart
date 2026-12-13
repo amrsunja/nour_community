@@ -8,12 +8,14 @@ import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/core/utils/enums/reciter_type.dart';
 import 'package:nour/src/core/utils/islamic_tools/quran_tool.dart';
 import 'package:nour/src/features/onboarding/ui/state_management/onboarding_provider.dart';
-import 'package:nour/src/features/premium/domain/premium_features.dart';
+import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 import 'package:nour/src/features/premium/ui/state_management/reciter_access_provider.dart';
-import 'package:nour/src/features/premium/ui/widgets/premium_gate.dart';
+import 'package:nour/src/features/premium/ui/state_management/reciter_wish_provider.dart';
 import 'package:nour/src/features/premium/ui/widgets/premium_widgets.dart';
 import 'package:nour/src/features/settings/ui/state_management/settings_provider.dart';
 import 'package:nour/src/features/onboarding/domain/onboarding_step.dart';
+
+import 'premium_reciter_pick_sheet.dart';
 
 class OnboardingScreen7 extends HookConsumerWidget {
   const OnboardingScreen7({super.key});
@@ -34,21 +36,48 @@ class OnboardingScreen7 extends HookConsumerWidget {
       settingsProvider.select((s) => s.isLoading),
     );
 
-    final selected = useState<ReciterType>(stored ?? ReciterType.defaultReciter);
+    final wish = ref.watch(reciterWishProvider);
     final freeReciters = ref.watch(freeRecitersProvider);
+    final isPremium = ref.watch(isPremiumProvider);
+    final selected = useState<ReciterType>(wish ?? stored ?? ReciterType.defaultReciter);
 
-    // Same gate as Settings › Favourite reciter: Premium reciters go through
-    // the single Premium gate (teaser → paywall → continue) before selection.
+    // The wish loads asynchronously (resume after the app was killed).
+    useEffect(() {
+      if (wish != null) selected.value = wish;
+      return null;
+    }, [wish]);
+
+    bool isLocked(ReciterType r) => r.isPremiumFor(freeReciters) && !isPremium;
+
+    // "Choose now, unlock at the end": a Premium reciter can be picked here
+    // without leaving the onboarding. The purchase is offered on the
+    // end-of-onboarding paywall, which mentions this pick.
     Future<void> onSelect(ReciterType reciter) async {
-      void apply() => selected.value = reciter;
-
-      if (!reciter.isPremiumFor(freeReciters)) return apply();
-      await ref.read(premiumGateProvider).run(context, PremiumFeature.premiumReciter, onAllowed: apply);
+      if (!isLocked(reciter)) {
+        selected.value = reciter;
+        return;
+      }
+      final keep = await PremiumReciterPickSheet.show(context, reciter);
+      if (keep) selected.value = reciter;
     }
 
     Future<void> onContinue() async {
       await audioPresenter.stop();
-      final ok = await settingsPresenter.selectFavoriteReciter(selected.value);
+      final pick = selected.value;
+      final wishPresenter = ref.read(reciterWishProvider.notifier);
+      final bool ok;
+      if (isLocked(pick)) {
+        // Keep the pick aside; the favourite stays free until the server
+        // confirms Premium (then reciterWishProvider applies it).
+        await wishPresenter.set(pick);
+        final current = stored;
+        ok = await settingsPresenter.selectFavoriteReciter(
+          current != null && !isLocked(current) ? current : ref.read(fallbackReciterProvider),
+        );
+      } else {
+        await wishPresenter.clear();
+        ok = await settingsPresenter.selectFavoriteReciter(pick);
+      }
       if (ok) onboarding.changePage(OnboardingStep.screen8);
     }
 

@@ -5517,4 +5517,79 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'Все главы историй пророков, уровень за уровнем';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter — Premium-голос';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'Выберите его сейчас. В конце настройки вы сможете начать бесплатный пробный период на $days дн. Сегодня платить ничего не нужно.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'Выберите его сейчас. Вы сможете открыть его в конце настройки. Сегодня платить ничего не нужно.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return 'Выбрать $reciter';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'Оставить бесплатный голос';
+
+  @override
+  String get reciter_your_pick => 'Ваш выбор';
+
+  @override
+  String get paywall_title_onboarding => 'Ваш Nour готов';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'Слушайте $reciter с Nour Premium';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'Ваш путь настроен. Попробуйте Premium бесплатно и пользуйтесь всем Nour уже сегодня.';
+
+  @override
+  String get paywall_plan_title => 'Ваш путь';
+
+  @override
+  String get paywall_plan_voice => 'Ваш чтец';
+
+  @override
+  String get paywall_plan_goal => 'Ежедневная цель';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return '$minutes мин в день';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'Ваша мечеть';
+
+  @override
+  String get paywall_plan_in_trial => 'Входит в пробный период';
+
+  @override
+  String get paywall_timeline_today => 'Сегодня';
+
+  @override
+  String get paywall_timeline_today_desc => 'Полный доступ к Nour Premium';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'День $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'Мы пришлём напоминание';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'Начинается подписка. Отменить можно в любой момент до этого.';
 }

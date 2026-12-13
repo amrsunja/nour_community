@@ -4,6 +4,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/local/database/sqlite/sqlite_config.dart';
 import 'package:nour/src/core/local/database/sqlite/sqlite_services.dart';
 import 'package:nour/src/core/utils/talker/talker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/premium_status_model.dart';
 
@@ -15,6 +16,8 @@ final premiumLocalDataProvider = Provider(
 ///   * display cache {userId, isPremium, source, expiresAt, fetchedAt} (R4.8)
 ///   * home banner dismissal time (04 §6)
 ///   * one-time notices already shown (reciter fallback, family ended…)
+/// and, in SharedPreferences, the Premium reciter picked during onboarding
+/// (the "reciter wish", applied once the server confirms Premium).
 /// Never authoritative for anything the server stores or computes.
 class PremiumLocalDatasource {
   PremiumLocalDatasource({required this.services});
@@ -114,5 +117,20 @@ class PremiumLocalDatasource {
     try {
       await _update({SQLiteConfig.premiumNoticesKey: null});
     } catch (_) {}
+  }
+
+  static const _reciterWishKey = 'premium_reciter_wish';
+
+  /// Name of the Premium reciter the user picked but hasn't unlocked yet.
+  /// A UX hint only: it grants nothing (the gate and playback still ask
+  /// isPremium, and Premium itself is decided by the server).
+  Future<String?> readReciterWish() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_reciterWishKey);
+  }
+
+  Future<void> writeReciterWish(String? name) async {
+    final prefs = await SharedPreferences.getInstance();
+    name == null ? await prefs.remove(_reciterWishKey) : await prefs.setString(_reciterWishKey, name);
   }
 }

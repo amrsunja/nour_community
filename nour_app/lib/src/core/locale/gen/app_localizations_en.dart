@@ -5490,4 +5490,79 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'Every chapter of the Prophets\' stories, level by level';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter is a Premium voice';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'Choose him now. At the end of setup you can start your $days-day free trial. Nothing to pay today.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'Choose him now. You can unlock him at the end of setup. Nothing to pay today.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return 'Choose $reciter';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'Keep a free voice';
+
+  @override
+  String get reciter_your_pick => 'Your pick';
+
+  @override
+  String get paywall_title_onboarding => 'Your Nour is ready';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'Listen with $reciter on Nour Premium';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'Your journey is set up. Try Premium for free and enjoy all of Nour from today.';
+
+  @override
+  String get paywall_plan_title => 'Your journey';
+
+  @override
+  String get paywall_plan_voice => 'Your reciter';
+
+  @override
+  String get paywall_plan_goal => 'Daily goal';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return '$minutes min a day';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'Your mosque';
+
+  @override
+  String get paywall_plan_in_trial => 'In your trial';
+
+  @override
+  String get paywall_timeline_today => 'Today';
+
+  @override
+  String get paywall_timeline_today_desc => 'Full access to Nour Premium';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'We send you a reminder';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'Your subscription starts. Cancel anytime before.';
 }

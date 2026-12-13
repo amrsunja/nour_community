@@ -5502,4 +5502,79 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'Semua bab kisah para nabi, level demi level';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter adalah suara Premium';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'Pilih sekarang. Di akhir pengaturan kamu bisa memulai uji coba gratis $days hari. Tidak ada yang dibayar hari ini.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'Pilih sekarang. Kamu bisa membukanya di akhir pengaturan. Tidak ada yang dibayar hari ini.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return 'Pilih $reciter';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'Tetap pakai suara gratis';
+
+  @override
+  String get reciter_your_pick => 'Pilihanmu';
+
+  @override
+  String get paywall_title_onboarding => 'Nour kamu sudah siap';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'Dengarkan $reciter dengan Nour Premium';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'Perjalananmu sudah siap. Coba Premium gratis dan nikmati seluruh Nour mulai hari ini.';
+
+  @override
+  String get paywall_plan_title => 'Perjalananmu';
+
+  @override
+  String get paywall_plan_voice => 'Qari pilihanmu';
+
+  @override
+  String get paywall_plan_goal => 'Target harian';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return '$minutes menit sehari';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'Masjidmu';
+
+  @override
+  String get paywall_plan_in_trial => 'Termasuk dalam uji coba';
+
+  @override
+  String get paywall_timeline_today => 'Hari ini';
+
+  @override
+  String get paywall_timeline_today_desc => 'Akses penuh ke Nour Premium';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'Hari ke-$day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'Kami kirimkan pengingat';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'Langganan dimulai. Bisa dibatalkan kapan saja sebelumnya.';
 }

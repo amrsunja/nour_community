@@ -5507,4 +5507,80 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'Alle hoofdstukken van de profetenverhalen, level na level';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter is een Premium-stem';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'Kies hem nu. Aan het einde van de installatie kun je je $days gratis dagen starten. Vandaag betaal je niets.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'Kies hem nu. Je kunt hem aan het einde van de installatie ontgrendelen. Vandaag betaal je niets.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return 'Kies $reciter';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'Een gratis stem houden';
+
+  @override
+  String get reciter_your_pick => 'Jouw keuze';
+
+  @override
+  String get paywall_title_onboarding => 'Je Nour is klaar';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'Luister naar $reciter met Nour Premium';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'Je traject staat klaar. Probeer Premium gratis en geniet vanaf vandaag van heel Nour.';
+
+  @override
+  String get paywall_plan_title => 'Je traject';
+
+  @override
+  String get paywall_plan_voice => 'Je recitator';
+
+  @override
+  String get paywall_plan_goal => 'Dagelijks doel';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return '$minutes min per dag';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'Je moskee';
+
+  @override
+  String get paywall_plan_in_trial => 'Inbegrepen in je proefperiode';
+
+  @override
+  String get paywall_timeline_today => 'Vandaag';
+
+  @override
+  String get paywall_timeline_today_desc =>
+      'Volledige toegang tot Nour Premium';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'Dag $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'We sturen je een herinnering';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'Je abonnement begint. Daarvoor altijd opzegbaar.';
 }

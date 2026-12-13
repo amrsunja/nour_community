@@ -5478,4 +5478,79 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'انبیاء کی کہانیوں کے تمام ابواب، لیول بہ لیول';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter ایک پریمیم آواز ہے';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'انہیں ابھی منتخب کریں۔ سیٹ اپ کے آخر میں آپ اپنا $days دن کا مفت ٹرائل شروع کر سکتے ہیں۔ آج کچھ ادا نہیں کرنا۔';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'انہیں ابھی منتخب کریں۔ سیٹ اپ کے آخر میں آپ انہیں ان لاک کر سکتے ہیں۔ آج کچھ ادا نہیں کرنا۔';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return '$reciter منتخب کریں';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'مفت آواز رکھیں';
+
+  @override
+  String get reciter_your_pick => 'آپ کا انتخاب';
+
+  @override
+  String get paywall_title_onboarding => 'آپ کا نور تیار ہے';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'نور پریمیم کے ساتھ $reciter کو سنیں';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'آپ کا سفر تیار ہے۔ پریمیم مفت آزمائیں اور آج سے پورے نور سے فائدہ اٹھائیں۔';
+
+  @override
+  String get paywall_plan_title => 'آپ کا سفر';
+
+  @override
+  String get paywall_plan_voice => 'آپ کے قاری';
+
+  @override
+  String get paywall_plan_goal => 'روزانہ ہدف';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return 'روزانہ $minutes منٹ';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'آپ کی مسجد';
+
+  @override
+  String get paywall_plan_in_trial => 'ٹرائل میں شامل';
+
+  @override
+  String get paywall_timeline_today => 'آج';
+
+  @override
+  String get paywall_timeline_today_desc => 'نور پریمیم تک مکمل رسائی';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'دن $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'ہم آپ کو یاد دہانی بھیجیں گے';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'آپ کی رکنیت شروع ہوتی ہے۔ اس سے پہلے کسی بھی وقت منسوخ کریں۔';
 }
