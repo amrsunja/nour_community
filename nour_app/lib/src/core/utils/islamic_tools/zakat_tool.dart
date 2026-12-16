@@ -36,7 +36,7 @@ class ZakatInput {
 
   double get totalDebts => personalDebts + billsDue;
 
-  /// Net zakatable wealth — the figure sent to the Zakat engine.
+  /// Net zakatable wealth — the figure measured against the Nisab.
   double get netAssets => totalAssets - totalDebts;
 }
 
@@ -57,8 +57,8 @@ class ZakatResult {
   /// Applied rate (0.025 = 2.5%).
   final double rate;
 
-  /// `true` when [zakatDue] / [isAboveNisab] came from the EsakoAPI engine,
-  /// `false` when it is the offline fallback estimate.
+  /// `true` when [nisabThreshold] comes from fresh market prices, `false`
+  /// for the last known (offline) prices or no Nisab at all.
   final bool fromApi;
 
   const ZakatResult({
@@ -105,12 +105,13 @@ class ZakatResult {
   }
 }
 
-/// Aggregation + offline fallback for Zakat al-Mal.
+/// Zakat al-Mal calculation.
 ///
-/// The authoritative calculation (Nisab determination from the live silver
-/// price + the 2.5% rate) is delegated to the EsakoAPI money engine. This class
-/// only pools the inputs and provides a deterministic offline estimate when the
-/// network is unavailable, using the last Nisab the engine reported.
+/// The Nisab (595 g of silver at the live spot price, in the user's currency)
+/// comes from the `zakat-nisab` edge function; the 2.5% rate and the Nisab
+/// comparison are applied here. When no Nisab is known at all (first use while
+/// offline) the result keeps `nisabThreshold = 0` and shows the 2.5% of the net
+/// as an estimate, without claiming the Nisab is or isn't reached.
 class ZakatTool {
   const ZakatTool._();
 
@@ -118,37 +119,25 @@ class ZakatTool {
   /// (ra), Sunan Abu Dawud 1573.
   static const double zakatRate = 0.025;
 
-  /// Aggregate-only result: totals computed locally, Zakat left at 0 until the
-  /// API answers (used as the instant, pre-network snapshot).
-  static ZakatResult aggregate(ZakatInput input) {
-    return ZakatResult(
-      totalAssets: input.totalAssets,
-      totalDebts: input.totalDebts,
-      netAssets: input.netAssets,
-      nisabThreshold: 0,
-      isAboveNisab: false,
-      zakatDue: 0,
-      rate: zakatRate,
-      fromApi: false,
-    );
-  }
-
-  /// Offline fallback: apply the rate locally against a known [nisab] (e.g. the
-  /// last value the API returned). Returns an [aggregate] result when no Nisab
-  /// reference is available.
-  static ZakatResult fallback(ZakatInput input, {double? nisab}) {
+  /// Pools [input] and measures the net against [nisab] (same currency).
+  /// [live] = the Nisab comes from fresh market prices.
+  static ZakatResult calculate(ZakatInput input, {double? nisab, bool live = false}) {
     final net = input.netAssets;
-    if (nisab == null || nisab <= 0) return aggregate(input);
-    final above = net >= nisab;
+    final known = nisab != null && nisab > 0;
+    final above = known && net >= nisab;
     return ZakatResult(
       totalAssets: input.totalAssets,
       totalDebts: input.totalDebts,
       netAssets: net,
-      nisabThreshold: nisab,
+      nisabThreshold: known ? nisab : 0,
       isAboveNisab: above,
-      zakatDue: above ? net * zakatRate : 0,
+      zakatDue: net <= 0
+          ? 0
+          : known
+          ? (above ? net * zakatRate : 0)
+          : net * zakatRate,
       rate: zakatRate,
-      fromApi: false,
+      fromApi: known && live,
     );
   }
 }

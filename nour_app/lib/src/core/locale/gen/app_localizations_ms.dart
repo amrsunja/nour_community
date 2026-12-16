@@ -712,7 +712,24 @@ class AppLocalizationsMs extends AppLocalizations {
   String get dashboard_start_dhikr => 'Mula berzikir';
 
   @override
-  String get dashboard_quick_actions => 'Tindakan pantas';
+  String get dashboard_quick_actions => 'Tindakan pantas harian';
+
+  @override
+  String get dashboard_quick_ayah => 'Ayat';
+
+  @override
+  String get dashboard_quick_dua => 'Doa';
+
+  @override
+  String get dashboard_quick_quiz => 'Kuiz';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'Kongsi doa anda dan aminkan doa komuniti';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty =>
+      'Jadilah yang pertama berkongsi doa hari ini';
 
   @override
   String get dashboard_next_prayer => 'Solat seterusnya';
@@ -1452,6 +1469,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'Tidak dapat menghantar kuiz.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'Tidak dapat mendapatkan harga emas dan perak semasa.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5337,6 +5358,25 @@ class AppLocalizationsMs extends AppLocalizations {
   String get qh_universes_subtitle => 'Pilih alam dan mulakan perjalanan anda';
 
   @override
+  String get quiz_picker_title => 'Pilih kuiz anda';
+
+  @override
+  String get quiz_picker_subtitle =>
+      'Belajar sesuatu yang baharu hari ini, dengan cara anda';
+
+  @override
+  String get quiz_picker_daily_subtitle =>
+      '5 soalan mengikut tahap anda, setiap hari';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'Jelajahi kisah para nabi, tahap demi tahap';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'Kedua-dua kuiz dikira untuk streak harian anda';
+
+  @override
   String qh_universe_levels(int passed, int total) {
     return '$passed/$total tahap';
   }
@@ -5502,4 +5542,79 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'Semua bab kisah para nabi, tahap demi tahap';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter ialah suara Premium';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'Pilih sekarang. Di akhir persediaan anda boleh mulakan percubaan percuma $days hari. Tiada bayaran hari ini.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'Pilih sekarang. Anda boleh membukanya di akhir persediaan. Tiada bayaran hari ini.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return 'Pilih $reciter';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'Kekalkan suara percuma';
+
+  @override
+  String get reciter_your_pick => 'Pilihan anda';
+
+  @override
+  String get paywall_title_onboarding => 'Nour anda sudah sedia';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'Dengar $reciter dengan Nour Premium';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'Perjalanan anda sudah sedia. Cuba Premium secara percuma dan nikmati seluruh Nour mulai hari ini.';
+
+  @override
+  String get paywall_plan_title => 'Perjalanan anda';
+
+  @override
+  String get paywall_plan_voice => 'Qari anda';
+
+  @override
+  String get paywall_plan_goal => 'Sasaran harian';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return '$minutes min sehari';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'Masjid anda';
+
+  @override
+  String get paywall_plan_in_trial => 'Termasuk dalam percubaan';
+
+  @override
+  String get paywall_timeline_today => 'Hari ini';
+
+  @override
+  String get paywall_timeline_today_desc => 'Akses penuh ke Nour Premium';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'Hari $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'Kami hantar peringatan';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'Langganan anda bermula. Boleh dibatalkan bila-bila masa sebelum itu.';
 }

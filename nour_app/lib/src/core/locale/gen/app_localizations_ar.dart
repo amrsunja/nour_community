@@ -701,7 +701,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboard_start_dhikr => 'ابدأ الذكر';
 
   @override
-  String get dashboard_quick_actions => 'إجراءات سريعة';
+  String get dashboard_quick_actions => 'الإجراءات اليومية السريعة';
+
+  @override
+  String get dashboard_quick_ayah => 'آية';
+
+  @override
+  String get dashboard_quick_dua => 'دعاء';
+
+  @override
+  String get dashboard_quick_quiz => 'اختبار';
+
+  @override
+  String get dashboard_dua_wall_teaser => 'شارك أدعيتك وأمّن على أدعية المجتمع';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty => 'كن أول من يشارك دعاءً اليوم';
 
   @override
   String get dashboard_next_prayer => 'الصلاة القادمة';
@@ -1431,6 +1446,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'تعذّر إرسال الاختبار.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'تعذّر الحصول على أسعار الذهب والفضة الحالية.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5268,6 +5287,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get qh_universes_subtitle => 'اختر عالمًا وابدأ رحلتك';
 
   @override
+  String get quiz_picker_title => 'اختر اختبارك';
+
+  @override
+  String get quiz_picker_subtitle => 'تعلّم شيئًا جديدًا اليوم بطريقتك';
+
+  @override
+  String get quiz_picker_daily_subtitle => '٥ أسئلة تناسب مستواك، كل يوم';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'رحلة عبر قصص الأنبياء، مستوى تلو الآخر';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'كلا الاختبارين يُحتسبان في سلسلتك اليومية';
+
+  @override
   String qh_universe_levels(int passed, int total) {
     return '$passed/$total مستويات';
   }
@@ -5427,4 +5463,79 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'جميع فصول قصص الأنبياء، مستوى بعد مستوى';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter صوت مميز (Premium)';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'اختره الآن. في نهاية الإعداد يمكنك بدء تجربتك المجانية لمدة $days أيام. لا شيء تدفعه اليوم.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'اختره الآن. يمكنك فتحه في نهاية الإعداد. لا شيء تدفعه اليوم.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return 'اختر $reciter';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'الاحتفاظ بصوت مجاني';
+
+  @override
+  String get reciter_your_pick => 'اختيارك';
+
+  @override
+  String get paywall_title_onboarding => 'نور جاهز لك';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'استمع إلى $reciter مع نور بريميوم';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'رحلتك جاهزة. جرّب بريميوم مجانًا واستمتع بكل ميزات نور من اليوم.';
+
+  @override
+  String get paywall_plan_title => 'رحلتك';
+
+  @override
+  String get paywall_plan_voice => 'قارئك';
+
+  @override
+  String get paywall_plan_goal => 'الهدف اليومي';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return '$minutes دقيقة يوميًا';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'مسجدك';
+
+  @override
+  String get paywall_plan_in_trial => 'ضمن التجربة';
+
+  @override
+  String get paywall_timeline_today => 'اليوم';
+
+  @override
+  String get paywall_timeline_today_desc => 'وصول كامل إلى نور بريميوم';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'اليوم $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'نرسل لك تذكيرًا';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'يبدأ اشتراكك. يمكنك الإلغاء في أي وقت قبل ذلك.';
 }

@@ -716,7 +716,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dashboard_start_dhikr => 'Zikre başla';
 
   @override
-  String get dashboard_quick_actions => 'Hızlı işlemler';
+  String get dashboard_quick_actions => 'Günlük hızlı işlemler';
+
+  @override
+  String get dashboard_quick_ayah => 'Ayet';
+
+  @override
+  String get dashboard_quick_dua => 'Dua';
+
+  @override
+  String get dashboard_quick_quiz => 'Quiz';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'Dualarını paylaş, topluluğun dualarına Amin de';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty => 'Bugün ilk duayı sen paylaş';
 
   @override
   String get dashboard_next_prayer => 'Sonraki namaz';
@@ -1450,6 +1466,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'Test gönderilemedi.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'Güncel altın ve gümüş fiyatları alınamadı.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5321,6 +5341,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get qh_universes_subtitle => 'Bir evren seç ve yolculuğuna başla';
 
   @override
+  String get quiz_picker_title => 'Quizini seç';
+
+  @override
+  String get quiz_picker_subtitle => 'Bugün kendi tarzında yeni bir şey öğren';
+
+  @override
+  String get quiz_picker_daily_subtitle => 'Her gün seviyene uygun 5 soru';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'Peygamberlerin kıssalarında seviye seviye yolculuk';
+
+  @override
+  String get quiz_picker_streak_hint => 'İki quiz de günlük serine sayılır';
+
+  @override
   String qh_universe_levels(int passed, int total) {
     return '$passed/$total seviye';
   }
@@ -5483,4 +5519,80 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'Peygamber kıssalarının tüm bölümleri, seviye seviye';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter bir Premium ses';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'Onu şimdi seç. Kurulumun sonunda $days günlük ücretsiz denemeni başlatabilirsin. Bugün hiçbir şey ödemezsin.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'Onu şimdi seç. Kurulumun sonunda kilidini açabilirsin. Bugün hiçbir şey ödemezsin.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return '$reciter seç';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'Ücretsiz bir sesle devam et';
+
+  @override
+  String get reciter_your_pick => 'Senin seçimin';
+
+  @override
+  String get paywall_title_onboarding => 'Nour\'un hazır';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return '$reciter sesini Nour Premium ile dinle';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'Yolculuğun hazır. Premium\'u ücretsiz dene ve bugünden itibaren Nour\'un tamamının tadını çıkar.';
+
+  @override
+  String get paywall_plan_title => 'Yolculuğun';
+
+  @override
+  String get paywall_plan_voice => 'Kâriniz';
+
+  @override
+  String get paywall_plan_goal => 'Günlük hedef';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return 'Günde $minutes dk';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'Camin';
+
+  @override
+  String get paywall_plan_in_trial => 'Denemeye dahil';
+
+  @override
+  String get paywall_timeline_today => 'Bugün';
+
+  @override
+  String get paywall_timeline_today_desc => 'Nour Premium\'a tam erişim';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return '$day. gün';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc =>
+      'Sana bir hatırlatma gönderiyoruz';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'Aboneliğin başlar. Öncesinde istediğin zaman iptal et.';
 }

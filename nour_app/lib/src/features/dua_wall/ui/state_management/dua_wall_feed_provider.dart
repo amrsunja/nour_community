@@ -102,6 +102,15 @@ class DuaWallFeedPresenter extends Presenter<DuaWallFeedState> {
   Timer? _seenTimer;
   StreamSubscription<InternetStatus>? _netSub;
 
+  /// Dua the wall should open on (tapped on the dashboard). Used by the
+  /// first successful load only.
+  DuaWallPostModel? _initialDua;
+
+  /// Opens the wall on [dua] instead of the first one. Call before the first
+  /// page arrives (the page does it on its first build). Only stores the dua:
+  /// safe to call while widgets build.
+  void openOn(DuaWallPostModel? dua) => _initialDua ??= dua;
+
   List<String> get _languages {
     final app = ref.read(l10nProvider).localeName.split(RegExp('[_-]')).first.toLowerCase();
     final device = ui.PlatformDispatcher.instance.locales.map((l) => l.languageCode.toLowerCase());
@@ -129,18 +138,34 @@ class DuaWallFeedPresenter extends Presenter<DuaWallFeedState> {
     final res = await repo.feed(languages: _languages, sessionStart: _sessionStart, limit: _pageSize);
     if (!mounted) return;
     res.when(
-      (list) => state = DuaWallFeedState(
-        items: list,
-        isLoading: false,
-        hasMore: list.length == _pageSize,
-        myStatus: state.myStatus,
-      ),
+      (list) {
+        final (items, index) = _placeInitialDua(list);
+        state = DuaWallFeedState(
+          items: items,
+          index: index,
+          isLoading: false,
+          hasMore: list.length == _pageSize,
+          myStatus: state.myStatus,
+        );
+      },
       (failure) {
         final offline = isDuaWallOfflineFailure(failure);
         state = state.copyWith(isLoading: false, failed: !offline, isOffline: offline);
       },
     );
-    if (state.items.isNotEmpty) onPageChanged(0);
+    if (state.items.isNotEmpty) onPageChanged(state.index);
+  }
+
+  /// Where the wall opens: on the requested dua if it is in the first page
+  /// (same server order as the dashboard, so the duas above it stay above),
+  /// otherwise that dua is put first. Without a request: the first dua.
+  (List<DuaWallPostModel>, int) _placeInitialDua(List<DuaWallPostModel> list) {
+    final dua = _initialDua;
+    if (dua == null) return (list, 0);
+    _initialDua = null;
+    final i = list.indexWhere((d) => d.id == dua.id);
+    if (i >= 0) return (list, i);
+    return ([dua, ...list], 0);
   }
 
   Future<void> loadMore() async {

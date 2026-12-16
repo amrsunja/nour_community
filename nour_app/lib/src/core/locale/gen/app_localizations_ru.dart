@@ -714,7 +714,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dashboard_start_dhikr => 'Начать зикр';
 
   @override
-  String get dashboard_quick_actions => 'Быстрые действия';
+  String get dashboard_quick_actions => 'Ежедневные быстрые действия';
+
+  @override
+  String get dashboard_quick_ayah => 'Аят';
+
+  @override
+  String get dashboard_quick_dua => 'Дуа';
+
+  @override
+  String get dashboard_quick_quiz => 'Викторина';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'Делитесь своими дуа и говорите «Амин» на дуа сообщества';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty => 'Поделитесь первым дуа сегодня';
 
   @override
   String get dashboard_next_prayer => 'Следующий намаз';
@@ -1452,6 +1468,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'Не удалось отправить викторину.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'Не удалось получить текущие цены на золото и серебро.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5353,6 +5373,24 @@ class AppLocalizationsRu extends AppLocalizations {
       'Выберите вселенную и начните путешествие';
 
   @override
+  String get quiz_picker_title => 'Выберите викторину';
+
+  @override
+  String get quiz_picker_subtitle => 'Узнайте сегодня что-то новое — по-своему';
+
+  @override
+  String get quiz_picker_daily_subtitle =>
+      '5 вопросов вашего уровня каждый день';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'Путешествие по историям пророков, уровень за уровнем';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'Обе викторины засчитываются в вашу ежедневную серию';
+
+  @override
   String qh_universe_levels(int passed, int total) {
     return 'Уровни: $passed/$total';
   }
@@ -5517,4 +5555,79 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'Все главы историй пророков, уровень за уровнем';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter — Premium-голос';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'Выберите его сейчас. В конце настройки вы сможете начать бесплатный пробный период на $days дн. Сегодня платить ничего не нужно.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'Выберите его сейчас. Вы сможете открыть его в конце настройки. Сегодня платить ничего не нужно.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return 'Выбрать $reciter';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'Оставить бесплатный голос';
+
+  @override
+  String get reciter_your_pick => 'Ваш выбор';
+
+  @override
+  String get paywall_title_onboarding => 'Ваш Nour готов';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'Слушайте $reciter с Nour Premium';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'Ваш путь настроен. Попробуйте Premium бесплатно и пользуйтесь всем Nour уже сегодня.';
+
+  @override
+  String get paywall_plan_title => 'Ваш путь';
+
+  @override
+  String get paywall_plan_voice => 'Ваш чтец';
+
+  @override
+  String get paywall_plan_goal => 'Ежедневная цель';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return '$minutes мин в день';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'Ваша мечеть';
+
+  @override
+  String get paywall_plan_in_trial => 'Входит в пробный период';
+
+  @override
+  String get paywall_timeline_today => 'Сегодня';
+
+  @override
+  String get paywall_timeline_today_desc => 'Полный доступ к Nour Premium';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'День $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'Мы пришлём напоминание';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'Начинается подписка. Отменить можно в любой момент до этого.';
 }

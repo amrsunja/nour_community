@@ -3,6 +3,7 @@ import 'package:nour/src/core/routing/app_router.gr.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
 import 'package:nour/src/core/routing/route_paths.dart';
 import 'package:nour/src/features/dua_wall/data/models/dua_wall_my_dua_model.dart';
+import 'package:nour/src/features/dua_wall/data/models/dua_wall_post_model.dart';
 import 'package:nour/src/features/quiz_history/data/models/quiz_history_models.dart';
 import 'package:nour/src/features/payments/data/models/tx_enums.dart';
 import 'package:nour/src/features/premium/domain/premium_features.dart';
@@ -104,7 +105,9 @@ abstract class NavigationServices {
 	void toDailyDua();
 
 	// Dua Wall
-	void toDuaWall();
+	/// Opens the wall, on [initialDua] when given (e.g. a dua tapped on the
+	/// dashboard), otherwise on the first dua.
+	void toDuaWall({DuaWallPostModel? initialDua});
 	/// Create (or edit, with [editing]) a dua. Resolves with the saved dua.
 	Future<DuaWallMyDuaModel?> toDuaWallCreate({DuaWallMyDuaModel? editing});
 	/// "Your dua is shared" confirmation, replacing the create page.
@@ -461,8 +464,8 @@ class NavigationServicesImpl implements NavigationServices {
   }
 
   @override
-  void toDuaWall() {
-		router.push(const DuaWallRoute());
+  void toDuaWall({DuaWallPostModel? initialDua}) {
+		router.push(DuaWallRoute(initialDua: initialDua));
   }
 
   @override

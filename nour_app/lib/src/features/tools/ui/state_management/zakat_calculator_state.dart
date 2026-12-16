@@ -1,16 +1,17 @@
 import 'package:equatable/equatable.dart';
 import 'package:nour/src/core/utils/enums/currency_type.dart';
 import 'package:nour/src/core/utils/islamic_tools/zakat_tool.dart';
+import 'package:nour/src/features/tools/data/models/zakat_nisab_model.dart';
 
 /// Immutable Zakat calculator screen state (hand-written, no codegen).
 class ZakatCalculatorState extends Equatable {
   /// Whether the screen has finished its first frame init.
   final bool ready;
 
-  /// A live calculation request is in flight.
+  /// The Nisab table is being fetched.
   final bool loading;
 
-  /// The last network calculation failed (showing offline estimate).
+  /// Live prices unavailable: showing the last known Nisab, or an estimate.
   final bool apiError;
 
   /// Working / display currency for all money fields.
@@ -29,9 +30,8 @@ class ZakatCalculatorState extends Equatable {
   final double personalDebts;
   final double billsDue;
 
-  /// Last Nisab (in the working currency) the engine reported — reused by the
-  /// offline fallback.
-  final double? lastNisab;
+  /// Nisab for every currency (live, or last known when [apiError]).
+  final ZakatNisabModel? nisab;
 
   /// Latest computed result (defaults to zeros).
   final ZakatResult result;
@@ -50,7 +50,7 @@ class ZakatCalculatorState extends Equatable {
     this.loansGiven = 0,
     this.personalDebts = 0,
     this.billsDue = 0,
-    this.lastNisab,
+    this.nisab,
     this.result = ZakatResult.empty,
   });
 
@@ -80,7 +80,7 @@ class ZakatCalculatorState extends Equatable {
     double? loansGiven,
     double? personalDebts,
     double? billsDue,
-    double? lastNisab,
+    ZakatNisabModel? nisab,
     ZakatResult? result,
   }) {
     return ZakatCalculatorState(
@@ -97,7 +97,7 @@ class ZakatCalculatorState extends Equatable {
       loansGiven: loansGiven ?? this.loansGiven,
       personalDebts: personalDebts ?? this.personalDebts,
       billsDue: billsDue ?? this.billsDue,
-      lastNisab: lastNisab ?? this.lastNisab,
+      nisab: nisab ?? this.nisab,
       result: result ?? this.result,
     );
   }
@@ -117,7 +117,7 @@ class ZakatCalculatorState extends Equatable {
         loansGiven,
         personalDebts,
         billsDue,
-        lastNisab,
+        nisab,
         result,
       ];
 }

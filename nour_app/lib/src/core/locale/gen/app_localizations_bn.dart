@@ -715,7 +715,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String get dashboard_start_dhikr => 'যিকির শুরু করুন';
 
   @override
-  String get dashboard_quick_actions => 'দ্রুত অ্যাকশন';
+  String get dashboard_quick_actions => 'দৈনিক দ্রুত অ্যাকশন';
+
+  @override
+  String get dashboard_quick_ayah => 'আয়াত';
+
+  @override
+  String get dashboard_quick_dua => 'দোয়া';
+
+  @override
+  String get dashboard_quick_quiz => 'কুইজ';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'আপনার দোয়া শেয়ার করুন এবং আমিন বলে সম্প্রদায়ের সাথে যোগ দিন';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty =>
+      'আজ প্রথম দোয়াটি আপনিই শেয়ার করুন';
 
   @override
   String get dashboard_next_prayer => 'পরবর্তী নামাজ';
@@ -1448,6 +1465,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'কুইজ জমা দেওয়া যায়নি।';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'সোনা ও রূপার বর্তমান দাম পাওয়া যায়নি।';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5320,6 +5341,24 @@ class AppLocalizationsBn extends AppLocalizations {
       'একটি মহাবিশ্ব বেছে নিয়ে আপনার যাত্রা শুরু করুন';
 
   @override
+  String get quiz_picker_title => 'আপনার কুইজ বেছে নিন';
+
+  @override
+  String get quiz_picker_subtitle => 'আজ নিজের মতো করে নতুন কিছু শিখুন';
+
+  @override
+  String get quiz_picker_daily_subtitle =>
+      'প্রতিদিন আপনার স্তরের সাথে মিলিয়ে ৫টি প্রশ্ন';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'নবীদের কাহিনির মধ্য দিয়ে ধাপে ধাপে যাত্রা';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'দুটি কুইজই আপনার দৈনিক স্ট্রিকে গণনা হয়';
+
+  @override
   String qh_universe_levels(int passed, int total) {
     return '$passed/$total লেভেল';
   }
@@ -5482,4 +5521,80 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'নবীদের কাহিনির সব অধ্যায়, লেভেল ধরে ধরে';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter একটি প্রিমিয়াম কণ্ঠ';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'এখনই তাঁকে বেছে নিন। সেটআপের শেষে আপনি $days দিনের ফ্রি ট্রায়াল শুরু করতে পারবেন। আজ কিছুই দিতে হবে না।';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'এখনই তাঁকে বেছে নিন। সেটআপের শেষে আপনি তাঁকে আনলক করতে পারবেন। আজ কিছুই দিতে হবে না।';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return '$reciter বেছে নিন';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'একটি ফ্রি কণ্ঠ রাখুন';
+
+  @override
+  String get reciter_your_pick => 'আপনার পছন্দ';
+
+  @override
+  String get paywall_title_onboarding => 'আপনার নূর প্রস্তুত';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'নূর প্রিমিয়ামে $reciter শুনুন';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'আপনার যাত্রা প্রস্তুত। বিনামূল্যে প্রিমিয়াম চেষ্টা করুন এবং আজ থেকেই পুরো নূর উপভোগ করুন।';
+
+  @override
+  String get paywall_plan_title => 'আপনার যাত্রা';
+
+  @override
+  String get paywall_plan_voice => 'আপনার ক্বারী';
+
+  @override
+  String get paywall_plan_goal => 'দৈনিক লক্ষ্য';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return 'দিনে $minutes মিনিট';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'আপনার মসজিদ';
+
+  @override
+  String get paywall_plan_in_trial => 'ট্রায়ালে অন্তর্ভুক্ত';
+
+  @override
+  String get paywall_timeline_today => 'আজ';
+
+  @override
+  String get paywall_timeline_today_desc => 'নূর প্রিমিয়ামে পূর্ণ অ্যাক্সেস';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'দিন $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc =>
+      'আমরা আপনাকে একটি রিমাইন্ডার পাঠাব';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'আপনার সাবস্ক্রিপশন শুরু হয়। তার আগে যেকোনো সময় বাতিল করুন।';
 }

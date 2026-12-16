@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
+import 'package:nour/src/features/premium/ui/widgets/premium_avatar_crown.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/config/app_config.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
@@ -52,8 +53,7 @@ class ProfilePage extends HookConsumerWidget {
         final auth = ref.read(authProvider.notifier);
         if (!await auth.logout()) return;
 
-        await auth.authorization();
-        ref.read(navigationServicesProvider).toRoot();
+        ref.read(navigationServicesProvider).toWelcome();
       } finally {
         if (context.mounted) isLoggingOut.value = false;
       }
@@ -67,10 +67,9 @@ class ProfilePage extends HookConsumerWidget {
       final ok = await auth.deleteUser();
       if (!ok) return;
 
-      // Same re-auth bounce as logout: provisions a fresh anonymous session and
-      // RootRoute routes the (incomplete) profile to onboarding.
-      await auth.authorization();
-      ref.read(navigationServicesProvider).toRoot();
+      // No session any more: start over from Welcome (a fresh anonymous
+      // session is created only when "worshipper" is picked again).
+      ref.read(navigationServicesProvider).toWelcome();
     }
 
     return Scaffold(
@@ -93,9 +92,17 @@ class ProfilePage extends HookConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   // ---------- Identity ----------
-                  Center(
-                    child: ProfileAvatar(
-                      initial: name.isNotEmpty ? name[0] : '?',
+                  // Extra top room so the Premium crown isn't clipped by
+                  // the scroll view.
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Center(
+                      child: PremiumAvatarCrown(
+                        avatarSize: 100,
+                        child: ProfileAvatar(
+                          initial: name.isNotEmpty ? name[0] : '?',
+                        ),
+                      ),
                     ),
                   ),
                   const UISpace.vert(16),

@@ -10,9 +10,9 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auto_route/auto_route.dart' as _i92;
-import 'package:flutter/foundation.dart' as _i96;
+import 'package:flutter/foundation.dart' as _i97;
 import 'package:flutter/material.dart' as _i93;
-import 'package:nour/src/core/routing/navigation_services.dart' as _i97;
+import 'package:nour/src/core/routing/navigation_services.dart' as _i98;
 import 'package:nour/src/features/adhkar/ui/pages/adhkar_detail_page.dart'
     as _i2;
 import 'package:nour/src/features/adhkar/ui/pages/adhkars_list_page.dart'
@@ -32,6 +32,8 @@ import 'package:nour/src/features/dua/ui/pages/dua_detail_page.dart' as _i15;
 import 'package:nour/src/features/dua/ui/pages/dua_list_page.dart' as _i16;
 import 'package:nour/src/features/dua_wall/data/models/dua_wall_my_dua_model.dart'
     as _i94;
+import 'package:nour/src/features/dua_wall/data/models/dua_wall_post_model.dart'
+    as _i95;
 import 'package:nour/src/features/dua_wall/ui/pages/dua_wall_create_page.dart'
     as _i17;
 import 'package:nour/src/features/dua_wall/ui/pages/dua_wall_mine_page.dart'
@@ -139,7 +141,7 @@ import 'package:nour/src/features/profile/ui/pages/reward_streak_page.dart'
     as _i77;
 import 'package:nour/src/features/quiz/ui/pages/quiz_page.dart' as _i74;
 import 'package:nour/src/features/quiz_history/data/models/quiz_history_models.dart'
-    as _i95;
+    as _i96;
 import 'package:nour/src/features/quiz_history/ui/pages/quiz_history_game_page.dart'
     as _i71;
 import 'package:nour/src/features/quiz_history/ui/pages/quiz_history_map_page.dart'
@@ -859,18 +861,51 @@ class DuaWallMineRoute extends _i92.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i19.DuaWallPage]
-class DuaWallRoute extends _i92.PageRouteInfo<void> {
-  const DuaWallRoute({List<_i92.PageRouteInfo>? children})
-    : super(DuaWallRoute.name, initialChildren: children);
+class DuaWallRoute extends _i92.PageRouteInfo<DuaWallRouteArgs> {
+  DuaWallRoute({
+    _i93.Key? key,
+    _i95.DuaWallPostModel? initialDua,
+    List<_i92.PageRouteInfo>? children,
+  }) : super(
+         DuaWallRoute.name,
+         args: DuaWallRouteArgs(key: key, initialDua: initialDua),
+         initialChildren: children,
+       );
 
   static const String name = 'DuaWallRoute';
 
   static _i92.PageInfo page = _i92.PageInfo(
     name,
     builder: (data) {
-      return const _i19.DuaWallPage();
+      final args = data.argsAs<DuaWallRouteArgs>(
+        orElse: () => const DuaWallRouteArgs(),
+      );
+      return _i19.DuaWallPage(key: args.key, initialDua: args.initialDua);
     },
   );
+}
+
+class DuaWallRouteArgs {
+  const DuaWallRouteArgs({this.key, this.initialDua});
+
+  final _i93.Key? key;
+
+  final _i95.DuaWallPostModel? initialDua;
+
+  @override
+  String toString() {
+    return 'DuaWallRouteArgs{key: $key, initialDua: $initialDua}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! DuaWallRouteArgs) return false;
+    return key == other.key && initialDua == other.initialDua;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ initialDua.hashCode;
 }
 
 /// generated route for
@@ -2569,7 +2604,7 @@ class QuizHistoryGameRoute
     extends _i92.PageRouteInfo<QuizHistoryGameRouteArgs> {
   QuizHistoryGameRoute({
     _i93.Key? key,
-    required _i95.QhAttempt attempt,
+    required _i96.QhAttempt attempt,
     List<_i92.PageRouteInfo>? children,
   }) : super(
          QuizHistoryGameRoute.name,
@@ -2593,7 +2628,7 @@ class QuizHistoryGameRouteArgs {
 
   final _i93.Key? key;
 
-  final _i95.QhAttempt attempt;
+  final _i96.QhAttempt attempt;
 
   @override
   String toString() {
@@ -2615,7 +2650,7 @@ class QuizHistoryGameRouteArgs {
 /// [_i72.QuizHistoryMapPage]
 class QuizHistoryMapRoute extends _i92.PageRouteInfo<QuizHistoryMapRouteArgs> {
   QuizHistoryMapRoute({
-    _i96.Key? key,
+    _i97.Key? key,
     required String universeId,
     List<_i92.PageRouteInfo>? children,
   }) : super(
@@ -2647,7 +2682,7 @@ class QuizHistoryMapRoute extends _i92.PageRouteInfo<QuizHistoryMapRouteArgs> {
 class QuizHistoryMapRouteArgs {
   const QuizHistoryMapRouteArgs({this.key, required this.universeId});
 
-  final _i96.Key? key;
+  final _i97.Key? key;
 
   final String universeId;
 
@@ -2881,7 +2916,7 @@ class SettingsRoute extends _i92.PageRouteInfo<void> {
 class SignInRoute extends _i92.PageRouteInfo<SignInRouteArgs> {
   SignInRoute({
     _i93.Key? key,
-    _i97.SignInReason reason = _i97.SignInReason.generic,
+    _i98.SignInReason reason = _i98.SignInReason.generic,
     List<_i92.PageRouteInfo>? children,
   }) : super(
          SignInRoute.name,
@@ -2903,11 +2938,11 @@ class SignInRoute extends _i92.PageRouteInfo<SignInRouteArgs> {
 }
 
 class SignInRouteArgs {
-  const SignInRouteArgs({this.key, this.reason = _i97.SignInReason.generic});
+  const SignInRouteArgs({this.key, this.reason = _i98.SignInReason.generic});
 
   final _i93.Key? key;
 
-  final _i97.SignInReason reason;
+  final _i98.SignInReason reason;
 
   @override
   String toString() {

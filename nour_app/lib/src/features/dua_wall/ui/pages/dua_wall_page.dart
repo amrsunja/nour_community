@@ -28,9 +28,14 @@ import '../widgets/dua_wall_widgets.dart';
 /// Everyone can read and say Ameen. Posting is Premium only: the "+" goes
 /// through the single [PremiumGate] (teaser → paywall), and the server
 /// re-checks Premium and the one-dua-per-day limit.
+///
+/// [initialDua]: the dua to open on (tapped on the dashboard); the first one
+/// when null.
 @RoutePage()
 class DuaWallPage extends HookConsumerWidget {
-  const DuaWallPage({super.key});
+  const DuaWallPage({super.key, this.initialDua});
+
+  final DuaWallPostModel? initialDua;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -39,7 +44,9 @@ class DuaWallPage extends HookConsumerWidget {
     final state = ref.watch(duaWallFeedProvider);
     final presenter = ref.read(duaWallFeedProvider.notifier);
     final isPremium = ref.watch(isPremiumProvider);
-    final pageController = usePageController();
+
+    // Before the first page arrives, so the wall opens on the tapped dua.
+    useMemoized(() => presenter.openOn(initialDua));
 
     Future<void> onCreate() => openDuaWallCreate(context, ref);
 
@@ -56,23 +63,13 @@ class DuaWallPage extends HookConsumerWidget {
         child: DuaWallEmptyView(onShare: onCreate),
       );
     } else {
-      content = PageView.builder(
-        controller: pageController,
-        scrollDirection: Axis.vertical,
-        itemCount: state.items.length,
+      content = _Feed(
+        state: state,
         onPageChanged: presenter.onPageChanged,
-        itemBuilder: (context, i) {
-          final dua = state.items[i];
-          return _DuaPage(
-            key: ValueKey(dua.id),
-            dua: dua,
-            isLast: i == state.items.length - 1 && !state.hasMore,
-            onAmeen: () => presenter.sayAmeen(dua.id),
-            onReport: () async {
-              final reason = await DuaWallSheets.report(context);
-              if (reason != null) await presenter.report(dua.id, reason);
-            },
-          );
+        onAmeen: presenter.sayAmeen,
+        onReport: (id) async {
+          final reason = await DuaWallSheets.report(context);
+          if (reason != null) await presenter.report(id, reason);
         },
       );
     }
@@ -134,6 +131,39 @@ Future<void> openDuaWallCreate(BuildContext context, WidgetRef ref) async {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+
+/// The vertical pager. Built only once duas are loaded, so it starts on the
+/// page the presenter chose ([DuaWallFeedState.index]): the tapped dua.
+class _Feed extends HookWidget {
+  const _Feed({required this.state, required this.onPageChanged, required this.onAmeen, required this.onReport});
+
+  final DuaWallFeedState state;
+  final ValueChanged<int> onPageChanged;
+  final ValueChanged<String> onAmeen;
+  final ValueChanged<String> onReport;
+
+  @override
+  Widget build(BuildContext context) {
+    final pageController = usePageController(initialPage: state.index);
+
+    return PageView.builder(
+      controller: pageController,
+      scrollDirection: Axis.vertical,
+      itemCount: state.items.length,
+      onPageChanged: onPageChanged,
+      itemBuilder: (context, i) {
+        final dua = state.items[i];
+        return _DuaPage(
+          key: ValueKey(dua.id),
+          dua: dua,
+          isLast: i == state.items.length - 1 && !state.hasMore,
+          onAmeen: () => onAmeen(dua.id),
+          onReport: () => onReport(dua.id),
+        );
+      },
+    );
+  }
+}
 
 class _DuaPage extends StatelessWidget {
   const _DuaPage({super.key, required this.dua, required this.isLast, required this.onAmeen, required this.onReport});

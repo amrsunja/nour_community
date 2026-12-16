@@ -9,10 +9,12 @@ import 'package:intl/intl.dart';
 import 'package:nour/gen/assets.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
-import 'package:nour/src/core/network/supabase_client.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/core/utils/app_store_name.dart';
 import 'package:nour/src/core/utils/constants/constants.dart';
+import 'package:nour/src/core/utils/enums/reciter_type.dart';
+import 'package:nour/src/features/mosques/ui/state_management/my_mosques_provider.dart';
+import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 import 'package:nour/src/core/utils/url_launcher_service.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -21,6 +23,7 @@ import '../../data/models/paywall_package_model.dart';
 import '../../domain/premium_features.dart';
 import '../state_management/paywall_provider.dart';
 import '../state_management/premium_provider.dart';
+import '../state_management/reciter_wish_provider.dart';
 import '../widgets/paywall_offer_card.dart';
 import '../widgets/premium_widgets.dart';
 
@@ -67,13 +70,8 @@ class PaywallPage extends HookConsumerWidget {
       } else {
         nav.toHome();
       }
-      // End of onboarding: closing keeps today's behaviour, i.e. the sign-in
-      // prompt for anonymous users (04 §4.1).
-      if (context0 == PaywallContext.onboarding &&
-          result == PaywallResult.closed &&
-          (supabaseClient.auth.currentUser?.isAnonymous ?? false)) {
-        nav.pushSignIn();
-      }
+      // End of onboarding: closing goes straight Home. No sign-in prompt
+      // right after a "no" (04 §4.1); the profile keeps "Connect my account".
     }
 
     // Init + one-shot events.
@@ -128,10 +126,16 @@ class PaywallPage extends HookConsumerWidget {
     // Wording: RevenueCat offering metadata first, ARB as the fallback.
     final copy = offering?.copy ?? PaywallCopyModel.empty;
     final lang = l10n.localeName;
-    final screen = copy.screens[_screenKey(context0)];
-    final (arbTitle, arbSubtitle) = _header(l10n, context0);
-    final title = screen?.title?.resolve(lang) ?? arbTitle;
-    final subtitle = screen?.subtitle?.resolve(lang) ?? arbSubtitle;
+    final isOnboarding = context0 == PaywallContext.onboarding;
+    // Onboarding may get its own remote copy; otherwise it keeps `default`.
+    final screen = copy.screens[_screenKey(context0)] ?? (isOnboarding ? copy.screens['default'] : null);
+    final wish = isOnboarding ? ref.watch(reciterWishProvider) : null;
+    final (arbTitle, arbSubtitle) = wish != null
+        ? (l10n.paywall_title_onboarding_reciter(wish.displayName), l10n.paywall_subtitle_onboarding)
+        : _header(l10n, context0);
+    // A pick made during onboarding always leads: remote copy can't know it.
+    final title = wish != null ? arbTitle : screen?.title?.resolve(lang) ?? arbTitle;
+    final subtitle = wish != null ? arbSubtitle : screen?.subtitle?.resolve(lang) ?? arbSubtitle;
     final trialDays = selected?.showsTrial ?? false ? selected?.trialDays?.toString() : null;
     final selectPlan = selected?.showsTrial ?? false
         ? copy.selectPlanTrial?.format(lang, {'days': trialDays}) ?? l10n.paywall_select_plan_trial
@@ -183,6 +187,10 @@ class PaywallPage extends HookConsumerWidget {
                           2,
                         ),
                         const UISpace.vert(24),
+                        if (isOnboarding) ...[
+                          animated(_OnboardingPlanCard(wish: wish), 3),
+                          const UISpace.vert(20),
+                        ],
                         // The card animates as one block; its rows must not
                         // run their own delays, or they'd start before the card.
                         animated(
@@ -246,6 +254,11 @@ class PaywallPage extends HookConsumerWidget {
                             ),
                             const UISpace.vert(12),
                           ],
+                        if (isOnboarding && selected != null && selected.showsTrial) ...[
+                          const UISpace.vert(8),
+                          _TrialTimeline(days: selected.trialDays ?? 7),
+                          const UISpace.vert(12),
+                        ],
                         if (selected != null) ...[
                           const UISpace.vert(4),
                           AnimatedSwitcher(
@@ -337,7 +350,8 @@ class PaywallPage extends HookConsumerWidget {
         PaywallContext.reciter ||
         PaywallContext.family ||
         PaywallContext.widget ||
-        PaywallContext.quizHistory => ctx.value,
+        PaywallContext.quizHistory ||
+        PaywallContext.onboarding => ctx.value,
         _ => 'default',
       };
 
@@ -347,6 +361,7 @@ class PaywallPage extends HookConsumerWidget {
         PaywallContext.family => (l10n.paywall_title_family, l10n.paywall_subtitle_family),
         PaywallContext.widget => (l10n.paywall_title_widget, l10n.paywall_subtitle_widget),
         PaywallContext.quizHistory => (l10n.paywall_title_quiz_history, l10n.paywall_subtitle_quiz_history),
+        PaywallContext.onboarding => (l10n.paywall_title_onboarding, l10n.paywall_subtitle_onboarding),
         _ => (l10n.paywall_title_default, l10n.paywall_subtitle_default),
       };
 
@@ -445,6 +460,138 @@ class _Lantern extends StatelessWidget {
         .animate()
         .fadeIn(duration: 300.ms)
         .moveY(begin: -_height - 40, end: 0, duration: 1400.ms, curve: Curves.elasticOut);
+  }
+}
+
+/// End-of-onboarding recap: "your Nour is ready" with the user's own
+/// answers, and the Premium reciter they picked (included in the trial).
+class _OnboardingPlanCard extends HookConsumerWidget {
+  const _OnboardingPlanCard({required this.wish});
+
+  final ReciterType? wish;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // The mosque was saved server-side during onboarding; after an app restart
+    // the in-memory provider is empty, so (re)load it. No-op if fresh.
+    useEffect(() {
+      unawaited(ref.read(myMosquesProvider.notifier).init());
+      return null;
+    }, const []);
+    final l10n = ref.watch(l10nProvider);
+    final typo = UITheme.of(context).typo;
+    final minutes = ref.watch(profileProvider.select((s) => s.profile?.dailyPracticeTime ?? 0));
+    final mosque = ref.watch(myMosquesProvider.select((s) => s.principal?.name));
+
+    final rows = <(IconData, String, String, bool)>[
+      if (wish != null) (Icons.graphic_eq_rounded, l10n.paywall_plan_voice, wish!.displayName, true),
+      if (minutes > 0) (Icons.timer_outlined, l10n.paywall_plan_goal, l10n.paywall_plan_goal_value(minutes), false),
+      if (mosque != null && mosque.isNotEmpty) (Icons.mosque_outlined, l10n.paywall_plan_mosque, mosque, false),
+    ];
+    if (rows.isEmpty) return const SizedBox.shrink();
+
+    return UIGradientCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.paywall_plan_title,
+            style: typo.inter.title.copyWith(color: UIColorsToken.white),
+          ),
+          for (final (icon, label, value, premium) in rows) ...[
+            const UISpace.vert(12),
+            Row(
+              children: [
+                Icon(icon, size: 20, color: UIColorsToken.textYellow),
+                const UISpace.horz(10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label, style: typo.inter.smallCaption.copyWith(color: UIColorsToken.textParagraph)),
+                      Text(value, style: typo.inter.bodyMedium.copyWith(color: UIColorsToken.white)),
+                    ],
+                  ),
+                ),
+                if (premium) PremiumBadge(label: l10n.paywall_plan_in_trial),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Today → reminder → first payment. Answers "when will I be charged?"
+/// before the user has to ask (the reminder is scheduled by PremiumPresenter).
+class _TrialTimeline extends ConsumerWidget {
+  const _TrialTimeline({required this.days});
+
+  final int days;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = ref.watch(l10nProvider);
+    final typo = UITheme.of(context).typo;
+    final reminderDay = (days - 2).clamp(1, days);
+    final steps = <(IconData, String, String)>[
+      (Icons.lock_open_rounded, l10n.paywall_timeline_today, l10n.paywall_timeline_today_desc),
+      (Icons.notifications_active_outlined, l10n.paywall_timeline_day(reminderDay), l10n.paywall_timeline_reminder_desc),
+      (Icons.workspace_premium_outlined, l10n.paywall_timeline_day(days), l10n.paywall_timeline_billing_desc),
+    ];
+
+    return Column(
+      children: [
+        for (var i = 0; i < steps.length; i++)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  width: 32,
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: i == 0 ? UIColorsToken.bgSecondYellow : null,
+                          border: i == 0 ? null : Border.all(color: UIColorsToken.textYellow.withValues(alpha: 0.5)),
+                        ),
+                        child: Icon(
+                          steps[i].$1,
+                          size: 16,
+                          color: i == 0 ? UIColorsToken.black : UIColorsToken.textYellow,
+                        ),
+                      ),
+                      if (i < steps.length - 1)
+                        Expanded(
+                          child: Container(width: 2, color: UIColorsToken.textYellow.withValues(alpha: 0.3)),
+                        ),
+                    ],
+                  ),
+                ),
+                const UISpace.horz(12),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(top: 5, bottom: i < steps.length - 1 ? 16 : 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(steps[i].$2, style: typo.inter.title.copyWith(color: UIColorsToken.white)),
+                        const UISpace.vert(2),
+                        Text(steps[i].$3, style: typo.inter.bodyMedium.copyWith(color: UIColorsToken.textParagraph)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
   }
 }
 

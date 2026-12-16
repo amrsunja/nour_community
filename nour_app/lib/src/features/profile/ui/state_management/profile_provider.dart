@@ -68,6 +68,14 @@ class ProfilePresenter extends Presenter<ProfileState> {
     repo.reportTimezoneOffset();
   }
 
+  /// Drops the signed-out / deleted user's profile and its realtime stream
+  /// so nothing downstream (guards, onboarding) reads a stale profile.
+  void clear() {
+    _profileSub?.cancel();
+    _profileSub = null;
+    state = ProfileState(isLoading: false);
+  }
+
   @override
   void dispose() {
     _profileSub?.cancel();
@@ -128,7 +136,7 @@ class ProfilePresenter extends Presenter<ProfileState> {
 
     return response.when(
       (_) {
-        state = state.copyWith(isLoading: false);
+        state = state.copyWith(isLoading: false, profile: state.profile?.copyWith(dailyPracticeTime: minutes));
         return true;
       },
       (error) {
@@ -147,8 +155,7 @@ class ProfilePresenter extends Presenter<ProfileState> {
 
     return response.when(
       (_) {
-        state.profile?.level = level;
-        state = state.copyWith(isLoading: false);
+        state = state.copyWith(isLoading: false, profile: state.profile?.copyWith(level: level));
         return true;
       },
       (error) {
@@ -166,8 +173,7 @@ class ProfilePresenter extends Presenter<ProfileState> {
 
     return response.when(
       (_) {
-        state.profile?.name = name;
-        state = state.copyWith(isLoading: false);
+        state = state.copyWith(isLoading: false, profile: state.profile?.copyWith(name: name));
         return true;
       },
       (error) {
@@ -185,8 +191,7 @@ class ProfilePresenter extends Presenter<ProfileState> {
 
     return response.when(
       (_) {
-        state.profile?.gender = gender;
-        state = state.copyWith(isLoading: false);
+        state = state.copyWith(isLoading: false, profile: state.profile?.copyWith(gender: gender));
         return true;
       },
       (error) {
@@ -198,19 +203,20 @@ class ProfilePresenter extends Presenter<ProfileState> {
   }
 
   /// Persists the last onboarding [page] index so users can resume later.
+  ///
+  /// The onboarding page moves on its own local step (no round-trip), so
+  /// this neither toggles [ProfileState.isLoading] nor shows an error toast:
+  /// a failed save only means the user resumes one step earlier.
   Future<bool> updateLastOnboardingScreen(int page) async {
-    state = state.copyWith(isLoading: true);
     final response = await repo.updateLastOnboardingScreen(page);
 
     return response.when(
       (_) {
-        state.profile?.lastOnboardingScreen = page;
-        state = state.copyWith(isLoading: false);
+        state = state.copyWith(profile: state.profile?.copyWith(lastOnboardingScreen: page));
         return true;
       },
       (error) {
-        state = state.copyWith(isLoading: false);
-        appEvents.send(ShowErrorEvent(error));
+        talker.warning('updateLastOnboardingScreen($page) failed: $error');
         return false;
       },
     );
@@ -223,8 +229,7 @@ class ProfilePresenter extends Presenter<ProfileState> {
 
     return response.when(
       (_) {
-        state.profile?.onboardingCompleted = true;
-        state = state.copyWith(isLoading: false);
+        state = state.copyWith(isLoading: false, profile: state.profile?.copyWith(onboardingCompleted: true));
         return true;
       },
       (error) {

@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
+import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 
 import '../../domain/premium_features.dart';
 import '../state_management/premium_provider.dart';
@@ -36,6 +37,13 @@ class PremiumGateController {
     }
 
     unawaited(ref.read(analyticsRepoProvider).trackPremiumGateBlocked(feature.analyticsName));
+
+    // The paywall lives under Home, behind AuthGuard: opening it before the
+    // onboarding is completed bounces the whole app back to the onboarding.
+    // Onboarding screens offer Premium through their own sheet instead, and
+    // the purchase happens on the end-of-onboarding paywall (04 §4).
+    final profile = ref.read(profileProvider).profile;
+    if (profile != null && !profile.isMosqueAccount && !profile.onboardingCompleted) return false;
 
     if (!ref.read(canSellPremiumProvider)) {
       if (context.mounted) await PremiumComingSoonSheet.show(context);

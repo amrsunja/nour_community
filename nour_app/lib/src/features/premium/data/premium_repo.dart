@@ -51,7 +51,10 @@ class PremiumRepo {
   Future<void> clearLocal() async {
     await local.clearCache();
     await local.clearNotices();
+    await local.writeReciterWish(null);
   }
+  Future<String?> readReciterWish() => local.readReciterWish();
+  Future<void> writeReciterWish(String? name) => local.writeReciterWish(name);
   Future<DateTime?> bannerDismissedAt() => local.bannerDismissedAt();
   Future<void> dismissBanner() => local.setBannerDismissedAt(DateTime.now());
   Future<bool> wasNoticeShown(String key) => local.wasNoticeShown(key);

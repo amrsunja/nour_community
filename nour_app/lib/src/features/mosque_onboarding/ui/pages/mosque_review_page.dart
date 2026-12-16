@@ -52,7 +52,7 @@ class MosqueReviewPage extends HookConsumerWidget {
     };
 
     Future<void> logout() async {
-      if (await ref.read(authProvider.notifier).logout()) nav.toRoot();
+      if (await ref.read(authProvider.notifier).logout()) nav.toWelcome();
     }
 
     return UIGradientLinedScaffold(

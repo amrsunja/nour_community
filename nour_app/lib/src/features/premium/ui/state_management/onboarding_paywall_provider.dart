@@ -12,14 +12,19 @@ import 'package:nour/src/features/settings/ui/state_management/app_config_provid
 import '../../data/premium_repo.dart';
 import '../../domain/premium_features.dart';
 import 'premium_provider.dart';
+import 'reciter_wish_provider.dart';
 
 final onboardingCompletionProvider = Provider((ref) => OnboardingCompletion(ref));
 
 /// What happens right after the last onboarding screen (04 §4.1, 05 §6.4):
 ///   1. a pending family invite → Home + join preview (no paywall: the user is
 ///      about to get Premium through the family);
-///   2. else the once-in-a-lifetime paywall when [shouldShowPaywall];
+///   2. else the end-of-onboarding paywall when [shouldShowPaywall]: once in
+///      a lifetime, or again when the user picked a Premium reciter during
+///      this onboarding (the paywall then leads with that pick);
 ///   3. else Home (+ the existing sign-in prompt for anonymous users).
+/// Closing the paywall goes straight Home: no sign-in prompt right after a
+/// "no", one ask at a time.
 /// Never blocks onboarding: any failure falls back to plain Home.
 class OnboardingCompletion {
   OnboardingCompletion(this.ref);
@@ -39,7 +44,8 @@ class OnboardingCompletion {
       return;
     }
 
-    if (await _shouldShowPaywall()) {
+    final hasWish = ref.read(reciterWishProvider) != null;
+    if (await _shouldShowPaywall(hasWish: hasWish)) {
       final marked = await ref.read(premiumRepoProvider).markOnboardingPaywallShown();
       final ok = marked.when((_) => true, (_) => false);
       if (ok) {
@@ -55,13 +61,15 @@ class OnboardingCompletion {
   }
 
   /// 04 §4.2 — every condition must hold.
-  Future<bool> _shouldShowPaywall() async {
+  Future<bool> _shouldShowPaywall({required bool hasWish}) async {
     final config = ref.read(appConfigProvider);
     if (!config.premiumEnabled || !config.onboardingPaywallEnabled) return false;
     if (ref.read(isPremiumProvider)) return false;
     final profile = ref.read(profileProvider).profile;
     if (profile == null || profile.accountType != AccountType.user) return false;
-    if (profile.onboardingPaywallShownAt != null) return false;
+    // A Premium reciter picked during this onboarding is an explicit ask:
+    // it brings the paywall back even if it was already shown once.
+    if (profile.onboardingPaywallShownAt != null && !hasWish) return false;
 
     // Offerings must be ready within 2 s, otherwise skip silently (and do
     // NOT mark it shown).

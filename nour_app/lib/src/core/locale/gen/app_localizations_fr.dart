@@ -719,7 +719,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dashboard_start_dhikr => 'Commencer le dhikr';
 
   @override
-  String get dashboard_quick_actions => 'Actions rapides';
+  String get dashboard_quick_actions => 'Actions rapides du jour';
+
+  @override
+  String get dashboard_quick_ayah => 'Verset';
+
+  @override
+  String get dashboard_quick_dua => 'Doua';
+
+  @override
+  String get dashboard_quick_quiz => 'Quiz';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'Partage tes douas et rejoins celles de la communauté avec un Amine';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty =>
+      'Sois le premier à partager une doua aujourd\'hui';
 
   @override
   String get dashboard_next_prayer => 'Prochaine prière';
@@ -1460,6 +1477,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'Impossible d’envoyer le quiz.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'Impossible d\'obtenir les cours de l\'or et de l\'argent.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5385,6 +5406,25 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez un univers et commencez votre voyage';
 
   @override
+  String get quiz_picker_title => 'Choisis ton quiz';
+
+  @override
+  String get quiz_picker_subtitle =>
+      'Apprends quelque chose de nouveau aujourd\'hui, à ta façon';
+
+  @override
+  String get quiz_picker_daily_subtitle =>
+      '5 questions adaptées à ton niveau, chaque jour';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'Voyage à travers les histoires des prophètes, niveau après niveau';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'Les deux quiz comptent pour ta série quotidienne';
+
+  @override
   String qh_universe_levels(int passed, int total) {
     return '$passed/$total niveaux';
   }
@@ -5550,4 +5590,79 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get paywall_benefit_quiz_history_desc =>
       'Tous les chapitres de l\'histoire des Prophètes, niveau par niveau';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter est une voix Premium';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'Choisissez-le dès maintenant. À la fin de la configuration, vous pourrez commencer vos $days jours gratuits. Rien à payer aujourd\'hui.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'Choisissez-le dès maintenant. Vous pourrez le débloquer à la fin de la configuration. Rien à payer aujourd\'hui.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return 'Choisir $reciter';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'Garder une voix gratuite';
+
+  @override
+  String get reciter_your_pick => 'Votre choix';
+
+  @override
+  String get paywall_title_onboarding => 'Votre Nour est prêt';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'Écoutez $reciter avec Nour Premium';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'Votre parcours est prêt. Essayez Premium gratuitement et profitez de tout Nour dès aujourd\'hui.';
+
+  @override
+  String get paywall_plan_title => 'Votre parcours';
+
+  @override
+  String get paywall_plan_voice => 'Votre récitateur';
+
+  @override
+  String get paywall_plan_goal => 'Objectif quotidien';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return '$minutes min par jour';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'Votre mosquée';
+
+  @override
+  String get paywall_plan_in_trial => 'Inclus dans l\'essai';
+
+  @override
+  String get paywall_timeline_today => 'Aujourd\'hui';
+
+  @override
+  String get paywall_timeline_today_desc => 'Accès complet à Nour Premium';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'Jour $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'Nous vous envoyons un rappel';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'Début de l\'abonnement. Annulable à tout moment avant.';
 }
