@@ -22,7 +22,8 @@ import 'dua_wall_widgets.dart';
 ///   horizontal carousel, with a "See all" link.
 /// * Free users, or an empty / unreachable wall: a compact animated teaser
 ///   card that presents the feature.
-/// Every tap opens the wall (readable by everyone; posting is gated there).
+/// Every tap opens the wall (readable by everyone; posting is gated there);
+/// a tapped dua card opens the wall on that very dua.
 /// Nothing is shown while a Premium user's first load is in flight.
 class DuaWallDashboardStrip extends HookConsumerWidget {
   const DuaWallDashboardStrip({super.key, this.padding = EdgeInsets.zero});
@@ -37,10 +38,10 @@ class DuaWallDashboardStrip extends HookConsumerWidget {
   }
 }
 
-void _openWall(WidgetRef ref) {
+void _openWall(WidgetRef ref, {DuaWallPostModel? dua}) {
   AppVibrations.buttonClick();
   ref.read(analyticsRepoProvider).trackFeatureOpen('dua_wall', source: 'dashboard');
-  ref.read(navigationServicesProvider).toDuaWall();
+  ref.read(navigationServicesProvider).toDuaWall(initialDua: dua);
 }
 
 class _Strip extends HookConsumerWidget {
@@ -66,7 +67,6 @@ class _Strip extends HookConsumerWidget {
     final l10n = ref.watch(l10nProvider);
     final typo = UITheme.of(context).typo.inter;
 
-    void open() => _openWall(ref);
 
     return Padding(
       padding: padding,
@@ -79,13 +79,13 @@ class _Strip extends HookConsumerWidget {
                 child: Text(l10n.dua_wall_title, style: typo.headline.copyWith(color: UIColorsToken.white)),
               ),
               UITap(
-                onTap: open,
+                onTap: () => _openWall(ref),
                 child: Text(l10n.dashboard_see_all, style: typo.caption.copyWith(color: UIColorsToken.textYellow)),
               ),
             ],
           ),
           const SizedBox(height: 12),
-          _AutoCarousel(items: state.items, onTap: open),
+          _AutoCarousel(items: state.items, onTap: (dua) => _openWall(ref, dua: dua)),
         ],
       ),
     ).animate().fadeIn(duration: 400.ms).moveY(begin: 12, end: 0, curve: Curves.easeOutCubic);
@@ -132,7 +132,7 @@ class _AutoCarousel extends HookWidget {
   const _AutoCarousel({required this.items, required this.onTap});
 
   final List<DuaWallPostModel> items;
-  final VoidCallback onTap;
+  final ValueChanged<DuaWallPostModel> onTap;
 
   static const _height = 116.0;
   static const _interval = Duration(seconds: 4);
@@ -176,7 +176,7 @@ class _AutoCarousel extends HookWidget {
           itemCount: items.length,
           itemBuilder: (context, i) => Padding(
             padding: EdgeInsetsDirectional.only(end: i == items.length - 1 ? 0 : 12),
-            child: _DuaPreviewCard(dua: items[i], onTap: onTap),
+            child: _DuaPreviewCard(dua: items[i], onTap: () => onTap(items[i])),
           ),
         ),
       ),
@@ -184,20 +184,13 @@ class _AutoCarousel extends HookWidget {
   }
 }
 
-/// Compact dua card: two lines of the dua, then avatar · name · time.
+/// Compact dua card: two lines of the dua, then avatar · name · time, on the
+/// wall's own backdrop (green glow + twinkling gold dust), no border.
 class _DuaPreviewCard extends StatelessWidget {
   const _DuaPreviewCard({required this.dua, required this.onTap});
 
   final DuaWallPostModel dua;
   final VoidCallback onTap;
-
-  // Same gradient as the wall's own cards.
-  static const _gradient = LinearGradient(
-    begin: Alignment(-0.97, -0.25),
-    end: Alignment(0.97, 0.25),
-    colors: [Color(0xff404F3B), Color(0xff272E22)],
-    stops: [0, 0.99],
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -206,46 +199,34 @@ class _DuaPreviewCard extends StatelessWidget {
 
     return UITap(
       onTap: onTap,
-      child: Container(
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          gradient: _gradient,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: DuaWallColors.yellowBlur.withValues(alpha: 0.35)),
-        ),
-        child: Stack(
-          children: [
-            PositionedDirectional(
-              end: -24,
-              top: -30,
-              child: IgnorePointer(
-                child: UICornerGlow(diameter: 110, blur: 40, color: DuaWallColors.yellowBlur),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Text(
-                      dua.body,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: typo.bodyLarge.copyWith(height: 1.3),
-                    ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: DuaWallBackground(
+          // Same grey as the other dashboard blocks, so the card stands out.
+          color: UIColorsToken.black80,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                    dua.body,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: typo.bodyLarge.copyWith(height: 1.3),
                   ),
-                  const SizedBox(height: 10),
-                  DuaWallAuthorRow(
-                    name: dua.authorName,
-                    avatarUrl: dua.authorAvatarUrl,
-                    isAnonymous: dua.isAnonymous,
-                    time: DuaWallFormat.timeAgo(dua.createdAt, l10n),
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 10),
+                DuaWallAuthorRow(
+                  name: dua.authorName,
+                  avatarUrl: dua.authorAvatarUrl,
+                  isAnonymous: dua.isAnonymous,
+                  time: DuaWallFormat.timeAgo(dua.createdAt, l10n),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

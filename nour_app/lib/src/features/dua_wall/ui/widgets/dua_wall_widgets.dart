@@ -206,16 +206,18 @@ class DuaWallGlow extends StatelessWidget {
 
 /// The wall backdrop: #101010, a tall green glow (Ellipse 54) and gold dust
 /// (Ellipses 55–78). Positions are the Figma ones on the 393×852 frame,
-/// scaled to the screen.
+/// scaled to the screen. Also used, at card size, behind the dashboard's dua
+/// cards ([color] = the dashboard block colour).
 class DuaWallBackground extends StatelessWidget {
-  const DuaWallBackground({super.key, required this.child});
+  const DuaWallBackground({super.key, required this.child, this.color = UIColorsToken.bgPrimary});
 
   final Widget child;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: UIColorsToken.bgPrimary,
+      color: color,
       child: LayoutBuilder(
         builder: (context, c) {
           final sy = c.maxHeight / 852;
