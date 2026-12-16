@@ -30,9 +30,13 @@ extension PremiumBenefitText on PremiumBenefit {
       };
 }
 
+/// Benefits not shown anywhere yet because the feature isn't built.
+/// Remove an entry once its feature ships.
+const _hiddenBenefits = {PremiumBenefit.widgets};
+
 /// Benefits for a paywall context, the context's own benefit first (04 §2.3).
 List<PremiumBenefit> benefitsFor(PaywallContext ctx) {
-  final first = switch (ctx) {
+  var first = switch (ctx) {
     PaywallContext.duaWall => PremiumBenefit.duaWall,
     PaywallContext.reciter => PremiumBenefit.reciters,
     PaywallContext.widget => PremiumBenefit.widgets,
@@ -40,7 +44,11 @@ List<PremiumBenefit> benefitsFor(PaywallContext ctx) {
     PaywallContext.quizHistory => PremiumBenefit.quizHistory,
     _ => PremiumBenefit.duaWall,
   };
-  return [first, ...PremiumBenefit.values.where((b) => b != first)];
+  if (_hiddenBenefits.contains(first)) first = PremiumBenefit.duaWall;
+  return [
+    first,
+    ...PremiumBenefit.values.where((b) => b != first && !_hiddenBenefits.contains(b)),
+  ];
 }
 
 /// Crown + title + subtitle row (Figma "What you'll unlock").
