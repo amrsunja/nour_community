@@ -106,6 +106,9 @@ class ServerFailure extends Failure {
         return l.error_api_quiz_unexpected_submit_response;
       case ApiErrorKey.quizSubmitFailed:
         return l.error_api_quiz_submit_failed;
+      // Zakat
+      case ApiErrorKey.zakatPricesUnavailable:
+        return l.error_api_zakat_prices_unavailable;
       // Favorites
       case ApiErrorKey.favoritesAyahsLoadFailed:
         return l.error_api_favorites_ayahs_load_failed;

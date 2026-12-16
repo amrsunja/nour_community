@@ -714,7 +714,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dashboard_start_dhikr => 'Начать зикр';
 
   @override
-  String get dashboard_quick_actions => 'Быстрые действия';
+  String get dashboard_quick_actions => 'Ежедневные быстрые действия';
+
+  @override
+  String get dashboard_quick_ayah => 'Аят';
+
+  @override
+  String get dashboard_quick_dua => 'Дуа';
+
+  @override
+  String get dashboard_quick_quiz => 'Викторина';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'Делитесь своими дуа и говорите «Амин» на дуа сообщества';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty => 'Поделитесь первым дуа сегодня';
 
   @override
   String get dashboard_next_prayer => 'Следующий намаз';
@@ -1452,6 +1468,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'Не удалось отправить викторину.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'Не удалось получить текущие цены на золото и серебро.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5351,6 +5371,24 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get qh_universes_subtitle =>
       'Выберите вселенную и начните путешествие';
+
+  @override
+  String get quiz_picker_title => 'Выберите викторину';
+
+  @override
+  String get quiz_picker_subtitle => 'Узнайте сегодня что-то новое — по-своему';
+
+  @override
+  String get quiz_picker_daily_subtitle =>
+      '5 вопросов вашего уровня каждый день';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'Путешествие по историям пророков, уровень за уровнем';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'Обе викторины засчитываются в вашу ежедневную серию';
 
   @override
   String qh_universe_levels(int passed, int total) {

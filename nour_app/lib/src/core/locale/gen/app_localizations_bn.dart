@@ -715,7 +715,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String get dashboard_start_dhikr => 'যিকির শুরু করুন';
 
   @override
-  String get dashboard_quick_actions => 'দ্রুত অ্যাকশন';
+  String get dashboard_quick_actions => 'দৈনিক দ্রুত অ্যাকশন';
+
+  @override
+  String get dashboard_quick_ayah => 'আয়াত';
+
+  @override
+  String get dashboard_quick_dua => 'দোয়া';
+
+  @override
+  String get dashboard_quick_quiz => 'কুইজ';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'আপনার দোয়া শেয়ার করুন এবং আমিন বলে সম্প্রদায়ের সাথে যোগ দিন';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty =>
+      'আজ প্রথম দোয়াটি আপনিই শেয়ার করুন';
 
   @override
   String get dashboard_next_prayer => 'পরবর্তী নামাজ';
@@ -1448,6 +1465,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'কুইজ জমা দেওয়া যায়নি।';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'সোনা ও রূপার বর্তমান দাম পাওয়া যায়নি।';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5318,6 +5339,24 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get qh_universes_subtitle =>
       'একটি মহাবিশ্ব বেছে নিয়ে আপনার যাত্রা শুরু করুন';
+
+  @override
+  String get quiz_picker_title => 'আপনার কুইজ বেছে নিন';
+
+  @override
+  String get quiz_picker_subtitle => 'আজ নিজের মতো করে নতুন কিছু শিখুন';
+
+  @override
+  String get quiz_picker_daily_subtitle =>
+      'প্রতিদিন আপনার স্তরের সাথে মিলিয়ে ৫টি প্রশ্ন';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'নবীদের কাহিনির মধ্য দিয়ে ধাপে ধাপে যাত্রা';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'দুটি কুইজই আপনার দৈনিক স্ট্রিকে গণনা হয়';
 
   @override
   String qh_universe_levels(int passed, int total) {

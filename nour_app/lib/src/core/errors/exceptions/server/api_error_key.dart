@@ -40,6 +40,9 @@ enum ApiErrorKey {
   quizUnexpectedSubmitResponse,
   quizSubmitFailed,
 
+  // Zakat
+  zakatPricesUnavailable,
+
   // Favorites
   favoritesAyahsLoadFailed,
   favoritesAdhkarsLoadFailed,

@@ -1433,8 +1433,38 @@ abstract class AppLocalizations {
   /// No description provided for @dashboard_quick_actions.
   ///
   /// In en, this message translates to:
-  /// **'Quick actions'**
+  /// **'Daily quick actions'**
   String get dashboard_quick_actions;
+
+  /// No description provided for @dashboard_quick_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah'**
+  String get dashboard_quick_ayah;
+
+  /// No description provided for @dashboard_quick_dua.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua'**
+  String get dashboard_quick_dua;
+
+  /// No description provided for @dashboard_quick_quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get dashboard_quick_quiz;
+
+  /// No description provided for @dashboard_dua_wall_teaser.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your duas and join the community\'s with an Ameen'**
+  String get dashboard_dua_wall_teaser;
+
+  /// No description provided for @dashboard_dua_wall_teaser_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to share a dua today'**
+  String get dashboard_dua_wall_teaser_empty;
 
   /// No description provided for @dashboard_next_prayer.
   ///
@@ -2737,6 +2767,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t submit the quiz.'**
   String get error_api_quiz_submit_failed;
+
+  /// No description provided for @error_api_zakat_prices_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get live gold and silver prices.'**
+  String get error_api_zakat_prices_unavailable;
 
   /// No description provided for @error_api_favorites_ayahs_load_failed.
   ///
@@ -9437,6 +9473,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a universe and start your journey'**
   String get qh_universes_subtitle;
+
+  /// No description provided for @quiz_picker_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your quiz'**
+  String get quiz_picker_title;
+
+  /// No description provided for @quiz_picker_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn something new today, your way'**
+  String get quiz_picker_subtitle;
+
+  /// No description provided for @quiz_picker_daily_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'5 questions matched to your level, every day'**
+  String get quiz_picker_daily_subtitle;
+
+  /// No description provided for @quiz_picker_universes_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey through the stories of the prophets, level by level'**
+  String get quiz_picker_universes_subtitle;
+
+  /// No description provided for @quiz_picker_streak_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Both quizzes count for your daily streak'**
+  String get quiz_picker_streak_hint;
 
   /// No description provided for @qh_universe_levels.
   ///
