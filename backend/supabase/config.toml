@@ -155,3 +155,7 @@ verify_jwt = true
 
 [functions.process-push-outbox]
 verify_jwt = false
+
+# Zakat calculator Nisab (live gold/silver prices, cached). Caller JWT required.
+[functions.zakat-nisab]
+verify_jwt = true

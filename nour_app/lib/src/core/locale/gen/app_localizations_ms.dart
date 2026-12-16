@@ -712,7 +712,24 @@ class AppLocalizationsMs extends AppLocalizations {
   String get dashboard_start_dhikr => 'Mula berzikir';
 
   @override
-  String get dashboard_quick_actions => 'Tindakan pantas';
+  String get dashboard_quick_actions => 'Tindakan pantas harian';
+
+  @override
+  String get dashboard_quick_ayah => 'Ayat';
+
+  @override
+  String get dashboard_quick_dua => 'Doa';
+
+  @override
+  String get dashboard_quick_quiz => 'Kuiz';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'Kongsi doa anda dan aminkan doa komuniti';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty =>
+      'Jadilah yang pertama berkongsi doa hari ini';
 
   @override
   String get dashboard_next_prayer => 'Solat seterusnya';
@@ -1452,6 +1469,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'Tidak dapat menghantar kuiz.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'Tidak dapat mendapatkan harga emas dan perak semasa.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5335,6 +5356,25 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get qh_universes_subtitle => 'Pilih alam dan mulakan perjalanan anda';
+
+  @override
+  String get quiz_picker_title => 'Pilih kuiz anda';
+
+  @override
+  String get quiz_picker_subtitle =>
+      'Belajar sesuatu yang baharu hari ini, dengan cara anda';
+
+  @override
+  String get quiz_picker_daily_subtitle =>
+      '5 soalan mengikut tahap anda, setiap hari';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'Jelajahi kisah para nabi, tahap demi tahap';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'Kedua-dua kuiz dikira untuk streak harian anda';
 
   @override
   String qh_universe_levels(int passed, int total) {

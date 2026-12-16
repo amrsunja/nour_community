@@ -21,6 +21,8 @@ class UIProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.avatarSize = 48,
     this.onAvatarTap,
     this.trailing,
+    this.subtitle,
+    this.avatarDecorator,
     this.height = 72,
   });
 
@@ -35,6 +37,12 @@ class UIProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
   final double avatarSize;
   final VoidCallback? onAvatarTap;
   final Widget? trailing;
+
+  /// Optional third line under the name (e.g. an "Unlock Premium" link).
+  final Widget? subtitle;
+
+  /// Wraps the avatar, e.g. to float a badge above it.
+  final Widget Function(Widget avatar)? avatarDecorator;
   final double height;
 
   @override
@@ -52,12 +60,14 @@ class UIProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             children: [
-              UIAvatar(
-                url: avatarUrl,
-                initial: (avatarInitial ?? (name.isNotEmpty ? name[0] : '?')) .toUpperCase(),
-                color: avatarColor,
-                size: avatarSize,
-                onTap: onAvatarTap,
+              (avatarDecorator ?? (a) => a)(
+                UIAvatar(
+                  url: avatarUrl,
+                  initial: (avatarInitial ?? (name.isNotEmpty ? name[0] : '?')).toUpperCase(),
+                  color: avatarColor,
+                  size: avatarSize,
+                  onTap: onAvatarTap,
+                ),
               ),
               const UISpace.horz(12),
               Expanded(
@@ -81,6 +91,7 @@ class UIProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
                         style: typo.inter.bodyMedium
                             .copyWith(color: UIColorsToken.white),
                       ),
+                      ?subtitle,
                     ],
                   ),
                 ),

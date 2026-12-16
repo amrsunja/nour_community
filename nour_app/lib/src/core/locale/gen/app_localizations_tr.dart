@@ -716,7 +716,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dashboard_start_dhikr => 'Zikre başla';
 
   @override
-  String get dashboard_quick_actions => 'Hızlı işlemler';
+  String get dashboard_quick_actions => 'Günlük hızlı işlemler';
+
+  @override
+  String get dashboard_quick_ayah => 'Ayet';
+
+  @override
+  String get dashboard_quick_dua => 'Dua';
+
+  @override
+  String get dashboard_quick_quiz => 'Quiz';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'Dualarını paylaş, topluluğun dualarına Amin de';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty => 'Bugün ilk duayı sen paylaş';
 
   @override
   String get dashboard_next_prayer => 'Sonraki namaz';
@@ -1450,6 +1466,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'Test gönderilemedi.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'Güncel altın ve gümüş fiyatları alınamadı.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5319,6 +5339,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get qh_universes_subtitle => 'Bir evren seç ve yolculuğuna başla';
+
+  @override
+  String get quiz_picker_title => 'Quizini seç';
+
+  @override
+  String get quiz_picker_subtitle => 'Bugün kendi tarzında yeni bir şey öğren';
+
+  @override
+  String get quiz_picker_daily_subtitle => 'Her gün seviyene uygun 5 soru';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'Peygamberlerin kıssalarında seviye seviye yolculuk';
+
+  @override
+  String get quiz_picker_streak_hint => 'İki quiz de günlük serine sayılır';
 
   @override
   String qh_universe_levels(int passed, int total) {

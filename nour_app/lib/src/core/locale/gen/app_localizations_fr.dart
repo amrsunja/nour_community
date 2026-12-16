@@ -719,7 +719,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dashboard_start_dhikr => 'Commencer le dhikr';
 
   @override
-  String get dashboard_quick_actions => 'Actions rapides';
+  String get dashboard_quick_actions => 'Actions rapides du jour';
+
+  @override
+  String get dashboard_quick_ayah => 'Verset';
+
+  @override
+  String get dashboard_quick_dua => 'Doua';
+
+  @override
+  String get dashboard_quick_quiz => 'Quiz';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'Partage tes douas et rejoins celles de la communauté avec un Amine';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty =>
+      'Sois le premier à partager une doua aujourd\'hui';
 
   @override
   String get dashboard_next_prayer => 'Prochaine prière';
@@ -1460,6 +1477,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'Impossible d’envoyer le quiz.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'Impossible d\'obtenir les cours de l\'or et de l\'argent.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5383,6 +5404,25 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get qh_universes_subtitle =>
       'Choisissez un univers et commencez votre voyage';
+
+  @override
+  String get quiz_picker_title => 'Choisis ton quiz';
+
+  @override
+  String get quiz_picker_subtitle =>
+      'Apprends quelque chose de nouveau aujourd\'hui, à ta façon';
+
+  @override
+  String get quiz_picker_daily_subtitle =>
+      '5 questions adaptées à ton niveau, chaque jour';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'Voyage à travers les histoires des prophètes, niveau après niveau';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'Les deux quiz comptent pour ta série quotidienne';
 
   @override
   String qh_universe_levels(int passed, int total) {

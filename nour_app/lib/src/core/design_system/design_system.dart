@@ -46,6 +46,7 @@ export 'src/components/fields/ui_input_field.dart';
 //--------------------- CARDS ---------------------
 export 'src/components/cards/ui_tool_card.dart';
 export 'src/components/cards/ui_card.dart';
+export 'src/components/cards/ui_feature_card.dart';
 export 'src/components/cards/ui_level_card.dart';
 export 'src/components/cards/ui_selecteable_card.dart';
 export 'src/components/cards/ui_gradient_card.dart';

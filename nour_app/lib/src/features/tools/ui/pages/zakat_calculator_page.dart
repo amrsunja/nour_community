@@ -309,8 +309,11 @@ class _SummaryCard extends StatelessWidget {
               _money(result.nisabThreshold),
             ),
           ],
-          const SizedBox(height: 16),
-          _NisabPill(l10n: l10n, isAbove: result.isAboveNisab),
+          // No Nisab known yet (first use offline): don't claim either way.
+          if (result.nisabThreshold > 0 || result.netAssets <= 0) ...[
+            const SizedBox(height: 16),
+            _NisabPill(l10n: l10n, isAbove: result.isAboveNisab),
+          ],
           const SizedBox(height: 20),
           Center(
             child: Text(

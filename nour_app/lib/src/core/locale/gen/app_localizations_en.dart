@@ -711,7 +711,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboard_start_dhikr => 'Start dhikr';
 
   @override
-  String get dashboard_quick_actions => 'Quick actions';
+  String get dashboard_quick_actions => 'Daily quick actions';
+
+  @override
+  String get dashboard_quick_ayah => 'Ayah';
+
+  @override
+  String get dashboard_quick_dua => 'Dua';
+
+  @override
+  String get dashboard_quick_quiz => 'Quiz';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'Share your duas and join the community\'s with an Ameen';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty =>
+      'Be the first to share a dua today';
 
   @override
   String get dashboard_next_prayer => 'Next prayer';
@@ -1447,6 +1464,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'Couldn\'t submit the quiz.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'Couldn\'t get live gold and silver prices.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5324,6 +5345,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get qh_universes_subtitle => 'Pick a universe and start your journey';
+
+  @override
+  String get quiz_picker_title => 'Choose your quiz';
+
+  @override
+  String get quiz_picker_subtitle => 'Learn something new today, your way';
+
+  @override
+  String get quiz_picker_daily_subtitle =>
+      '5 questions matched to your level, every day';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'Journey through the stories of the prophets, level by level';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'Both quizzes count for your daily streak';
 
   @override
   String qh_universe_levels(int passed, int total) {

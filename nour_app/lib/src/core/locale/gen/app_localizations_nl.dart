@@ -709,7 +709,24 @@ class AppLocalizationsNl extends AppLocalizations {
   String get dashboard_start_dhikr => 'Dhikr starten';
 
   @override
-  String get dashboard_quick_actions => 'Snelle acties';
+  String get dashboard_quick_actions => 'Dagelijkse snelle acties';
+
+  @override
+  String get dashboard_quick_ayah => 'Ayah';
+
+  @override
+  String get dashboard_quick_dua => 'Dua';
+
+  @override
+  String get dashboard_quick_quiz => 'Quiz';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'Deel je dua\'s en sluit je met een Amien aan bij die van de gemeenschap';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty =>
+      'Deel vandaag als eerste een dua';
 
   @override
   String get dashboard_next_prayer => 'Volgend gebed';
@@ -1444,6 +1461,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'Kan de quiz niet versturen.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'Kan de actuele goud- en zilverprijzen niet ophalen.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -5341,6 +5362,23 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get qh_universes_subtitle => 'Kies een wereld en begin je reis';
+
+  @override
+  String get quiz_picker_title => 'Kies je quiz';
+
+  @override
+  String get quiz_picker_subtitle => 'Leer vandaag iets nieuws, op jouw manier';
+
+  @override
+  String get quiz_picker_daily_subtitle => '5 vragen op jouw niveau, elke dag';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'Reis door de verhalen van de profeten, level na level';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'Beide quizzen tellen mee voor je dagelijkse reeks';
 
   @override
   String qh_universe_levels(int passed, int total) {

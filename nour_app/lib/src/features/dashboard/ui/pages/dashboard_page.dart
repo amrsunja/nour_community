@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:nour/src/features/premium/ui/widgets/premium_home_banner.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -12,10 +11,15 @@ import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/core/utils/islamic_tools/islamic_tools.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/dhikr/ui/state_management/dhikr_provider.dart';
+import 'package:nour/src/features/dua_wall/ui/widgets/dua_wall_dashboard_strip.dart';
 import 'package:nour/src/features/impact/data/models/impact_project_model.dart';
 import 'package:nour/src/features/impact/ui/state_management/impact_provider.dart';
 import 'package:nour/src/features/impact/ui/widgets/impact_project_card_widget.dart';
+import 'package:nour/src/features/premium/ui/widgets/premium_avatar_crown.dart';
+import 'package:nour/src/features/premium/ui/widgets/premium_unlock_link.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
+import 'package:nour/src/features/quiz/ui/widgets/quiz_picker_sheet.dart';
+import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosques_provider.dart';
 import 'package:nour/src/features/mosques/ui/widgets/mosque_card_home.dart';
 import 'package:nour/src/features/tools/ui/state_management/prayer_times_provider.dart';
@@ -103,6 +107,30 @@ class DashboardPage extends HookConsumerWidget {
     final dhikrGoal = 33;
 
     final prayerState = ref.watch(prayerTimesProvider);
+    final quizHistoryEnabled =
+        ref.watch(appConfigProvider.select((c) => c.quizHistoryEnabled));
+
+    /// Quiz quick action: pick Daily quiz or Universes (both count for the
+    /// streak). Straight to the daily quiz while Universes are switched off.
+    Future<void> onQuizTap() async {
+      AppVibrations.buttonClick();
+      if (!quizHistoryEnabled) {
+        analytics.trackFeatureOpen('quiz', source: 'dashboard');
+        nav.toQuiz();
+        return;
+      }
+      final pick = await QuizPickerSheet.show(context);
+      switch (pick) {
+        case QuizPick.daily:
+          analytics.trackFeatureOpen('quiz', source: 'dashboard');
+          nav.toQuiz();
+        case QuizPick.universes:
+          analytics.trackFeatureOpen('quiz_history', source: 'dashboard');
+          nav.toQuizHistory();
+        case null:
+          break;
+      }
+    }
     // Top 3 impact projects for the dashboard carousel; the rest live behind
     // "See all projects" on the Impact tab.
     final impactProjects =
@@ -149,6 +177,10 @@ class DashboardPage extends HookConsumerWidget {
         name: profile?.name ?? l10n.profile_guest,
         avatarUrl: profile?.avatar,
         greeting: l10n.common_assalamu_alaykum,
+        // Premium upsell (04 §6): glowing "Unlock Nour Premium" under the name.
+        subtitle: const PremiumUnlockLink(),
+        avatarDecorator: (avatar) =>
+            PremiumAvatarCrown(avatarSize: 48, child: avatar),
         onAvatarTap: () => ref.read(navigationServicesProvider).toProfile(),
         trailing: UIStreakCard(current: streak, total: 7),
       ),
@@ -171,8 +203,6 @@ class DashboardPage extends HookConsumerWidget {
                   l10n.common_sunday_tag
                 ],
               ),
-              // Premium upsell (04 §6) — collapses to nothing when hidden.
-              const PremiumHomeBanner(padding: EdgeInsets.only(top: 16)),
               const UISpace.vert(16),
               UIAppearAnimation(
                 child: UiRepeatShimerAnimation(
@@ -202,7 +232,7 @@ class DashboardPage extends HookConsumerWidget {
                     Expanded(
                       child: _QuickActionCard(
                         asset: Assets.images.illustration12,
-                        label: l10n.tools_daily_ayah,
+                        label: l10n.dashboard_quick_ayah,
                         points: 5,
                         onTap: () {
                           analytics.trackDailyVerseView();
@@ -214,7 +244,7 @@ class DashboardPage extends HookConsumerWidget {
                     Expanded(
                       child: _QuickActionCard(
                         asset: Assets.images.illustration13,
-                        label: l10n.tools_daily_dua,
+                        label: l10n.dashboard_quick_dua,
                         points: 5,
                         onTap: () {
                           analytics.trackDailyDuaRecite(period: 'daily');
@@ -226,12 +256,9 @@ class DashboardPage extends HookConsumerWidget {
                     Expanded(
                       child: _QuickActionCard(
                         asset: Assets.images.illustration14,
-                        label: l10n.tools_daily_quiz,
+                        label: l10n.dashboard_quick_quiz,
                         points: 10,
-                        onTap: () {
-                          analytics.trackFeatureOpen('quiz', source: 'dashboard');
-                          nav.toQuiz();
-                        },
+                        onTap: onQuizTap,
                       ),
                     ),
                   ],
@@ -260,6 +287,9 @@ class DashboardPage extends HookConsumerWidget {
                 delay: Duration(milliseconds: 180),
                 child: MosqueCardHome(),
               ),
+
+              // ---------------- Dua wall (Premium) ----------------
+              const DuaWallDashboardStrip(padding: EdgeInsets.only(top: 24)),
 
               // ---------------- Quick tools ----------------
               const UISpace.vert(24),
