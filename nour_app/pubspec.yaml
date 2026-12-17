@@ -5,10 +5,10 @@ description: "A new Flutter project."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
 # IOS
-version: 2.2.0+0
+version: 2.2.1+0
 
 # Android
-#version: 2.2.0+16
+#version: 2.2.1+17
 
 environment:
   sdk: ^3.11.5
