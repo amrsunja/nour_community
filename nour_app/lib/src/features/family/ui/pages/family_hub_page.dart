@@ -337,23 +337,27 @@ class _InFamily extends ConsumerWidget {
           ],
 
           // ---- Today's family stats ----
-          const UISpace.vert(16),
-          enter(
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: _StatTile(value: ajrToday, prefix: '+', label: l10n.family_stats_ajr_today, ajrIcon: true),
-                  ),
-                  const UISpace.horz(12),
-                  Expanded(
-                    child: _StatTile(value: activeToday, suffix: '/${members.length}', label: l10n.family_stats_active_today),
-                  ),
-                ],
+          // Progress (stats, members, top 5, goals) is hidden once the
+          // Family plan lapsed: the banner above says how to renew.
+          if (!inactive) ...[
+            const UISpace.vert(16),
+            enter(
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: _StatTile(value: ajrToday, prefix: '+', label: l10n.family_stats_ajr_today, ajrIcon: true),
+                    ),
+                    const UISpace.horz(12),
+                    Expanded(
+                      child: _StatTile(value: activeToday, suffix: '/${members.length}', label: l10n.family_stats_active_today),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
+          ],
 
           // ---- Pending invites (owner) ----
           if (isOwner && overview.pendingInvites.isNotEmpty) ...[
@@ -379,43 +383,45 @@ class _InFamily extends ConsumerWidget {
           ],
 
           // ---- Members' progress ----
-          enter(FamilySectionTitle(title: l10n.family_progress_title)),
-          for (final m in members) ...[
-            enter(FamilyMemberCard(member: m, onMore: isOwner && !m.isOwner ? () => _memberMenu(context, ref, m) : null)),
-            const UISpace.vert(10),
+          if (!inactive) ...[
+            enter(FamilySectionTitle(title: l10n.family_progress_title)),
+            for (final m in members) ...[
+              enter(FamilyMemberCard(member: m, onMore: isOwner && !m.isOwner ? () => _memberMenu(context, ref, m) : null)),
+              const UISpace.vert(10),
+            ],
+
+            // ---- Top 5 ----
+            enter(FamilySectionTitle(title: l10n.family_leaderboard_title)),
+            enter(const FamilyLeaderboard()),
+
+            // ---- Goals ----
+            FamilySectionTitle(
+              title: l10n.family_goals_title,
+              trailing: isOwner && overview.activeGoals.where((g) => g.isActive).length < 3
+                  ? UIButton.textual(
+                      label: l10n.family_goal_new,
+                      isSmall: true,
+                      onTap: () => FamilyGoalCreateSheet.show(
+                        context,
+                        members: group.seatsUsed,
+                        active: {for (final g in overview.activeGoals.where((g) => g.isActive)) g.kind},
+                      ),
+                    )
+                  : null,
+            ),
+            if (overview.activeGoals.isEmpty)
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: familyCardDecoration(),
+                child: Text(
+                  isOwner ? l10n.family_goals_empty_owner : l10n.family_goals_empty_member,
+                  textAlign: TextAlign.center,
+                  style: typo.inter.bodyMedium.copyWith(color: UIColorsToken.textParagraph),
+                ),
+              )
+            else
+              for (final g in overview.activeGoals) ...[FamilyGoalCard(goal: g, canCancel: isOwner), const UISpace.vert(10)],
           ],
-
-          // ---- Top 5 ----
-          enter(FamilySectionTitle(title: l10n.family_leaderboard_title)),
-          enter(const FamilyLeaderboard()),
-
-          // ---- Goals ----
-          FamilySectionTitle(
-            title: l10n.family_goals_title,
-            trailing: isOwner && !inactive && overview.activeGoals.where((g) => g.isActive).length < 3
-                ? UIButton.textual(
-                    label: l10n.family_goal_new,
-                    isSmall: true,
-                    onTap: () => FamilyGoalCreateSheet.show(
-                      context,
-                      members: group.seatsUsed,
-                      active: {for (final g in overview.activeGoals.where((g) => g.isActive)) g.kind},
-                    ),
-                  )
-                : null,
-          ),
-          if (overview.activeGoals.isEmpty)
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: familyCardDecoration(),
-              child: Text(
-                isOwner ? l10n.family_goals_empty_owner : l10n.family_goals_empty_member,
-                textAlign: TextAlign.center,
-                style: typo.inter.bodyMedium.copyWith(color: UIColorsToken.textParagraph),
-              ),
-            )
-          else
-            for (final g in overview.activeGoals) ...[FamilyGoalCard(goal: g, canCancel: isOwner), const UISpace.vert(10)],
 
           // ---- Leave (members) ----
           if (!isOwner) ...[
