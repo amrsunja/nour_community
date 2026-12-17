@@ -159,6 +159,58 @@ class UIMapScene {
     ];
   }
 
+  /// This scene grown by [extra] units at the bottom, with its entrance moved
+  /// down so its lowest point sits [margin] units above the new bottom.
+  ///
+  /// The entrance is the road before level 1 and every prop that starts below
+  /// level 1 (e.g. the gate the road comes through). The road is stretched
+  /// between level 1 and its start; the levels and every other prop stay put.
+  /// Used for the first chapter, whose bottom is the bottom of the map.
+  UIMapScene withLoweredEntrance({required double extra, required double margin, required int levelCount}) {
+    final positions = padsFor(levelCount);
+    final newHeight = height + math.max(0.0, extra);
+    if (positions.isEmpty) {
+      return UIMapScene(height: newHeight, background: background, layers: layers, path: path, pads: pads);
+    }
+    final first = positions.first.dy;
+    bool below(UIMapProp p) => p.y > first && p.art != null;
+    var entranceBottom = first;
+    for (final p in path) {
+      if (p.dy > entranceBottom) entranceBottom = p.dy;
+    }
+    final roadStart = entranceBottom;
+    for (final p in layers.where(below)) {
+      entranceBottom = math.max(entranceBottom, p.rectFor(p.art!).bottom);
+    }
+    final shift = math.max(0.0, newHeight - margin - entranceBottom);
+    double roadShift(double y) => y <= first || roadStart <= first ? 0 : shift * ((y - first) / (roadStart - first)).clamp(0.0, 1.0);
+    return UIMapScene(
+      height: newHeight,
+      background: background,
+      layers: [
+        for (final p in layers)
+          below(p)
+              ? UIMapProp(
+                  key: p.key,
+                  x: p.x,
+                  y: p.y + shift,
+                  w: p.w,
+                  h: p.h,
+                  flipX: p.flipX,
+                  opacity: p.opacity,
+                  motion: p.motion,
+                  front: p.front,
+                  seed: p.seed,
+                )
+              : p,
+      ],
+      path: [for (final p in path) Offset(p.dx, p.dy + roadShift(p.dy))],
+      // Pin the levels: with fewer explicit pads than levels the rest are
+      // spread along the road, which just changed.
+      pads: positions,
+    );
+  }
+
   /// Distance along the road of the point closest to [p].
   double roadDistanceOf(Offset p) {
     final metrics = smoothPath.computeMetrics().toList();

@@ -359,18 +359,11 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
                     reverse: true,
                     padding: EdgeInsets.zero,
                     physics: const BouncingScrollPhysics(),
-                    // 0 = ground under chapter 1, then the chapters, then the sky cap.
-                    itemCount: 1 + layout.tiles.length + (layout.cap == null ? 0 : 1),
-                    itemExtentBuilder: (i, _) => i == 0
-                        ? layout.inset
-                        : i <= layout.tiles.length
-                        ? layout.tiles[i - 1].height
-                        : layout.capHeight,
-                    itemBuilder: (context, i) => i == 0
-                        ? const CustomPaint(painter: _GroundPainter())
-                        : i <= layout.tiles.length
-                        ? _chapterTile(map, layout, i - 1)
-                        : _capTile(layout),
+                    // The chapters (chapter 1 first), then the sky cap.
+                    itemCount: layout.tiles.length + (layout.cap == null ? 0 : 1),
+                    itemExtentBuilder: (i, _) => i < layout.tiles.length ? layout.tiles[i].height : layout.capHeight,
+                    itemBuilder: (context, i) =>
+                        i < layout.tiles.length ? _chapterTile(map, layout, i) : _capTile(layout),
                   ),
                 ),
               ),
@@ -500,21 +493,6 @@ class _QuizHistoryMapPageState extends ConsumerState<QuizHistoryMapPage> with Ti
   };
 }
 
-/// Ground under chapter 1, bleeding under it like the tiles do
-/// ([UIMapTile.bleed]) so no hairline shows where they meet.
-class _GroundPainter extends CustomPainter {
-  const _GroundPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) => canvas.drawRect(
-    Rect.fromLTRB(0, -UIMapTile.bleed, size.width, size.height),
-    Paint()..color = QhColors.ground,
-  );
-
-  @override
-  bool shouldRepaint(_GroundPainter old) => false;
-}
-
 /// Map-wide cloud line seen from one tile: px from the tile top.
 class _TileCloudLine implements ValueListenable<double> {
   _TileCloudLine(this.source, this.bottom, this.height);
@@ -541,9 +519,15 @@ class _TileCloudLine implements ValueListenable<double> {
 }
 
 class _TileInfo {
-  _TileInfo(this.chapter, this.scene, this.bottom, this.height);
+  _TileInfo(this.chapter, this.source, this.scene, this.bottom, this.height);
 
   final QhChapter chapter;
+
+  /// The chapter's scene as the server sent it.
+  final UIMapScene source;
+
+  /// What is drawn: [source], or for chapter 1 [source] grown by the ground
+  /// under it, with its entrance moved down ([UIMapScene.withLoweredEntrance]).
   final UIMapScene scene;
 
   /// px from the bottom of the map to the bottom of the tile.
@@ -564,8 +548,10 @@ class _MapLayout {
   _MapLayout._(this.map, this.width, this.clearance, this.inset, this.tiles, this.cap, this.capHeight, this.pads);
 
   /// [clearance]: space the lowest level needs below it (its popover). When
-  /// chapter 1 leaves less, [inset] px of ground are added under it; every
-  /// position below counts them.
+  /// chapter 1 leaves less, [inset] px of ground are added at the bottom of
+  /// its tile; every position below counts them. The road start and the gate
+  /// of chapter 1 then move down to [entranceMargin] px above the bottom of
+  /// the map, so no empty ground shows under them.
   factory _MapLayout.of(QhMap map, double width, double clearance, {_MapLayout? previous}) {
     if (previous != null &&
         identical(previous.map, map) &&
@@ -580,9 +566,9 @@ class _MapLayout {
     for (final c in map.chapters) {
       // Reuse parsed scenes (and their cached paths) across reloads.
       final old = previous?.tiles.where((t) => t.chapter.id == c.id && mapEquals(t.chapter.map, c.map)).firstOrNull;
-      final scene = old?.scene ?? UIMapScene.fromJson(c.map, background: QhColors.ground);
+      final scene = old?.source ?? UIMapScene.fromJson(c.map, background: QhColors.ground);
       final h = scene.height * scale;
-      tiles.add(_TileInfo(c, scene, bottom, h));
+      tiles.add(_TileInfo(c, scene, scene, bottom, h));
       final positions = scene.padsFor(c.levels.length);
       for (var i = 0; i < c.levels.length; i++) {
         final p = positions[i];
@@ -593,13 +579,27 @@ class _MapLayout {
     final lowest = pads.values.fold<double?>(null, (m, p) => m == null || p.fromBottom < m ? p.fromBottom : m);
     final inset = lowest == null ? 0.0 : math.max(0.0, clearance - lowest).ceilToDouble();
     if (inset > 0) {
-      tiles = [for (final t in tiles) _TileInfo(t.chapter, t.scene, t.bottom + inset, t.height)];
       pads = {for (final e in pads.entries) e.key: _PadInfo(e.value.level, e.value.x, e.value.fromBottom + inset)};
+    }
+    if (tiles.isNotEmpty) {
+      final first = tiles.first;
+      final scene = first.source.withLoweredEntrance(
+        extra: inset / scale,
+        margin: entranceMargin / scale,
+        levelCount: first.chapter.levels.length,
+      );
+      tiles = [
+        _TileInfo(first.chapter, first.source, scene, 0, scene.height * scale),
+        for (final t in tiles.skip(1)) _TileInfo(t.chapter, t.source, t.scene, t.bottom + inset, t.height),
+      ];
     }
     final universe = UIMapUniverseScene.fromJson(map.universeMap);
     final cap = universe.top;
     return _MapLayout._(map, width, clearance, inset, tiles, cap, cap == null ? 0 : cap.height * scale, pads);
   }
+
+  /// Px between the bottom of the map and the bottom of chapter 1's gate.
+  static const double entranceMargin = 16;
 
   final QhMap map;
   final double width;

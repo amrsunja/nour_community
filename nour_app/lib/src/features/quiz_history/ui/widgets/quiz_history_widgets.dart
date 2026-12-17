@@ -229,7 +229,7 @@ class QhEnergyPill extends HookWidget {
     return QhStatPill(
       onTap: onTap,
       icon: const QhEnergyIcon(),
-      value: '$value/${energy.max}',
+      value: '$value',
       trailing: !compact && next != null
           ? Text(
               qhFormatDuration(next),
