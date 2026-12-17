@@ -15,7 +15,7 @@ import 'package:nour/src/features/dua_wall/ui/widgets/dua_wall_dashboard_strip.d
 import 'package:nour/src/features/impact/data/models/impact_project_model.dart';
 import 'package:nour/src/features/impact/ui/state_management/impact_provider.dart';
 import 'package:nour/src/features/impact/ui/widgets/impact_project_card_widget.dart';
-import 'package:nour/src/features/premium/ui/widgets/premium_avatar_crown.dart';
+import 'package:nour/src/features/premium/ui/widgets/premium_avatar_ring.dart';
 import 'package:nour/src/features/premium/ui/widgets/premium_unlock_link.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 import 'package:nour/src/features/quiz/ui/widgets/quiz_picker_sheet.dart';
@@ -180,7 +180,7 @@ class DashboardPage extends HookConsumerWidget {
         // Premium upsell (04 §6): glowing "Unlock Nour Premium" under the name.
         subtitle: const PremiumUnlockLink(),
         avatarDecorator: (avatar) =>
-            PremiumAvatarCrown(avatarSize: 48, child: avatar),
+            PremiumAvatarRing(avatarSize: 48, child: avatar),
         onAvatarTap: () => ref.read(navigationServicesProvider).toProfile(),
         trailing: UIStreakCard(current: streak, total: 7),
       ),
