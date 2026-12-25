@@ -60,8 +60,26 @@ double_confirm_changes = true
 enable_confirmations = false
 secure_password_change = false
 max_frequency = "1s"
-otp_length = 6
+# Must match the hosted project (8) and the app's OTP validator
+# (sign_in_page.dart / mosque_onboarding_account_screen.dart expect 8 digits).
+otp_length = 8
 otp_expiry = 3600
+
+# Hosted project: OTP emails MUST go through a custom SMTP provider (Resend).
+# Supabase's built-in mailer is capped at 2 emails / hour for the WHOLE
+# project, which surfaces in the app as "Email rate limit exceeded".
+# Configure it in Dashboard > Authentication > Emails > SMTP Settings
+# (host smtp.resend.com, port 465, user "resend", password = Resend API key),
+# then raise "Rate limit for sending emails" in Authentication > Rate Limits.
+# Locally emails go to Inbucket, so this block stays disabled here.
+# [auth.email.smtp]
+# enabled = true
+# host = "smtp.resend.com"
+# port = 465
+# user = "resend"
+# pass = "env(RESEND_API_KEY)"
+# admin_email = "env(NOTIFICATIONS_FROM_EMAIL)"
+# sender_name = "Nour"
 
 [auth.sms]
 enable_signup = false
