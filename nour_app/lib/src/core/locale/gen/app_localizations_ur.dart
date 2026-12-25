@@ -5590,4 +5590,68 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get paywall_timeline_billing_desc =>
       'آپ کی رکنیت شروع ہوتی ہے۔ اس سے پہلے کسی بھی وقت منسوخ کریں۔';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'میری عمر کم از کم 15 سال ہے (یا مجھے والدین کی اجازت حاصل ہے)، میں $terms قبول کرتا/کرتی ہوں اور میں نے $privacy پڑھ لی ہے۔';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'میں اس مسجد کی نمائندگی کا مجاز ہوں۔ میں $terms، $mosqueTerms اور $dpa قبول کرتا/کرتی ہوں، اور میں نے $privacy پڑھ لی ہے۔';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'میں واضح طور پر رضامندی دیتا/دیتی ہوں کہ Nour ایپ چلانے کے لیے میری دینی عبادات سے متعلق ڈیٹا (ذکر، قرآن کی تلاوت، فالو کی گئی مساجد، عطیات) پر کارروائی کرے، جیسا کہ $privacy میں بیان کیا گیا ہے۔ میں یہ رضامندی کسی بھی وقت واپس لے سکتا/سکتی ہوں۔';
+  }
+
+  @override
+  String get legal_consent_required =>
+      'جاری رکھنے کے لیے خانوں پر نشان لگائیں۔';
+
+  @override
+  String get legal_link_terms => 'شرائطِ استعمال';
+
+  @override
+  String get legal_link_privacy => 'رازداری کی پالیسی';
+
+  @override
+  String get legal_link_mosque_terms => 'مسجد پارٹنر کی شرائط';
+
+  @override
+  String get legal_link_dpa => 'ڈیٹا پروسیسنگ معاہدہ';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'آپ کی منظوری محفوظ نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get profile_section_nour => 'معلومات اور قانونی';
+
+  @override
+  String get profile_community_guidelines => 'کمیونٹی کے رہنما اصول';
+
+  @override
+  String get profile_subscription_terms => 'سبسکرپشن کی شرائط';
+
+  @override
+  String get profile_donation_terms => 'عطیات کی شرائط';
+
+  @override
+  String get profile_subprocessors => 'ڈیٹا پروسیسرز';
+
+  @override
+  String get profile_legal_notice => 'قانونی نوٹس';
+
+  @override
+  String get profile_mosque_terms => 'مسجد پارٹنر کی شرائط';
+
+  @override
+  String get profile_mosque_dpa => 'ڈیٹا پروسیسنگ معاہدہ';
 }

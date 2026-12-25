@@ -1732,5 +1732,22 @@
   "paywall_timeline_today_desc": "Akses penuh ke Nour Premium",
   "paywall_timeline_day": "Hari ke-{day}",
   "paywall_timeline_reminder_desc": "Kami kirimkan pengingat",
-  "paywall_timeline_billing_desc": "Langganan dimulai. Bisa dibatalkan kapan saja sebelumnya."
+  "paywall_timeline_billing_desc": "Langganan dimulai. Bisa dibatalkan kapan saja sebelumnya.",
+  "legal_consent_terms_user": "Saya berusia minimal 15 tahun (atau memiliki izin orang tua), saya menerima {terms} dan telah membaca {privacy}.",
+  "legal_consent_terms_mosque": "Saya berwenang mewakili masjid ini. Saya menerima {terms}, {mosqueTerms}, dan {dpa}, serta telah membaca {privacy}.",
+  "legal_consent_religious_data": "Saya secara tegas menyetujui Nour memproses data tentang praktik keagamaan saya (dzikir, membaca Al-Qur'an, masjid yang diikuti, donasi) untuk menjalankan aplikasi, sebagaimana dijelaskan dalam {privacy}. Saya dapat menarik persetujuan ini kapan saja.",
+  "legal_consent_required": "Centang kotak untuk melanjutkan.",
+  "legal_link_terms": "Ketentuan Penggunaan",
+  "legal_link_privacy": "Kebijakan Privasi",
+  "legal_link_mosque_terms": "Ketentuan Mitra Masjid",
+  "legal_link_dpa": "Perjanjian Pemrosesan Data",
+  "error_api_legal_accept_failed": "Persetujuan Anda tidak dapat disimpan. Periksa koneksi Anda dan coba lagi.",
+  "profile_section_nour": "Informasi & hukum",
+  "profile_community_guidelines": "Pedoman komunitas",
+  "profile_subscription_terms": "Ketentuan langganan",
+  "profile_donation_terms": "Ketentuan donasi",
+  "profile_subprocessors": "Pemroses data",
+  "profile_legal_notice": "Pemberitahuan hukum",
+  "profile_mosque_terms": "Ketentuan mitra masjid",
+  "profile_mosque_dpa": "Perjanjian pemrosesan data"
 }

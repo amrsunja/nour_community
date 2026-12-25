@@ -17,6 +17,8 @@ import 'package:nour/src/features/mosque_onboarding/data/datasources/mosque_onbo
 import 'package:nour/src/features/mosque_onboarding/data/models/mosque_onboarding_draft.dart';
 import 'package:nour/src/features/mosques/data/mosque_repo.dart';
 import 'package:nour/src/features/family/ui/state_management/family_provider.dart';
+import 'package:nour/src/features/legal/data/legal_repo.dart';
+import 'package:nour/src/features/legal/domain/legal_context.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosques_provider.dart';
 import 'package:nour/src/features/notifications/ui/state_management/push_provider.dart';
@@ -167,6 +169,15 @@ class AuthPresenter extends Presenter<AuthState> {
       }
     }
 
+    // Proof of acceptance (terms, privacy, art. 9 consent) given on the
+    // profile-type screen. Required: a brand-new anonymous session is
+    // dropped on failure so no account exists without it.
+    if (!await _acceptLegalTerms(LegalContext.worshipper)) {
+      if (!hadSession) await _endSession(delete: true);
+      state = state.copyWith(isLoading: false);
+      return false;
+    }
+
     await ref.read(mosqueOnboardingLocalDataProvider).clear();
 
     final profile = ref.read(profileProvider).profile;
@@ -247,6 +258,19 @@ class AuthPresenter extends Presenter<AuthState> {
     );
   }
 
+  /// Records on the server that the current user accepted the legal texts
+  /// for [context]. Shows the error and returns false on failure.
+  Future<bool> _acceptLegalTerms(LegalContext context) async {
+    final res = await ref.read(legalRepoProvider).acceptTerms(
+          context: context,
+          locale: ref.read(l10nProvider).localeName,
+        );
+    return res.when((_) => true, (error) {
+      appEvents.send(ShowErrorEvent(error));
+      return false;
+    });
+  }
+
   Future<void> _loadMyMosqueIfNeeded() async {
     final profile = ref.read(profileProvider).profile;
     if (profile?.isMosqueAccount ?? false) {
@@ -299,6 +323,14 @@ class AuthPresenter extends Presenter<AuthState> {
     final draftStore = ref.read(mosqueOnboardingLocalDataProvider);
     final nav = ref.read(navigationServicesProvider);
     final draft = _pendingMosqueDraft;
+
+    // A draft only exists after the profile-type screen, where the mosque
+    // manager accepted the terms, the Mosque Partner Terms and the DPA:
+    // record it now that the account exists, before anything else.
+    if (draft != null && !await _acceptLegalTerms(LegalContext.mosque)) {
+      state = state.copyWith(isAuthenticated: false);
+      return false;
+    }
 
     if (profile.isMosqueAccount) {
       // Existing mosque account (from either onboarding flow).

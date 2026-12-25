@@ -5630,4 +5630,67 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get paywall_timeline_billing_desc =>
       'Начинается подписка. Отменить можно в любой момент до этого.';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'Мне исполнилось 15 лет (или у меня есть разрешение родителей), я принимаю $terms и прочитал(а) $privacy.';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'Я уполномочен(а) представлять эту мечеть. Я принимаю $terms, $mosqueTerms и $dpa, а также прочитал(а) $privacy.';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'Я даю явное согласие на обработку Nour данных о моей религиозной практике (зикр, чтение Корана, отслеживаемые мечети, пожертвования) для работы приложения (см. $privacy). Я могу отозвать это согласие в любое время.';
+  }
+
+  @override
+  String get legal_consent_required => 'Отметьте флажки, чтобы продолжить.';
+
+  @override
+  String get legal_link_terms => 'Условия использования';
+
+  @override
+  String get legal_link_privacy => 'Политику конфиденциальности';
+
+  @override
+  String get legal_link_mosque_terms => 'Условия для мечетей-партнёров';
+
+  @override
+  String get legal_link_dpa => 'Соглашение об обработке данных';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'Не удалось сохранить ваше согласие. Проверьте подключение и попробуйте снова.';
+
+  @override
+  String get profile_section_nour => 'Информация и правовые документы';
+
+  @override
+  String get profile_community_guidelines => 'Правила сообщества';
+
+  @override
+  String get profile_subscription_terms => 'Условия подписки';
+
+  @override
+  String get profile_donation_terms => 'Условия пожертвований';
+
+  @override
+  String get profile_subprocessors => 'Обработчики данных';
+
+  @override
+  String get profile_legal_notice => 'Правовая информация';
+
+  @override
+  String get profile_mosque_terms => 'Условия для мечетей-партнёров';
+
+  @override
+  String get profile_mosque_dpa => 'Соглашение об обработке данных';
 }

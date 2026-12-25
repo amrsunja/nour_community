@@ -5617,4 +5617,67 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get paywall_timeline_billing_desc =>
       'Langganan anda bermula. Boleh dibatalkan bila-bila masa sebelum itu.';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'Saya berumur sekurang-kurangnya 15 tahun (atau mempunyai kebenaran ibu bapa), saya menerima $terms dan telah membaca $privacy.';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'Saya diberi kuasa untuk mewakili masjid ini. Saya menerima $terms, $mosqueTerms dan $dpa, serta telah membaca $privacy.';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'Saya memberikan persetujuan nyata kepada Nour untuk memproses data tentang amalan agama saya (zikir, bacaan al-Quran, masjid yang diikuti, derma) bagi menjalankan aplikasi, seperti yang diterangkan dalam $privacy. Saya boleh menarik balik persetujuan ini pada bila-bila masa.';
+  }
+
+  @override
+  String get legal_consent_required => 'Sila tandakan kotak untuk meneruskan.';
+
+  @override
+  String get legal_link_terms => 'Terma Penggunaan';
+
+  @override
+  String get legal_link_privacy => 'Dasar Privasi';
+
+  @override
+  String get legal_link_mosque_terms => 'Terma Rakan Kongsi Masjid';
+
+  @override
+  String get legal_link_dpa => 'Perjanjian Pemprosesan Data';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'Persetujuan anda tidak dapat disimpan. Semak sambungan anda dan cuba lagi.';
+
+  @override
+  String get profile_section_nour => 'Maklumat & undang-undang';
+
+  @override
+  String get profile_community_guidelines => 'Garis panduan komuniti';
+
+  @override
+  String get profile_subscription_terms => 'Terma langganan';
+
+  @override
+  String get profile_donation_terms => 'Terma derma';
+
+  @override
+  String get profile_subprocessors => 'Pemproses data';
+
+  @override
+  String get profile_legal_notice => 'Notis undang-undang';
+
+  @override
+  String get profile_mosque_terms => 'Terma rakan kongsi masjid';
+
+  @override
+  String get profile_mosque_dpa => 'Perjanjian pemprosesan data';
 }

@@ -1,10 +1,16 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/gen/assets.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
+import 'package:nour/src/core/utils/constants/constants.dart';
+import 'package:nour/src/core/utils/state_management/app_events.dart';
+import 'package:nour/src/core/utils/state_management/single_events.dart';
+import 'package:nour/src/core/utils/url_launcher_service.dart';
+import 'package:nour/src/features/legal/ui/widgets/legal_consent_checkbox.dart';
 import 'package:nour/src/features/family/ui/widgets/family_code_entry_sheet.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
@@ -31,9 +37,45 @@ class ProfileTypePage extends HookConsumerWidget {
     final auth = ref.read(authProvider.notifier);
     final isLoading = ref.watch(authProvider.select((s) => s.isLoading));
     final selected = useState(_ProfileType.worshipper);
+    // Required legal checkboxes (docs/legal/01 §3). Reset when the account
+    // type changes: each type has its own wording and documents.
+    final acceptedTerms = useState(false);
+    final acceptedReligiousData = useState(false);
+    final showConsentError = useState(false);
+    final isWorshipper = selected.value == _ProfileType.worshipper;
+    final canStart = acceptedTerms.value && (!isWorshipper || acceptedReligiousData.value);
+
+    void select(_ProfileType type) {
+      if (selected.value == type) return;
+      selected.value = type;
+      acceptedTerms.value = false;
+      acceptedReligiousData.value = false;
+      showConsentError.value = false;
+    }
+
+    LegalConsentLink link(String label, String url) =>
+        LegalConsentLink(label: label, onTap: () => UrlLauncherService.openInApp(url));
+
+    final links = {
+      'terms': link(l10n.legal_link_terms, kTermsOfUseUrl),
+      'privacy': link(l10n.legal_link_privacy, kPrivacyPolicyUrl),
+      'mosqueTerms': link(l10n.legal_link_mosque_terms, kMosqueTermsUrl),
+      'dpa': link(l10n.legal_link_dpa, kMosqueDpaUrl),
+    };
+    String m(String key) => LegalConsentCheckbox.marker(key);
+
+    /// Blocks every way forward until the required boxes are ticked.
+    bool ensureConsent() {
+      if (canStart) return true;
+      showConsentError.value = true;
+      HapticFeedback.mediumImpact();
+      ref.read(appEventProvider).send(ShowInfoMessageEvent(l10n.legal_consent_required));
+      return false;
+    }
 
     Future<void> onStart() async {
       if (isLoading) return;
+      if (!ensureConsent()) return;
       ref.read(analyticsRepoProvider).trackOnboardingPage(OnboardingStep.profileType);
       switch (selected.value) {
         case _ProfileType.worshipper:
@@ -60,41 +102,72 @@ class ProfileTypePage extends HookConsumerWidget {
               ),
             ),
             Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      UIAppearAnimation(
+                        delay: const Duration(milliseconds: 100),
+                        child: Text(
+                          l10n.profile_type_title,
+                          textAlign: TextAlign.center,
+                          style: theme.typo.inter.display.copyWith(color: UIColorsToken.white),
+                        ),
+                      ),
+                      const SizedBox(height: 32),
+                      UIAppearAnimation(
+                        delay: const Duration(milliseconds: 250),
+                        offsetY: 18,
+                        child: _TypeCard(
+                          title: l10n.profile_type_mosque_title,
+                          subtitle: l10n.profile_type_mosque_subtitle,
+                          image: Assets.images.masjid,
+                          selected: selected.value == _ProfileType.mosqueManager,
+                          onTap: () => select(_ProfileType.mosqueManager),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      UIAppearAnimation(
+                        delay: const Duration(milliseconds: 350),
+                        offsetY: 18,
+                        child: _TypeCard(
+                          title: l10n.profile_type_user_title,
+                          subtitle: l10n.profile_type_user_subtitle,
+                          image: Assets.images.prayMuslim,
+                          selected: selected.value == _ProfileType.worshipper,
+                          onTap: () => select(_ProfileType.worshipper),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            // Required acceptance, right above the primary button.
+            UIAppearAnimation(
+              delay: const Duration(milliseconds: 500),
+              offsetY: 12,
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  UIAppearAnimation(
-                    delay: const Duration(milliseconds: 100),
-                    child: Text(
-                      l10n.profile_type_title,
-                      textAlign: TextAlign.center,
-                      style: theme.typo.inter.display.copyWith(color: UIColorsToken.white),
-                    ),
+                  LegalConsentCheckbox(
+                    value: acceptedTerms.value,
+                    showError: showConsentError.value,
+                    onChanged: (v) => acceptedTerms.value = v,
+                    text: isWorshipper
+                        ? l10n.legal_consent_terms_user(m('terms'), m('privacy'))
+                        : l10n.legal_consent_terms_mosque(m('terms'), m('privacy'), m('mosqueTerms'), m('dpa')),
+                    links: links,
                   ),
-                  const SizedBox(height: 32),
-                  UIAppearAnimation(
-                    delay: const Duration(milliseconds: 250),
-                    offsetY: 18,
-                    child: _TypeCard(
-                      title: l10n.profile_type_mosque_title,
-                      subtitle: l10n.profile_type_mosque_subtitle,
-                      image: Assets.images.masjid,
-                      selected: selected.value == _ProfileType.mosqueManager,
-                      onTap: () => selected.value = _ProfileType.mosqueManager,
+                  if (isWorshipper)
+                    LegalConsentCheckbox(
+                      value: acceptedReligiousData.value,
+                      showError: showConsentError.value,
+                      onChanged: (v) => acceptedReligiousData.value = v,
+                      text: l10n.legal_consent_religious_data(m('privacy')),
+                      links: links,
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  UIAppearAnimation(
-                    delay: const Duration(milliseconds: 350),
-                    offsetY: 18,
-                    child: _TypeCard(
-                      title: l10n.profile_type_user_title,
-                      subtitle: l10n.profile_type_user_subtitle,
-                      image: Assets.images.prayMuslim,
-                      selected: selected.value == _ProfileType.worshipper,
-                      onTap: () => selected.value = _ProfileType.worshipper,
-                    ),
-                  ),
+                  const UISpace.vert(12),
                 ],
               ),
             ),
@@ -119,6 +192,7 @@ class ProfileTypePage extends HookConsumerWidget {
                 onTap: isLoading
                     ? null
                     : () async {
+                        if (!ensureConsent()) return;
                         final saved = await FamilyCodeEntrySheet.show(context);
                         if (saved) await onStart();
                       },

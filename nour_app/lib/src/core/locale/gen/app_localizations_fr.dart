@@ -5665,4 +5665,68 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get paywall_timeline_billing_desc =>
       'Début de l\'abonnement. Annulable à tout moment avant.';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'J\'ai au moins 15 ans (ou l\'autorisation de mes parents), j\'accepte les $terms et j\'ai lu la $privacy.';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'Je suis habilité(e) à représenter cette mosquée. J\'accepte les $terms, les $mosqueTerms et l\'$dpa, et j\'ai lu la $privacy.';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'Je consens explicitement à ce que Nour traite les données liées à ma pratique religieuse (dhikr, lecture du Coran, mosquées suivies, dons) pour faire fonctionner l\'application, comme décrit dans la $privacy. Je peux retirer ce consentement à tout moment.';
+  }
+
+  @override
+  String get legal_consent_required =>
+      'Veuillez cocher les cases pour continuer.';
+
+  @override
+  String get legal_link_terms => 'Conditions d\'utilisation';
+
+  @override
+  String get legal_link_privacy => 'Politique de confidentialité';
+
+  @override
+  String get legal_link_mosque_terms => 'Conditions Partenaires Mosquées';
+
+  @override
+  String get legal_link_dpa => 'Accord de traitement des données';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'Impossible d\'enregistrer votre acceptation. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get profile_section_nour => 'Informations et mentions légales';
+
+  @override
+  String get profile_community_guidelines => 'Règles de la communauté';
+
+  @override
+  String get profile_subscription_terms => 'Conditions d\'abonnement';
+
+  @override
+  String get profile_donation_terms => 'Conditions des dons';
+
+  @override
+  String get profile_subprocessors => 'Sous-traitants';
+
+  @override
+  String get profile_legal_notice => 'Mentions légales';
+
+  @override
+  String get profile_mosque_terms => 'Conditions partenaires mosquées';
+
+  @override
+  String get profile_mosque_dpa => 'Accord de traitement des données';
 }

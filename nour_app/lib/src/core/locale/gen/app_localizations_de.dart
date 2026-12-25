@@ -5655,4 +5655,68 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get paywall_timeline_billing_desc =>
       'Dein Abo beginnt. Vorher jederzeit kündbar.';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'Ich bin mindestens 15 Jahre alt (oder habe die Erlaubnis meiner Eltern), akzeptiere die $terms und habe die $privacy gelesen.';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'Ich bin befugt, diese Moschee zu vertreten. Ich akzeptiere die $terms, die $mosqueTerms und den $dpa und habe die $privacy gelesen.';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'Ich willige ausdrücklich ein, dass Nour Daten über meine religiöse Praxis (Dhikr, Koranlesen, gefolgte Moscheen, Spenden) zum Betrieb der App verarbeitet, wie in der $privacy beschrieben. Ich kann diese Einwilligung jederzeit widerrufen.';
+  }
+
+  @override
+  String get legal_consent_required =>
+      'Bitte setze die Häkchen, um fortzufahren.';
+
+  @override
+  String get legal_link_terms => 'Nutzungsbedingungen';
+
+  @override
+  String get legal_link_privacy => 'Datenschutzerklärung';
+
+  @override
+  String get legal_link_mosque_terms => 'Partnerbedingungen für Moscheen';
+
+  @override
+  String get legal_link_dpa => 'Auftragsverarbeitungsvertrag';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'Deine Zustimmung konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.';
+
+  @override
+  String get profile_section_nour => 'Informationen & Rechtliches';
+
+  @override
+  String get profile_community_guidelines => 'Community-Richtlinien';
+
+  @override
+  String get profile_subscription_terms => 'Abonnementbedingungen';
+
+  @override
+  String get profile_donation_terms => 'Spendenbedingungen';
+
+  @override
+  String get profile_subprocessors => 'Auftragsverarbeiter';
+
+  @override
+  String get profile_legal_notice => 'Impressum';
+
+  @override
+  String get profile_mosque_terms => 'Partnerbedingungen für Moscheen';
+
+  @override
+  String get profile_mosque_dpa => 'Auftragsverarbeitungsvertrag';
 }

@@ -5538,4 +5538,67 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get paywall_timeline_billing_desc =>
       'يبدأ اشتراكك. يمكنك الإلغاء في أي وقت قبل ذلك.';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'عمري 15 عامًا على الأقل (أو لديّ إذن والديّ)، وأوافق على $terms وقد قرأت $privacy.';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'أنا مخوَّل بتمثيل هذا المسجد. أوافق على $terms و$mosqueTerms و$dpa، وقد قرأت $privacy.';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'أوافق صراحةً على أن تعالج Nour البيانات المتعلقة بممارستي الدينية (الذكر، قراءة القرآن، المساجد المتابَعة، التبرعات) لتشغيل التطبيق، كما هو موضح في $privacy. ويمكنني سحب هذه الموافقة في أي وقت.';
+  }
+
+  @override
+  String get legal_consent_required => 'يرجى تحديد المربعات للمتابعة.';
+
+  @override
+  String get legal_link_terms => 'شروط الاستخدام';
+
+  @override
+  String get legal_link_privacy => 'سياسة الخصوصية';
+
+  @override
+  String get legal_link_mosque_terms => 'شروط شراكة المساجد';
+
+  @override
+  String get legal_link_dpa => 'اتفاقية معالجة البيانات';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'تعذّر حفظ موافقتك. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get profile_section_nour => 'معلومات وشؤون قانونية';
+
+  @override
+  String get profile_community_guidelines => 'إرشادات المجتمع';
+
+  @override
+  String get profile_subscription_terms => 'شروط الاشتراك';
+
+  @override
+  String get profile_donation_terms => 'شروط التبرعات';
+
+  @override
+  String get profile_subprocessors => 'معالجو البيانات';
+
+  @override
+  String get profile_legal_notice => 'الإشعار القانوني';
+
+  @override
+  String get profile_mosque_terms => 'شروط شراكة المساجد';
+
+  @override
+  String get profile_mosque_dpa => 'اتفاقية معالجة البيانات';
 }

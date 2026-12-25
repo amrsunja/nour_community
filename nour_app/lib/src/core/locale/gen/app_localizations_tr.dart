@@ -5595,4 +5595,67 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get paywall_timeline_billing_desc =>
       'Aboneliğin başlar. Öncesinde istediğin zaman iptal et.';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'En az 15 yaşındayım (veya ebeveynlerimin izni var), $terms metnini kabul ediyorum ve $privacy metnini okudum.';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'Bu camiyi temsil etmeye yetkiliyim. $terms, $mosqueTerms ve $dpa metinlerini kabul ediyorum ve $privacy metnini okudum.';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'Nour\'un, uygulamayı çalıştırmak için dini pratiğime ilişkin verileri (zikir, Kuran okuma, takip edilen camiler, bağışlar) $privacy metninde açıklandığı şekilde işlemesine açıkça rıza veriyorum. Bu rızayı istediğim zaman geri çekebilirim.';
+  }
+
+  @override
+  String get legal_consent_required => 'Devam etmek için kutuları işaretleyin.';
+
+  @override
+  String get legal_link_terms => 'Kullanım Koşulları';
+
+  @override
+  String get legal_link_privacy => 'Gizlilik Politikası';
+
+  @override
+  String get legal_link_mosque_terms => 'Cami Ortaklık Koşulları';
+
+  @override
+  String get legal_link_dpa => 'Veri İşleme Sözleşmesi';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'Onayınız kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get profile_section_nour => 'Bilgi ve yasal';
+
+  @override
+  String get profile_community_guidelines => 'Topluluk kuralları';
+
+  @override
+  String get profile_subscription_terms => 'Abonelik koşulları';
+
+  @override
+  String get profile_donation_terms => 'Bağış koşulları';
+
+  @override
+  String get profile_subprocessors => 'Veri işleyenler';
+
+  @override
+  String get profile_legal_notice => 'Yasal bildirim';
+
+  @override
+  String get profile_mosque_terms => 'Cami ortaklık koşulları';
+
+  @override
+  String get profile_mosque_dpa => 'Veri işleme sözleşmesi';
 }
