@@ -1859,5 +1859,22 @@
   "paywall_timeline_today_desc": "Accès complet à Nour Premium",
   "paywall_timeline_day": "Jour {day}",
   "paywall_timeline_reminder_desc": "Nous vous envoyons un rappel",
-  "paywall_timeline_billing_desc": "Début de l'abonnement. Annulable à tout moment avant."
+  "paywall_timeline_billing_desc": "Début de l'abonnement. Annulable à tout moment avant.",
+  "legal_consent_terms_user": "J'ai au moins 15 ans (ou l'autorisation de mes parents), j'accepte les {terms} et j'ai lu la {privacy}.",
+  "legal_consent_terms_mosque": "Je suis habilité(e) à représenter cette mosquée. J'accepte les {terms}, les {mosqueTerms} et l'{dpa}, et j'ai lu la {privacy}.",
+  "legal_consent_religious_data": "Je consens explicitement à ce que Nour traite les données liées à ma pratique religieuse (dhikr, lecture du Coran, mosquées suivies, dons) pour faire fonctionner l'application, comme décrit dans la {privacy}. Je peux retirer ce consentement à tout moment.",
+  "legal_consent_required": "Veuillez cocher les cases pour continuer.",
+  "legal_link_terms": "Conditions d'utilisation",
+  "legal_link_privacy": "Politique de confidentialité",
+  "legal_link_mosque_terms": "Conditions Partenaires Mosquées",
+  "legal_link_dpa": "Accord de traitement des données",
+  "error_api_legal_accept_failed": "Impossible d'enregistrer votre acceptation. Vérifiez votre connexion et réessayez.",
+  "profile_section_nour": "Informations et mentions légales",
+  "profile_community_guidelines": "Règles de la communauté",
+  "profile_subscription_terms": "Conditions d'abonnement",
+  "profile_donation_terms": "Conditions des dons",
+  "profile_subprocessors": "Sous-traitants",
+  "profile_legal_notice": "Mentions légales",
+  "profile_mosque_terms": "Conditions partenaires mosquées",
+  "profile_mosque_dpa": "Accord de traitement des données"
 }

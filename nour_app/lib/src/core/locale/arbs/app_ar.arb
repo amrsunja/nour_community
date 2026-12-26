@@ -1732,5 +1732,22 @@
   "paywall_timeline_today_desc": "وصول كامل إلى نور بريميوم",
   "paywall_timeline_day": "اليوم {day}",
   "paywall_timeline_reminder_desc": "نرسل لك تذكيرًا",
-  "paywall_timeline_billing_desc": "يبدأ اشتراكك. يمكنك الإلغاء في أي وقت قبل ذلك."
+  "paywall_timeline_billing_desc": "يبدأ اشتراكك. يمكنك الإلغاء في أي وقت قبل ذلك.",
+  "legal_consent_terms_user": "عمري 15 عامًا على الأقل (أو لديّ إذن والديّ)، وأوافق على {terms} وقد قرأت {privacy}.",
+  "legal_consent_terms_mosque": "أنا مخوَّل بتمثيل هذا المسجد. أوافق على {terms} و{mosqueTerms} و{dpa}، وقد قرأت {privacy}.",
+  "legal_consent_religious_data": "أوافق صراحةً على أن تعالج Nour البيانات المتعلقة بممارستي الدينية (الذكر، قراءة القرآن، المساجد المتابَعة، التبرعات) لتشغيل التطبيق، كما هو موضح في {privacy}. ويمكنني سحب هذه الموافقة في أي وقت.",
+  "legal_consent_required": "يرجى تحديد المربعات للمتابعة.",
+  "legal_link_terms": "شروط الاستخدام",
+  "legal_link_privacy": "سياسة الخصوصية",
+  "legal_link_mosque_terms": "شروط شراكة المساجد",
+  "legal_link_dpa": "اتفاقية معالجة البيانات",
+  "error_api_legal_accept_failed": "تعذّر حفظ موافقتك. تحقق من اتصالك وحاول مرة أخرى.",
+  "profile_section_nour": "معلومات وشؤون قانونية",
+  "profile_community_guidelines": "إرشادات المجتمع",
+  "profile_subscription_terms": "شروط الاشتراك",
+  "profile_donation_terms": "شروط التبرعات",
+  "profile_subprocessors": "معالجو البيانات",
+  "profile_legal_notice": "الإشعار القانوني",
+  "profile_mosque_terms": "شروط شراكة المساجد",
+  "profile_mosque_dpa": "اتفاقية معالجة البيانات"
 }

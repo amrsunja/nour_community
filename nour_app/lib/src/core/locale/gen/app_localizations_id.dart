@@ -5617,4 +5617,67 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get paywall_timeline_billing_desc =>
       'Langganan dimulai. Bisa dibatalkan kapan saja sebelumnya.';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'Saya berusia minimal 15 tahun (atau memiliki izin orang tua), saya menerima $terms dan telah membaca $privacy.';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'Saya berwenang mewakili masjid ini. Saya menerima $terms, $mosqueTerms, dan $dpa, serta telah membaca $privacy.';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'Saya secara tegas menyetujui Nour memproses data tentang praktik keagamaan saya (dzikir, membaca Al-Qur\'an, masjid yang diikuti, donasi) untuk menjalankan aplikasi, sebagaimana dijelaskan dalam $privacy. Saya dapat menarik persetujuan ini kapan saja.';
+  }
+
+  @override
+  String get legal_consent_required => 'Centang kotak untuk melanjutkan.';
+
+  @override
+  String get legal_link_terms => 'Ketentuan Penggunaan';
+
+  @override
+  String get legal_link_privacy => 'Kebijakan Privasi';
+
+  @override
+  String get legal_link_mosque_terms => 'Ketentuan Mitra Masjid';
+
+  @override
+  String get legal_link_dpa => 'Perjanjian Pemrosesan Data';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'Persetujuan Anda tidak dapat disimpan. Periksa koneksi Anda dan coba lagi.';
+
+  @override
+  String get profile_section_nour => 'Informasi & hukum';
+
+  @override
+  String get profile_community_guidelines => 'Pedoman komunitas';
+
+  @override
+  String get profile_subscription_terms => 'Ketentuan langganan';
+
+  @override
+  String get profile_donation_terms => 'Ketentuan donasi';
+
+  @override
+  String get profile_subprocessors => 'Pemroses data';
+
+  @override
+  String get profile_legal_notice => 'Pemberitahuan hukum';
+
+  @override
+  String get profile_mosque_terms => 'Ketentuan mitra masjid';
+
+  @override
+  String get profile_mosque_dpa => 'Perjanjian pemrosesan data';
 }

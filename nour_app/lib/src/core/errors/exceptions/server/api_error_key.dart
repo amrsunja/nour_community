@@ -214,4 +214,7 @@ enum ApiErrorKey {
   qhAttemptClosed,
   qhLoadFailed,
   qhActionFailed,
+
+  // Legal acceptance (onboarding profile type)
+  legalAcceptFailed,
 }

@@ -190,6 +190,19 @@ class MosqueSettingsPage extends HookConsumerWidget {
                           title: l10n.profile_terms_of_use,
                         ),
                       ),
+                      for (final (icon, label, url) in [
+                        (Icons.handshake_outlined, l10n.profile_mosque_terms, kMosqueTermsUrl),
+                        (Icons.shield_outlined, l10n.profile_mosque_dpa, kMosqueDpaUrl),
+                        (Icons.volunteer_activism_outlined, l10n.profile_donation_terms, kDonationTermsUrl),
+                        (Icons.groups_outlined, l10n.profile_community_guidelines, kCommunityGuidelinesUrl),
+                        (Icons.dns_outlined, l10n.profile_subprocessors, kSubprocessorsUrl),
+                        (Icons.gavel_outlined, l10n.profile_legal_notice, kLegalNoticeUrl),
+                      ])
+                        ProfileMenuRow(
+                          icon: icon,
+                          label: label,
+                          onTap: () => nav.toWebView(url: url, title: label),
+                        ),
                       // A mosque account is never anonymous (§3.1), but keep
                       // the same guard as ProfilePage.
                       if (!session.isAnonymous)

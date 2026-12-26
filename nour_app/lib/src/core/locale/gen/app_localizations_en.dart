@@ -5604,4 +5604,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paywall_timeline_billing_desc =>
       'Your subscription starts. Cancel anytime before.';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'I am at least 15 years old (or have my parents\' permission), I accept the $terms and I have read the $privacy.';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'I am authorised to represent this mosque. I accept the $terms, the $mosqueTerms and the $dpa, and I have read the $privacy.';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'I explicitly consent to Nour processing data about my religious practice (dhikr, Quran reading, mosques followed, donations) to run the app, as described in the $privacy. I can withdraw this consent at any time.';
+  }
+
+  @override
+  String get legal_consent_required => 'Please tick the boxes to continue.';
+
+  @override
+  String get legal_link_terms => 'Terms of Use';
+
+  @override
+  String get legal_link_privacy => 'Privacy Policy';
+
+  @override
+  String get legal_link_mosque_terms => 'Mosque Partner Terms';
+
+  @override
+  String get legal_link_dpa => 'Data Processing Agreement';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'We couldn\'t save your acceptance. Check your connection and try again.';
+
+  @override
+  String get profile_section_nour => 'Information & legal';
+
+  @override
+  String get profile_community_guidelines => 'Community guidelines';
+
+  @override
+  String get profile_subscription_terms => 'Subscription terms';
+
+  @override
+  String get profile_donation_terms => 'Donation terms';
+
+  @override
+  String get profile_subprocessors => 'Data processors';
+
+  @override
+  String get profile_legal_notice => 'Legal notice';
+
+  @override
+  String get profile_mosque_terms => 'Mosque partner terms';
+
+  @override
+  String get profile_mosque_dpa => 'Data processing agreement';
 }

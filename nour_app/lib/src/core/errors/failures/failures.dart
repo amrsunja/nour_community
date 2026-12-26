@@ -407,6 +407,9 @@ class ServerFailure extends Failure {
         return l.error_api_qh_load_failed;
       case ApiErrorKey.qhActionFailed:
         return l.error_api_qh_action_failed;
+      // Legal acceptance (onboarding profile type)
+      case ApiErrorKey.legalAcceptFailed:
+        return l.error_api_legal_accept_failed;
     }
   }
 }

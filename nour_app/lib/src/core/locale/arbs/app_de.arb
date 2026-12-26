@@ -1732,5 +1732,22 @@
   "paywall_timeline_today_desc": "Voller Zugriff auf Nour Premium",
   "paywall_timeline_day": "Tag {day}",
   "paywall_timeline_reminder_desc": "Wir senden dir eine Erinnerung",
-  "paywall_timeline_billing_desc": "Dein Abo beginnt. Vorher jederzeit kündbar."
+  "paywall_timeline_billing_desc": "Dein Abo beginnt. Vorher jederzeit kündbar.",
+  "legal_consent_terms_user": "Ich bin mindestens 15 Jahre alt (oder habe die Erlaubnis meiner Eltern), akzeptiere die {terms} und habe die {privacy} gelesen.",
+  "legal_consent_terms_mosque": "Ich bin befugt, diese Moschee zu vertreten. Ich akzeptiere die {terms}, die {mosqueTerms} und den {dpa} und habe die {privacy} gelesen.",
+  "legal_consent_religious_data": "Ich willige ausdrücklich ein, dass Nour Daten über meine religiöse Praxis (Dhikr, Koranlesen, gefolgte Moscheen, Spenden) zum Betrieb der App verarbeitet, wie in der {privacy} beschrieben. Ich kann diese Einwilligung jederzeit widerrufen.",
+  "legal_consent_required": "Bitte setze die Häkchen, um fortzufahren.",
+  "legal_link_terms": "Nutzungsbedingungen",
+  "legal_link_privacy": "Datenschutzerklärung",
+  "legal_link_mosque_terms": "Partnerbedingungen für Moscheen",
+  "legal_link_dpa": "Auftragsverarbeitungsvertrag",
+  "error_api_legal_accept_failed": "Deine Zustimmung konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
+  "profile_section_nour": "Informationen & Rechtliches",
+  "profile_community_guidelines": "Community-Richtlinien",
+  "profile_subscription_terms": "Abonnementbedingungen",
+  "profile_donation_terms": "Spendenbedingungen",
+  "profile_subprocessors": "Auftragsverarbeiter",
+  "profile_legal_notice": "Impressum",
+  "profile_mosque_terms": "Partnerbedingungen für Moscheen",
+  "profile_mosque_dpa": "Auftragsverarbeitungsvertrag"
 }

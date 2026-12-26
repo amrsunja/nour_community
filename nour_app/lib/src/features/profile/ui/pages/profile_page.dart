@@ -229,14 +229,14 @@ class ProfilePage extends HookConsumerWidget {
                   ),
                   const UISpace.vert(24),
 
-                  // ---------- Account ----------
+                  // ---------- Nour: info, support, legal (nour-community.com) ----------
                   ProfileSection(
-                    title: l10n.profile_account,
+                    title: l10n.profile_section_nour,
                     children: [
                       ProfileMenuRow(
-                        icon: Icons.person_outline,
-                        label: l10n.profile_account_information,
-                        onTap: () => nav.toAccountInformation(),
+                        icon: Icons.info_outline,
+                        label: l10n.profile_about,
+                        onTap: () => nav.toWebView(url: kAboutSawmUrl, title: l10n.profile_about),
                       ),
                       ProfileMenuRow(
                         icon: Icons.help_outline,
@@ -246,29 +246,32 @@ class ProfilePage extends HookConsumerWidget {
                           subject: kSupportSubject,
                         ),
                       ),
-                      ProfileMenuRow(
-                        icon: Icons.info_outline,
-                        label: l10n.profile_about,
-                        onTap: () => nav.toWebView(
-                          url: kAboutSawmUrl,
-                          title: l10n.profile_about,
+                      for (final (icon, label, url) in [
+                        (Icons.groups_outlined, l10n.profile_community_guidelines, kCommunityGuidelinesUrl),
+                        (Icons.privacy_tip_outlined, l10n.profile_privacy_policy, kPrivacyPolicyUrl),
+                        (Icons.description_outlined, l10n.profile_terms_of_use, kTermsOfUseUrl),
+                        (Icons.receipt_long_outlined, l10n.profile_subscription_terms, kSubscriptionTermsUrl),
+                        (Icons.volunteer_activism_outlined, l10n.profile_donation_terms, kDonationTermsUrl),
+                        (Icons.dns_outlined, l10n.profile_subprocessors, kSubprocessorsUrl),
+                        (Icons.gavel_outlined, l10n.profile_legal_notice, kLegalNoticeUrl),
+                      ])
+                        ProfileMenuRow(
+                          icon: icon,
+                          label: label,
+                          onTap: () => nav.toWebView(url: url, title: label),
                         ),
-                      ),
+                    ],
+                  ),
+                  const UISpace.vert(24),
+
+                  // ---------- Account ----------
+                  ProfileSection(
+                    title: l10n.profile_account,
+                    children: [
                       ProfileMenuRow(
-                        icon: Icons.privacy_tip_outlined,
-                        label: l10n.profile_privacy_policy,
-                        onTap: () => nav.toWebView(
-                          url: kPrivacyPolicyUrl,
-                          title: l10n.profile_privacy_policy,
-                        ),
-                      ),
-                      ProfileMenuRow(
-                        icon: Icons.description_outlined,
-                        label: l10n.profile_terms_of_use,
-                        onTap: () => nav.toWebView(
-                          url: kTermsOfUseUrl,
-                          title: l10n.profile_terms_of_use,
-                        ),
+                        icon: Icons.person_outline,
+                        label: l10n.profile_account_information,
+                        onTap: () => nav.toAccountInformation(),
                       ),
                       // Logout only applies to a permanent (connected) account.
                       if (!session.isAnonymous)

@@ -1732,5 +1732,22 @@
   "paywall_timeline_today_desc": "Volledige toegang tot Nour Premium",
   "paywall_timeline_day": "Dag {day}",
   "paywall_timeline_reminder_desc": "We sturen je een herinnering",
-  "paywall_timeline_billing_desc": "Je abonnement begint. Daarvoor altijd opzegbaar."
+  "paywall_timeline_billing_desc": "Je abonnement begint. Daarvoor altijd opzegbaar.",
+  "legal_consent_terms_user": "Ik ben minstens 15 jaar oud (of heb toestemming van mijn ouders), ik accepteer de {terms} en ik heb het {privacy} gelezen.",
+  "legal_consent_terms_mosque": "Ik ben bevoegd om deze moskee te vertegenwoordigen. Ik accepteer de {terms}, de {mosqueTerms} en de {dpa}, en ik heb het {privacy} gelezen.",
+  "legal_consent_religious_data": "Ik geef uitdrukkelijk toestemming dat Nour gegevens over mijn religieuze praktijk (dhikr, Koran lezen, gevolgde moskeeën, donaties) verwerkt om de app te laten werken, zoals beschreven in het {privacy}. Ik kan deze toestemming altijd intrekken.",
+  "legal_consent_required": "Vink de vakjes aan om door te gaan.",
+  "legal_link_terms": "Gebruiksvoorwaarden",
+  "legal_link_privacy": "Privacybeleid",
+  "legal_link_mosque_terms": "Partnervoorwaarden voor moskeeën",
+  "legal_link_dpa": "Verwerkersovereenkomst",
+  "error_api_legal_accept_failed": "We konden je akkoord niet opslaan. Controleer je verbinding en probeer het opnieuw.",
+  "profile_section_nour": "Informatie & juridisch",
+  "profile_community_guidelines": "Communityrichtlijnen",
+  "profile_subscription_terms": "Abonnementsvoorwaarden",
+  "profile_donation_terms": "Donatievoorwaarden",
+  "profile_subprocessors": "Verwerkers",
+  "profile_legal_notice": "Juridische kennisgeving",
+  "profile_mosque_terms": "Partnervoorwaarden voor moskeeën",
+  "profile_mosque_dpa": "Verwerkersovereenkomst"
 }

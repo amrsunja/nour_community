@@ -5597,4 +5597,67 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get paywall_timeline_billing_desc =>
       'আপনার সাবস্ক্রিপশন শুরু হয়। তার আগে যেকোনো সময় বাতিল করুন।';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'আমার বয়স কমপক্ষে ১৫ বছর (অথবা আমার বাবা-মায়ের অনুমতি আছে), আমি $terms গ্রহণ করছি এবং $privacy পড়েছি।';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'আমি এই মসজিদের প্রতিনিধিত্ব করার জন্য অনুমোদিত। আমি $terms, $mosqueTerms এবং $dpa গ্রহণ করছি, এবং $privacy পড়েছি।';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'অ্যাপটি চালানোর জন্য Nour আমার ধর্মীয় চর্চা সম্পর্কিত ডেটা (জিকির, কুরআন পাঠ, অনুসরণ করা মসজিদ, দান) $privacy-তে বর্ণিত অনুযায়ী প্রক্রিয়া করবে, এতে আমি স্পষ্টভাবে সম্মতি দিচ্ছি। আমি যেকোনো সময় এই সম্মতি প্রত্যাহার করতে পারি।';
+  }
+
+  @override
+  String get legal_consent_required => 'চালিয়ে যেতে বক্সগুলোতে টিক দিন।';
+
+  @override
+  String get legal_link_terms => 'ব্যবহারের শর্তাবলি';
+
+  @override
+  String get legal_link_privacy => 'গোপনীয়তা নীতি';
+
+  @override
+  String get legal_link_mosque_terms => 'মসজিদ অংশীদার শর্তাবলি';
+
+  @override
+  String get legal_link_dpa => 'ডেটা প্রক্রিয়াকরণ চুক্তি';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'আপনার সম্মতি সংরক্ষণ করা যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+
+  @override
+  String get profile_section_nour => 'তথ্য ও আইনি';
+
+  @override
+  String get profile_community_guidelines => 'কমিউনিটি নির্দেশিকা';
+
+  @override
+  String get profile_subscription_terms => 'সাবস্ক্রিপশনের শর্তাবলি';
+
+  @override
+  String get profile_donation_terms => 'দানের শর্তাবলি';
+
+  @override
+  String get profile_subprocessors => 'ডেটা প্রসেসর';
+
+  @override
+  String get profile_legal_notice => 'আইনি নোটিশ';
+
+  @override
+  String get profile_mosque_terms => 'মসজিদ অংশীদার শর্তাবলি';
+
+  @override
+  String get profile_mosque_dpa => 'ডেটা প্রক্রিয়াকরণ চুক্তি';
 }

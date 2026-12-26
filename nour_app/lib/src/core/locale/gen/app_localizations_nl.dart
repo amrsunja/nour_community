@@ -5621,4 +5621,67 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get paywall_timeline_billing_desc =>
       'Je abonnement begint. Daarvoor altijd opzegbaar.';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'Ik ben minstens 15 jaar oud (of heb toestemming van mijn ouders), ik accepteer de $terms en ik heb het $privacy gelezen.';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'Ik ben bevoegd om deze moskee te vertegenwoordigen. Ik accepteer de $terms, de $mosqueTerms en de $dpa, en ik heb het $privacy gelezen.';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'Ik geef uitdrukkelijk toestemming dat Nour gegevens over mijn religieuze praktijk (dhikr, Koran lezen, gevolgde moskeeën, donaties) verwerkt om de app te laten werken, zoals beschreven in het $privacy. Ik kan deze toestemming altijd intrekken.';
+  }
+
+  @override
+  String get legal_consent_required => 'Vink de vakjes aan om door te gaan.';
+
+  @override
+  String get legal_link_terms => 'Gebruiksvoorwaarden';
+
+  @override
+  String get legal_link_privacy => 'Privacybeleid';
+
+  @override
+  String get legal_link_mosque_terms => 'Partnervoorwaarden voor moskeeën';
+
+  @override
+  String get legal_link_dpa => 'Verwerkersovereenkomst';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'We konden je akkoord niet opslaan. Controleer je verbinding en probeer het opnieuw.';
+
+  @override
+  String get profile_section_nour => 'Informatie & juridisch';
+
+  @override
+  String get profile_community_guidelines => 'Communityrichtlijnen';
+
+  @override
+  String get profile_subscription_terms => 'Abonnementsvoorwaarden';
+
+  @override
+  String get profile_donation_terms => 'Donatievoorwaarden';
+
+  @override
+  String get profile_subprocessors => 'Verwerkers';
+
+  @override
+  String get profile_legal_notice => 'Juridische kennisgeving';
+
+  @override
+  String get profile_mosque_terms => 'Partnervoorwaarden voor moskeeën';
+
+  @override
+  String get profile_mosque_dpa => 'Verwerkersovereenkomst';
 }

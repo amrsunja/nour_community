@@ -9887,6 +9887,113 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your subscription starts. Cancel anytime before.'**
   String get paywall_timeline_billing_desc;
+
+  /// No description provided for @legal_consent_terms_user.
+  ///
+  /// In en, this message translates to:
+  /// **'I am at least 15 years old (or have my parents\' permission), I accept the {terms} and I have read the {privacy}.'**
+  String legal_consent_terms_user(String terms, String privacy);
+
+  /// No description provided for @legal_consent_terms_mosque.
+  ///
+  /// In en, this message translates to:
+  /// **'I am authorised to represent this mosque. I accept the {terms}, the {mosqueTerms} and the {dpa}, and I have read the {privacy}.'**
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  );
+
+  /// No description provided for @legal_consent_religious_data.
+  ///
+  /// In en, this message translates to:
+  /// **'I explicitly consent to Nour processing data about my religious practice (dhikr, Quran reading, mosques followed, donations) to run the app, as described in the {privacy}. I can withdraw this consent at any time.'**
+  String legal_consent_religious_data(String privacy);
+
+  /// No description provided for @legal_consent_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Please tick the boxes to continue.'**
+  String get legal_consent_required;
+
+  /// No description provided for @legal_link_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get legal_link_terms;
+
+  /// No description provided for @legal_link_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get legal_link_privacy;
+
+  /// No description provided for @legal_link_mosque_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosque Partner Terms'**
+  String get legal_link_mosque_terms;
+
+  /// No description provided for @legal_link_dpa.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Processing Agreement'**
+  String get legal_link_dpa;
+
+  /// No description provided for @error_api_legal_accept_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t save your acceptance. Check your connection and try again.'**
+  String get error_api_legal_accept_failed;
+
+  /// No description provided for @profile_section_nour.
+  ///
+  /// In en, this message translates to:
+  /// **'Information & legal'**
+  String get profile_section_nour;
+
+  /// No description provided for @profile_community_guidelines.
+  ///
+  /// In en, this message translates to:
+  /// **'Community guidelines'**
+  String get profile_community_guidelines;
+
+  /// No description provided for @profile_subscription_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription terms'**
+  String get profile_subscription_terms;
+
+  /// No description provided for @profile_donation_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation terms'**
+  String get profile_donation_terms;
+
+  /// No description provided for @profile_subprocessors.
+  ///
+  /// In en, this message translates to:
+  /// **'Data processors'**
+  String get profile_subprocessors;
+
+  /// No description provided for @profile_legal_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal notice'**
+  String get profile_legal_notice;
+
+  /// No description provided for @profile_mosque_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosque partner terms'**
+  String get profile_mosque_terms;
+
+  /// No description provided for @profile_mosque_dpa.
+  ///
+  /// In en, this message translates to:
+  /// **'Data processing agreement'**
+  String get profile_mosque_dpa;
 }
 
 class _AppLocalizationsDelegate

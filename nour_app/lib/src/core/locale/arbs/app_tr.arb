@@ -1732,5 +1732,22 @@
   "paywall_timeline_today_desc": "Nour Premium'a tam erişim",
   "paywall_timeline_day": "{day}. gün",
   "paywall_timeline_reminder_desc": "Sana bir hatırlatma gönderiyoruz",
-  "paywall_timeline_billing_desc": "Aboneliğin başlar. Öncesinde istediğin zaman iptal et."
+  "paywall_timeline_billing_desc": "Aboneliğin başlar. Öncesinde istediğin zaman iptal et.",
+  "legal_consent_terms_user": "En az 15 yaşındayım (veya ebeveynlerimin izni var), {terms} metnini kabul ediyorum ve {privacy} metnini okudum.",
+  "legal_consent_terms_mosque": "Bu camiyi temsil etmeye yetkiliyim. {terms}, {mosqueTerms} ve {dpa} metinlerini kabul ediyorum ve {privacy} metnini okudum.",
+  "legal_consent_religious_data": "Nour'un, uygulamayı çalıştırmak için dini pratiğime ilişkin verileri (zikir, Kuran okuma, takip edilen camiler, bağışlar) {privacy} metninde açıklandığı şekilde işlemesine açıkça rıza veriyorum. Bu rızayı istediğim zaman geri çekebilirim.",
+  "legal_consent_required": "Devam etmek için kutuları işaretleyin.",
+  "legal_link_terms": "Kullanım Koşulları",
+  "legal_link_privacy": "Gizlilik Politikası",
+  "legal_link_mosque_terms": "Cami Ortaklık Koşulları",
+  "legal_link_dpa": "Veri İşleme Sözleşmesi",
+  "error_api_legal_accept_failed": "Onayınız kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+  "profile_section_nour": "Bilgi ve yasal",
+  "profile_community_guidelines": "Topluluk kuralları",
+  "profile_subscription_terms": "Abonelik koşulları",
+  "profile_donation_terms": "Bağış koşulları",
+  "profile_subprocessors": "Veri işleyenler",
+  "profile_legal_notice": "Yasal bildirim",
+  "profile_mosque_terms": "Cami ortaklık koşulları",
+  "profile_mosque_dpa": "Veri işleme sözleşmesi"
 }

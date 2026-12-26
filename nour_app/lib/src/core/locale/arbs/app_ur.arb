@@ -1732,5 +1732,22 @@
   "paywall_timeline_today_desc": "نور پریمیم تک مکمل رسائی",
   "paywall_timeline_day": "دن {day}",
   "paywall_timeline_reminder_desc": "ہم آپ کو یاد دہانی بھیجیں گے",
-  "paywall_timeline_billing_desc": "آپ کی رکنیت شروع ہوتی ہے۔ اس سے پہلے کسی بھی وقت منسوخ کریں۔"
+  "paywall_timeline_billing_desc": "آپ کی رکنیت شروع ہوتی ہے۔ اس سے پہلے کسی بھی وقت منسوخ کریں۔",
+  "legal_consent_terms_user": "میری عمر کم از کم 15 سال ہے (یا مجھے والدین کی اجازت حاصل ہے)، میں {terms} قبول کرتا/کرتی ہوں اور میں نے {privacy} پڑھ لی ہے۔",
+  "legal_consent_terms_mosque": "میں اس مسجد کی نمائندگی کا مجاز ہوں۔ میں {terms}، {mosqueTerms} اور {dpa} قبول کرتا/کرتی ہوں، اور میں نے {privacy} پڑھ لی ہے۔",
+  "legal_consent_religious_data": "میں واضح طور پر رضامندی دیتا/دیتی ہوں کہ Nour ایپ چلانے کے لیے میری دینی عبادات سے متعلق ڈیٹا (ذکر، قرآن کی تلاوت، فالو کی گئی مساجد، عطیات) پر کارروائی کرے، جیسا کہ {privacy} میں بیان کیا گیا ہے۔ میں یہ رضامندی کسی بھی وقت واپس لے سکتا/سکتی ہوں۔",
+  "legal_consent_required": "جاری رکھنے کے لیے خانوں پر نشان لگائیں۔",
+  "legal_link_terms": "شرائطِ استعمال",
+  "legal_link_privacy": "رازداری کی پالیسی",
+  "legal_link_mosque_terms": "مسجد پارٹنر کی شرائط",
+  "legal_link_dpa": "ڈیٹا پروسیسنگ معاہدہ",
+  "error_api_legal_accept_failed": "آپ کی منظوری محفوظ نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
+  "profile_section_nour": "معلومات اور قانونی",
+  "profile_community_guidelines": "کمیونٹی کے رہنما اصول",
+  "profile_subscription_terms": "سبسکرپشن کی شرائط",
+  "profile_donation_terms": "عطیات کی شرائط",
+  "profile_subprocessors": "ڈیٹا پروسیسرز",
+  "profile_legal_notice": "قانونی نوٹس",
+  "profile_mosque_terms": "مسجد پارٹنر کی شرائط",
+  "profile_mosque_dpa": "ڈیٹا پروسیسنگ معاہدہ"
 }
