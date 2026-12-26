@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home widget texts used before the app wrote its snapshot (same as the ARB files). -->
+<resources>
+    <string name="widget_next_prayer">Следующий намаз</string>
+    <string name="widget_refresh_title">Время намаза нужно обновить</string>
+    <string name="widget_refresh_cta">Открыть Nour</string>
+    <string name="widget_unlock_title">Время намаза с одного взгляда</string>
+    <string name="widget_unlock_cta">Открыть с Premium</string>
+    <string name="widget_prayer_description">Следующий намаз и оставшееся время.</string>
+</resources>

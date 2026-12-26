@@ -1766,5 +1766,9 @@
   "quran_player_now_playing": "Şimdi çalıyor",
   "quran_player_basmala": "Besmele",
   "quran_player_ayah_of": "Ayet {current} / {total}",
-  "quran_player_volume": "Ses seviyesi"
+  "quran_player_volume": "Ses seviyesi",
+  "home_widget_unlock_title": "Namaz vakitleri bir bakışta",
+  "home_widget_unlock_cta": "Premium ile aç",
+  "home_widget_refresh_title": "Namaz vakitlerin güncellenmeli",
+  "home_widget_refresh_cta": "Nour'u aç"
 }

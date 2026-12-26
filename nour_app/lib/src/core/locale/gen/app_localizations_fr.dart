@@ -5787,4 +5787,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'Volume';
+
+  @override
+  String get home_widget_unlock_title => 'Vos prières en un coup d\'œil';
+
+  @override
+  String get home_widget_unlock_cta => 'Débloquer avec Premium';
+
+  @override
+  String get home_widget_refresh_title =>
+      'Vos horaires de prière sont à actualiser';
+
+  @override
+  String get home_widget_refresh_cta => 'Ouvrir Nour';
 }

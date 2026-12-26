@@ -15,6 +15,7 @@ import 'package:nour/src/features/settings/ui/state_management/settings_provider
 
 import 'core/utils/enums/app_theme_type.dart';
 import 'core/utils/extensions/build_context_extensions.dart';
+import 'features/home_widgets/ui/state_management/home_widgets_provider.dart';
 import 'features/notifications/ui/state_management/notifications_provider.dart';
 
 
@@ -36,9 +37,16 @@ class App extends StatefulHookConsumerWidget {
 
 class _AppState extends ConsumerState<App> with WidgetsBindingObserver {
 	@override
+	void didChangeAppLifecycleState(AppLifecycleState state) {
+		if (state == AppLifecycleState.resumed) ref.read(homeWidgetsProvider.notifier).onAppOpened();
+	}
+
+	@override
 	Widget build(BuildContext context) {
     // Listen to app events
     ref.watch(appEventsListenerProvider);
+    // Home-screen widgets: sync on every change they display
+    ref.watch(homeWidgetsListenerProvider);
 
 		final appSettings = ref.watch(settingsProvider).data;
 		final appRouter = ref.read(navigationServicesProvider);
@@ -53,7 +61,11 @@ class _AppState extends ConsumerState<App> with WidgetsBindingObserver {
 			  await ref.read(settingsProvider.notifier).initLocalSettings();
 			  // Reschedule against today's prayer times so the rolling 7-day
 			  // window stays accurate on every cold start (also loads settings).
-			  await ref.read(notificationsProvider.notifier).rescheduleAll();
+			  try {
+			    await ref.read(notificationsProvider.notifier).rescheduleAll();
+			  } finally {
+			    ref.read(homeWidgetsProvider.notifier).start();
+			  }
 			});
 
 			return null;

@@ -185,6 +185,37 @@
             android:exported="false"
             android:name="com.dexterous.flutterlocalnotifications.FlutterLocalNotificationsReceiver"/>
 
+        <!-- Home-screen widgets (docs/HOME_WIDGETS_IMPLEMENTATION.md §7) -->
+        <receiver
+            android:name=".widgets.PrayerSmallWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_next_prayer">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_prayer_small_info" />
+        </receiver>
+        <!-- Changes prayer on time with the app closed (home_widget doesn't declare it) -->
+        <receiver
+            android:name="es.antonborri.home_widget.HomeWidgetScheduledUpdateReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".widgets.ClockChangeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+
       <!-- Background audio playback (audio_service / just_audio_background) -->
       <service android:name="com.ryanheise.audioservice.AudioService"
           android:foregroundServiceType="mediaPlayback"

@@ -234,9 +234,10 @@ void main() {
     });
   });
 
-  group('widgets (reserved)', () {
+  group('widgets', () {
     test('/widget/{kind}', () {
       expect(p('$web/widget/daily-ayah'), const WidgetTarget('daily-ayah'));
+      expect(p('$web/widget/prayer'), const WidgetTarget('prayer'));
       expect(p('$web/widget'), isA<UnknownTarget>());
       expect(p('$web/widget/<x>'), isA<UnknownTarget>());
     });

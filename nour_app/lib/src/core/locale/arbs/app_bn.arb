@@ -1766,5 +1766,9 @@
   "quran_player_now_playing": "এখন চলছে",
   "quran_player_basmala": "বিসমিল্লাহ",
   "quran_player_ayah_of": "আয়াত {current} / {total}",
-  "quran_player_volume": "ভলিউম"
+  "quran_player_volume": "ভলিউম",
+  "home_widget_unlock_title": "এক নজরে নামাজের সময়",
+  "home_widget_unlock_cta": "Premium দিয়ে আনলক করুন",
+  "home_widget_refresh_title": "নামাজের সময় হালনাগাদ করা দরকার",
+  "home_widget_refresh_cta": "Nour খুলুন"
 }

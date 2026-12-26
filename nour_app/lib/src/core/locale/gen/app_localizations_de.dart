@@ -5778,4 +5778,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'Lautstärke';
+
+  @override
+  String get home_widget_unlock_title => 'Gebetszeiten auf einen Blick';
+
+  @override
+  String get home_widget_unlock_cta => 'Mit Premium freischalten';
+
+  @override
+  String get home_widget_refresh_title =>
+      'Deine Gebetszeiten müssen aktualisiert werden';
+
+  @override
+  String get home_widget_refresh_cta => 'Nour öffnen';
 }

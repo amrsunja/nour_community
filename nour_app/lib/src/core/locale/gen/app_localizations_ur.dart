@@ -5711,4 +5711,16 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'آواز';
+
+  @override
+  String get home_widget_unlock_title => 'نماز کے اوقات ایک نظر میں';
+
+  @override
+  String get home_widget_unlock_cta => 'Premium سے کھولیں';
+
+  @override
+  String get home_widget_refresh_title => 'نماز کے اوقات تازہ کرنے ہیں';
+
+  @override
+  String get home_widget_refresh_cta => 'Nour کھولیں';
 }

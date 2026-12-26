@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home widget texts used before the app wrote its snapshot (same as the ARB files). -->
+<resources>
+    <string name="widget_next_prayer">Sonraki namaz</string>
+    <string name="widget_refresh_title">Namaz vakitlerin güncellenmeli</string>
+    <string name="widget_refresh_cta">Nour\'u aç</string>
+    <string name="widget_unlock_title">Namaz vakitleri bir bakışta</string>
+    <string name="widget_unlock_cta">Premium ile aç</string>
+    <string name="widget_prayer_description">Sonraki namaz ve kalan süre.</string>
+</resources>

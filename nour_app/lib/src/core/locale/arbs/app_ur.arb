@@ -1766,5 +1766,9 @@
   "quran_player_now_playing": "ابھی چل رہا ہے",
   "quran_player_basmala": "بسم اللہ",
   "quran_player_ayah_of": "آیت {current} از {total}",
-  "quran_player_volume": "آواز"
+  "quran_player_volume": "آواز",
+  "home_widget_unlock_title": "نماز کے اوقات ایک نظر میں",
+  "home_widget_unlock_cta": "Premium سے کھولیں",
+  "home_widget_refresh_title": "نماز کے اوقات تازہ کرنے ہیں",
+  "home_widget_refresh_cta": "Nour کھولیں"
 }

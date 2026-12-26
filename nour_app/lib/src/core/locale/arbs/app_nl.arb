@@ -1766,5 +1766,9 @@
   "quran_player_now_playing": "Speelt nu",
   "quran_player_basmala": "Basmala",
   "quran_player_ayah_of": "Vers {current} van {total}",
-  "quran_player_volume": "Volume"
+  "quran_player_volume": "Volume",
+  "home_widget_unlock_title": "Gebedstijden in één oogopslag",
+  "home_widget_unlock_cta": "Ontgrendel met Premium",
+  "home_widget_refresh_title": "Je gebedstijden moeten worden bijgewerkt",
+  "home_widget_refresh_cta": "Open Nour"
 }

@@ -1766,5 +1766,9 @@
   "quran_player_now_playing": "Wird abgespielt",
   "quran_player_basmala": "Basmala",
   "quran_player_ayah_of": "Vers {current} von {total}",
-  "quran_player_volume": "Lautstärke"
+  "quran_player_volume": "Lautstärke",
+  "home_widget_unlock_title": "Gebetszeiten auf einen Blick",
+  "home_widget_unlock_cta": "Mit Premium freischalten",
+  "home_widget_refresh_title": "Deine Gebetszeiten müssen aktualisiert werden",
+  "home_widget_refresh_cta": "Nour öffnen"
 }

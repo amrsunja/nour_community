@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home widget texts used before the app wrote its snapshot (same as the ARB files). -->
+<resources>
+    <string name="widget_next_prayer">Shalat berikutnya</string>
+    <string name="widget_refresh_title">Waktu shalatmu perlu diperbarui</string>
+    <string name="widget_refresh_cta">Buka Nour</string>
+    <string name="widget_unlock_title">Waktu shalat sekilas pandang</string>
+    <string name="widget_unlock_cta">Buka dengan Premium</string>
+    <string name="widget_prayer_description">Shalat berikutnya dan sisa waktunya.</string>
+</resources>

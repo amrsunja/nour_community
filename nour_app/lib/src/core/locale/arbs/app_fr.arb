@@ -1893,5 +1893,9 @@
   "quran_player_now_playing": "En cours de lecture",
   "quran_player_basmala": "Basmala",
   "quran_player_ayah_of": "Verset {current} sur {total}",
-  "quran_player_volume": "Volume"
+  "quran_player_volume": "Volume",
+  "home_widget_unlock_title": "Vos prières en un coup d'œil",
+  "home_widget_unlock_cta": "Débloquer avec Premium",
+  "home_widget_refresh_title": "Vos horaires de prière sont à actualiser",
+  "home_widget_refresh_cta": "Ouvrir Nour"
 }

@@ -10,10 +10,14 @@ import '../../data/models/mosque_prayer_day_model.dart';
 import '../../data/mosque_repo.dart';
 
 /// Worshipper's principal / secondary mosque + the principal's prayer days
-/// (today .. +7) used by the prayer-times override (§9).
+/// (today .. +30) used by the prayer-times override (§9).
 class MyMosquesState extends Equatable {
   final bool isLoading;
   final bool loaded;
+
+  /// The last load failed, for the mosques or for the principal's days:
+  /// "no mosque" / "no schedule" is then unknown, not a fact.
+  final bool loadFailed;
   final MosqueModel? principal;
   final MosqueModel? secondary;
   final MyMosquePrayerDays? prayerDays;
@@ -21,6 +25,7 @@ class MyMosquesState extends Equatable {
   const MyMosquesState({
     this.isLoading = false,
     this.loaded = false,
+    this.loadFailed = false,
     this.principal,
     this.secondary,
     this.prayerDays,
@@ -41,6 +46,7 @@ class MyMosquesState extends Equatable {
   MyMosquesState copyWith({
     bool? isLoading,
     bool? loaded,
+    bool? loadFailed,
     MosqueModel? principal,
     MosqueModel? secondary,
     MyMosquePrayerDays? prayerDays,
@@ -49,13 +55,14 @@ class MyMosquesState extends Equatable {
       MyMosquesState(
         isLoading: isLoading ?? this.isLoading,
         loaded: loaded ?? this.loaded,
+        loadFailed: loadFailed ?? this.loadFailed,
         principal: clear ? null : (principal ?? this.principal),
         secondary: clear ? null : (secondary ?? this.secondary),
         prayerDays: clear ? null : (prayerDays ?? this.prayerDays),
       );
 
   @override
-  List<Object?> get props => [isLoading, loaded, principal, secondary, prayerDays?.mosqueId, prayerDays?.days.length, prayerDays?.days];
+  List<Object?> get props => [isLoading, loaded, loadFailed, principal, secondary, prayerDays?.mosqueId, prayerDays?.days.length, prayerDays?.days];
 }
 
 final myMosquesProvider = StateNotifierProvider<MyMosquesPresenter, MyMosquesState>((ref) {
@@ -83,15 +90,26 @@ class MyMosquesPresenter extends Presenter<MyMosquesState> {
         final principal = map[1];
         final secondary = map[2];
         MyMosquePrayerDays? days;
+        var daysFailed = false;
         if (principal != null) {
-          final d = await repo.getMyMosquePrayerDays(days: 8);
-          days = d.when((v) => v, (_) => null);
+          final d = await repo.getMyMosquePrayerDays(days: 30);
+          days = d.when((v) => v, (_) {
+            daysFailed = true;
+            return null;
+          });
         }
-        state = MyMosquesState(isLoading: false, loaded: true, principal: principal, secondary: secondary, prayerDays: days);
+        state = MyMosquesState(
+          isLoading: false,
+          loaded: true,
+          loadFailed: daysFailed,
+          principal: principal,
+          secondary: secondary,
+          prayerDays: days,
+        );
         _lastLoad = DateTime.now();
       },
       (error) async {
-        state = state.copyWith(isLoading: false, loaded: true);
+        state = state.copyWith(isLoading: false, loaded: true, loadFailed: true);
       },
     );
   }

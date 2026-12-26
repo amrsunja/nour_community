@@ -5738,4 +5738,16 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'Kelantangan';
+
+  @override
+  String get home_widget_unlock_title => 'Waktu solat sepintas lalu';
+
+  @override
+  String get home_widget_unlock_cta => 'Buka dengan Premium';
+
+  @override
+  String get home_widget_refresh_title => 'Waktu solat anda perlu dikemas kini';
+
+  @override
+  String get home_widget_refresh_cta => 'Buka Nour';
 }

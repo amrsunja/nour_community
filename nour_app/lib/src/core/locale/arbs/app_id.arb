@@ -1766,5 +1766,9 @@
   "quran_player_now_playing": "Sedang diputar",
   "quran_player_basmala": "Basmalah",
   "quran_player_ayah_of": "Ayat {current} dari {total}",
-  "quran_player_volume": "Volume"
+  "quran_player_volume": "Volume",
+  "home_widget_unlock_title": "Waktu shalat sekilas pandang",
+  "home_widget_unlock_cta": "Buka dengan Premium",
+  "home_widget_refresh_title": "Waktu shalatmu perlu diperbarui",
+  "home_widget_refresh_cta": "Buka Nour"
 }

@@ -5752,4 +5752,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'Громкость';
+
+  @override
+  String get home_widget_unlock_title => 'Время намаза с одного взгляда';
+
+  @override
+  String get home_widget_unlock_cta => 'Открыть с Premium';
+
+  @override
+  String get home_widget_refresh_title => 'Время намаза нужно обновить';
+
+  @override
+  String get home_widget_refresh_cta => 'Открыть Nour';
 }

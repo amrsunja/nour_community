@@ -5657,4 +5657,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'مستوى الصوت';
+
+  @override
+  String get home_widget_unlock_title => 'أوقات الصلاة في لمحة';
+
+  @override
+  String get home_widget_unlock_cta => 'افتح مع Premium';
+
+  @override
+  String get home_widget_refresh_title => 'أوقات صلاتك تحتاج إلى تحديث';
+
+  @override
+  String get home_widget_refresh_cta => 'افتح Nour';
 }

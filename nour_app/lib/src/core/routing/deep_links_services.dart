@@ -124,8 +124,11 @@ class DeepLinksServices {
 
     switch (target) {
       case HomeTarget():
-      case WidgetTarget(): // reserved for the native widgets project
         nav.navigateToHome();
+
+      // ── Home-screen widgets ─────────────────────────────────────────────
+      case WidgetTarget(:final kind):
+        kind == 'prayer' ? nav.toPrayerTimes() : nav.navigateToHome();
 
       case UnknownTarget(:final path):
         talker.info('deeplink_unhandled ${_redact(path)}');

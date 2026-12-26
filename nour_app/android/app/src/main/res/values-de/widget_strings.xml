@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home widget texts used before the app wrote its snapshot (same as the ARB files). -->
+<resources>
+    <string name="widget_next_prayer">Nächstes Gebet</string>
+    <string name="widget_refresh_title">Deine Gebetszeiten müssen aktualisiert werden</string>
+    <string name="widget_refresh_cta">Nour öffnen</string>
+    <string name="widget_unlock_title">Gebetszeiten auf einen Blick</string>
+    <string name="widget_unlock_cta">Mit Premium freischalten</string>
+    <string name="widget_prayer_description">Das nächste Gebet und die verbleibende Zeit.</string>
+</resources>

@@ -5717,4 +5717,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'ভলিউম';
+
+  @override
+  String get home_widget_unlock_title => 'এক নজরে নামাজের সময়';
+
+  @override
+  String get home_widget_unlock_cta => 'Premium দিয়ে আনলক করুন';
+
+  @override
+  String get home_widget_refresh_title => 'নামাজের সময় হালনাগাদ করা দরকার';
+
+  @override
+  String get home_widget_refresh_cta => 'Nour খুলুন';
 }

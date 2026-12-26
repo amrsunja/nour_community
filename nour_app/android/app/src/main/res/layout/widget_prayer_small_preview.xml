@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static picture of the widget for the Android 12+ widget picker. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_surface"
+    android:clipToOutline="true"
+    tools:targetApi="31">
+
+    <ImageView
+        android:id="@+id/widget_artwork"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/widget_prayer_maghrib" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/widget_artwork_overlay" />
+
+    <LinearLayout
+        android:id="@+id/widget_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:importantForAccessibility="noHideDescendants"
+        android:layoutDirection="ltr"
+        android:orientation="vertical"
+        android:paddingVertical="16dp">
+
+        <TextView
+            android:id="@+id/widget_caption"
+            style="@style/WidgetText.Caption"
+            android:text="@string/widget_next_prayer"
+            android:textSize="12sp" />
+
+        <FrameLayout style="@style/WidgetSpacer" />
+
+        <TextView
+            android:id="@+id/widget_name"
+            style="@style/WidgetText"
+            android:text="Maghrib"
+            android:textSize="25sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:baselineAligned="true"
+            android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_time"
+            style="@style/WidgetText"
+            android:text="21:10"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/widget_iqama"
+            style="@style/WidgetText.Iqama"
+            android:text="+10"
+            android:textSize="12sp"
+            android:paddingStart="7dp"
+            android:paddingEnd="0dp" />
+        </LinearLayout>
+
+        <FrameLayout style="@style/WidgetSpacer" />
+
+        <TextView
+            android:id="@+id/widget_countdown"
+            style="@style/WidgetText"
+            android:text="22:12"
+            android:textSize="13sp" />
+    </LinearLayout>
+</FrameLayout>

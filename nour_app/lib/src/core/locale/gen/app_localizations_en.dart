@@ -5725,4 +5725,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'Volume';
+
+  @override
+  String get home_widget_unlock_title => 'Prayer times at a glance';
+
+  @override
+  String get home_widget_unlock_cta => 'Unlock with Premium';
+
+  @override
+  String get home_widget_refresh_title => 'Your prayer times need a refresh';
+
+  @override
+  String get home_widget_refresh_cta => 'Open Nour';
 }

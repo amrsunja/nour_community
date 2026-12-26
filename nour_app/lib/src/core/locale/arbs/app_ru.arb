@@ -1766,5 +1766,9 @@
   "quran_player_now_playing": "Сейчас играет",
   "quran_player_basmala": "Басмала",
   "quran_player_ayah_of": "Аят {current} из {total}",
-  "quran_player_volume": "Громкость"
+  "quran_player_volume": "Громкость",
+  "home_widget_unlock_title": "Время намаза с одного взгляда",
+  "home_widget_unlock_cta": "Открыть с Premium",
+  "home_widget_refresh_title": "Время намаза нужно обновить",
+  "home_widget_refresh_cta": "Открыть Nour"
 }

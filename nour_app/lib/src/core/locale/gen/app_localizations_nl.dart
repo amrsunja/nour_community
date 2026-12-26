@@ -5742,4 +5742,17 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'Volume';
+
+  @override
+  String get home_widget_unlock_title => 'Gebedstijden in één oogopslag';
+
+  @override
+  String get home_widget_unlock_cta => 'Ontgrendel met Premium';
+
+  @override
+  String get home_widget_refresh_title =>
+      'Je gebedstijden moeten worden bijgewerkt';
+
+  @override
+  String get home_widget_refresh_cta => 'Open Nour';
 }

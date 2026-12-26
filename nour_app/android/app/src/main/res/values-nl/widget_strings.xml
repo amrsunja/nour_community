@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home widget texts used before the app wrote its snapshot (same as the ARB files). -->
+<resources>
+    <string name="widget_next_prayer">Volgend gebed</string>
+    <string name="widget_refresh_title">Je gebedstijden moeten worden bijgewerkt</string>
+    <string name="widget_refresh_cta">Open Nour</string>
+    <string name="widget_unlock_title">Gebedstijden in één oogopslag</string>
+    <string name="widget_unlock_cta">Ontgrendel met Premium</string>
+    <string name="widget_prayer_description">Het volgende gebed en de resterende tijd.</string>
+</resources>

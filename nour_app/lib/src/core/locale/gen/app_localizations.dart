@@ -10096,6 +10096,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Volume'**
   String get quran_player_volume;
+
+  /// No description provided for @home_widget_unlock_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times at a glance'**
+  String get home_widget_unlock_title;
+
+  /// No description provided for @home_widget_unlock_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with Premium'**
+  String get home_widget_unlock_cta;
+
+  /// No description provided for @home_widget_refresh_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your prayer times need a refresh'**
+  String get home_widget_refresh_title;
+
+  /// No description provided for @home_widget_refresh_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Nour'**
+  String get home_widget_refresh_cta;
 }
 
 class _AppLocalizationsDelegate

@@ -1766,5 +1766,9 @@
   "quran_player_now_playing": "قيد التشغيل",
   "quran_player_basmala": "البسملة",
   "quran_player_ayah_of": "الآية {current} من {total}",
-  "quran_player_volume": "مستوى الصوت"
+  "quran_player_volume": "مستوى الصوت",
+  "home_widget_unlock_title": "أوقات الصلاة في لمحة",
+  "home_widget_unlock_cta": "افتح مع Premium",
+  "home_widget_refresh_title": "أوقات صلاتك تحتاج إلى تحديث",
+  "home_widget_refresh_cta": "افتح Nour"
 }

@@ -2331,5 +2331,9 @@
   "quran_player_basmala": "Basmala",
   "quran_player_ayah_of": "Ayah {current} of {total}",
   "@quran_player_ayah_of": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
-  "quran_player_volume": "Volume"
+  "quran_player_volume": "Volume",
+  "home_widget_unlock_title": "Prayer times at a glance",
+  "home_widget_unlock_cta": "Unlock with Premium",
+  "home_widget_refresh_title": "Your prayer times need a refresh",
+  "home_widget_refresh_cta": "Open Nour"
 }

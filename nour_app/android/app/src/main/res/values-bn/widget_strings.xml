@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home widget texts used before the app wrote its snapshot (same as the ARB files). -->
+<resources>
+    <string name="widget_next_prayer">পরবর্তী নামাজ</string>
+    <string name="widget_refresh_title">নামাজের সময় হালনাগাদ করা দরকার</string>
+    <string name="widget_refresh_cta">Nour খুলুন</string>
+    <string name="widget_unlock_title">এক নজরে নামাজের সময়</string>
+    <string name="widget_unlock_cta">Premium দিয়ে আনলক করুন</string>
+    <string name="widget_prayer_description">পরবর্তী নামাজ ও বাকি সময়।</string>
+</resources>

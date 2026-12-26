@@ -41,7 +41,8 @@ enum PremiumFeature {
   /// Reciters outside `app_config.free_reciters` — audio is on a public CDN.
   premiumReciter(paywall: PaywallContext.reciter, gate: GateType.soft),
 
-  /// Reserved for the native widgets project (next): nothing uses it yet.
+  /// Medium / large home-screen widgets (next phase). The small prayer widget
+  /// is free. Native code applies the date rule of `widgetPremiumAccess`.
   premiumWidgets(paywall: PaywallContext.widget, gate: GateType.soft),
 
   /// Family hub actions — every family RPC checks membership server-side.

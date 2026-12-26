@@ -17,6 +17,7 @@ import 'package:nour/src/features/mosque_onboarding/data/datasources/mosque_onbo
 import 'package:nour/src/features/mosque_onboarding/data/models/mosque_onboarding_draft.dart';
 import 'package:nour/src/features/mosques/data/mosque_repo.dart';
 import 'package:nour/src/features/family/ui/state_management/family_provider.dart';
+import 'package:nour/src/features/home_widgets/ui/state_management/home_widgets_provider.dart';
 import 'package:nour/src/features/legal/data/legal_repo.dart';
 import 'package:nour/src/features/legal/domain/legal_context.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
@@ -249,6 +250,7 @@ class AuthPresenter extends Presenter<AuthState> {
         ref.read(familyProvider.notifier).clear();
         ref.invalidate(reciterWishProvider);
         state = state.copyWith(isAuthenticated: false);
+        unawaited(ref.read(homeWidgetsProvider.notifier).clear());
         return true;
       },
       (error) {

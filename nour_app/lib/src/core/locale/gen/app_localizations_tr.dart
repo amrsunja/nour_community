@@ -5716,4 +5716,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'Ses seviyesi';
+
+  @override
+  String get home_widget_unlock_title => 'Namaz vakitleri bir bakışta';
+
+  @override
+  String get home_widget_unlock_cta => 'Premium ile aç';
+
+  @override
+  String get home_widget_refresh_title => 'Namaz vakitlerin güncellenmeli';
+
+  @override
+  String get home_widget_refresh_cta => 'Nour\'u aç';
 }

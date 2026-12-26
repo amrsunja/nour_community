@@ -5737,4 +5737,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'Volume';
+
+  @override
+  String get home_widget_unlock_title => 'Waktu shalat sekilas pandang';
+
+  @override
+  String get home_widget_unlock_cta => 'Buka dengan Premium';
+
+  @override
+  String get home_widget_refresh_title => 'Waktu shalatmu perlu diperbarui';
+
+  @override
+  String get home_widget_refresh_cta => 'Buka Nour';
 }
