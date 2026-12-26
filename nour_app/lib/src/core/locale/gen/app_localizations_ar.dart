@@ -2282,8 +2282,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mosque_register_siren => 'SIREN';
 
   @override
-  String get mosque_register_siren_invalid =>
-      'يجب أن يتكوّن رقم SIREN من 9 أرقام';
+  String get mosque_register_siren_invalid => 'أدخل رقم SIREN صالحًا (9 أرقام)';
+
+  @override
+  String get mosque_register_registration_number => 'رقم التسجيل الرسمي';
+
+  @override
+  String get mosque_register_registration_number_help =>
+      'الرقم المذكور في شهادة التسجيل الصادرة عن الجهة التي سجّلت مسجدك أو جمعيتك.';
+
+  @override
+  String get mosque_register_registration_number_invalid =>
+      'استخدم الحروف اللاتينية والأرقام والمسافات و . / - فقط (من 3 إلى 50 حرفًا)';
 
   @override
   String get mosque_register_cta => 'تأكيد';
@@ -2372,6 +2382,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get error_api_mosque_register_invalid_siren => 'رقم SIREN غير صالح.';
+
+  @override
+  String get error_api_mosque_register_invalid_registration_number =>
+      'رقم التسجيل الرسمي غير صالح.';
 
   @override
   String get error_api_mosque_register_invalid_rna => 'رقم RNA غير صالح.';
@@ -2477,6 +2491,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get admin_mosque_duplicate_siren => '⚠ مسجد آخر يستخدم رقم SIREN هذا';
+
+  @override
+  String get admin_mosque_duplicate_registration =>
+      '⚠ مسجد آخر في هذا البلد يستخدم رقم التسجيل هذا';
 
   @override
   String get admin_mosque_empty => 'لا يوجد مسجد بهذه الحالة.';

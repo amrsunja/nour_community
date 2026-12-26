@@ -132,6 +132,7 @@ enum ApiErrorKey {
   mosqueRegisterAnonymous,
   mosqueRegisterInvalidSiren,
   mosqueRegisterInvalidRna,
+  mosqueRegisterInvalidRegistrationNumber,
   mosqueRegisterDuplicate,
   mosquePostLimitReached,
   mosqueBroadcastQuotaExceeded,

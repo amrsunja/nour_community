@@ -257,6 +257,8 @@ class ServerFailure extends Failure {
         return l.error_api_mosque_register_invalid_siren;
       case ApiErrorKey.mosqueRegisterInvalidRna:
         return l.error_api_mosque_register_invalid_rna;
+      case ApiErrorKey.mosqueRegisterInvalidRegistrationNumber:
+        return l.error_api_mosque_register_invalid_registration_number;
       case ApiErrorKey.mosqueRegisterDuplicate:
         return l.error_api_mosque_register_duplicate;
       case ApiErrorKey.mosquePostLimitReached:

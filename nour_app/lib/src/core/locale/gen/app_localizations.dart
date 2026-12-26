@@ -4253,8 +4253,26 @@ abstract class AppLocalizations {
   /// No description provided for @mosque_register_siren_invalid.
   ///
   /// In en, this message translates to:
-  /// **'SIREN must have 9 digits'**
+  /// **'Enter a valid SIREN (9 digits)'**
   String get mosque_register_siren_invalid;
+
+  /// No description provided for @mosque_register_registration_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Official registration number'**
+  String get mosque_register_registration_number;
+
+  /// No description provided for @mosque_register_registration_number_help.
+  ///
+  /// In en, this message translates to:
+  /// **'The number on the registration certificate issued by the authority that registered your mosque or association.'**
+  String get mosque_register_registration_number_help;
+
+  /// No description provided for @mosque_register_registration_number_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Latin letters, digits, spaces and . / - only (3 to 50 characters)'**
+  String get mosque_register_registration_number_invalid;
 
   /// No description provided for @mosque_register_cta.
   ///
@@ -4417,6 +4435,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The SIREN number is invalid.'**
   String get error_api_mosque_register_invalid_siren;
+
+  /// No description provided for @error_api_mosque_register_invalid_registration_number.
+  ///
+  /// In en, this message translates to:
+  /// **'The official registration number is invalid.'**
+  String get error_api_mosque_register_invalid_registration_number;
 
   /// No description provided for @error_api_mosque_register_invalid_rna.
   ///
@@ -4609,6 +4633,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'⚠ Another mosque uses this SIREN'**
   String get admin_mosque_duplicate_siren;
+
+  /// No description provided for @admin_mosque_duplicate_registration.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠ Another mosque in this country uses this registration number'**
+  String get admin_mosque_duplicate_registration;
 
   /// No description provided for @admin_mosque_empty.
   ///

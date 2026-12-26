@@ -2323,7 +2323,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mosque_register_siren => 'SIREN';
 
   @override
-  String get mosque_register_siren_invalid => 'SIREN должен состоять из 9 цифр';
+  String get mosque_register_siren_invalid =>
+      'Введите действительный SIREN (9 цифр)';
+
+  @override
+  String get mosque_register_registration_number =>
+      'Официальный регистрационный номер';
+
+  @override
+  String get mosque_register_registration_number_help =>
+      'Номер из свидетельства о регистрации, выданного органом, который зарегистрировал вашу мечеть или организацию.';
+
+  @override
+  String get mosque_register_registration_number_invalid =>
+      'Только латинские буквы, цифры, пробелы и . / - (от 3 до 50 символов)';
 
   @override
   String get mosque_register_cta => 'Подтвердить';
@@ -2414,6 +2427,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get error_api_mosque_register_invalid_siren =>
       'Номер SIREN недействителен.';
+
+  @override
+  String get error_api_mosque_register_invalid_registration_number =>
+      'Официальный регистрационный номер недействителен.';
 
   @override
   String get error_api_mosque_register_invalid_rna =>
@@ -2521,6 +2538,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get admin_mosque_duplicate_siren =>
       '⚠ Другая мечеть использует этот SIREN';
+
+  @override
+  String get admin_mosque_duplicate_registration =>
+      '⚠ Другая мечеть в этой стране использует этот регистрационный номер';
 
   @override
   String get admin_mosque_empty => 'Нет мечетей с таким статусом.';
