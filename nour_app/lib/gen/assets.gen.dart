@@ -505,6 +505,10 @@ class $AssetsImagesGen {
   AssetGenImage get premiumStar =>
       const AssetGenImage('assets/images/premium_star.png');
 
+  /// File path: assets/images/quran_player_artwork.png
+  AssetGenImage get quranPlayerArtwork =>
+      const AssetGenImage('assets/images/quran_player_artwork.png');
+
   /// File path: assets/images/star.png
   AssetGenImage get star => const AssetGenImage('assets/images/star.png');
 
@@ -581,6 +585,7 @@ class $AssetsImagesGen {
     premiumLatern,
     premiumReciters,
     premiumStar,
+    quranPlayerArtwork,
     star,
   ];
 }

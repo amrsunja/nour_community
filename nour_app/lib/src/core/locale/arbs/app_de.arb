@@ -1749,5 +1749,17 @@
   "profile_subprocessors": "Auftragsverarbeiter",
   "profile_legal_notice": "Impressum",
   "profile_mosque_terms": "Partnerbedingungen für Moscheen",
-  "profile_mosque_dpa": "Auftragsverarbeitungsvertrag"
+  "profile_mosque_dpa": "Auftragsverarbeitungsvertrag",
+  "quran_player_play": "Abspielen",
+  "quran_player_pause": "Pause",
+  "quran_player_next_ayah": "Nächster Vers",
+  "quran_player_previous_ayah": "Vorheriger Vers",
+  "quran_player_close": "Player schließen",
+  "quran_player_choose_surah": "Sure auswählen",
+  "quran_player_choose_reciter": "Rezitator auswählen",
+  "quran_player_play_surah": "Sure anhören",
+  "quran_player_now_playing": "Wird abgespielt",
+  "quran_player_basmala": "Basmala",
+  "quran_player_ayah_of": "Vers {current} von {total}",
+  "quran_player_volume": "Lautstärke"
 }

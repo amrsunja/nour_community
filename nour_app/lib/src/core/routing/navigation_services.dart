@@ -96,6 +96,7 @@ abstract class NavigationServices {
 	void toSurahDetail({required int surahNumber});
 	void toAyahReader({required int surahNumber, int initialAyah, bool recordProgress});
 	void toDailyAyah();
+	void toQuranPlayer();
 
 	void toHadithCollectionDetail({required int collectionId});
 	void toHadithReader({required int collectionId, required int initialHadithId, bool recordProgress});
@@ -442,6 +443,11 @@ class NavigationServicesImpl implements NavigationServices {
   @override
   void toDailyAyah() {
 		router.push(DailyAyahRoute());
+  }
+
+  @override
+  void toQuranPlayer() {
+		router.push(const QuranPlayerRoute());
   }
 
   @override

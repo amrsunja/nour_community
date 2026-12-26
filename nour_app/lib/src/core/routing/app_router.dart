@@ -306,6 +306,14 @@ class AppRouter extends RootStackRouter {
               path: RoutePaths.dailyAyah,
               page: DailyAyahRoute.page,
             ),
+            // Fade in while the surah name flies (Hero) from the mini-player into
+            // the player title.
+            customRoute(
+              path: RoutePaths.quranPlayer,
+              page: QuranPlayerRoute.page,
+              transitionsBuilder: TransitionsBuilders.fadeIn,
+              durationInMilliseconds: 450,
+            ),
 
             /// Hadith (full-screen over the bottom navbar)
             AutoRoute(

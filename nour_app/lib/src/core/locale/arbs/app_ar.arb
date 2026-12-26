@@ -1749,5 +1749,17 @@
   "profile_subprocessors": "معالجو البيانات",
   "profile_legal_notice": "الإشعار القانوني",
   "profile_mosque_terms": "شروط شراكة المساجد",
-  "profile_mosque_dpa": "اتفاقية معالجة البيانات"
+  "profile_mosque_dpa": "اتفاقية معالجة البيانات",
+  "quran_player_play": "تشغيل",
+  "quran_player_pause": "إيقاف مؤقت",
+  "quran_player_next_ayah": "الآية التالية",
+  "quran_player_previous_ayah": "الآية السابقة",
+  "quran_player_close": "إغلاق المشغل",
+  "quran_player_choose_surah": "اختر سورة",
+  "quran_player_choose_reciter": "اختر قارئًا",
+  "quran_player_play_surah": "استمع إلى السورة",
+  "quran_player_now_playing": "قيد التشغيل",
+  "quran_player_basmala": "البسملة",
+  "quran_player_ayah_of": "الآية {current} من {total}",
+  "quran_player_volume": "مستوى الصوت"
 }

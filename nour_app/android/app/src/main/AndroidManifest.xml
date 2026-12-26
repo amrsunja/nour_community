@@ -16,20 +16,17 @@
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
 		<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
 		<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
 		<!-- Gallery permissions -->
 		<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
 		<!-- <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>-->
  		<!-- <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/> -->
 
-		<!-- Backgournd audio player permissions -->
+		<!-- Background audio (Quran player, audio_service foreground service).
+		     FOREGROUND_SERVICE_MEDIA_PLAYBACK is required from targetSdk 34. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
-      <!-- ALSO ADD THIS PERMISSION IF TARGETING SDK 34 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
-      <!-- ADD THESE TWO PERMISSIONS -->
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
 
 
 
@@ -188,8 +185,7 @@
             android:exported="false"
             android:name="com.dexterous.flutterlocalnotifications.FlutterLocalNotificationsReceiver"/>
 
-      <!-- Backgournd audio playing -->
-          <!-- ADD THIS "SERVICE" element -->
+      <!-- Background audio playback (audio_service / just_audio_background) -->
       <service android:name="com.ryanheise.audioservice.AudioService"
           android:foregroundServiceType="mediaPlayback"
           android:exported="true" tools:ignore="Instantiatable">
@@ -197,7 +193,7 @@
           <action android:name="android.media.browse.MediaBrowserService" />
         </intent-filter>
       </service>
-          <!-- ADD THIS "RECEIVER" element -->
+      <!-- Media buttons (Bluetooth headsets, lock screen) -->
       <receiver android:name="com.ryanheise.audioservice.MediaButtonReceiver"
           android:exported="true" tools:ignore="Instantiatable">
         <intent-filter>

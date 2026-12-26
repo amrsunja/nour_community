@@ -5693,4 +5693,42 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profile_mosque_dpa => 'Соглашение об обработке данных';
+
+  @override
+  String get quran_player_play => 'Воспроизвести';
+
+  @override
+  String get quran_player_pause => 'Пауза';
+
+  @override
+  String get quran_player_next_ayah => 'Следующий аят';
+
+  @override
+  String get quran_player_previous_ayah => 'Предыдущий аят';
+
+  @override
+  String get quran_player_close => 'Закрыть плеер';
+
+  @override
+  String get quran_player_choose_surah => 'Выберите суру';
+
+  @override
+  String get quran_player_choose_reciter => 'Выберите чтеца';
+
+  @override
+  String get quran_player_play_surah => 'Слушать суру';
+
+  @override
+  String get quran_player_now_playing => 'Сейчас играет';
+
+  @override
+  String get quran_player_basmala => 'Басмала';
+
+  @override
+  String quran_player_ayah_of(int current, int total) {
+    return 'Аят $current из $total';
+  }
+
+  @override
+  String get quran_player_volume => 'Громкость';
 }

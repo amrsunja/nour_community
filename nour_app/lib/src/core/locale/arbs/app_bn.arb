@@ -1749,5 +1749,17 @@
   "profile_subprocessors": "ডেটা প্রসেসর",
   "profile_legal_notice": "আইনি নোটিশ",
   "profile_mosque_terms": "মসজিদ অংশীদার শর্তাবলি",
-  "profile_mosque_dpa": "ডেটা প্রক্রিয়াকরণ চুক্তি"
+  "profile_mosque_dpa": "ডেটা প্রক্রিয়াকরণ চুক্তি",
+  "quran_player_play": "চালু করুন",
+  "quran_player_pause": "বিরতি",
+  "quran_player_next_ayah": "পরের আয়াত",
+  "quran_player_previous_ayah": "আগের আয়াত",
+  "quran_player_close": "প্লেয়ার বন্ধ করুন",
+  "quran_player_choose_surah": "একটি সূরা বেছে নিন",
+  "quran_player_choose_reciter": "একজন কারী বেছে নিন",
+  "quran_player_play_surah": "সূরাটি শুনুন",
+  "quran_player_now_playing": "এখন চলছে",
+  "quran_player_basmala": "বিসমিল্লাহ",
+  "quran_player_ayah_of": "আয়াত {current} / {total}",
+  "quran_player_volume": "ভলিউম"
 }

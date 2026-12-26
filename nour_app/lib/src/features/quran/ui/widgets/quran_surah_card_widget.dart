@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:nour/gen/fonts.gen.dart';
-import 'package:nour/gen/assets.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/utils/islamic_tools/quran_tool.dart';
+
+import 'quran_star_badge_widget.dart';
 
 /// A single surah row in the "All Surahs" list: a star badge holding the
 /// surah number, the English name + verse count / revelation place, and the
@@ -14,6 +15,8 @@ class QuranSurahCardWidget extends StatelessWidget {
     required this.surah,
     this.highlighted = false,
     this.onTap,
+    this.onPlay,
+    this.isPlaying = false,
   });
 
   final SurahInfo surah;
@@ -22,6 +25,12 @@ class QuranSurahCardWidget extends StatelessWidget {
   final bool highlighted;
 
   final VoidCallback? onTap;
+
+  /// Starts the Quran player on this surah (no button when null).
+  final VoidCallback? onPlay;
+
+  /// This surah is the one the Quran player is reciting right now.
+  final bool isPlaying;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +45,7 @@ class QuranSurahCardWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       child: Row(
         children: [
-          _StarBadge(number: surah.number),
+          QuranStarBadgeWidget(number: surah.number),
           const UISpace.horz(14),
           Expanded(
             child: Column(
@@ -70,43 +79,51 @@ class QuranSurahCardWidget extends StatelessWidget {
               fontWeight: FontWeight.w700,
             ),
           ),
+          if (onPlay != null) ...[
+            const UISpace.horz(12),
+            QuranPlayButtonWidget(isPlaying: isPlaying, onTap: onPlay!),
+          ],
         ],
       ),
     );
   }
 }
 
-class _StarBadge extends StatelessWidget {
-  const _StarBadge({required this.number});
+/// Small round gold play button used to start the Quran player from a list.
+class QuranPlayButtonWidget extends StatelessWidget {
+  const QuranPlayButtonWidget({
+    super.key,
+    required this.onTap,
+    this.isPlaying = false,
+    this.size = 34,
+  });
 
-  final int number;
+  final VoidCallback onTap;
+  final bool isPlaying;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    final typo = UITheme.of(context).typo;
-    return SizedBox(
-      width: 52,
-      height: 52,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          UIGlowingBlock(
-            shadow: UIShadowToken.illustration,
-            child: Image.asset(
-              Assets.images.star.path,
-            ),
+    final l10n = AppLocale.of(context);
+    return Semantics(
+      button: true,
+      label: isPlaying ? l10n.quran_player_now_playing : l10n.quran_player_play,
+      child: UITap(
+        onTap: onTap,
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: UIColorsToken.bgPriYellow,
+            boxShadow: UIShadowToken.kMd,
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Text(
-              number.toString().padLeft(2, '0'),
-              style: typo.inter.bodySmall.copyWith(
-                color: UIColorsToken.textYellow,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+          child: Icon(
+            isPlaying ? Icons.graphic_eq_rounded : Icons.play_arrow_rounded,
+            size: size * 0.6,
+            color: UIColorsToken.white,
           ),
-        ],
+        ),
       ),
     );
   }

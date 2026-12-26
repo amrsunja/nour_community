@@ -5684,4 +5684,42 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get profile_mosque_dpa => 'Verwerkersovereenkomst';
+
+  @override
+  String get quran_player_play => 'Afspelen';
+
+  @override
+  String get quran_player_pause => 'Pauze';
+
+  @override
+  String get quran_player_next_ayah => 'Volgend vers';
+
+  @override
+  String get quran_player_previous_ayah => 'Vorig vers';
+
+  @override
+  String get quran_player_close => 'Speler sluiten';
+
+  @override
+  String get quran_player_choose_surah => 'Kies een soera';
+
+  @override
+  String get quran_player_choose_reciter => 'Kies een reciteur';
+
+  @override
+  String get quran_player_play_surah => 'Soera beluisteren';
+
+  @override
+  String get quran_player_now_playing => 'Speelt nu';
+
+  @override
+  String get quran_player_basmala => 'Basmala';
+
+  @override
+  String quran_player_ayah_of(int current, int total) {
+    return 'Vers $current van $total';
+  }
+
+  @override
+  String get quran_player_volume => 'Volume';
 }

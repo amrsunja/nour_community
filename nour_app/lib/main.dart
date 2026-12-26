@@ -10,6 +10,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_stripe/flutter_stripe.dart' as stripe;
 import 'package:just_audio_background/just_audio_background.dart';
+import 'package:nour/src/core/audio/app_audio_session.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:nour/config/app_runner.dart';
 import 'package:nour/src/core/utils/talker/talker.dart';
@@ -75,8 +76,14 @@ void main() {
         androidNotificationChannelId: 'com.nour.community.audio',
         androidNotificationChannelName: 'Nour Audio Playback',
         androidNotificationOngoing: true,
+        // Monochrome Nour logo (res/drawable/ic_stat_nour.xml) + brand green:
+        // the default launcher icon renders as a white square.
+        androidNotificationIcon: 'drawable/ic_stat_nour',
+        notificationColor: const Color(0xff2C3427),
         preloadArtwork: true,
       );
+      // Audio session owner (idle = ambient/mix, playback while reciting).
+      await AppAudioSession.instance.init();
 
 			// Init Firebase
   		await Firebase.initializeApp();

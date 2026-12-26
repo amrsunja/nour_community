@@ -3,27 +3,34 @@ import 'package:nour/gen/fonts.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 
 import '../../data/models/ayah_model.dart';
+import 'quran_surah_card_widget.dart' show QuranPlayButtonWidget;
 
 /// A single ayah row in the surah-detail list: a numbered badge, the Arabic
 /// text (right-aligned) and its translation. Optionally shows a small "liked"
-/// heart. Tapping the row opens the immersive reader at this ayah.
+/// heart. Tapping the row opens the immersive reader at this ayah; the play
+/// button starts the Quran player from this ayah. The ayah being recited by
+/// the Quran player gets a gold border.
 class QuranAyahCardWidget extends StatelessWidget {
   const QuranAyahCardWidget({
     super.key,
     required this.ayah,
     this.isLiked = false,
     this.onTap,
+    this.onPlay,
+    this.isReciting = false,
   });
 
   final AyahModel ayah;
   final bool isLiked;
   final VoidCallback? onTap;
+  final VoidCallback? onPlay;
+  final bool isReciting;
 
   @override
   Widget build(BuildContext context) {
     final typo = UITheme.of(context).typo;
 
-    return UICard(
+    final card = UICard(
       onTap: onTap,
       colors: const [UIColorsToken.bgSurface, UIColorsToken.bgSurface],
       disableBorder: true,
@@ -38,6 +45,10 @@ class QuranAyahCardWidget extends StatelessWidget {
               const Spacer(),
               if (isLiked)
                 const Icon(Icons.favorite, size: 16, color: UIColorsToken.textYellow),
+              if (onPlay != null) ...[
+                const UISpace.horz(12),
+                QuranPlayButtonWidget(isPlaying: isReciting, onTap: onPlay!, size: 30),
+              ],
             ],
           ),
           const UISpace.vert(12),
@@ -61,6 +72,18 @@ class QuranAyahCardWidget extends StatelessWidget {
           ),
         ],
       ),
+    );
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: isReciting ? UIColorsToken.yellow : Colors.transparent,
+          width: 1.2,
+        ),
+      ),
+      child: card,
     );
   }
 }
