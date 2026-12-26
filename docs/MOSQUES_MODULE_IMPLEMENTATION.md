@@ -80,7 +80,7 @@ File key `yxEYXRUDmmkCZO0nNFZUT6`. Use `mcp__Figma__get_design_context(fileKey, 
 7. **Choose your country** (Onboarding 30) — searchable list with flags (France, Belgium, Sweden, Netherlands, Spain…). Stored in draft `countryCode`.
 8. **Choose your language** (Onboarding 21) — English / العربية / Français (reuse existing language screen widget).
 9. **Gentle reminders** (Onboarding 19) — same toggles as user flow (prayer times, morning/evening adhkar, daily ayah) · *Maybe later* / *Allow notifications*.
-10. **Let's register your mosque** (Onboarding 31) — *Legal name* (text), *Legal status* (select: `association_1901`, `association_1905`, `other`), *RNA* (text, e.g. `W751123456`), *SIREN number* (9 digits) · CTA *Register*.
+10. **Let's register your mosque** (Onboarding 31) — *Legal name* (text), *Legal status* (select: `association_1901`, `association_1905`, `other`), *RNA* (text, e.g. `W751123456`), *SIREN number* (9 digits) · CTA *Register*. **Only when the country is France** (see §3.3.1); any other country shows *Legal name* + *Official registration number* (free format).
 11. **Let's create your account** (Onboarding 23) — email (+ password in the mock) · *or sign up with* Google / Apple / Facebook · "You already have an account? **Sign in**" · CTA *Sign up*. **Decision:** keep Nour's existing methods — email + OTP, Google, Apple (no password, no Facebook). See §3.
 
 ### 2.3 Mosque search (section 1333:17229)
@@ -290,6 +290,23 @@ grant execute on function public.fn_register_mosque(text, public.mosque_legal_st
 ```
 
 `profiles.account_type` is protected by a trigger (§4.2): only this function (trusted context) or a Nour admin may change it; a client `update profiles set account_type` is rejected.
+
+#### 3.3.1 Mosques outside France (migration `20261226000000_mosques_foreign_registration_number.sql`)
+
+SIREN, RNA and the association 1901 / 1905 statuses only exist in France. The current `fn_register_mosque` takes a 7th parameter, `p_registration_number text default null`, and the **server** picks the rule from `p_country_code`:
+
+| Country | Required | Stored |
+|---|---|---|
+| `FR` | SIREN (9 digits **with a valid Luhn check digit**, `fn_is_valid_siren`); RNA `W` + 9 digits for 1901 / 1905 | `siren`, `rna`, `legal_status`, mirrored in `legal_registrations {siren, rna}` |
+| any other | `p_registration_number`: letters, digits, space `. / -`, 3+ letters or digits, max 50 | `legal_registrations {registration_number}`; `legal_status = 'other'`; `siren` / `rna` always null (French fields sent from abroad are ignored) |
+
+Errors: `invalid_siren`, `invalid_rna`, `invalid_registration_number`, `invalid_country` (not ISO alpha-2).
+
+**Old app versions** keep working: they call the function with 6 named arguments, which resolve to the 7-argument version (the old signature was dropped, not overloaded, so PostgREST is never ambiguous). Abroad, an old app sends only its SIREN field: that value is stored as `registration_number`, never in `mosques.siren` (so it can't occupy `mosques_siren_uniq`).
+
+`country_code` is now a protected column (`fn_mosques_guard_columns`): it decides which identifier is required, so a mosque admin can't change it after registration. The admin list (`fn_admin_mosque_requests`) returns `registration_number` and `duplicate_registration` (same country, same number ignoring case and punctuation). It's a warning, not a unique index: free formats can't be validated and a unique index would let anyone squat another mosque's number.
+
+Tests: `backend/supabase/tests/mosque_registration_country.test.sql`, `nour_app/test/features/mosque_onboarding/mosque_onboarding_draft_test.dart`.
 
 ### 3.4 MosqueReviewPage
 Full-screen state page (reuse `reward_scaffold.dart` visual language): status `pending_review` → "Your mosque is being reviewed — we'll notify you (push + email) once approved"; `rejected` → reason text (`mosques.review_note`) + *Contact support* (mailto); `suspended` → same. Actions: *Refresh* (re-reads `fn_my_mosque`), *Log out*. Realtime subscription on `mosques` row (`id = my mosque`) flips to the admin shell automatically on approval.

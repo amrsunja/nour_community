@@ -2326,7 +2326,18 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mosque_register_siren_invalid =>
-      'SIREN harus terdiri dari 9 digit';
+      'Masukkan SIREN yang valid (9 digit)';
+
+  @override
+  String get mosque_register_registration_number => 'Nomor registrasi resmi';
+
+  @override
+  String get mosque_register_registration_number_help =>
+      'Nomor pada sertifikat pendaftaran dari otoritas yang mendaftarkan masjid atau organisasi Anda.';
+
+  @override
+  String get mosque_register_registration_number_invalid =>
+      'Gunakan huruf Latin, angka, spasi, dan . / - saja (3 sampai 50 karakter)';
 
   @override
   String get mosque_register_cta => 'Konfirmasi';
@@ -2416,6 +2427,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get error_api_mosque_register_invalid_siren =>
       'Nomor SIREN tidak valid.';
+
+  @override
+  String get error_api_mosque_register_invalid_registration_number =>
+      'Nomor registrasi resmi tidak valid.';
 
   @override
   String get error_api_mosque_register_invalid_rna => 'Nomor RNA tidak valid.';
@@ -2524,6 +2539,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get admin_mosque_duplicate_siren =>
       '⚠ Masjid lain menggunakan SIREN ini';
+
+  @override
+  String get admin_mosque_duplicate_registration =>
+      '⚠ Masjid lain di negara ini menggunakan nomor registrasi ini';
 
   @override
   String get admin_mosque_empty => 'Tidak ada masjid dengan status ini.';

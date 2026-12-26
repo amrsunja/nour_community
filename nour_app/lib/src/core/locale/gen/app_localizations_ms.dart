@@ -2328,7 +2328,19 @@ class AppLocalizationsMs extends AppLocalizations {
   String get mosque_register_siren => 'SIREN';
 
   @override
-  String get mosque_register_siren_invalid => 'SIREN mesti mempunyai 9 digit';
+  String get mosque_register_siren_invalid =>
+      'Masukkan SIREN yang sah (9 digit)';
+
+  @override
+  String get mosque_register_registration_number => 'Nombor pendaftaran rasmi';
+
+  @override
+  String get mosque_register_registration_number_help =>
+      'Nombor pada sijil pendaftaran daripada pihak berkuasa yang mendaftarkan masjid atau pertubuhan anda.';
+
+  @override
+  String get mosque_register_registration_number_invalid =>
+      'Gunakan huruf Latin, digit, ruang dan . / - sahaja (3 hingga 50 aksara)';
 
   @override
   String get mosque_register_cta => 'Sahkan';
@@ -2418,6 +2430,10 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get error_api_mosque_register_invalid_siren =>
       'Nombor SIREN tidak sah.';
+
+  @override
+  String get error_api_mosque_register_invalid_registration_number =>
+      'Nombor pendaftaran rasmi tidak sah.';
 
   @override
   String get error_api_mosque_register_invalid_rna => 'Nombor RNA tidak sah.';
@@ -2525,6 +2541,10 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get admin_mosque_duplicate_siren =>
       '⚠ Masjid lain menggunakan SIREN ini';
+
+  @override
+  String get admin_mosque_duplicate_registration =>
+      '⚠ Masjid lain di negara ini menggunakan nombor pendaftaran ini';
 
   @override
   String get admin_mosque_empty => 'Tiada masjid dalam status ini.';

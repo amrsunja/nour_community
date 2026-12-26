@@ -2340,7 +2340,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mosque_register_siren_invalid =>
-      'Le SIREN doit contenir 9 chiffres';
+      'Saisissez un SIREN valide (9 chiffres)';
+
+  @override
+  String get mosque_register_registration_number =>
+      'Numéro d\'enregistrement officiel';
+
+  @override
+  String get mosque_register_registration_number_help =>
+      'Le numéro figurant sur le certificat d\'enregistrement délivré par l\'autorité qui a enregistré votre mosquée ou association.';
+
+  @override
+  String get mosque_register_registration_number_invalid =>
+      'Lettres latines, chiffres, espaces et . / - uniquement (3 à 50 caractères)';
 
   @override
   String get mosque_register_cta => 'Confirmer';
@@ -2434,6 +2446,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get error_api_mosque_register_invalid_siren =>
       'Le numéro SIREN est invalide.';
+
+  @override
+  String get error_api_mosque_register_invalid_registration_number =>
+      'Le numéro d\'enregistrement officiel est invalide.';
 
   @override
   String get error_api_mosque_register_invalid_rna =>
@@ -2544,6 +2560,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get admin_mosque_duplicate_siren =>
       '⚠ Une autre mosquée utilise ce SIREN';
+
+  @override
+  String get admin_mosque_duplicate_registration =>
+      '⚠ Une autre mosquée de ce pays utilise ce numéro d\'enregistrement';
 
   @override
   String get admin_mosque_empty => 'Aucune mosquée dans cet état.';

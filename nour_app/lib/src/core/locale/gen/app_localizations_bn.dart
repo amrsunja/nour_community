@@ -2312,7 +2312,18 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mosque_register_siren => 'SIREN';
 
   @override
-  String get mosque_register_siren_invalid => 'SIREN অবশ্যই ৯ অঙ্কের হতে হবে';
+  String get mosque_register_siren_invalid => 'একটি বৈধ SIREN লিখুন (৯ অঙ্ক)';
+
+  @override
+  String get mosque_register_registration_number => 'সরকারি নিবন্ধন নম্বর';
+
+  @override
+  String get mosque_register_registration_number_help =>
+      'যে কর্তৃপক্ষ আপনার মসজিদ বা সংগঠন নিবন্ধন করেছে, তাদের দেওয়া নিবন্ধন সনদে থাকা নম্বর।';
+
+  @override
+  String get mosque_register_registration_number_invalid =>
+      'শুধু ল্যাটিন অক্ষর, সংখ্যা, স্পেস এবং . / - ব্যবহার করুন (৩ থেকে ৫০ অক্ষর)';
 
   @override
   String get mosque_register_cta => 'নিশ্চিত করুন';
@@ -2402,6 +2413,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get error_api_mosque_register_invalid_siren =>
       'SIREN নম্বরটি সঠিক নয়।';
+
+  @override
+  String get error_api_mosque_register_invalid_registration_number =>
+      'সরকারি নিবন্ধন নম্বরটি সঠিক নয়।';
 
   @override
   String get error_api_mosque_register_invalid_rna => 'RNA নম্বরটি সঠিক নয়।';
@@ -2508,6 +2523,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get admin_mosque_duplicate_siren =>
       '⚠ অন্য একটি মসজিদ এই SIREN ব্যবহার করছে';
+
+  @override
+  String get admin_mosque_duplicate_registration =>
+      '⚠ এই দেশের অন্য একটি মসজিদ এই নিবন্ধন নম্বর ব্যবহার করছে';
 
   @override
   String get admin_mosque_empty => 'এই অবস্থায় কোনো মসজিদ নেই।';

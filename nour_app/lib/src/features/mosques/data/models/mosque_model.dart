@@ -47,8 +47,18 @@ class MosqueModel extends Equatable {
   final bool canIssueTaxReceipts;
 
   /// Per-country legal identifiers — FR `{rna, siren}`, DE `{vereinsregister}`,
-  /// GB `{charity_number}`, US `{ein}`. Protected column.
+  /// GB `{charity_number}`, US `{ein}`, other countries `{registration_number}`
+  /// (from onboarding). Protected column.
   final Map<String, String> legalRegistrations;
+
+  /// The only country whose mosques register with SIREN / RNA / association
+  /// 1901-1905 (same rule as `fn_register_mosque`).
+  static const frenchRegistryCountry = 'FR';
+
+  bool get usesFrenchRegistry => countryCode.toUpperCase() == frenchRegistryCountry;
+
+  /// Official registration number given at onboarding by a mosque outside France.
+  String? get registrationNumber => legalRegistrations['registration_number'];
 
   /// Person authorised to sign the receipts (mandatory in FR).
   final String? signatoryName;

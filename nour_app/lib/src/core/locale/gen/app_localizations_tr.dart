@@ -2310,7 +2310,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mosque_register_siren => 'SIREN';
 
   @override
-  String get mosque_register_siren_invalid => 'SIREN 9 haneli olmalıdır';
+  String get mosque_register_siren_invalid =>
+      'Geçerli bir SIREN girin (9 hane)';
+
+  @override
+  String get mosque_register_registration_number => 'Resmî kayıt numarası';
+
+  @override
+  String get mosque_register_registration_number_help =>
+      'Caminizi veya derneğinizi kaydeden kurumun verdiği kayıt belgesindeki numara.';
+
+  @override
+  String get mosque_register_registration_number_invalid =>
+      'Yalnızca Latin harfleri, rakamlar, boşluk ve . / - kullanın (3 ila 50 karakter)';
 
   @override
   String get mosque_register_cta => 'Onayla';
@@ -2400,6 +2412,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get error_api_mosque_register_invalid_siren =>
       'SIREN numarası geçersiz.';
+
+  @override
+  String get error_api_mosque_register_invalid_registration_number =>
+      'Resmî kayıt numarası geçersiz.';
 
   @override
   String get error_api_mosque_register_invalid_rna => 'RNA numarası geçersiz.';
@@ -2508,6 +2524,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get admin_mosque_duplicate_siren =>
       '⚠ Bu SIREN\'i başka bir cami kullanıyor';
+
+  @override
+  String get admin_mosque_duplicate_registration =>
+      '⚠ Bu ülkedeki başka bir cami bu kayıt numarasını kullanıyor';
 
   @override
   String get admin_mosque_empty => 'Bu durumda cami yok.';

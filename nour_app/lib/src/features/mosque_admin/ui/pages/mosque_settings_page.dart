@@ -121,16 +121,25 @@ class MosqueSettingsPage extends HookConsumerWidget {
                           label: l10n.mosque_register_legal_status,
                           value: _legalStatusLabel(l10n, mosque.legalStatus),
                         ),
-                        _ReadOnlyRow(
-                          icon: Icons.numbers_outlined,
-                          label: l10n.mosque_register_rna,
-                          value: mosque.rna,
-                        ),
-                        _ReadOnlyRow(
-                          icon: Icons.confirmation_number_outlined,
-                          label: l10n.mosque_register_siren,
-                          value: mosque.siren,
-                        ),
+                        // SIREN / RNA exist only in France; elsewhere the
+                        // official registration number from onboarding.
+                        if (mosque.usesFrenchRegistry) ...[
+                          _ReadOnlyRow(
+                            icon: Icons.numbers_outlined,
+                            label: l10n.mosque_register_rna,
+                            value: mosque.rna,
+                          ),
+                          _ReadOnlyRow(
+                            icon: Icons.confirmation_number_outlined,
+                            label: l10n.mosque_register_siren,
+                            value: mosque.siren,
+                          ),
+                        ] else
+                          _ReadOnlyRow(
+                            icon: Icons.confirmation_number_outlined,
+                            label: l10n.mosque_register_registration_number,
+                            value: mosque.registrationNumber,
+                          ),
                       ],
                     ),
                     const UISpace.vert(24),

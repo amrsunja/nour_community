@@ -19,6 +19,12 @@ class MosqueRequestModel extends Equatable {
   final String? ownerName;
   final bool duplicateSiren;
 
+  /// Official registration number of a mosque outside France.
+  final String? registrationNumber;
+
+  /// Another non-rejected mosque of the same country uses the same number.
+  final bool duplicateRegistration;
+
   const MosqueRequestModel({
     required this.id,
     required this.name,
@@ -34,6 +40,8 @@ class MosqueRequestModel extends Equatable {
     this.ownerEmail,
     this.ownerName,
     this.duplicateSiren = false,
+    this.registrationNumber,
+    this.duplicateRegistration = false,
   });
 
   factory MosqueRequestModel.fromJson(Json json) => MosqueRequestModel(
@@ -51,8 +59,11 @@ class MosqueRequestModel extends Equatable {
         ownerEmail: json['owner_email'] as String?,
         ownerName: json['owner_name'] as String?,
         duplicateSiren: json['duplicate_siren'] as bool? ?? false,
+        registrationNumber: json['registration_number'] as String?,
+        duplicateRegistration: json['duplicate_registration'] as bool? ?? false,
       );
 
   @override
-  List<Object?> get props => [id, name, legalName, legalStatus, rna, siren, countryCode, status, reviewNote, createdAt, ownerId, ownerEmail, ownerName, duplicateSiren];
+  List<Object?> get props => [id, name, legalName, legalStatus, rna, siren, countryCode, status, reviewNote, createdAt, ownerId, ownerEmail, ownerName, duplicateSiren,
+        registrationNumber, duplicateRegistration];
 }
