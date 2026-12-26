@@ -2313,5 +2313,18 @@
   "profile_subprocessors": "Data processors",
   "profile_legal_notice": "Legal notice",
   "profile_mosque_terms": "Mosque partner terms",
-  "profile_mosque_dpa": "Data processing agreement"
+  "profile_mosque_dpa": "Data processing agreement",
+  "quran_player_play": "Play",
+  "quran_player_pause": "Pause",
+  "quran_player_next_ayah": "Next ayah",
+  "quran_player_previous_ayah": "Previous ayah",
+  "quran_player_close": "Close the player",
+  "quran_player_choose_surah": "Choose a surah",
+  "quran_player_choose_reciter": "Choose a reciter",
+  "quran_player_play_surah": "Play the surah",
+  "quran_player_now_playing": "Now playing",
+  "quran_player_basmala": "Basmala",
+  "quran_player_ayah_of": "Ayah {current} of {total}",
+  "@quran_player_ayah_of": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "quran_player_volume": "Volume"
 }

@@ -5,6 +5,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
+import 'package:nour/src/features/quran_player/ui/state_management/quran_player_provider.dart';
+import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 
 import '../state_management/quran_provider.dart';
 import 'quran_continue_card_widget.dart';
@@ -18,11 +20,20 @@ class QuranSourceView extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Room for the Quran mini-player above the nav bar.
+    final miniPlayerInset = ref.watch(quranMiniPlayerInsetProvider);
     final typo = UITheme.of(context).typo;
     final l10n = ref.watch(l10nProvider);
     final nav = ref.read(navigationServicesProvider);
     final presenter = ref.read(quranProvider.notifier);
     final state = ref.watch(quranProvider);
+    final playingSurah = ref.watch(quranPlayerProvider.select((s) => s.isPlaying ? s.surahNumber : null));
+
+    void playSurah(int surahNumber) {
+      ref.read(analyticsRepoProvider).trackFeatureOpen('quran_player', source: 'surah_list');
+      ref.read(quranPlayerProvider.notifier).playSurah(surahNumber);
+      nav.toQuranPlayer();
+    }
 
     useEffect(() {
       WidgetsBinding.instance.addPostFrameCallback((_) => presenter.init());
@@ -50,7 +61,7 @@ class QuranSourceView extends HookConsumerWidget {
           );
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 104),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, 104 + miniPlayerInset),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -92,6 +103,8 @@ class QuranSourceView extends HookConsumerWidget {
                 surah: surah,
                 highlighted: progress?.surahNumber == surah.number,
                 onTap: () => nav.toSurahDetail(surahNumber: surah.number),
+                onPlay: () => playSurah(surah.number),
+                isPlaying: playingSurah == surah.number,
               ),
             ),
           ),

@@ -24,6 +24,7 @@ import 'package:nour/src/features/mosques/ui/state_management/my_mosques_provide
 import 'package:nour/src/features/mosques/ui/widgets/mosque_card_home.dart';
 import 'package:nour/src/features/tools/ui/state_management/prayer_times_provider.dart';
 import 'package:nour/src/features/tools/ui/widgets/next_prayer_widget.dart';
+import 'package:nour/src/features/quran_player/ui/state_management/quran_player_provider.dart';
 
 @RoutePage()
 class DashboardPage extends HookConsumerWidget {
@@ -96,6 +97,8 @@ class DashboardPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Room for the Quran mini-player above the nav bar.
+    final miniPlayerInset = ref.watch(quranMiniPlayerInsetProvider);
     final l10n = ref.watch(l10nProvider);
     final nav = ref.read(navigationServicesProvider);
     final analytics = ref.read(analyticsRepoProvider);
@@ -351,7 +354,7 @@ class DashboardPage extends HookConsumerWidget {
                 ),
               ],
 
-              UISpace.vert(100)
+              UISpace.vert(100 + miniPlayerInset)
             ],
           ),
         ),

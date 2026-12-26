@@ -5729,4 +5729,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profile_mosque_dpa => 'Accord de traitement des données';
+
+  @override
+  String get quran_player_play => 'Lecture';
+
+  @override
+  String get quran_player_pause => 'Pause';
+
+  @override
+  String get quran_player_next_ayah => 'Verset suivant';
+
+  @override
+  String get quran_player_previous_ayah => 'Verset précédent';
+
+  @override
+  String get quran_player_close => 'Fermer le lecteur';
+
+  @override
+  String get quran_player_choose_surah => 'Choisir une sourate';
+
+  @override
+  String get quran_player_choose_reciter => 'Choisir un récitateur';
+
+  @override
+  String get quran_player_play_surah => 'Écouter la sourate';
+
+  @override
+  String get quran_player_now_playing => 'En cours de lecture';
+
+  @override
+  String get quran_player_basmala => 'Basmala';
+
+  @override
+  String quran_player_ayah_of(int current, int total) {
+    return 'Verset $current sur $total';
+  }
+
+  @override
+  String get quran_player_volume => 'Volume';
 }

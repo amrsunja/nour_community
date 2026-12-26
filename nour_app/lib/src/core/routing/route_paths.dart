@@ -114,6 +114,9 @@ abstract class RoutePaths {
 
   static const dailyAyah = 'daily-ayah';
 
+  /// Full-screen Quran player (the session lives in `quranPlayerProvider`).
+  static const quranPlayer = 'quran-player';
+
   // Hadith
 
   /// `hadith-collection/3` — `:id` is the collection id.

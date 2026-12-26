@@ -14,6 +14,7 @@ import 'package:nour/src/features/profile/ui/state_management/reward_provider.da
 import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 import 'package:nour/src/features/premium/ui/widgets/premium_notices_listener.dart';
 import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
+import 'package:nour/src/features/quran_player/ui/widgets/quran_mini_player_widget.dart';
 
 @RoutePage()
 class HomePage extends HookConsumerWidget {
@@ -79,7 +80,12 @@ class HomePage extends HookConsumerWidget {
 
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: Theme(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Quran mini-player, just above the nav bar on every tab.
+                      const QuranMiniPlayerWidget(),
+                      Theme(
                   							    // for removing splash effect on icon tap
                     data: ThemeData(
                       splashColor: Colors.transparent,
@@ -114,6 +120,8 @@ class HomePage extends HookConsumerWidget {
                             }
                           : null,
                     )
+                  ),
+                    ],
                   ),
                 )
 						  ],

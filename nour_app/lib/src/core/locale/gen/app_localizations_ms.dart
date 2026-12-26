@@ -5680,4 +5680,42 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get profile_mosque_dpa => 'Perjanjian pemprosesan data';
+
+  @override
+  String get quran_player_play => 'Main';
+
+  @override
+  String get quran_player_pause => 'Jeda';
+
+  @override
+  String get quran_player_next_ayah => 'Ayat seterusnya';
+
+  @override
+  String get quran_player_previous_ayah => 'Ayat sebelumnya';
+
+  @override
+  String get quran_player_close => 'Tutup pemain';
+
+  @override
+  String get quran_player_choose_surah => 'Pilih surah';
+
+  @override
+  String get quran_player_choose_reciter => 'Pilih qari';
+
+  @override
+  String get quran_player_play_surah => 'Dengar surah';
+
+  @override
+  String get quran_player_now_playing => 'Sedang dimainkan';
+
+  @override
+  String get quran_player_basmala => 'Basmalah';
+
+  @override
+  String quran_player_ayah_of(int current, int total) {
+    return 'Ayat $current daripada $total';
+  }
+
+  @override
+  String get quran_player_volume => 'Kelantangan';
 }

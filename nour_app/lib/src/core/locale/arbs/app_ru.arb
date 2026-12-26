@@ -1749,5 +1749,17 @@
   "profile_subprocessors": "Обработчики данных",
   "profile_legal_notice": "Правовая информация",
   "profile_mosque_terms": "Условия для мечетей-партнёров",
-  "profile_mosque_dpa": "Соглашение об обработке данных"
+  "profile_mosque_dpa": "Соглашение об обработке данных",
+  "quran_player_play": "Воспроизвести",
+  "quran_player_pause": "Пауза",
+  "quran_player_next_ayah": "Следующий аят",
+  "quran_player_previous_ayah": "Предыдущий аят",
+  "quran_player_close": "Закрыть плеер",
+  "quran_player_choose_surah": "Выберите суру",
+  "quran_player_choose_reciter": "Выберите чтеца",
+  "quran_player_play_surah": "Слушать суру",
+  "quran_player_now_playing": "Сейчас играет",
+  "quran_player_basmala": "Басмала",
+  "quran_player_ayah_of": "Аят {current} из {total}",
+  "quran_player_volume": "Громкость"
 }

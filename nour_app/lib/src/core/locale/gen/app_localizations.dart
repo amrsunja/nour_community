@@ -9994,6 +9994,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Data processing agreement'**
   String get profile_mosque_dpa;
+
+  /// No description provided for @quran_player_play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get quran_player_play;
+
+  /// No description provided for @quran_player_pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get quran_player_pause;
+
+  /// No description provided for @quran_player_next_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Next ayah'**
+  String get quran_player_next_ayah;
+
+  /// No description provided for @quran_player_previous_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous ayah'**
+  String get quran_player_previous_ayah;
+
+  /// No description provided for @quran_player_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the player'**
+  String get quran_player_close;
+
+  /// No description provided for @quran_player_choose_surah.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a surah'**
+  String get quran_player_choose_surah;
+
+  /// No description provided for @quran_player_choose_reciter.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reciter'**
+  String get quran_player_choose_reciter;
+
+  /// No description provided for @quran_player_play_surah.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the surah'**
+  String get quran_player_play_surah;
+
+  /// No description provided for @quran_player_now_playing.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing'**
+  String get quran_player_now_playing;
+
+  /// No description provided for @quran_player_basmala.
+  ///
+  /// In en, this message translates to:
+  /// **'Basmala'**
+  String get quran_player_basmala;
+
+  /// No description provided for @quran_player_ayah_of.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {current} of {total}'**
+  String quran_player_ayah_of(int current, int total);
+
+  /// No description provided for @quran_player_volume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get quran_player_volume;
 }
 
 class _AppLocalizationsDelegate

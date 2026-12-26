@@ -1749,5 +1749,17 @@
   "profile_subprocessors": "ڈیٹا پروسیسرز",
   "profile_legal_notice": "قانونی نوٹس",
   "profile_mosque_terms": "مسجد پارٹنر کی شرائط",
-  "profile_mosque_dpa": "ڈیٹا پروسیسنگ معاہدہ"
+  "profile_mosque_dpa": "ڈیٹا پروسیسنگ معاہدہ",
+  "quran_player_play": "چلائیں",
+  "quran_player_pause": "روکیں",
+  "quran_player_next_ayah": "اگلی آیت",
+  "quran_player_previous_ayah": "پچھلی آیت",
+  "quran_player_close": "پلیئر بند کریں",
+  "quran_player_choose_surah": "سورت منتخب کریں",
+  "quran_player_choose_reciter": "قاری منتخب کریں",
+  "quran_player_play_surah": "سورت سنیں",
+  "quran_player_now_playing": "ابھی چل رہا ہے",
+  "quran_player_basmala": "بسم اللہ",
+  "quran_player_ayah_of": "آیت {current} از {total}",
+  "quran_player_volume": "آواز"
 }

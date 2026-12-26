@@ -1876,5 +1876,17 @@
   "profile_subprocessors": "Sous-traitants",
   "profile_legal_notice": "Mentions légales",
   "profile_mosque_terms": "Conditions partenaires mosquées",
-  "profile_mosque_dpa": "Accord de traitement des données"
+  "profile_mosque_dpa": "Accord de traitement des données",
+  "quran_player_play": "Lecture",
+  "quran_player_pause": "Pause",
+  "quran_player_next_ayah": "Verset suivant",
+  "quran_player_previous_ayah": "Verset précédent",
+  "quran_player_close": "Fermer le lecteur",
+  "quran_player_choose_surah": "Choisir une sourate",
+  "quran_player_choose_reciter": "Choisir un récitateur",
+  "quran_player_play_surah": "Écouter la sourate",
+  "quran_player_now_playing": "En cours de lecture",
+  "quran_player_basmala": "Basmala",
+  "quran_player_ayah_of": "Verset {current} sur {total}",
+  "quran_player_volume": "Volume"
 }

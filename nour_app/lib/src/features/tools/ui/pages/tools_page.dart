@@ -7,6 +7,7 @@ import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
+import 'package:nour/src/features/quran_player/ui/state_management/quran_player_provider.dart';
 
 import '../widgets/tool_card_widget.dart';
 
@@ -16,6 +17,8 @@ class ToolsPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Room for the Quran mini-player above the nav bar.
+    final miniPlayerInset = ref.watch(quranMiniPlayerInsetProvider);
     final l10n = ref.watch(l10nProvider);
     final nav = ref.read(navigationServicesProvider);
     final analytics = ref.read(analyticsRepoProvider);
@@ -88,7 +91,7 @@ class ToolsPage extends HookConsumerWidget {
     return Scaffold(
       appBar: UIAppBar(title: l10n.tools_title),
       body: GridView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+        padding: EdgeInsets.fromLTRB(16, 8, 16, 100 + miniPlayerInset),
         physics: const BouncingScrollPhysics(),
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,

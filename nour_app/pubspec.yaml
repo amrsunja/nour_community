@@ -42,8 +42,11 @@ dependencies:
   flutter_stripe: ^13.0.0
   stripe_platform_interface: ^13.0.0
 
-  # Sound effects (low-latency one-shots)
-  sound_effect: ^0.1.3
+  # Sound effects (low-latency one-shots). Local fork: the upstream iOS plugin
+  # forces the `.ambient` audio session and switches it off in background,
+  # which stopped the Quran player on lock (see packages/sound_effect/README.md).
+  sound_effect:
+    path: packages/sound_effect
 
   # OAuth (native id-token sign in)
   google_sign_in: ^6.2.2
@@ -79,6 +82,8 @@ dependencies:
   # Audio player
   just_audio: ^0.10.5
   just_audio_background: ^0.0.1-beta.17
+  # Audio session (iOS category / Android focus), owned by AppAudioSession.
+  audio_session: ^0.2.3
 
   # Islamic tools
   quran: ^1.4.1

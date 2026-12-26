@@ -1749,5 +1749,17 @@
   "profile_subprocessors": "Pemroses data",
   "profile_legal_notice": "Pemberitahuan hukum",
   "profile_mosque_terms": "Ketentuan mitra masjid",
-  "profile_mosque_dpa": "Perjanjian pemrosesan data"
+  "profile_mosque_dpa": "Perjanjian pemrosesan data",
+  "quran_player_play": "Putar",
+  "quran_player_pause": "Jeda",
+  "quran_player_next_ayah": "Ayat berikutnya",
+  "quran_player_previous_ayah": "Ayat sebelumnya",
+  "quran_player_close": "Tutup pemutar",
+  "quran_player_choose_surah": "Pilih surah",
+  "quran_player_choose_reciter": "Pilih qari",
+  "quran_player_play_surah": "Dengarkan surah",
+  "quran_player_now_playing": "Sedang diputar",
+  "quran_player_basmala": "Basmalah",
+  "quran_player_ayah_of": "Ayat {current} dari {total}",
+  "quran_player_volume": "Volume"
 }

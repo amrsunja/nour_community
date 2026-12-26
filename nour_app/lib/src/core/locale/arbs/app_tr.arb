@@ -1749,5 +1749,17 @@
   "profile_subprocessors": "Veri işleyenler",
   "profile_legal_notice": "Yasal bildirim",
   "profile_mosque_terms": "Cami ortaklık koşulları",
-  "profile_mosque_dpa": "Veri işleme sözleşmesi"
+  "profile_mosque_dpa": "Veri işleme sözleşmesi",
+  "quran_player_play": "Oynat",
+  "quran_player_pause": "Duraklat",
+  "quran_player_next_ayah": "Sonraki ayet",
+  "quran_player_previous_ayah": "Önceki ayet",
+  "quran_player_close": "Oynatıcıyı kapat",
+  "quran_player_choose_surah": "Bir sure seç",
+  "quran_player_choose_reciter": "Bir kâri seç",
+  "quran_player_play_surah": "Sureyi dinle",
+  "quran_player_now_playing": "Şimdi çalıyor",
+  "quran_player_basmala": "Besmele",
+  "quran_player_ayah_of": "Ayet {current} / {total}",
+  "quran_player_volume": "Ses seviyesi"
 }

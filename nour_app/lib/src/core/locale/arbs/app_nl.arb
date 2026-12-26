@@ -1749,5 +1749,17 @@
   "profile_subprocessors": "Verwerkers",
   "profile_legal_notice": "Juridische kennisgeving",
   "profile_mosque_terms": "Partnervoorwaarden voor moskeeën",
-  "profile_mosque_dpa": "Verwerkersovereenkomst"
+  "profile_mosque_dpa": "Verwerkersovereenkomst",
+  "quran_player_play": "Afspelen",
+  "quran_player_pause": "Pauze",
+  "quran_player_next_ayah": "Volgend vers",
+  "quran_player_previous_ayah": "Vorig vers",
+  "quran_player_close": "Speler sluiten",
+  "quran_player_choose_surah": "Kies een soera",
+  "quran_player_choose_reciter": "Kies een reciteur",
+  "quran_player_play_surah": "Soera beluisteren",
+  "quran_player_now_playing": "Speelt nu",
+  "quran_player_basmala": "Basmala",
+  "quran_player_ayah_of": "Vers {current} van {total}",
+  "quran_player_volume": "Volume"
 }

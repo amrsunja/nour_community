@@ -1749,5 +1749,17 @@
   "profile_subprocessors": "Pemproses data",
   "profile_legal_notice": "Notis undang-undang",
   "profile_mosque_terms": "Terma rakan kongsi masjid",
-  "profile_mosque_dpa": "Perjanjian pemprosesan data"
+  "profile_mosque_dpa": "Perjanjian pemprosesan data",
+  "quran_player_play": "Main",
+  "quran_player_pause": "Jeda",
+  "quran_player_next_ayah": "Ayat seterusnya",
+  "quran_player_previous_ayah": "Ayat sebelumnya",
+  "quran_player_close": "Tutup pemain",
+  "quran_player_choose_surah": "Pilih surah",
+  "quran_player_choose_reciter": "Pilih qari",
+  "quran_player_play_surah": "Dengar surah",
+  "quran_player_now_playing": "Sedang dimainkan",
+  "quran_player_basmala": "Basmalah",
+  "quran_player_ayah_of": "Ayat {current} daripada {total}",
+  "quran_player_volume": "Kelantangan"
 }
