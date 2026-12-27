@@ -5725,4 +5725,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'Volume';
+
+  @override
+  String get home_widget_unlock_title => 'Prayer times at a glance';
+
+  @override
+  String get home_widget_unlock_cta => 'Unlock with Premium';
+
+  @override
+  String get home_widget_refresh_title => 'Your prayer times need a refresh';
+
+  @override
+  String get home_widget_refresh_cta => 'Open Nour';
+
+  @override
+  String get home_widget_ayah_title => 'Ayah of the day';
+
+  @override
+  String get home_widget_read_ayah => 'Read today\'s ayah';
+
+  @override
+  String get home_widget_tasbih_title => 'Tasbih of the day';
+
+  @override
+  String home_widget_of_target(int n) {
+    return 'of $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'Your streak';
+
+  @override
+  String get home_widget_week_title => 'This week';
+
+  @override
+  String get home_widget_mashallah => 'Mashallah!';
+
+  @override
+  String get home_widget_relight => 'Relight your flame';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Streak days',
+      one: 'Streak day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title => 'This widget needs a refresh';
+
+  @override
+  String get home_widget_add_one => 'Add one';
+
+  @override
+  String get home_widget_next_dhikr => 'Next dhikr';
+
+  @override
+  String get home_widget_play_ayah => 'Play today\'s ayah';
+
+  @override
+  String get home_widget_pause_ayah => 'Pause today\'s ayah';
+
+  @override
+  String get home_widget_audio_unavailable => 'Audio unavailable offline';
+
+  @override
+  String get home_widget_show_translation => 'Show translation';
+
+  @override
+  String get home_widget_show_transliteration => 'Show transliteration';
+
+  @override
+  String get home_widget_day_done => 'completed';
+
+  @override
+  String get home_widget_day_missed => 'missed';
+
+  @override
+  String get home_widget_day_today => 'not completed yet';
+
+  @override
+  String get home_widget_day_upcoming => 'upcoming';
 }

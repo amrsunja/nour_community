@@ -62,7 +62,7 @@ Phase **P5**. It can be developed in parallel with P3/P4. Family invitations (P7
 | `/mosque-admin` | existing | mosque admin | |
 | every path produced by `ShareServices` (ayah, hadith, adhkar, dua…) | existing pages | yes | Read `ShareServices` and `RoutePaths`; each must be handled, with a test per path. |
 | `/prayer-times`, `/qibla`, `/dhikr`, `/quiz`, … | tool pages | yes | For notification and widget taps. |
-| `/widget/{kind}` | defined by the widgets project (next) | yes | Reserve the path now; until then it opens Home. |
+| `/widget/{kind}` | `prayer` → `toPrayerTimes`; other kinds → Home | yes | Home-screen widget taps ([HOME_WIDGETS_IMPLEMENTATION.md](../HOME_WIDGETS_IMPLEMENTATION.md) §5.6). |
 | anything else | Home | — | Log `deeplink_unhandled {path}` (path only, no query). |
 
 Rules:

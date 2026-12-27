@@ -5,6 +5,7 @@ import 'package:nour/src/core/utils/typedefs.dart';
 import 'datasources/dhikr_remote_datasource.dart';
 import 'models/dhikr_model.dart';
 import 'models/dhikr_progress_model.dart';
+import 'models/dhikr_tap_batch_model.dart';
 
 final dhikrRepoProvider = Provider(
   (ref) => DhikrRepo(
@@ -43,4 +44,6 @@ class DhikrRepo {
       return await remoteDatasource.upsertProgress(dhikrId: dhikrId, count: count);
     });
   }
+
+  Future<DhikrTapResult> addTapBatch(DhikrTapBatchModel batch) => remoteDatasource.addTapBatch(batch);
 }

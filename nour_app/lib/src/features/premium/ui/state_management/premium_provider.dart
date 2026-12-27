@@ -188,7 +188,13 @@ class PremiumPresenter extends Presenter<PremiumState> {
     final skew = status.serverNow == null
         ? state.clockSkew
         : status.serverNow!.difference(DateTime.now().toUtc());
-    state = state.copyWith(status: status, isLoading: false, fromCache: false, clockSkew: skew);
+    state = state.copyWith(
+      status: status,
+      isLoading: false,
+      fromCache: false,
+      serverConfirmed: true,
+      clockSkew: skew,
+    );
 
     final uid = state.userId;
     if (uid != null) unawaited(repo.writeCache(status, userId: uid));

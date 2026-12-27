@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home widget texts used before the app wrote its snapshot (same as the ARB files). -->
+<resources>
+    <string name="widget_next_prayer">Prochaine prière</string>
+    <string name="widget_refresh_title">Vos horaires de prière sont à actualiser</string>
+    <string name="widget_refresh_cta">Ouvrir Nour</string>
+    <string name="widget_unlock_title">Vos prières en un coup d\'œil</string>
+    <string name="widget_unlock_cta">Débloquer avec Premium</string>
+    <string name="widget_prayer_description">La prochaine prière et le temps restant.</string>
+    <string name="widget_ayah_title">Ayah du jour</string>
+    <string name="widget_read_ayah">Lire l\'ayah du jour</string>
+    <string name="widget_tasbih_title">Tasbih du jour</string>
+    <string name="widget_streak_title">Votre série</string>
+    <string name="widget_week_title">Cette semaine</string>
+    <string name="widget_mashallah">Mashallah !</string>
+    <string name="widget_relight">Rallumez votre flamme</string>
+    <string name="widget_refresh_other_title">Ce widget doit être actualisé</string>
+    <string name="widget_add_one">Ajouter un</string>
+    <string name="widget_next_dhikr">Dhikr suivant</string>
+    <string name="widget_play_ayah">Écouter l\'ayah du jour</string>
+    <string name="widget_pause_ayah">Mettre l\'ayah du jour en pause</string>
+    <string name="widget_audio_unavailable">Audio indisponible hors ligne</string>
+    <string name="widget_show_translation">Afficher la traduction</string>
+    <string name="widget_show_transliteration">Afficher la translittération</string>
+    <string name="widget_day_done">accompli</string>
+    <string name="widget_day_missed">manqué</string>
+    <string name="widget_day_today">pas encore accompli</string>
+    <string name="widget_day_upcoming">à venir</string>
+    <string name="widget_sunrise">Chourouk</string>
+    <string name="widget_jumua">Jumu\'a</string>
+    <string name="widget_sample_fajr">Fajr</string>
+    <string name="widget_sample_dhuhr">Dhuhr</string>
+    <string name="widget_sample_asr">Asr</string>
+    <string name="widget_sample_maghrib">Maghrib</string>
+    <string name="widget_sample_isha">Isha</string>
+    <string name="widget_sample_of_33">sur 33</string>
+    <string name="widget_sample_streak">Jours de série</string>
+    <string name="widget_sample_ayah_reference">L\'ouverture · 94:6</string>
+    <string name="widget_sample_ayah_text">A côté de la difficulté est, certes, une facilité!</string>
+    <string name="widget_sample_dhikr_1">SubhanAllah</string>
+    <string name="widget_sample_dhikr_2">Alhamdulilah</string>
+    <string name="widget_sample_dhikr_3">Allahu Akbar</string>
+    <string name="widget_ayah_description">Un verset du Coran chaque jour.</string>
+    <string name="widget_tasbih_description">Comptez votre dhikr depuis l\'écran d\'accueil.</string>
+    <string name="widget_streak_description">Votre série et les jours de votre semaine.</string>
+</resources>

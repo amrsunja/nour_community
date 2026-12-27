@@ -5716,4 +5716,89 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'Ses seviyesi';
+
+  @override
+  String get home_widget_unlock_title => 'Namaz vakitleri bir bakışta';
+
+  @override
+  String get home_widget_unlock_cta => 'Premium ile aç';
+
+  @override
+  String get home_widget_refresh_title => 'Namaz vakitlerin güncellenmeli';
+
+  @override
+  String get home_widget_refresh_cta => 'Nour\'u aç';
+
+  @override
+  String get home_widget_ayah_title => 'Günün ayeti';
+
+  @override
+  String get home_widget_read_ayah => 'Bugünün ayetini oku';
+
+  @override
+  String get home_widget_tasbih_title => 'Günün tesbihi';
+
+  @override
+  String home_widget_of_target(int n) {
+    return '/ $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'Seriniz';
+
+  @override
+  String get home_widget_week_title => 'Bu hafta';
+
+  @override
+  String get home_widget_mashallah => 'Maşallah!';
+
+  @override
+  String get home_widget_relight => 'Alevini yeniden yak';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Günlük seri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title =>
+      'Bu widget\'ın yenilenmesi gerekiyor';
+
+  @override
+  String get home_widget_add_one => 'Bir ekle';
+
+  @override
+  String get home_widget_next_dhikr => 'Sonraki zikir';
+
+  @override
+  String get home_widget_play_ayah => 'Bugünün ayetini dinle';
+
+  @override
+  String get home_widget_pause_ayah => 'Bugünün ayetini duraklat';
+
+  @override
+  String get home_widget_audio_unavailable => 'Ses çevrimdışı kullanılamıyor';
+
+  @override
+  String get home_widget_show_translation => 'Çeviriyi göster';
+
+  @override
+  String get home_widget_show_transliteration => 'Okunuşu göster';
+
+  @override
+  String get home_widget_day_done => 'tamamlandı';
+
+  @override
+  String get home_widget_day_missed => 'kaçırıldı';
+
+  @override
+  String get home_widget_day_today => 'henüz tamamlanmadı';
+
+  @override
+  String get home_widget_day_upcoming => 'yaklaşan';
 }

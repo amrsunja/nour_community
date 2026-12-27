@@ -5787,4 +5787,91 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'Volume';
+
+  @override
+  String get home_widget_unlock_title => 'Vos prières en un coup d\'œil';
+
+  @override
+  String get home_widget_unlock_cta => 'Débloquer avec Premium';
+
+  @override
+  String get home_widget_refresh_title =>
+      'Vos horaires de prière sont à actualiser';
+
+  @override
+  String get home_widget_refresh_cta => 'Ouvrir Nour';
+
+  @override
+  String get home_widget_ayah_title => 'Ayah du jour';
+
+  @override
+  String get home_widget_read_ayah => 'Lire l\'ayah du jour';
+
+  @override
+  String get home_widget_tasbih_title => 'Tasbih du jour';
+
+  @override
+  String home_widget_of_target(int n) {
+    return 'sur $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'Votre série';
+
+  @override
+  String get home_widget_week_title => 'Cette semaine';
+
+  @override
+  String get home_widget_mashallah => 'Mashallah !';
+
+  @override
+  String get home_widget_relight => 'Rallumez votre flamme';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Jours de série',
+      one: 'Jour de série',
+      zero: 'Jours de série',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title => 'Ce widget doit être actualisé';
+
+  @override
+  String get home_widget_add_one => 'Ajouter un';
+
+  @override
+  String get home_widget_next_dhikr => 'Dhikr suivant';
+
+  @override
+  String get home_widget_play_ayah => 'Écouter l\'ayah du jour';
+
+  @override
+  String get home_widget_pause_ayah => 'Mettre l\'ayah du jour en pause';
+
+  @override
+  String get home_widget_audio_unavailable => 'Audio indisponible hors ligne';
+
+  @override
+  String get home_widget_show_translation => 'Afficher la traduction';
+
+  @override
+  String get home_widget_show_transliteration => 'Afficher la translittération';
+
+  @override
+  String get home_widget_day_done => 'accompli';
+
+  @override
+  String get home_widget_day_missed => 'manqué';
+
+  @override
+  String get home_widget_day_today => 'pas encore accompli';
+
+  @override
+  String get home_widget_day_upcoming => 'à venir';
 }

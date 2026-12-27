@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colours of the app's design system (UIColorsToken) used by the home widgets. -->
+<resources>
+    <color name="widget_bg_primary">#FF101010</color><!-- bgPrimary -->
+    <color name="widget_bg_surface">#FF1A1A1A</color><!-- bgSurface -->
+    <color name="widget_premium_start">#FF2C271C</color><!-- bgPremiumBanner -->
+    <color name="widget_premium_end">#FF221E15</color>
+    <color name="widget_yellow_start">#FFC59F54</color><!-- bgPriYellow -->
+    <color name="widget_yellow_end">#FFDCB770</color>
+    <color name="widget_text_yellow">#FFE8C570</color><!-- textYellow -->
+    <color name="widget_text_yellow_faint">#24E8C570</color>
+    <color name="widget_caption">#BFFFFFFF</color>
+    <color name="widget_iqama">#8CFFFFFF</color>
+    <color name="widget_text_shadow">#40000000</color>
+</resources>

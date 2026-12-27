@@ -21,5 +21,8 @@ import UserNotifications
     HeadingPlugin.register(
       with: engineBridge.pluginRegistry.registrar(forPlugin: "HeadingPlugin")!
     )
+    WidgetsPlugin.register(
+      with: engineBridge.pluginRegistry.registrar(forPlugin: "WidgetsPlugin")!
+    )
   }
 }

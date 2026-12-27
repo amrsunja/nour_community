@@ -80,6 +80,20 @@ class IslamicTools {
     _tzReady = true;
   }
 
+  /// Re-reads the device timezone, which can change while the app stays in
+  /// memory (travel). The cached position is dropped with it.
+  static Future<void> refreshTimezone() async {
+    await _ensureTimezone();
+    try {
+      final info = await FlutterTimezone.getLocalTimezone();
+      if (info.identifier == tz.local.name) return;
+      tz.setLocalLocation(tz.getLocation(info.identifier));
+      GeolocatorTools.invalidateCache();
+    } catch (_) {
+      // Keep the current timezone.
+    }
+  }
+
   /// Resolve `PrayerTimes` for [date] (defaults to today) at the device location.
   /// Returned `DateTime`s are in the local timezone (`tz.local`).
   static Future<DailyPrayerTimes> getPrayerTimesForDate({

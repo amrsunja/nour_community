@@ -5711,4 +5711,90 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get quran_player_volume => 'آواز';
+
+  @override
+  String get home_widget_unlock_title => 'نماز کے اوقات ایک نظر میں';
+
+  @override
+  String get home_widget_unlock_cta => 'Premium سے کھولیں';
+
+  @override
+  String get home_widget_refresh_title => 'نماز کے اوقات تازہ کرنے ہیں';
+
+  @override
+  String get home_widget_refresh_cta => 'Nour کھولیں';
+
+  @override
+  String get home_widget_ayah_title => 'آج کی آیت';
+
+  @override
+  String get home_widget_read_ayah => 'آج کی آیت پڑھیں';
+
+  @override
+  String get home_widget_tasbih_title => 'آج کی تسبیح';
+
+  @override
+  String home_widget_of_target(int n) {
+    return '/ $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'آپ کا تسلسل';
+
+  @override
+  String get home_widget_week_title => 'اس ہفتے';
+
+  @override
+  String get home_widget_mashallah => 'ماشاء اللہ!';
+
+  @override
+  String get home_widget_relight => 'اپنا شعلہ پھر سے روشن کریں';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مسلسل دن',
+      one: 'مسلسل دن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title =>
+      'اس ویجیٹ کو تازہ کرنے کی ضرورت ہے';
+
+  @override
+  String get home_widget_add_one => 'ایک شامل کریں';
+
+  @override
+  String get home_widget_next_dhikr => 'اگلا ذکر';
+
+  @override
+  String get home_widget_play_ayah => 'آج کی آیت سنیں';
+
+  @override
+  String get home_widget_pause_ayah => 'آج کی آیت روکیں';
+
+  @override
+  String get home_widget_audio_unavailable => 'آف لائن آڈیو دستیاب نہیں';
+
+  @override
+  String get home_widget_show_translation => 'ترجمہ دکھائیں';
+
+  @override
+  String get home_widget_show_transliteration => 'رومن تلفظ دکھائیں';
+
+  @override
+  String get home_widget_day_done => 'مکمل';
+
+  @override
+  String get home_widget_day_missed => 'چھوٹ گیا';
+
+  @override
+  String get home_widget_day_today => 'ابھی مکمل نہیں';
+
+  @override
+  String get home_widget_day_upcoming => 'آنے والا';
 }

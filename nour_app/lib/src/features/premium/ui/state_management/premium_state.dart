@@ -11,6 +11,7 @@ class PremiumState extends Equatable {
     this.isActivating = false,
     this.clockSkew = Duration.zero,
     this.fromCache = false,
+    this.serverConfirmed = false,
     this.offering,
     this.offeringLoading = false,
     this.offeringFailed = false,
@@ -31,6 +32,10 @@ class PremiumState extends Equatable {
   /// Status comes from the offline cache (≤ 72 h, never beyond expiry).
   final bool fromCache;
 
+  /// The server answered for this user since the session started: [status] is
+  /// its last answer, not the initial `free` nor the offline cache.
+  final bool serverConfirmed;
+
   /// Prefetched offering so paywalls open instantly (04 §3).
   final PaywallOfferingModel? offering;
   final bool offeringLoading;
@@ -45,6 +50,7 @@ class PremiumState extends Equatable {
     bool? isActivating,
     Duration? clockSkew,
     bool? fromCache,
+    bool? serverConfirmed,
     PaywallOfferingModel? offering,
     bool? offeringLoading,
     bool? offeringFailed,
@@ -56,6 +62,7 @@ class PremiumState extends Equatable {
         isActivating: isActivating ?? this.isActivating,
         clockSkew: clockSkew ?? this.clockSkew,
         fromCache: fromCache ?? this.fromCache,
+        serverConfirmed: serverConfirmed ?? this.serverConfirmed,
         offering: offering ?? this.offering,
         offeringLoading: offeringLoading ?? this.offeringLoading,
         offeringFailed: offeringFailed ?? this.offeringFailed,
@@ -69,6 +76,7 @@ class PremiumState extends Equatable {
         isActivating,
         clockSkew,
         fromCache,
+        serverConfirmed,
         offering,
         offeringLoading,
         offeringFailed,
