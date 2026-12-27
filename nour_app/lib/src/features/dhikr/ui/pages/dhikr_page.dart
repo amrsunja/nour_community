@@ -23,22 +23,56 @@ class DhikrPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final presenter = ref.read(dhikrProvider.notifier);
+    final dhikrs = ref.watch(dhikrProvider.select((s) => s.dhikrs));
+
+    // Opened from a link or a home-screen widget before Home loaded them.
+    useEffect(() {
+      if (dhikrs.isEmpty) Future.microtask(presenter.init);
+      return null;
+    }, const []);
+
+    if (dhikrs.isEmpty) {
+      return UIGradientLinedScaffold(
+        appBar: UIAppBar(onBack: context.pop),
+        body: const Center(child: UICircularProgressBar()),
+      );
+    }
+    final initial = dhikrs.any((d) => d.id == selectedId) ? selectedId : dhikrs.first.id;
+    return _DhikrCounterView(initialId: initial);
+  }
+}
+
+class _DhikrCounterView extends HookConsumerWidget {
+  const _DhikrCounterView({required this.initialId});
+
+  final int initialId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = ref.watch(l10nProvider);
     final presenter = ref.read(dhikrProvider.notifier);
     final analytics = ref.read(analyticsRepoProvider);
     final sfx = ref.read(soundEffectServiceProvider);
-    final state = ref.read(dhikrProvider);
+    final state = ref.watch(dhikrProvider);
     final langCode = Localizations.localeOf(context).languageCode;
 
-
     final dhikrs = state.dhikrs;
-    final dhikrId = useState(selectedId);
-    final dhikr = dhikrs.firstWhere((d) => d.id == dhikrId.value);
+    final dhikrId = useState(initialId);
+    final dhikr = dhikrs.firstWhere((d) => d.id == dhikrId.value, orElse: () => dhikrs.first);
 
-    final dhikrCount = useState(state.currentCountOf(dhikr.id));
-    final counterCount = useState(dhikrCount.value);
+    // Only this page's own taps are kept here. The rest comes live from the
+    // provider: taps made in the home-screen widget while the page is open in
+    // the background are added to it, never overwritten.
+    final unsaved = useState(0);
+    final saving = useRef(0);
+    final savedCount = state.currentCountOf(dhikr.id);
+    final dhikrCount = savedCount + unsaved.value;
+    // Count at which the ring was reset ("restart" button).
+    final ringStart = useState(0);
+    final ringCount = dhikrCount > ringStart.value ? dhikrCount - ringStart.value : 0;
     final counterController = useMemoized(() => UIDhikrCounterController());
-    final sessionsCount = dhikr.minCount > 0 ? dhikrCount.value ~/ dhikr.minCount : 0;
+    final sessionsCount = dhikr.minCount > 0 ? dhikrCount ~/ dhikr.minCount : 0;
 
     // Total ajr earned for this dhikr today (from ajr_log — one row per cycle).
     // Survives a reset; while actively counting, the live value can run ahead
@@ -48,7 +82,14 @@ class DhikrPage extends HookConsumerWidget {
         ? liveAjr
         : state.earnedAjrTodayOf(dhikr.id);
 
-    Future<void> save() => presenter.saveProgress(dhikrId: dhikr.id, count: dhikrCount.value);
+    Future<void> save() async {
+      final added = unsaved.value - saving.value;
+      if (added <= 0) return;
+      saving.value += added;
+      final ok = await presenter.addProgress(dhikrId: dhikr.id, added: added);
+      saving.value -= added;
+      if (ok && context.mounted) unsaved.value -= added;
+    }
 
     return PopScope(
       // Persist progress whenever the page is dismissed (back / swipe).
@@ -104,7 +145,8 @@ class DhikrPage extends HookConsumerWidget {
                                     dhikr: d,
                                     langCode: langCode,
                                     onTap: () async {
-                                      await presenter.saveProgress(dhikrId: dhikr.id, count: dhikrCount.value);
+                                      await save();
+                                      if (!context.mounted) return;
 
                                       // Which glorification formula the user picked.
                                       analytics.trackDhikrPhraseSelected(
@@ -113,10 +155,8 @@ class DhikrPage extends HookConsumerWidget {
                                       );
 
                                       dhikrId.value = d.id;
-                                      dhikrCount.value = state.currentCountOf(dhikrId.value);
-                                      counterCount.value = dhikrCount.value;
-
-                                      if (!context.mounted) return;
+                                      unsaved.value = 0;
+                                      ringStart.value = 0;
 
                                       context.pop();
                                       //Navigator.of(ctx).pop(d);
@@ -159,18 +199,18 @@ class DhikrPage extends HookConsumerWidget {
                             shadow: UIShadowToken.dhikrCounter,
                             child: UIDhikrCounter(
                               totalCount: dhikr.minCount,
-                              currentCount: counterCount.value,
+                              currentCount: ringCount,
                               controller: counterController,
                               onChange: (value) {
-                                counterCount.value = value;
-                                dhikrCount.value++;
-                          
+                                unsaved.value++;
+                                final total = savedCount + unsaved.value;
+
                                 // Every tap on the Tasbih counter.
                                 final phrase = dhikr.transcription(langCode);
                                 analytics.trackDhikrIncrement(
                                   dhikrId: dhikr.id,
                                   phrase: phrase,
-                                  count: dhikrCount.value,
+                                  count: total,
                                 );
                                 // A full ring completed (33 / 66 / 99 …) → celebratory pop.
                                 if (dhikr.minCount > 0 && value > 0 &&
@@ -179,11 +219,11 @@ class DhikrPage extends HookConsumerWidget {
                                 }
                                 // A full cycle (multiple of the phrase's target count).
                                 if (dhikr.minCount > 0 &&
-                                    dhikrCount.value % dhikr.minCount == 0) {
+                                    total % dhikr.minCount == 0) {
                                   analytics.trackDhikrCycleComplete(
                                     dhikrId: dhikr.id,
                                     phrase: phrase,
-                                    cycles: dhikrCount.value ~/ dhikr.minCount,
+                                    cycles: total ~/ dhikr.minCount,
                                   );
                                 }
                               },
@@ -203,7 +243,7 @@ class DhikrPage extends HookConsumerWidget {
                 ),
                 _StatsBar(
                   session: sessionsCount,
-                  today: dhikrCount.value,
+                  today: dhikrCount,
                   ajr: earnedAjr,
                 ),
                 const UISpace.vert(16),
@@ -226,7 +266,7 @@ class DhikrPage extends HookConsumerWidget {
                     UIButton.primary(
                       assetIcon: UIIconsToken.icons.refresh,
                       onTap: () {
-                        counterCount.value = 0;
+                        ringStart.value = dhikrCount;
                       }
                     ),
                   ],

@@ -197,6 +197,110 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_prayer_small_info" />
         </receiver>
+        <receiver
+            android:name=".widgets.PrayerMediumWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_next_prayer">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_prayer_medium_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.PrayerLargeWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_next_prayer">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_prayer_large_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.AyahMediumWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_ayah_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_ayah_medium_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.AyahLargeWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_ayah_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_ayah_large_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.TasbihSmallWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_tasbih_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tasbih_small_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.TasbihMediumWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_tasbih_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tasbih_medium_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.TasbihLargeWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_tasbih_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tasbih_large_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.StreakSmallWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_streak_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_streak_small_info" />
+        </receiver>
+        <receiver
+            android:name=".widgets.StreakMediumWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_streak_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_streak_medium_info" />
+        </receiver>
+        <!-- Recitation of the ayah widget -->
+        <service
+            android:name=".widgets.AyahAudioService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
         <!-- Changes prayer on time with the app closed (home_widget doesn't declare it) -->
         <receiver
             android:name="es.antonborri.home_widget.HomeWidgetScheduledUpdateReceiver"

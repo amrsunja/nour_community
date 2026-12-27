@@ -18,10 +18,10 @@ enum WidgetState: Equatable {
     guard let snapshot else { return .refresh }
 
     if requiresPremium {
-      guard let premium = snapshot.premium else { return .refresh }
-      if !premium.active { return .locked }
-      if let end = premium.accessUntilDate, end <= now {
-        return premium.onExpiry == .locked ? .locked : .refresh
+      switch WidgetAccess.resolve(snapshot, at: now) {
+      case .open: break
+      case .locked: return .locked
+      case .refresh: return .refresh
       }
     }
 

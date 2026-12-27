@@ -43,7 +43,7 @@ final class HomeWidgetsTests: XCTestCase {
   private func snapshot(hours: [Double], from now: Date, accessUntil: Date? = nil) -> WidgetSnapshot {
     WidgetSnapshot(
       v: 1, locale: "en", rtl: false,
-      strings: .init(nextPrayer: "", unlockTitle: "", unlockCta: "", refreshTitle: "", refreshCta: ""),
+      strings: .init(),
       premium: .init(
         active: true, accessUntil: accessUntil.map { Int64($0.timeIntervalSince1970 * 1000) },
         onExpiry: .locked),
@@ -91,7 +91,15 @@ final class HomeWidgetsTests: XCTestCase {
       let strings = try XCTUnwrap(Bundle(path: path))
       for key in [
         "widget_next_prayer", "widget_refresh_title", "widget_refresh_cta", "widget_unlock_title",
-        "widget_unlock_cta",
+        "widget_unlock_cta", "widget_sunrise", "widget_jumua", "widget_ayah_title", "widget_read_ayah",
+        "widget_tasbih_title", "widget_streak_title", "widget_week_title", "widget_mashallah",
+        "widget_relight", "widget_add_one", "widget_next_dhikr", "widget_play_ayah",
+        "widget_pause_ayah", "widget_audio_unavailable", "widget_show_translation",
+        "widget_show_transliteration", "widget_refresh_other_title", "widget_day_done",
+        "widget_day_missed", "widget_day_today", "widget_day_upcoming", "widget_ayah_description",
+        "widget_tasbih_description", "widget_streak_description", "widget_sample_fajr",
+        "widget_sample_ayah_reference", "widget_sample_dhikr_1", "widget_sample_of_33",
+        "widget_sample_streak",
       ] {
         XCTAssertNotEqual(
           strings.localizedString(forKey: key, value: key, table: nil), key, "\(language) \(key)")
@@ -115,10 +123,11 @@ final class HomeWidgetsTests: XCTestCase {
 
     let rtl = WidgetSnapshot(
       v: 1, locale: "ar", rtl: true,
-      strings: .init(
-        nextPrayer: "الصلاة القادمة", unlockTitle: "أوقات الصلاة في لمحة",
-        unlockCta: "افتح مع Premium", refreshTitle: "أوقات صلاتك تحتاج إلى تحديث",
-        refreshCta: "افتح Nour"),
+      strings: .init(texts: [
+        "nextPrayer": "الصلاة القادمة", "unlockTitle": "أوقات الصلاة في لمحة",
+        "unlockCta": "افتح مع Premium", "refreshTitle": "أوقات صلاتك تحتاج إلى تحديث",
+        "refreshCta": "افتح Nour",
+      ]),
       premium: nil, prayers: [])
     let maghrib = WidgetSnapshot.Prayer(
       slot: .maghrib, name: "المغرب", at: Int64((Date().timeIntervalSince1970 + 4332) * 1000),
@@ -130,7 +139,7 @@ final class HomeWidgetsTests: XCTestCase {
     ]
 
     for (name, entry) in entries {
-      let widget = PrayerWidgetView(entry: entry)
+      let widget = PrayerWidgetView(entry: entry, size: .small)
       let texts = WidgetTexts(snapshot: entry.snapshot)
       let view = ZStack {
         widget.background

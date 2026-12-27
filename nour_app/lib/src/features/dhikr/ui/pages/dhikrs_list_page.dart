@@ -53,7 +53,7 @@ class DhikrsListPage extends HookConsumerWidget {
                           totalCount: d.minCount,
                           showActions: true,
                           onContinue: () => openDhikr(d.id),
-                          onReset: () => presenter.saveProgress(dhikrId: d.id, count: 0),
+                          onReset: () => presenter.resetProgress(d.id),
                         ),
                       ),
                     ),

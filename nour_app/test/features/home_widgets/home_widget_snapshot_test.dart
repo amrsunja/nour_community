@@ -4,13 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nour/src/core/utils/islamic_tools/islamic_tools.dart';
 import 'package:nour/src/features/home_widgets/data/models/home_widget_snapshot_model.dart';
 
-const _strings = WidgetStringsModel(
-  nextPrayer: 'Next prayer',
-  unlockTitle: 'Prayer times at a glance',
-  unlockCta: 'Unlock with Premium',
-  refreshTitle: 'Your prayer times need a refresh',
-  refreshCta: 'Open Nour',
-);
+const _strings = WidgetStringsModel({
+  WidgetText.nextPrayer: 'Next prayer',
+  WidgetText.unlockTitle: 'Prayer times at a glance',
+  WidgetText.unlockCta: 'Unlock with Premium',
+  WidgetText.refreshTitle: 'Your prayer times need a refresh',
+  WidgetText.refreshCta: 'Open Nour',
+});
 
 HomeWidgetSnapshotModel _snapshot({int generatedAt = 1798278000000, WidgetPremiumModel? premium}) =>
     HomeWidgetSnapshotModel(

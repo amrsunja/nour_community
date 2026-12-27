@@ -5749,4 +5749,77 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get home_widget_refresh_cta => 'Buka Nour';
+
+  @override
+  String get home_widget_ayah_title => 'Ayat hari ini';
+
+  @override
+  String get home_widget_read_ayah => 'Baca ayat hari ini';
+
+  @override
+  String get home_widget_tasbih_title => 'Tasbih hari ini';
+
+  @override
+  String home_widget_of_target(int n) {
+    return 'dari $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'Rangkaian Anda';
+
+  @override
+  String get home_widget_week_title => 'Minggu ini';
+
+  @override
+  String get home_widget_mashallah => 'Masyaallah!';
+
+  @override
+  String get home_widget_relight => 'Nyalakan lagi apimu';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hari beruntun',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title => 'Widget ini perlu diperbarui';
+
+  @override
+  String get home_widget_add_one => 'Tambah satu';
+
+  @override
+  String get home_widget_next_dhikr => 'Zikir berikutnya';
+
+  @override
+  String get home_widget_play_ayah => 'Putar ayat hari ini';
+
+  @override
+  String get home_widget_pause_ayah => 'Jeda ayat hari ini';
+
+  @override
+  String get home_widget_audio_unavailable =>
+      'Audio tidak tersedia saat offline';
+
+  @override
+  String get home_widget_show_translation => 'Tampilkan terjemahan';
+
+  @override
+  String get home_widget_show_transliteration => 'Tampilkan transliterasi';
+
+  @override
+  String get home_widget_day_done => 'selesai';
+
+  @override
+  String get home_widget_day_missed => 'terlewat';
+
+  @override
+  String get home_widget_day_today => 'belum selesai';
+
+  @override
+  String get home_widget_day_upcoming => 'akan datang';
 }

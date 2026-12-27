@@ -263,6 +263,11 @@ class $AssetsImagesGen {
   /// File path: assets/images/google.png
   AssetGenImage get google => const AssetGenImage('assets/images/google.png');
 
+  /// File path: assets/images/home_screen_widget_background_decoration.png
+  AssetGenImage get homeScreenWidgetBackgroundDecoration => const AssetGenImage(
+    'assets/images/home_screen_widget_background_decoration.png',
+  );
+
   /// File path: assets/images/illustration_1.png
   AssetGenImage get illustration1 =>
       const AssetGenImage('assets/images/illustration_1.png');
@@ -524,6 +529,7 @@ class $AssetsImagesGen {
     duaWallThuluth,
     energy,
     google,
+    homeScreenWidgetBackgroundDecoration,
     illustration1,
     illustration10,
     illustration11,

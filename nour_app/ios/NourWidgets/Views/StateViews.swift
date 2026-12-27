@@ -58,6 +58,8 @@ struct RefreshBackground: View {
   }
 }
 
+/// The same column in every size: centred and not stretched in the large
+/// ones, icon beside the text in the wide one.
 private struct StateLayout<Icon: View, CtaView: View>: View {
   let title: String
   @ViewBuilder let icon: Icon
@@ -65,25 +67,57 @@ private struct StateLayout<Icon: View, CtaView: View>: View {
 
   var body: some View {
     GeometryReader { geometry in
-      let side = min(geometry.size.width, geometry.size.height)
-      VStack(spacing: 0) {
-        icon.frame(width: side * 0.2, height: side * 0.2)
+      let size = geometry.size
+      if size.width > size.height * 1.5 {
+        wide(size)
+      } else {
+        // Large: the small layout in the centre, a little bigger.
+        let side = min(min(size.width, size.height), 210)
+        column(side)
+          .frame(width: side, height: side)
+          .frame(width: size.width, height: size.height)
+      }
+    }
+  }
+
+  private func wide(_ size: CGSize) -> some View {
+    let side = size.height
+    return HStack(spacing: side * 0.14) {
+      icon.frame(width: side * 0.3, height: side * 0.3)
+      VStack(alignment: .leading, spacing: side * 0.1) {
         Text(title)
-          .font(.system(size: side * 0.09, weight: .medium))
+          .font(.system(size: side * 0.105, weight: .medium))
           .foregroundColor(.white)
-          .multilineTextAlignment(.center)
           .lineLimit(3)
           .minimumScaleFactor(0.75)
-          .padding(.top, side * 0.06)
-        Spacer(minLength: side * 0.05)
         button
-          .font(.system(size: side * 0.076, weight: .semibold))
+          .font(.system(size: side * 0.085, weight: .semibold))
           .lineLimit(1)
           .minimumScaleFactor(0.65)
+          .frame(maxWidth: side * 1.15)
       }
-      .padding(side * 0.1)
-      .frame(width: geometry.size.width, height: geometry.size.height)
     }
+    .padding(.horizontal, side * 0.15)
+    .frame(width: size.width, height: size.height)
+  }
+
+  private func column(_ side: CGFloat) -> some View {
+    VStack(spacing: 0) {
+      icon.frame(width: side * 0.2, height: side * 0.2)
+      Text(title)
+        .font(.system(size: side * 0.09, weight: .medium))
+        .foregroundColor(.white)
+        .multilineTextAlignment(.center)
+        .lineLimit(3)
+        .minimumScaleFactor(0.75)
+        .padding(.top, side * 0.06)
+      Spacer(minLength: side * 0.05)
+      button
+        .font(.system(size: side * 0.076, weight: .semibold))
+        .lineLimit(1)
+        .minimumScaleFactor(0.65)
+    }
+    .padding(side * 0.1)
   }
 }
 

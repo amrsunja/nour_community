@@ -1,5 +1,6 @@
 package com.nourcommunity.nour.widgets
 
+import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -9,20 +10,21 @@ import org.json.JSONObject
  */
 data class WidgetSnapshot(
     val rtl: Boolean,
-    val strings: Strings,
+    /** Fixed texts, by the names of `WidgetText` in Dart. */
+    val strings: Map<String, String>,
+    /** Monday → Sunday. */
+    val dayLetters: List<String>,
+    val dayNames: List<String>,
     /** Null until the app got a first answer from the server. */
     val premium: Premium?,
     /** Sorted by [Prayer.at]. */
     val prayers: List<Prayer>,
+    val mosque: Mosque? = null,
+    val days: List<Day> = emptyList(),
+    val ayahs: List<Ayah> = emptyList(),
+    val tasbih: Tasbih? = null,
+    val streak: Streak? = null,
 ) {
-  data class Strings(
-      val nextPrayer: String,
-      val unlockTitle: String,
-      val unlockCta: String,
-      val refreshTitle: String,
-      val refreshCta: String,
-  )
-
   data class Premium(
       val active: Boolean,
       /** Epoch milliseconds, null = no end date. */
@@ -42,6 +44,50 @@ data class WidgetSnapshot(
       val utcOffsetMin: Int,
       /** Computed from the user's location, as opposed to a mosque schedule. */
       val computed: Boolean,
+      /**
+       * `YYYY-MM-DD` of the schedule day, linking the row to its [Day]. Null in documents written
+       * before the Premium widgets.
+       */
+      val day: String?,
+  )
+
+  // Premium sections (docs/HOME_PREMIUM_WIDGETS_IMPLEMENTATION.md §4.2).
+
+  data class Mosque(val name: String, val logoFile: String?)
+
+  data class Day(val date: String, val dateLabel: String, val sunrise: String?, val jumua: String?)
+
+  data class Ayah(
+      /** Whole UTC days since 1970-01-01. */
+      val day: Long,
+      val reference: String,
+      val arabic: String,
+      val translation: String?,
+      val transliteration: String?,
+      val audioUrl: String?,
+  )
+
+  data class Tasbih(
+      val date: String,
+      val session: String,
+      val items: List<Item>,
+      val appliedBatches: Set<String>,
+  ) {
+    data class Item(
+        val id: Int,
+        val arabic: String,
+        val name: String,
+        val target: Int,
+        val ofLabel: String,
+        val count: Int,
+    )
+  }
+
+  data class Streak(
+      val days: Int,
+      val lastCounted: String?,
+      val label: String,
+      val labelZero: String,
   )
 
   companion object {
@@ -54,19 +100,17 @@ data class WidgetSnapshot(
       return try {
         val root = JSONObject(json)
         if (root.getInt("v") != VERSION) return null
-        val strings = root.getJSONObject("strings")
+        val strings = root.optJSONObject("strings") ?: JSONObject()
         val premium = root.optJSONObject("premium")
         val prayers = root.getJSONArray("prayers")
         WidgetSnapshot(
-            rtl = root.getBoolean("rtl"),
+            rtl = root.optBoolean("rtl"),
             strings =
-                Strings(
-                    nextPrayer = strings.getString("nextPrayer"),
-                    unlockTitle = strings.getString("unlockTitle"),
-                    unlockCta = strings.getString("unlockCta"),
-                    refreshTitle = strings.getString("refreshTitle"),
-                    refreshCta = strings.getString("refreshCta"),
-                ),
+                strings.keys().asSequence().toList().mapNotNull { key ->
+                  (strings.opt(key) as? String)?.let { key to it }
+                }.toMap(),
+            dayLetters = strings.optJSONArray("dayLetters").strings(),
+            dayNames = strings.optJSONArray("dayNames").strings(),
             premium =
                 premium?.let {
                   Premium(
@@ -86,7 +130,37 @@ data class WidgetSnapshot(
                       iqama = row.getInt("iqama"),
                       utcOffsetMin = row.getInt("utcOffsetMin"),
                       computed = row.getString("source") == "computed",
+                      day = row.text("date"),
                   )
+                },
+            // A missing or unreadable section only affects the widget that needs it.
+            mosque =
+                section { root.optJSONObject("mosque")?.let { Mosque(it.getString("name"), it.text("logoFile")) } },
+            days =
+                section {
+                  root.optJSONArray("days")?.map {
+                    Day(it.getString("date"), it.getString("dateLabel"), it.text("sunrise"), it.text("jumua"))
+                  }
+                }.orEmpty(),
+            ayahs =
+                section {
+                  root.optJSONArray("ayahs")?.map {
+                    Ayah(
+                        day = it.getLong("day"),
+                        reference = it.getString("reference"),
+                        arabic = it.getString("arabic"),
+                        translation = it.text("translation"),
+                        transliteration = it.text("transliteration"),
+                        audioUrl = it.text("audioUrl"),
+                    )
+                  }
+                }.orEmpty(),
+            tasbih = section { root.optJSONObject("tasbih")?.let(::tasbih) },
+            streak =
+                section {
+                  root.optJSONObject("streak")?.let {
+                    Streak(it.getInt("days"), it.text("lastCounted"), it.getString("label"), it.getString("labelZero"))
+                  }
                 },
         )
       } catch (e: JSONException) {
@@ -95,5 +169,39 @@ data class WidgetSnapshot(
         null
       }
     }
+
+    /** Also reads the shared test cases. */
+    fun tasbih(json: JSONObject): Tasbih =
+        Tasbih(
+            date = json.getString("date"),
+            session = json.getString("session"),
+            items =
+                json.getJSONArray("items").map {
+                  Tasbih.Item(
+                      id = it.getInt("id"),
+                      arabic = it.getString("arabic"),
+                      name = it.getString("name"),
+                      target = it.getInt("target"),
+                      ofLabel = it.getString("ofLabel"),
+                      count = it.getInt("count"),
+                  )
+                },
+            appliedBatches = json.optJSONArray("appliedBatches").strings().toSet(),
+        )
+
+    private inline fun <T> section(read: () -> T?): T? =
+        try {
+          read()
+        } catch (e: JSONException) {
+          null
+        }
+
+    private fun <T> JSONArray.map(read: (JSONObject) -> T): List<T> =
+        List(length()) { read(getJSONObject(it)) }
+
+    private fun JSONArray?.strings(): List<String> =
+        if (this == null) emptyList() else List(length()) { getString(it) }
+
+    private fun JSONObject.text(key: String): String? = if (isNull(key)) null else getString(key)
   }
 }

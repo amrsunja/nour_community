@@ -232,6 +232,8 @@ class AuthPresenter extends Presenter<AuthState> {
   /// Shared tail of [logout] / [deleteUser] / [startAsMosqueManager].
   /// Does NOT touch [AuthState.isLoading].
   Future<bool> _endSession({required bool delete}) async {
+    // Only their owner can send the tasbih taps made in the home-screen widget.
+    await ref.read(homeWidgetsProvider.notifier).flushBeforeSignOut();
     await ref.read(pushProvider.notifier).revoke();
     // Premium: clear the previous user's cached status + RevenueCat logOut (R4.2).
     await ref.read(premiumProvider.notifier).reset();

@@ -5755,4 +5755,78 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get home_widget_refresh_cta => 'Open Nour';
+
+  @override
+  String get home_widget_ayah_title => 'Ayah van de dag';
+
+  @override
+  String get home_widget_read_ayah => 'Lees de ayah van vandaag';
+
+  @override
+  String get home_widget_tasbih_title => 'Tasbih van de dag';
+
+  @override
+  String home_widget_of_target(int n) {
+    return 'van $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'Je reeks';
+
+  @override
+  String get home_widget_week_title => 'Deze week';
+
+  @override
+  String get home_widget_mashallah => 'Mashallah!';
+
+  @override
+  String get home_widget_relight => 'Ontsteek je vlam opnieuw';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dagen op rij',
+      one: 'Dag op rij',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title =>
+      'Deze widget moet worden vernieuwd';
+
+  @override
+  String get home_widget_add_one => 'Eén toevoegen';
+
+  @override
+  String get home_widget_next_dhikr => 'Volgende dhikr';
+
+  @override
+  String get home_widget_play_ayah => 'Ayah van vandaag afspelen';
+
+  @override
+  String get home_widget_pause_ayah => 'Ayah van vandaag pauzeren';
+
+  @override
+  String get home_widget_audio_unavailable => 'Audio offline niet beschikbaar';
+
+  @override
+  String get home_widget_show_translation => 'Vertaling tonen';
+
+  @override
+  String get home_widget_show_transliteration => 'Transliteratie tonen';
+
+  @override
+  String get home_widget_day_done => 'voltooid';
+
+  @override
+  String get home_widget_day_missed => 'gemist';
+
+  @override
+  String get home_widget_day_today => 'nog niet voltooid';
+
+  @override
+  String get home_widget_day_upcoming => 'komend';
 }

@@ -1,6 +1,7 @@
 import 'package:nour/src/core/utils/islamic_tools/islamic_tools.dart';
 import 'package:nour/src/features/mosques/data/models/mosque_prayer_day_model.dart';
 
+import '../data/models/home_widget_sections_model.dart';
 import '../data/models/home_widget_snapshot_model.dart';
 
 /// Days covered by the snapshot, today included.
@@ -46,10 +47,65 @@ List<WidgetPrayerModel> buildWidgetPrayers({
         iqama: (useMosque ? mosqueDay.offsetFor(slot) : computedOffsets[slot]) ?? 0,
         utcOffsetMin: at.timeZoneOffset.inMinutes,
         source: useMosque ? WidgetPrayerSource.mosque : WidgetPrayerSource.computed,
+        date: widgetDate(date),
       ));
     }
   }
   return rows..sort((a, b) => a.at.compareTo(b.at));
+}
+
+/// Date, sunrise and Jumu'a of each day that has [prayers].
+///
+/// Sunrise comes from the same source as the prayers of the day. Jumu'a is the
+/// one of the coming Friday (that day included): the mosque's own time, else
+/// the computed Dhuhr of that Friday, like `PrayerTimesPresenter`. A value that
+/// isn't known is null, and a day whose source could not be loaded keeps its
+/// values from [previous].
+List<WidgetDayModel> buildWidgetDays({
+  required List<DateTime> dates,
+  required List<WidgetPrayerModel> prayers,
+  required DailyPrayerTimes? Function(DateTime date) computedFor,
+  required MosquePrayerDayModel? Function(DateTime date) mosqueDayFor,
+  required String Function(DateTime date) dateLabel,
+  required List<WidgetDayModel> previous,
+  required bool mosqueKnown,
+  required bool locationKnown,
+}) {
+  final sources = {for (final p in prayers) p.date: p.source};
+  final before = {for (final d in previous) d.date: d};
+  final days = <WidgetDayModel>[];
+
+  for (final date in dates) {
+    final key = widgetDate(date);
+    final source = sources[key];
+    if (source == null) continue;
+
+    final kept = before[key];
+    final known = source == WidgetPrayerSource.mosque ? mosqueKnown : locationKnown;
+    if (!known && kept != null) {
+      days.add(WidgetDayModel(date: key, dateLabel: dateLabel(date), sunrise: kept.sunrise, jumua: kept.jumua));
+      continue;
+    }
+
+    final mosqueDay = source == WidgetPrayerSource.mosque ? mosqueDayFor(date) : null;
+    final mosqueSunrise = mosqueDay?.sunrise;
+    final sunrise = mosqueSunrise != null ? mosqueDay!.instant(mosqueSunrise) : computedFor(date)?.sunrise;
+
+    final friday = DateTime(date.year, date.month, date.day + (DateTime.friday - date.weekday + 7) % 7);
+    final fridayDay = mosqueDayFor(friday);
+    // A mosque publishes about 30 days: the day itself answers for a later Friday.
+    final jumuaDay = fridayDay?.jumua != null ? fridayDay : mosqueDay;
+    final mosqueJumua = jumuaDay?.jumua;
+    final jumua = mosqueJumua != null ? jumuaDay!.instant(mosqueJumua) : computedFor(friday)?.dhuhr;
+
+    days.add(WidgetDayModel(
+      date: key,
+      dateLabel: dateLabel(date),
+      sunrise: sunrise == null ? null : _hhmm(sunrise),
+      jumua: jumua == null ? null : _hhmm(jumua),
+    ));
+  }
+  return days;
 }
 
 /// Completes [fresh] with rows of the previous snapshot for the sources that

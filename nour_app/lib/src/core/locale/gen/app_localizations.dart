@@ -10120,6 +10120,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Nour'**
   String get home_widget_refresh_cta;
+
+  /// No description provided for @home_widget_ayah_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah of the day'**
+  String get home_widget_ayah_title;
+
+  /// No description provided for @home_widget_read_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Read today\'s ayah'**
+  String get home_widget_read_ayah;
+
+  /// No description provided for @home_widget_tasbih_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih of the day'**
+  String get home_widget_tasbih_title;
+
+  /// Tasbih widget, right after the count: 16 'of 33'. Use '/ {n}' where the word order differs.
+  ///
+  /// In en, this message translates to:
+  /// **'of {n}'**
+  String home_widget_of_target(int n);
+
+  /// No description provided for @home_widget_streak_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak'**
+  String get home_widget_streak_title;
+
+  /// No description provided for @home_widget_week_title.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get home_widget_week_title;
+
+  /// No description provided for @home_widget_mashallah.
+  ///
+  /// In en, this message translates to:
+  /// **'Mashallah!'**
+  String get home_widget_mashallah;
+
+  /// No description provided for @home_widget_relight.
+  ///
+  /// In en, this message translates to:
+  /// **'Relight your flame'**
+  String get home_widget_relight;
+
+  /// Streak widget, under the number (which is drawn separately, do not repeat it).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Streak day} other{Streak days}}'**
+  String home_widget_streak_days(int count);
+
+  /// No description provided for @home_widget_refresh_other_title.
+  ///
+  /// In en, this message translates to:
+  /// **'This widget needs a refresh'**
+  String get home_widget_refresh_other_title;
+
+  /// No description provided for @home_widget_add_one.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one'**
+  String get home_widget_add_one;
+
+  /// No description provided for @home_widget_next_dhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Next dhikr'**
+  String get home_widget_next_dhikr;
+
+  /// No description provided for @home_widget_play_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Play today\'s ayah'**
+  String get home_widget_play_ayah;
+
+  /// No description provided for @home_widget_pause_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause today\'s ayah'**
+  String get home_widget_pause_ayah;
+
+  /// No description provided for @home_widget_audio_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio unavailable offline'**
+  String get home_widget_audio_unavailable;
+
+  /// No description provided for @home_widget_show_translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Show translation'**
+  String get home_widget_show_translation;
+
+  /// No description provided for @home_widget_show_transliteration.
+  ///
+  /// In en, this message translates to:
+  /// **'Show transliteration'**
+  String get home_widget_show_transliteration;
+
+  /// No description provided for @home_widget_day_done.
+  ///
+  /// In en, this message translates to:
+  /// **'completed'**
+  String get home_widget_day_done;
+
+  /// No description provided for @home_widget_day_missed.
+  ///
+  /// In en, this message translates to:
+  /// **'missed'**
+  String get home_widget_day_missed;
+
+  /// No description provided for @home_widget_day_today.
+  ///
+  /// In en, this message translates to:
+  /// **'not completed yet'**
+  String get home_widget_day_today;
+
+  /// No description provided for @home_widget_day_upcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'upcoming'**
+  String get home_widget_day_upcoming;
 }
 
 class _AppLocalizationsDelegate

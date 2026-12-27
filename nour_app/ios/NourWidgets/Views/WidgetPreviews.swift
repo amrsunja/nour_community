@@ -21,11 +21,11 @@
     static var previews: some View {
       Group {
         ForEach(slots, id: \.self) { slot in
-          PrayerWidgetView(entry: entry(slot)).previewDisplayName(slot.rawValue)
+          PrayerWidgetView(entry: entry(slot), size: .small).previewDisplayName(slot.rawValue)
         }
-        PrayerWidgetView(entry: .init(date: Date(), state: .locked, snapshot: nil))
+        PrayerWidgetView(entry: .init(date: Date(), state: .locked, snapshot: nil), size: .small)
           .previewDisplayName("Locked (Premium sizes only)")
-        PrayerWidgetView(entry: .init(date: Date(), state: .refresh, snapshot: nil))
+        PrayerWidgetView(entry: .init(date: Date(), state: .refresh, snapshot: nil), size: .small)
           .previewDisplayName("Refresh")
       }
       .previewContext(WidgetPreviewContext(family: .systemSmall))

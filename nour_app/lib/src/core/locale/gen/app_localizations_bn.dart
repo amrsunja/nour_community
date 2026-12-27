@@ -5729,4 +5729,76 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get home_widget_refresh_cta => 'Nour খুলুন';
+
+  @override
+  String get home_widget_ayah_title => 'আজকের আয়াত';
+
+  @override
+  String get home_widget_read_ayah => 'আজকের আয়াত পড়ুন';
+
+  @override
+  String get home_widget_tasbih_title => 'আজকের তাসবিহ';
+
+  @override
+  String home_widget_of_target(int n) {
+    return '/ $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'আপনার ধারাবাহিকতা';
+
+  @override
+  String get home_widget_week_title => 'এই সপ্তাহ';
+
+  @override
+  String get home_widget_mashallah => 'মাশাআল্লাহ!';
+
+  @override
+  String get home_widget_relight => 'আপনার শিখা আবার জ্বালান';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'টানা দিন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title => 'এই উইজেটটি রিফ্রেশ করা দরকার';
+
+  @override
+  String get home_widget_add_one => 'একটি যোগ করুন';
+
+  @override
+  String get home_widget_next_dhikr => 'পরবর্তী জিকির';
+
+  @override
+  String get home_widget_play_ayah => 'আজকের আয়াত শুনুন';
+
+  @override
+  String get home_widget_pause_ayah => 'আজকের আয়াত থামান';
+
+  @override
+  String get home_widget_audio_unavailable => 'অফলাইনে অডিও পাওয়া যায় না';
+
+  @override
+  String get home_widget_show_translation => 'অনুবাদ দেখান';
+
+  @override
+  String get home_widget_show_transliteration => 'প্রতিবর্ণীকরণ দেখান';
+
+  @override
+  String get home_widget_day_done => 'সম্পন্ন';
+
+  @override
+  String get home_widget_day_missed => 'বাদ পড়েছে';
+
+  @override
+  String get home_widget_day_today => 'এখনও সম্পন্ন হয়নি';
+
+  @override
+  String get home_widget_day_upcoming => 'আসন্ন';
 }

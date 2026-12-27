@@ -5669,4 +5669,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get home_widget_refresh_cta => 'افتح Nour';
+
+  @override
+  String get home_widget_ayah_title => 'آية اليوم';
+
+  @override
+  String get home_widget_read_ayah => 'اقرأ آية اليوم';
+
+  @override
+  String get home_widget_tasbih_title => 'تسبيح اليوم';
+
+  @override
+  String home_widget_of_target(int n) {
+    return 'من $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'أيامك المتتالية';
+
+  @override
+  String get home_widget_week_title => 'هذا الأسبوع';
+
+  @override
+  String get home_widget_mashallah => 'ما شاء الله!';
+
+  @override
+  String get home_widget_relight => 'أشعل شعلتك من جديد';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يوم متتالٍ',
+      many: 'يومًا متتاليًا',
+      few: 'أيام متتالية',
+      two: 'يومان متتاليان',
+      one: 'يوم متتالٍ',
+      zero: 'يوم متتالٍ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title => 'تحتاج هذه الأداة إلى تحديث';
+
+  @override
+  String get home_widget_add_one => 'أضف واحدة';
+
+  @override
+  String get home_widget_next_dhikr => 'الذكر التالي';
+
+  @override
+  String get home_widget_play_ayah => 'استمع إلى آية اليوم';
+
+  @override
+  String get home_widget_pause_ayah => 'إيقاف آية اليوم مؤقتًا';
+
+  @override
+  String get home_widget_audio_unavailable => 'الصوت غير متاح بلا اتصال';
+
+  @override
+  String get home_widget_show_translation => 'إظهار الترجمة';
+
+  @override
+  String get home_widget_show_transliteration => 'إظهار النقحرة';
+
+  @override
+  String get home_widget_day_done => 'مكتمل';
+
+  @override
+  String get home_widget_day_missed => 'فائت';
+
+  @override
+  String get home_widget_day_today => 'لم يكتمل بعد';
+
+  @override
+  String get home_widget_day_upcoming => 'قادم';
 }

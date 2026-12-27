@@ -5764,4 +5764,79 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get home_widget_refresh_cta => 'Открыть Nour';
+
+  @override
+  String get home_widget_ayah_title => 'Аят дня';
+
+  @override
+  String get home_widget_read_ayah => 'Прочитать аят дня';
+
+  @override
+  String get home_widget_tasbih_title => 'Тасбих дня';
+
+  @override
+  String home_widget_of_target(int n) {
+    return 'из $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'Ваша серия';
+
+  @override
+  String get home_widget_week_title => 'Эта неделя';
+
+  @override
+  String get home_widget_mashallah => 'Машаллах!';
+
+  @override
+  String get home_widget_relight => 'Зажгите пламя снова';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Дня подряд',
+      many: 'Дней подряд',
+      few: 'Дня подряд',
+      one: 'День подряд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title => 'Виджет нужно обновить';
+
+  @override
+  String get home_widget_add_one => 'Добавить один';
+
+  @override
+  String get home_widget_next_dhikr => 'Следующий зикр';
+
+  @override
+  String get home_widget_play_ayah => 'Слушать аят дня';
+
+  @override
+  String get home_widget_pause_ayah => 'Остановить аят дня';
+
+  @override
+  String get home_widget_audio_unavailable => 'Аудио недоступно без сети';
+
+  @override
+  String get home_widget_show_translation => 'Показать перевод';
+
+  @override
+  String get home_widget_show_transliteration => 'Показать транслитерацию';
+
+  @override
+  String get home_widget_day_done => 'выполнено';
+
+  @override
+  String get home_widget_day_missed => 'пропущено';
+
+  @override
+  String get home_widget_day_today => 'ещё не выполнено';
+
+  @override
+  String get home_widget_day_upcoming => 'впереди';
 }

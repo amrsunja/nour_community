@@ -2,9 +2,11 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/errors/exceptions/server/server_exception.dart';
 import 'package:nour/src/core/network/supabase_client.dart';
 import 'package:nour/src/core/utils/talker/talker.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../models/dhikr_model.dart';
 import '../models/dhikr_progress_model.dart';
+import '../models/dhikr_tap_batch_model.dart';
 
 final dhikrRemoteDataProvider = Provider(
   (ref) => DhikrRemoteDatasource(),
@@ -134,6 +136,36 @@ class DhikrRemoteDatasource {
         type: .badRequest,
         messageKey: ApiErrorKey.dhikrProgressSaveFailed,
       );
+    }
+  }
+
+  static const _addTapsFn = 'fn_widget_add_dhikr';
+
+  /// Errors that will never succeed on a retry (see the function's checks and
+  /// `fn_dhikr_progress_guard`). Anything else is worth another try, also a
+  /// server where the function doesn't exist yet.
+  static const _permanentErrors = {'invalid_batch', 'invalid_delta', 'not_found', 'invalid_progress_date'};
+
+  /// Adds the taps of a home-screen widget to the server count. Repeating the
+  /// call is safe. Never throws: the caller keeps or drops the batch.
+  Future<DhikrTapResult> addTapBatch(DhikrTapBatchModel batch) async {
+    try {
+      final res = await supabaseClient.rpc(_addTapsFn, params: {
+        'p_batch_id': batch.id,
+        'p_dhikr_id': batch.dhikrId,
+        'p_day': batch.day,
+        'p_delta': batch.count,
+      });
+      final map = (res as Map).cast<String, dynamic>();
+      return map['status'] == 'expired'
+          ? const DhikrTapResult.rejected()
+          : DhikrTapResult.counted((map['current_count'] as num?)?.toInt() ?? 0);
+    } on PostgrestException catch (e) {
+      talker.warning('widget taps: ${e.code} ${e.message}');
+      return _permanentErrors.contains(e.message) ? const DhikrTapResult.rejected() : const DhikrTapResult.retry();
+    } catch (e) {
+      talker.warning('widget taps: $e');
+      return const DhikrTapResult.retry();
     }
   }
 }

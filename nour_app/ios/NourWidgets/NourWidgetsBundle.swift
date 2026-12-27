@@ -4,6 +4,9 @@ import WidgetKit
 @main
 struct NourWidgetsBundle: WidgetBundle {
   var body: some Widget {
-    PrayerSmallWidget()
+    PrayerWidget()
+    AyahWidget()
+    TasbihWidget()
+    StreakWidget()
   }
 }

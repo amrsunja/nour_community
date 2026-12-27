@@ -5791,4 +5791,78 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get home_widget_refresh_cta => 'Nour öffnen';
+
+  @override
+  String get home_widget_ayah_title => 'Ayah des Tages';
+
+  @override
+  String get home_widget_read_ayah => 'Ayah des Tages lesen';
+
+  @override
+  String get home_widget_tasbih_title => 'Tasbih des Tages';
+
+  @override
+  String home_widget_of_target(int n) {
+    return 'von $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'Deine Serie';
+
+  @override
+  String get home_widget_week_title => 'Diese Woche';
+
+  @override
+  String get home_widget_mashallah => 'Mashallah!';
+
+  @override
+  String get home_widget_relight => 'Entfache deine Flamme neu';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Serientage',
+      one: 'Serientag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title =>
+      'Dieses Widget muss aktualisiert werden';
+
+  @override
+  String get home_widget_add_one => 'Eins hinzufügen';
+
+  @override
+  String get home_widget_next_dhikr => 'Nächster Dhikr';
+
+  @override
+  String get home_widget_play_ayah => 'Ayah des Tages abspielen';
+
+  @override
+  String get home_widget_pause_ayah => 'Ayah des Tages pausieren';
+
+  @override
+  String get home_widget_audio_unavailable => 'Audio offline nicht verfügbar';
+
+  @override
+  String get home_widget_show_translation => 'Übersetzung anzeigen';
+
+  @override
+  String get home_widget_show_transliteration => 'Transliteration anzeigen';
+
+  @override
+  String get home_widget_day_done => 'erledigt';
+
+  @override
+  String get home_widget_day_missed => 'verpasst';
+
+  @override
+  String get home_widget_day_today => 'noch nicht erledigt';
+
+  @override
+  String get home_widget_day_upcoming => 'bevorstehend';
 }

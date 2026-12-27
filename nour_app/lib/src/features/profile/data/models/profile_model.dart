@@ -14,7 +14,12 @@ class ProfileModel extends Equatable {
   bool onboardingCompleted;
   int lastOnboardingScreen;
   int dailyPracticeTime;
+
+  /// Capped at 7 by the server ("x/7" pill). The real length is [streakDays].
   final int currentStreak;
+
+  /// Full number of consecutive days, ending at [lastStreakDate].
+  final int streakDays;
   final DateTime? lastStreakDate;
   final int earnedAjrCount;
   final bool isAdmin;
@@ -39,6 +44,7 @@ class ProfileModel extends Equatable {
     required this.lastOnboardingScreen,
     required this.dailyPracticeTime,
     required this.currentStreak,
+    int? streakDays,
     required this.lastStreakDate,
     required this.earnedAjrCount,
     required this.isAdmin,
@@ -48,7 +54,7 @@ class ProfileModel extends Equatable {
     this.onboardingPaywallShownAt,
     required this.createdAt,
     required this.updatedAt,
-  });
+  }) : streakDays = streakDays ?? currentStreak;
 
   bool get isMosqueAccount => accountType == AccountType.mosque;
 
@@ -64,6 +70,8 @@ class ProfileModel extends Equatable {
     lastOnboardingScreen: json['last_onboarding_screen'],
     dailyPracticeTime: json['daily_practice_time'],
     currentStreak: json['current_streak'],
+    // Absent on a server without the streak_days migration.
+    streakDays: json['streak_days'] as int?,
     lastStreakDate: DateTime.tryParse(json['last_streak_date'] ?? ''),
     earnedAjrCount: json['earned_ajr_count'],
     isAdmin: json['is_admin'] ?? false,
@@ -88,6 +96,7 @@ class ProfileModel extends Equatable {
     int? lastOnboardingScreen,
     int? dailyPracticeTime,
     int? currentStreak,
+    int? streakDays,
     DateTime? lastStreakDate,
     int? earnedAjrCount,
     bool? isAdmin,
@@ -106,6 +115,7 @@ class ProfileModel extends Equatable {
       lastOnboardingScreen: lastOnboardingScreen ?? this.lastOnboardingScreen,
       dailyPracticeTime: dailyPracticeTime ?? this.dailyPracticeTime,
       currentStreak: currentStreak ?? this.currentStreak,
+      streakDays: streakDays ?? this.streakDays,
       lastStreakDate: lastStreakDate ?? this.lastStreakDate,
       earnedAjrCount: earnedAjrCount ?? this.earnedAjrCount,
       isAdmin: isAdmin ?? this.isAdmin,
@@ -129,6 +139,7 @@ class ProfileModel extends Equatable {
     lastOnboardingScreen,
     dailyPracticeTime,
     currentStreak,
+    streakDays,
     lastStreakDate,
     earnedAjrCount,
     isAdmin,

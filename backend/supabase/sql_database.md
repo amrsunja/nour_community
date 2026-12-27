@@ -11,6 +11,7 @@ CREATE TABLE public.profiles (
   last_onboarding_screen smallint NOT NULL DEFAULT 0,
   daily_practice_time smallint NOT NULL DEFAULT 5,
   current_streak smallint NOT NULL DEFAULT 0,
+  streak_days integer NOT NULL DEFAULT 0,
   last_streak_date date,
   earned_ajr_count bigint NOT NULL DEFAULT 0,
   is_admin boolean NOT NULL DEFAULT false,
@@ -698,4 +699,11 @@ CREATE TABLE public.favorite_impact_projects (
   CONSTRAINT favorite_impact_projects_pkey PRIMARY KEY (id),
   CONSTRAINT favorite_impact_projects_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id),
   CONSTRAINT favorite_impact_projects_impact_project_id_fkey FOREIGN KEY (impact_project_id) REFERENCES public.impact_projects(id)
+);
+CREATE TABLE public.widget_dhikr_batches (
+  user_id uuid NOT NULL,
+  batch_id uuid NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT widget_dhikr_batches_pkey PRIMARY KEY (user_id, batch_id),
+  CONSTRAINT widget_dhikr_batches_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.profiles(id)
 );

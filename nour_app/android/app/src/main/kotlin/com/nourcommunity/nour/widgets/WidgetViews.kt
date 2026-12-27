@@ -15,14 +15,13 @@ import android.os.SystemClock
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
-import androidx.annotation.DrawableRes
 import androidx.core.graphics.ColorUtils
 import com.nourcommunity.nour.R
 import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Builds the three views as `RemoteViews`. Glance hosts them: it has neither a countdown, nor a
+ * Builds the views of the small prayer widget as `RemoteViews`. Glance hosts them: it has neither a countdown, nor a
  * "shrink to fit" text, nor a way to force a left-to-right row (docs §7.2, §8.1, §8.4).
  *
  * Text sizes are fractions of the widget side, measured on the mockups, so every launcher grid
@@ -69,10 +68,7 @@ class WidgetViews(private val context: Context, widthDp: Float, heightDp: Float)
         setContentDescription(R.id.widget_root, "$caption, ${prayer.name}, ${prayer.label}")
       }
 
-  // ── State views (§8.2, §8.3) ──────────────────────────────────────────────
-
-  /** Premium size without Premium. Never used by the free widget. */
-  fun locked(title: String, cta: String): RemoteViews = state(R.layout.widget_locked, title, cta)
+  // ── State view (§8.3) ─────────────────────────────────────────────────────
 
   /** Data missing or out of date: calm, no Premium wording. */
   fun refresh(title: String, cta: String): RemoteViews = state(R.layout.widget_refresh, title, cta)
@@ -144,16 +140,6 @@ class WidgetViews(private val context: Context, widthDp: Float, heightDp: Float)
     }
     return bitmap
   }
-
-  @DrawableRes
-  private fun artworkOf(slot: WidgetSnapshot.Slot): Int =
-      when (slot) {
-        WidgetSnapshot.Slot.fajr -> R.drawable.widget_prayer_fajr
-        WidgetSnapshot.Slot.dhuhr -> R.drawable.widget_prayer_dhuhr
-        WidgetSnapshot.Slot.asr -> R.drawable.widget_prayer_asr
-        WidgetSnapshot.Slot.maghrib -> R.drawable.widget_prayer_maghrib
-        WidgetSnapshot.Slot.isha -> R.drawable.widget_prayer_isha
-      }
 
   private companion object {
     const val MAX_ARTWORK_PX = 600f

@@ -24,10 +24,10 @@ sealed interface WidgetState {
       if (snapshot == null) return Refresh
 
       if (requiresPremium) {
-        val premium = snapshot.premium ?: return Refresh
-        if (!premium.active) return Locked
-        if (premium.accessUntil != null && premium.accessUntil <= now) {
-          return if (premium.lockedOnExpiry) Locked else Refresh
+        when (WidgetAccess.resolve(snapshot, now)) {
+          WidgetAccess.OPEN -> Unit
+          WidgetAccess.LOCKED -> return Locked
+          WidgetAccess.REFRESH -> return Refresh
         }
       }
 

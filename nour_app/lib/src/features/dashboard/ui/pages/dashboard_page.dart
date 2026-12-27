@@ -25,44 +25,11 @@ import 'package:nour/src/features/mosques/ui/widgets/mosque_card_home.dart';
 import 'package:nour/src/features/tools/ui/state_management/prayer_times_provider.dart';
 import 'package:nour/src/features/tools/ui/widgets/next_prayer_widget.dart';
 import 'package:nour/src/features/quran_player/ui/state_management/quran_player_provider.dart';
+import 'package:nour/src/features/profile/domain/streak_week.dart';
 
 @RoutePage()
 class DashboardPage extends HookConsumerWidget {
   const DashboardPage({super.key});
-
-  /// Builds Mon→Sun day states for the current week from the authoritative
-  /// streak: a day is [validated] when its calendar date falls inside the
-  /// streak window `[lastStreakDate - (streak-1) … lastStreakDate]`. Past
-  /// days outside that window are [missed], future days [upcoming]. Today is
-  /// [validated] if already counted, otherwise [actual].
-  List<UIStreakDayState> _weekStates(int streak, DateTime? lastStreakDate) {
-    final today = DateUtils.dateOnly(DateTime.now());
-    final todayIdx = today.weekday - 1; // 0 = Monday
-    final weekStart = DateUtils.addDaysToDate(today, -todayIdx);
-
-    // Normalize to UTC midnight so day diffs are exact (DST-safe).
-    final last = lastStreakDate == null
-        ? null
-        : DateTime.utc(
-            lastStreakDate.year, lastStreakDate.month, lastStreakDate.day);
-
-    bool isValidated(DateTime day) {
-      if (last == null || streak <= 0) return false;
-      final d = DateTime.utc(day.year, day.month, day.day);
-      if (d.isAfter(last)) return false;
-      return last.difference(d).inDays < streak;
-    }
-
-    return List.generate(7, (i) {
-      if (i > todayIdx) return UIStreakDayState.upcoming;
-      final day = DateUtils.addDaysToDate(weekStart, i);
-      final validated = isValidated(day);
-      if (i == todayIdx) {
-        return validated ? UIStreakDayState.validated : UIStreakDayState.actual;
-      }
-      return validated ? UIStreakDayState.validated : UIStreakDayState.missed;
-    });
-  }
 
   static AssetGenImage _slotImage(PrayerSlot slot) {
     final images = Assets.images;
@@ -105,6 +72,7 @@ class DashboardPage extends HookConsumerWidget {
     final dhikrState = ref.watch(dhikrProvider);
     final profile = ref.watch(profileProvider).profile;
     final streak = profile?.currentStreak ?? 0;
+    final streakDays = profile?.streakDays ?? 0;
     final dhikrsCount = dhikrState.dhikrs
         .fold(0, (count, d) => count + dhikrState.currentCountOf(d.id));
     final dhikrGoal = 33;
@@ -194,8 +162,17 @@ class DashboardPage extends HookConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIStreakWeek(
-                states: _weekStates(streak, profile?.lastStreakDate),
-                streakCount: streak,
+                states: streakWeek(
+                  DateTime.now(),
+                  days: streakDays,
+                  lastCounted: profile?.lastStreakDate,
+                ),
+                // 0 once broken, like the home-screen widget.
+                streakCount: streakOn(
+                  DateTime.now(),
+                  days: streakDays,
+                  lastCounted: profile?.lastStreakDate,
+                ),
                 dayTags: [
                   l10n.common_monday_tag,
                   l10n.common_tuesday_tag,

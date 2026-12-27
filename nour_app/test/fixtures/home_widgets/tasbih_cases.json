@@ -1,0 +1,1353 @@
+[
+  {
+    "name": "nothing counted",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [],
+    "today": "2026-12-26",
+    "stored": null,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 1
+    }
+  },
+  {
+    "name": "server count",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 16
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [],
+    "today": "2026-12-26",
+    "stored": 1,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 16,
+          "round": 16,
+          "beads": 16,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 1
+    }
+  },
+  {
+    "name": "server count and pending taps",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 16
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [
+      {
+        "id": "a",
+        "session": "s1",
+        "dhikrId": 1,
+        "day": "2026-12-26",
+        "count": 3,
+        "closed": false
+      },
+      {
+        "id": "b",
+        "session": "s1",
+        "dhikrId": 1,
+        "day": "2026-12-26",
+        "count": 2,
+        "closed": true
+      }
+    ],
+    "today": "2026-12-26",
+    "stored": 1,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 21,
+          "round": 21,
+          "beads": 21,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 1
+    }
+  },
+  {
+    "name": "a batch already in the server count is not added",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 19
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": [
+        "a"
+      ]
+    },
+    "pending": [
+      {
+        "id": "a",
+        "session": "s1",
+        "dhikrId": 1,
+        "day": "2026-12-26",
+        "count": 3,
+        "closed": true
+      },
+      {
+        "id": "b",
+        "session": "s1",
+        "dhikrId": 1,
+        "day": "2026-12-26",
+        "count": 1,
+        "closed": false
+      }
+    ],
+    "today": "2026-12-26",
+    "stored": 1,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 20,
+          "round": 20,
+          "beads": 20,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 1
+    }
+  },
+  {
+    "name": "last tap of a round moves to the next dhikr",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 32
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [],
+    "today": "2026-12-26",
+    "stored": 1,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 32,
+          "round": 32,
+          "beads": 32,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 2
+    }
+  },
+  {
+    "name": "a full round is shown full",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 33
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [],
+    "today": "2026-12-26",
+    "stored": 1,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 33,
+          "round": 33,
+          "beads": 33,
+          "completed": true
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 1
+    }
+  },
+  {
+    "name": "second round",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 34
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [],
+    "today": "2026-12-26",
+    "stored": 1,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 34,
+          "round": 1,
+          "beads": 1,
+          "completed": true
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 1
+    }
+  },
+  {
+    "name": "the next dhikr skips the completed ones",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 33
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 32
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 40
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [],
+    "today": "2026-12-26",
+    "stored": 2,
+    "expected": {
+      "selected": 2,
+      "rows": [
+        {
+          "total": 33,
+          "round": 33,
+          "beads": 33,
+          "completed": true
+        },
+        {
+          "total": 32,
+          "round": 32,
+          "beads": 32,
+          "completed": false
+        },
+        {
+          "total": 40,
+          "round": 7,
+          "beads": 7,
+          "completed": true
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 4
+    }
+  },
+  {
+    "name": "wraps to an earlier incomplete dhikr",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 5
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 33
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 33
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 32
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [],
+    "today": "2026-12-26",
+    "stored": 4,
+    "expected": {
+      "selected": 4,
+      "rows": [
+        {
+          "total": 5,
+          "round": 5,
+          "beads": 5,
+          "completed": false
+        },
+        {
+          "total": 33,
+          "round": 33,
+          "beads": 33,
+          "completed": true
+        },
+        {
+          "total": 33,
+          "round": 33,
+          "beads": 33,
+          "completed": true
+        },
+        {
+          "total": 32,
+          "round": 32,
+          "beads": 32,
+          "completed": false
+        }
+      ],
+      "visible": [
+        2,
+        3,
+        4
+      ],
+      "afterTap": 1
+    }
+  },
+  {
+    "name": "all complete stays",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 33
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 33
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 33
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 32
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [],
+    "today": "2026-12-26",
+    "stored": 4,
+    "expected": {
+      "selected": 4,
+      "rows": [
+        {
+          "total": 33,
+          "round": 33,
+          "beads": 33,
+          "completed": true
+        },
+        {
+          "total": 33,
+          "round": 33,
+          "beads": 33,
+          "completed": true
+        },
+        {
+          "total": 33,
+          "round": 33,
+          "beads": 33,
+          "completed": true
+        },
+        {
+          "total": 32,
+          "round": 32,
+          "beads": 32,
+          "completed": false
+        }
+      ],
+      "visible": [
+        2,
+        3,
+        4
+      ],
+      "afterTap": 4
+    }
+  },
+  {
+    "name": "default is the first incomplete",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 33
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 2
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [],
+    "today": "2026-12-26",
+    "stored": null,
+    "expected": {
+      "selected": 2,
+      "rows": [
+        {
+          "total": 33,
+          "round": 33,
+          "beads": 33,
+          "completed": true
+        },
+        {
+          "total": 2,
+          "round": 2,
+          "beads": 2,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 2
+    }
+  },
+  {
+    "name": "unknown stored dhikr",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [],
+    "today": "2026-12-26",
+    "stored": 77,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 1
+    }
+  },
+  {
+    "name": "target above 33 uses proportional beads",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 100,
+          "ofLabel": "of 100",
+          "count": 50
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 100,
+          "ofLabel": "of 100",
+          "count": 1
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 100,
+          "ofLabel": "of 100",
+          "count": 99
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 100,
+          "ofLabel": "of 100",
+          "count": 100
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [],
+    "today": "2026-12-26",
+    "stored": 1,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 50,
+          "round": 50,
+          "beads": 16,
+          "completed": false
+        },
+        {
+          "total": 1,
+          "round": 1,
+          "beads": 1,
+          "completed": false
+        },
+        {
+          "total": 99,
+          "round": 99,
+          "beads": 32,
+          "completed": false
+        },
+        {
+          "total": 100,
+          "round": 100,
+          "beads": 33,
+          "completed": true
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 1
+    }
+  },
+  {
+    "name": "new day ignores yesterday's counts and taps",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 20
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 33
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [
+      {
+        "id": "a",
+        "session": "s1",
+        "dhikrId": 1,
+        "day": "2026-12-26",
+        "count": 4,
+        "closed": false
+      }
+    ],
+    "today": "2026-12-27",
+    "stored": null,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 1
+    }
+  },
+  {
+    "name": "new day with new taps",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 20
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 33
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [
+      {
+        "id": "a",
+        "session": "s1",
+        "dhikrId": 1,
+        "day": "2026-12-26",
+        "count": 4,
+        "closed": false
+      },
+      {
+        "id": "c",
+        "session": "s1",
+        "dhikrId": 1,
+        "day": "2026-12-27",
+        "count": 2,
+        "closed": false
+      }
+    ],
+    "today": "2026-12-27",
+    "stored": 1,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 2,
+          "round": 2,
+          "beads": 2,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 1
+    }
+  },
+  {
+    "name": "taps of another account are ignored",
+    "tasbih": {
+      "date": "2026-12-26",
+      "session": "s1",
+      "items": [
+        {
+          "id": 1,
+          "arabic": "x",
+          "name": "D1",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 1
+        },
+        {
+          "id": 2,
+          "arabic": "x",
+          "name": "D2",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 3,
+          "arabic": "x",
+          "name": "D3",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        },
+        {
+          "id": 4,
+          "arabic": "x",
+          "name": "D4",
+          "target": 33,
+          "ofLabel": "of 33",
+          "count": 0
+        }
+      ],
+      "appliedBatches": []
+    },
+    "pending": [
+      {
+        "id": "a",
+        "session": "s0",
+        "dhikrId": 1,
+        "day": "2026-12-26",
+        "count": 9,
+        "closed": false
+      }
+    ],
+    "today": "2026-12-26",
+    "stored": 1,
+    "expected": {
+      "selected": 1,
+      "rows": [
+        {
+          "total": 1,
+          "round": 1,
+          "beads": 1,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        },
+        {
+          "total": 0,
+          "round": 0,
+          "beads": 0,
+          "completed": false
+        }
+      ],
+      "visible": [
+        1,
+        2,
+        3
+      ],
+      "afterTap": 1
+    }
+  }
+]
