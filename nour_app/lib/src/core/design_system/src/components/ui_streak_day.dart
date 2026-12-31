@@ -4,10 +4,12 @@ import 'package:nour/src/core/design_system/design_system.dart';
 /// Visual state of a single day in a streak row.
 ///
 /// - [upcoming]: default, neutral gray outline.
-/// - [actual]: the current day, filled yellow with a halo ring.
+/// - [actual]: the current day, not completed yet, filled white with a halo ring.
 /// - [missed]: a skipped day, red outline.
 /// - [validated]: a completed day, filled green with a halo ring.
-enum UIStreakDayState { upcoming, actual, missed, validated }
+/// - [interrupted]: a completed day followed by a skipped one, filled yellow
+///   with a halo ring.
+enum UIStreakDayState { upcoming, actual, missed, validated, interrupted }
 
 /// A single streak day chip: a circular badge with a one-letter [day] tag,
 /// styled by [state].
@@ -37,7 +39,7 @@ class UIStreakDay extends StatelessWidget {
     final label = Text(
       day,
       maxLines: 1,
-      style: typo.inter.caption.copyWith(color: UIColorsToken.white),
+      style: typo.inter.caption.copyWith(color: _labelColor),
     );
 
     final inner = Container(
@@ -67,8 +69,12 @@ class UIStreakDay extends StatelessWidget {
     );
   }
 
+  Color get _labelColor =>
+      state == UIStreakDayState.actual ? UIColorsToken.black : UIColorsToken.white;
+
   Color get _fillColor => switch (state) {
-        UIStreakDayState.actual => UIColorsToken.yellow,
+        UIStreakDayState.actual => UIColorsToken.white,
+        UIStreakDayState.interrupted => UIColorsToken.yellow,
         UIStreakDayState.validated => UIColorsToken.green,
         _ => const Color(0x00000000),
       };
@@ -83,7 +89,8 @@ class UIStreakDay extends StatelessWidget {
 
   /// Outer halo ring color, or null when the state has no ring.
   Color? get _ringColor => switch (state) {
-        UIStreakDayState.actual => UIColorsToken.yellow,
+        UIStreakDayState.actual => UIColorsToken.white,
+        UIStreakDayState.interrupted => UIColorsToken.yellow,
         UIStreakDayState.validated => UIColorsToken.green,
         _ => null,
       };

@@ -35,26 +35,16 @@ class RewardRemoteDatasource {
     return authUser.id;
   }
 
-  /// Realtime stream of *today's* `daily_activity` row (or null until it
-  /// exists). Supabase `.stream()` allows a single `.eq` filter, so we scope to
-  /// the user and pick today's row client-side. RLS keeps it to the caller's
-  /// own rows.
-  Stream<DailyActivityModel?> watchTodayActivity() {
+  /// Realtime stream of the user's `daily_activity` rows, one per active day.
+  /// RLS keeps it to the caller's own rows.
+  Stream<List<DailyActivityModel>> watchActivity() {
     final userId = _requireUserId();
-    final today = _today;
 
     return supabaseClient
         .from(_table)
         .stream(primaryKey: ['id'])
         .eq('user_id', userId)
-        .map((rows) {
-          for (final row in rows) {
-            if ((row['activity_date'] as String?)?.startsWith(today) ?? false) {
-              return DailyActivityModel.fromJson(row);
-            }
-          }
-          return null;
-        });
+        .map((rows) => rows.map(DailyActivityModel.fromJson).toList());
   }
 
   /// Authoritative current streak read straight from `profiles`. Used at the

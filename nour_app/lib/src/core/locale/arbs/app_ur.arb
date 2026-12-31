@@ -258,6 +258,7 @@
   "dashboard_daily_dhikr_goal": "روزانہ ذکر کا ہدف",
   "dashboard_dhikr_goal_progress": "{current}/{goal}  ذکر روزانہ",
   "dashboard_start_dhikr": "ذکر شروع کریں",
+  "dashboard_streak_message": "{count, plural, other{آپ کا تسلسل: مسلسل {count} دن!}}",
   "dashboard_quick_actions": "روزانہ فوری اقدامات",
   "dashboard_quick_ayah": "آیت",
   "dashboard_quick_dua": "دعا",

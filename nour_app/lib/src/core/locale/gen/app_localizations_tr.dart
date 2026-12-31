@@ -733,6 +733,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dashboard_start_dhikr => 'Zikre başla';
 
   @override
+  String dashboard_streak_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count günlük seridesiniz!',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dashboard_quick_actions => 'Günlük hızlı işlemler';
 
   @override

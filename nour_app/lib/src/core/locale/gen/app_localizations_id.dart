@@ -730,6 +730,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get dashboard_start_dhikr => 'Mulai dzikir';
 
   @override
+  String dashboard_streak_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari beruntun!',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dashboard_quick_actions => 'Aksi cepat harian';
 
   @override

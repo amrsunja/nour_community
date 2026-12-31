@@ -275,6 +275,8 @@
     }
   },
   "dashboard_start_dhikr": "Start dhikr",
+  "dashboard_streak_message": "{count, plural, =1{You're on a 1-day streak!} other{You're on a {count}-day streak!}}",
+  "@dashboard_streak_message": {"description": "Dashboard week row, shown when it is tapped. One short line between two icons.", "placeholders": {"count": {"type": "int"}}},
   "dashboard_quick_actions": "Daily quick actions",
   "dashboard_quick_ayah": "Ayah",
   "dashboard_quick_dua": "Dua",

@@ -718,6 +718,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashboard_start_dhikr => 'ابدأ الذكر';
 
   @override
+  String dashboard_streak_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سلسلتك: $count يوم متتالٍ!',
+      many: 'سلسلتك: $count يومًا متتاليًا!',
+      few: 'سلسلتك: $count أيام متتالية!',
+      two: 'سلسلتك: يومان متتاليان!',
+      one: 'سلسلتك: يوم واحد!',
+      zero: 'سلسلتك: $count يوم!',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dashboard_quick_actions => 'الإجراءات اليومية السريعة';
 
   @override

@@ -258,6 +258,7 @@
   "dashboard_daily_dhikr_goal": "Tägliches Dhikr-Ziel",
   "dashboard_dhikr_goal_progress": "{current}/{goal}  Dhikr pro Tag",
   "dashboard_start_dhikr": "Dhikr starten",
+  "dashboard_streak_message": "{count, plural, =1{Deine Serie: 1 Tag!} other{Deine Serie: {count} Tage!}}",
   "dashboard_quick_actions": "Tägliche Schnellaktionen",
   "dashboard_quick_ayah": "Ayah",
   "dashboard_quick_dua": "Dua",

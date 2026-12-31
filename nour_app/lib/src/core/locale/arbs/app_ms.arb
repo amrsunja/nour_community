@@ -258,6 +258,7 @@
   "dashboard_daily_dhikr_goal": "Matlamat Zikir Harian",
   "dashboard_dhikr_goal_progress": "{current}/{goal}  zikir sehari",
   "dashboard_start_dhikr": "Mula berzikir",
+  "dashboard_streak_message": "{count, plural, other{{count} hari berturut-turut!}}",
   "dashboard_quick_actions": "Tindakan pantas harian",
   "dashboard_quick_ayah": "Ayat",
   "dashboard_quick_dua": "Doa",

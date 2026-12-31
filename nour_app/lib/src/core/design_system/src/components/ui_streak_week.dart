@@ -19,6 +19,7 @@ import 'package:nour/src/core/utils/app_vibrations.dart';
 ///     ...
 ///   ],
 ///   streakCount: 2,
+///   message: l10n.dashboard_streak_message(2),
 /// )
 /// ```
 class UIStreakWeek extends StatefulWidget {
@@ -27,7 +28,7 @@ class UIStreakWeek extends StatefulWidget {
     required this.states,
     this.dayTags = const ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
     this.streakCount = 0,
-    this.message,
+    required this.message,
   });
 
   /// Per-day states, one entry per day in [dayTags].
@@ -36,12 +37,11 @@ class UIStreakWeek extends StatefulWidget {
   /// One-letter tag for each day.
   final List<String> dayTags;
 
-  /// Number of streak days; drives the info message and whether tapping
-  /// reveals the info state.
+  /// Number of streak days; tapping reveals the info state when it is > 0.
   final int streakCount;
 
-  /// Overrides the default info message.
-  final String? message;
+  /// Localized text of the info state.
+  final String message;
 
   @override
   State<UIStreakWeek> createState() => _UIStreakWeekState();
@@ -89,8 +89,7 @@ class _UIStreakWeekState extends State<UIStreakWeek> {
           child: _showInfo
               ? _InfoState(
                   key: const ValueKey('info'),
-                  message: widget.message ??
-                      "You're on the ${widget.streakCount} days streak !",
+                  message: widget.message,
                   typo: typo,
                 )
               : _DaysState(
@@ -153,12 +152,17 @@ class _InfoState extends StatelessWidget {
           child: flame
         ),
         Expanded(
-          child: Text(
-            message,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: typo.inter.title.copyWith(color: UIColorsToken.white),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            // The card has a fixed height: long translations shrink, not wrap.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                message,
+                maxLines: 1,
+                style: typo.inter.title.copyWith(color: UIColorsToken.white),
+              ),
+            ),
           ),
         ),
         UIAppearAnimation(
