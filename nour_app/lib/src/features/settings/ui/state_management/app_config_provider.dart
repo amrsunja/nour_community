@@ -26,6 +26,11 @@ class AppConfigState extends Equatable {
   /// Quiz History kill switch: when off, the nav bar shows Dhikr again.
   final bool quizHistoryEnabled;
 
+  /// Donations to impact projects (Donate button, tiers, "Give zakat"). ON by
+  /// default: they are already live, so a missing row or a failed fetch must
+  /// not hide them. The projects stay visible either way.
+  final bool impactDonationsEnabled;
+
   static const defaultFreeReciters = ['alafasy', 'husary', 'minshawi'];
 
   const AppConfigState({
@@ -39,6 +44,7 @@ class AppConfigState extends Equatable {
     this.onboardingPaywallEnabled = true,
     this.freeReciters = defaultFreeReciters,
     this.quizHistoryEnabled = false,
+    this.impactDonationsEnabled = true,
   });
 
   AppConfigState copyWith({
@@ -52,6 +58,7 @@ class AppConfigState extends Equatable {
     bool? onboardingPaywallEnabled,
     List<String>? freeReciters,
     bool? quizHistoryEnabled,
+    bool? impactDonationsEnabled,
   }) =>
       AppConfigState(
         loaded: loaded ?? this.loaded,
@@ -64,6 +71,7 @@ class AppConfigState extends Equatable {
         onboardingPaywallEnabled: onboardingPaywallEnabled ?? this.onboardingPaywallEnabled,
         freeReciters: freeReciters ?? this.freeReciters,
         quizHistoryEnabled: quizHistoryEnabled ?? this.quizHistoryEnabled,
+        impactDonationsEnabled: impactDonationsEnabled ?? this.impactDonationsEnabled,
       );
 
   @override
@@ -78,6 +86,7 @@ class AppConfigState extends Equatable {
         onboardingPaywallEnabled,
         freeReciters,
         quizHistoryEnabled,
+        impactDonationsEnabled,
       ];
 }
 
@@ -104,6 +113,7 @@ class AppConfigPresenter extends Presenter<AppConfigState> {
             ? (map['free_reciters'] as List).whereType<String>().toList()
             : AppConfigState.defaultFreeReciters,
         quizHistoryEnabled: flag('quiz_history_enabled', false),
+        impactDonationsEnabled: flag('impact_donations_enabled', true),
       );
     } catch (e, st) {
       talker.handle(e, st, 'app_config');
