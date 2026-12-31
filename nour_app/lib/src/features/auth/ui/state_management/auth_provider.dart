@@ -55,6 +55,7 @@ final authSessionProvider = Provider<AuthSession>((ref) {
   return AuthSession(
     isAnonymous: repo.isAnonymousSession(),
     email: repo.currentEmail(),
+    isAppleAccount: repo.isAppleAccount(),
   );
 });
 
@@ -62,7 +63,15 @@ class AuthSession {
   final bool isAnonymous;
   final String? email;
 
-  const AuthSession({required this.isAnonymous, this.email});
+  /// Sign in with Apple is linked: the app must not ask for the name or email
+  /// again, even when Apple did not return them (App Review guideline 4).
+  final bool isAppleAccount;
+
+  const AuthSession({
+    required this.isAnonymous,
+    this.email,
+    this.isAppleAccount = false,
+  });
 }
 
 class AuthPresenter extends Presenter<AuthState> {
@@ -131,6 +140,7 @@ class AuthPresenter extends Presenter<AuthState> {
           return;
         }
 
+        await _fillNameFromAccount();
         await _loadMyMosqueIfNeeded();
         state = state.copyWith(isAuthenticated: true);
         _identify();
@@ -275,6 +285,14 @@ class AuthPresenter extends Presenter<AuthState> {
     });
   }
 
+  /// Uses the name of the connected Google / Apple account when the profile
+  /// has none. A name typed by the user is never replaced.
+  Future<void> _fillNameFromAccount() async {
+    final name = repo.currentAccountName();
+    if (name == null) return;
+    await ref.read(profileProvider.notifier).fillMissingName(name);
+  }
+
   Future<void> _loadMyMosqueIfNeeded() async {
     final profile = ref.read(profileProvider).profile;
     if (profile?.isMosqueAccount ?? false) {
@@ -317,6 +335,7 @@ class AuthPresenter extends Presenter<AuthState> {
   Future<bool> _afterLogin() async {
     final ok = await ref.read(profileProvider.notifier).initProfile();
     if (!ok) return false;
+    await _fillNameFromAccount();
     unawaited(ref.read(pushProvider.notifier).syncToken());
     unawaited(ref.read(appConfigProvider.notifier).load());
     // Same uid after an anonymous → linked upgrade; a different uid after an

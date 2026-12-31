@@ -12,6 +12,7 @@ import 'package:nour/src/core/errors/exceptions/server/server_exception.dart';
 import 'package:nour/src/core/network/supabase_client.dart';
 import 'package:nour/src/core/utils/env_services.dart';
 import 'package:nour/src/core/utils/talker/talker.dart';
+import 'package:nour/src/features/auth/domain/connected_account_name.dart';
 
 final authRemoteDataProvider = Provider(
   (ref) => AuthRemoteDatasource(),
@@ -40,6 +41,25 @@ class AuthRemoteDatasource {
 
   /// Email bound to the active (permanent) account, if any.
   String? currentEmail() => supabaseClient.auth.currentUser?.email;
+
+  /// Name shared by the connected Google / Apple account, if any.
+  String? currentAccountName() {
+    final user = supabaseClient.auth.currentUser;
+    if (user == null || user.isAnonymous) return null;
+    return connectedAccountName(
+      userMetadata: user.userMetadata,
+      identitiesData: (user.identities ?? const []).map((i) => i.identityData),
+    );
+  }
+
+  /// True when Sign in with Apple is linked to the active account.
+  bool isAppleAccount() {
+    final user = supabaseClient.auth.currentUser;
+    if (user == null) return false;
+    final providers = user.appMetadata['providers'];
+    return (providers is List && providers.contains('apple')) ||
+        (user.identities ?? const []).any((i) => i.provider == 'apple');
+  }
 
   Future<bool> logout() async {
     // Supabase persists the session locally; if a session is present,
@@ -187,6 +207,7 @@ class AuthRemoteDatasource {
         accessToken: accessToken,
         email: account.email,
       );
+      await _saveAccountName(cleanAccountName([account.displayName]));
     } on ServerException {
       rethrow;
     } on AuthException catch (e) {
@@ -203,7 +224,8 @@ class AuthRemoteDatasource {
   ///
   /// Apple only returns the email on the FIRST authorization, so the email is
   /// read from the id-token `email` claim ([_emailFromJwt]) rather than the
-  /// credential.
+  /// credential. The name is also returned only once and is NOT in the
+  /// id-token, so Supabase never sees it: [_saveAccountName] keeps it.
   Future<void> signInWithApple() async {
     try {
       final rawNonce = _generateNonce();
@@ -227,6 +249,9 @@ class AuthRemoteDatasource {
         idToken: idToken,
         nonce: rawNonce,
         email: credential.email ?? _emailFromJwt(idToken),
+      );
+      await _saveAccountName(
+        cleanAccountName([credential.givenName, credential.familyName]),
       );
     } on ServerException {
       rethrow;
@@ -308,6 +333,21 @@ class AuthRemoteDatasource {
       accessToken: accessToken,
       nonce: nonce,
     );
+  }
+
+  /// Keeps the provider [name] in the auth user metadata, unless it already
+  /// holds one. Best effort: a missing name never fails the sign in.
+  Future<void> _saveAccountName(String? name) async {
+    if (name == null) return;
+    final metadata = supabaseClient.auth.currentUser?.userMetadata;
+    if (connectedAccountName(userMetadata: metadata) != null) return;
+    try {
+      await supabaseClient.auth.updateUser(
+        UserAttributes(data: {'full_name': name}),
+      );
+    } catch (e) {
+      talker.warning('saveAccountName failed: ${e.runtimeType}');
+    }
   }
 
   /// Reads the `email` claim from an unverified JWT payload. The token is still
