@@ -700,6 +700,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get profile_delete_account_cancel => 'বাতিল';
 
   @override
+  String get profile_delete_apple_notice =>
+      'আপনার Apple অ্যাকাউন্টে Nour-এর অ্যাক্সেস সরাতে Apple আপনার কাছে নিশ্চিতকরণ চাইবে। এই ধাপটি এড়িয়ে গেলেও আপনার Nour অ্যাকাউন্ট মুছে ফেলা হবে।';
+
+  @override
+  String get profile_delete_apple_manual =>
+      'আপনার Apple অ্যাকাউন্ট থেকে Nour সরাতে account.apple.com-এ যান এবং “Sign in with Apple” খুলুন।';
+
+  @override
   String get l10nDashboard =>
       '☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠ DASHBOARD ☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠';
 

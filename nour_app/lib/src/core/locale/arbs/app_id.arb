@@ -249,6 +249,8 @@
   "profile_delete_account_message": "Semua data Anda akan dihapus secara permanen dan tidak dapat dipulihkan. Apakah Anda yakin ingin melanjutkan?",
   "profile_delete_account_confirm": "Hapus",
   "profile_delete_account_cancel": "Batal",
+  "profile_delete_apple_notice": "Apple akan meminta konfirmasi agar kami dapat menghapus akses Nour ke Akun Apple Anda. Akun Nour Anda tetap dihapus meskipun Anda melewati langkah ini.",
+  "profile_delete_apple_manual": "Untuk menghapus Nour dari Akun Apple Anda, buka account.apple.com lalu pilih “Masuk dengan Apple”.",
   "l10nDashboard": "☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠ DASHBOARD ☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠",
   "dashboard_daily_dhikr_goal": "Target Dzikir Harian",
   "dashboard_dhikr_goal_progress": "{current}/{goal}  dzikir per hari",

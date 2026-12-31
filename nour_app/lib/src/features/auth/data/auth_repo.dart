@@ -2,6 +2,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/errors/failures/failures.dart';
 import 'package:nour/src/core/utils/typedefs.dart';
 
+import 'datasrouces/apple_access_datasource.dart';
 import 'datasrouces/auth_local_datasource.dart';
 import 'datasrouces/auth_remote_datasource.dart';
 
@@ -9,16 +10,19 @@ final authRepoProvider = Provider(
   (ref) => AuthRepo(
     localDatasource: ref.read(authLocalDataProvider),
     remoteDatasource: ref.read(authRemoteDataProvider),
+    appleAccessDatasource: ref.read(appleAccessDataProvider),
   ),
 );
 
 class AuthRepo {
   final AuthLocalDatasource localDatasource;
   final AuthRemoteDatasource remoteDatasource;
+  final AppleAccessDatasource appleAccessDatasource;
 
   AuthRepo({
     required this.localDatasource,
-    required this.remoteDatasource
+    required this.remoteDatasource,
+    required this.appleAccessDatasource,
   });
 
   Future<SuccessOrError<void>> signInAnonymously() async {
@@ -77,6 +81,15 @@ class AuthRepo {
 		});
   }
 
+  /// Ends the Sign in with Apple authorization before an account deletion.
+  ///
+  /// Returns false when the user has to remove Nour from their Apple Account
+  /// themselves. Never fails: the deletion goes on whatever the result is.
+  /// Accounts without Apple (anonymous, email, Google) have nothing to revoke.
+  Future<bool> revokeAppleAccess() async {
+    if (!remoteDatasource.isAppleAccount()) return true;
+    return appleAccessDatasource.revoke(appleUserId: remoteDatasource.appleUserId());
+  }
 
   Future<SuccessOrError<void>> deleteUser() async {
 		return await Failure.exceptionsCatcher<void>(() async {

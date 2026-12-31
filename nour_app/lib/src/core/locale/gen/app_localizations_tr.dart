@@ -701,6 +701,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profile_delete_account_cancel => 'İptal';
 
   @override
+  String get profile_delete_apple_notice =>
+      'Nour\'un Apple Hesabınıza erişimini kaldırabilmemiz için Apple sizden onay isteyecek. Bu adımı atlasanız bile Nour hesabınız silinir.';
+
+  @override
+  String get profile_delete_apple_manual =>
+      'Nour\'u Apple Hesabınızdan kaldırmak için account.apple.com adresine gidin ve “Apple ile Giriş Yap” bölümünü açın.';
+
+  @override
   String get l10nDashboard =>
       '☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠ DASHBOARD ☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠';
 

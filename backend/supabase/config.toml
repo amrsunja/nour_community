@@ -178,6 +178,10 @@ verify_jwt = false
 [functions.zakat-nisab]
 verify_jwt = true
 
+# Account deletion: revokes Sign in with Apple (App Store guideline 5.1.1(v)).
+[functions.revoke-apple-token]
+verify_jwt = true
+
 # Stops recurring donations of deleted accounts. Internal key, no Supabase JWT.
 [functions.cancel-orphan-subscriptions]
 verify_jwt = false
