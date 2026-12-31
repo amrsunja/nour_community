@@ -136,6 +136,8 @@
   "auth_otp_required": "Veuillez saisir le code",
   "auth_otp_invalid": "Saisissez le code à 6 chiffres",
   "auth_or_sign_up_with": "ou avec",
+  "auth_sign_in_with_apple": "Se connecter avec Apple",
+  "auth_sign_in_with_google": "Se connecter avec Google",
   "auth_connect": "Connecter",
   "auth_have_account_sign_in": "Vous avez déjà un compte ? Se connecter",
   "auth_email_required": "Veuillez saisir votre e-mail",

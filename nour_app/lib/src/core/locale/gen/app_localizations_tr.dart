@@ -452,6 +452,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get auth_or_sign_up_with => 'veya şununla';
 
   @override
+  String get auth_sign_in_with_apple => 'Apple ile Giriş Yap';
+
+  @override
+  String get auth_sign_in_with_google => 'Google ile Giriş Yap';
+
+  @override
   String get auth_connect => 'Bağlan';
 
   @override

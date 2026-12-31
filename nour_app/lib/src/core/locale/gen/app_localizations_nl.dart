@@ -447,6 +447,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get auth_or_sign_up_with => 'of met';
 
   @override
+  String get auth_sign_in_with_apple => 'Log in met Apple';
+
+  @override
+  String get auth_sign_in_with_google => 'Log in met Google';
+
+  @override
   String get auth_connect => 'Koppelen';
 
   @override

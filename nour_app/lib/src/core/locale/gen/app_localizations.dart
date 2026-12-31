@@ -938,6 +938,18 @@ abstract class AppLocalizations {
   /// **'or with'**
   String get auth_or_sign_up_with;
 
+  /// No description provided for @auth_sign_in_with_apple.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Apple'**
+  String get auth_sign_in_with_apple;
+
+  /// No description provided for @auth_sign_in_with_google.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get auth_sign_in_with_google;
+
   /// No description provided for @auth_connect.
   ///
   /// In en, this message translates to:

@@ -136,6 +136,8 @@
   "auth_otp_required": "Silakan masukkan kode",
   "auth_otp_invalid": "Masukkan kode 6 digit",
   "auth_or_sign_up_with": "atau dengan",
+  "auth_sign_in_with_apple": "Masuk dengan Apple",
+  "auth_sign_in_with_google": "Masuk dengan Google",
   "auth_connect": "Hubungkan",
   "auth_have_account_sign_in": "Sudah punya akun? Masuk",
   "auth_email_required": "Silakan masukkan emailmu",

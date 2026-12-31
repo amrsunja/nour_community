@@ -136,6 +136,8 @@
   "auth_otp_required": "براہ کرم کوڈ درج کریں",
   "auth_otp_invalid": "6 ہندسوں کا کوڈ درج کریں",
   "auth_or_sign_up_with": "یا اس کے ذریعے",
+  "auth_sign_in_with_apple": "Apple کے ساتھ سائن ان کریں",
+  "auth_sign_in_with_google": "Google کے ساتھ سائن ان کریں",
   "auth_connect": "منسلک کریں",
   "auth_have_account_sign_in": "پہلے سے اکاؤنٹ ہے؟ سائن اِن کریں",
   "auth_email_required": "براہ کرم اپنا ای میل درج کریں",

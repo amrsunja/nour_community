@@ -450,6 +450,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get auth_or_sign_up_with => 'или через';
 
   @override
+  String get auth_sign_in_with_apple => 'Вход с Apple';
+
+  @override
+  String get auth_sign_in_with_google => 'Вход с Google';
+
+  @override
   String get auth_connect => 'Привязать';
 
   @override

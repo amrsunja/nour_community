@@ -143,6 +143,8 @@
   "auth_otp_required": "Please enter the code",
   "auth_otp_invalid": "Enter the 6-digit code",
   "auth_or_sign_up_with": "or with",
+  "auth_sign_in_with_apple": "Sign in with Apple",
+  "auth_sign_in_with_google": "Sign in with Google",
   "auth_connect": "Connect",
   "auth_have_account_sign_in": "Already have an account? Sign in",
   "auth_email_required": "Please enter your email",

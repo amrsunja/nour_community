@@ -450,6 +450,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get auth_or_sign_up_with => 'یا اس کے ذریعے';
 
   @override
+  String get auth_sign_in_with_apple => 'Apple کے ساتھ سائن ان کریں';
+
+  @override
+  String get auth_sign_in_with_google => 'Google کے ساتھ سائن ان کریں';
+
+  @override
   String get auth_connect => 'منسلک کریں';
 
   @override

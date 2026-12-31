@@ -449,6 +449,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get auth_or_sign_up_with => 'atau dengan';
 
   @override
+  String get auth_sign_in_with_apple => 'Masuk dengan Apple';
+
+  @override
+  String get auth_sign_in_with_google => 'Masuk dengan Google';
+
+  @override
   String get auth_connect => 'Hubungkan';
 
   @override

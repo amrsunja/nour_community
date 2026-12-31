@@ -136,6 +136,8 @@
   "auth_otp_required": "Пожалуйста, введите код",
   "auth_otp_invalid": "Введите 6-значный код",
   "auth_or_sign_up_with": "или через",
+  "auth_sign_in_with_apple": "Вход с Apple",
+  "auth_sign_in_with_google": "Вход с Google",
   "auth_connect": "Привязать",
   "auth_have_account_sign_in": "Уже есть аккаунт? Войти",
   "auth_email_required": "Пожалуйста, введите вашу эл. почту",
