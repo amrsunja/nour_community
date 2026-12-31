@@ -992,6 +992,12 @@ abstract class AppLocalizations {
   /// **'Guest'**
   String get profile_guest;
 
+  /// No description provided for @profile_my_account.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get profile_my_account;
+
   /// No description provided for @profile_connect_account.
   ///
   /// In en, this message translates to:

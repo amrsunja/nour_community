@@ -477,6 +477,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get profile_guest => 'مہمان';
 
   @override
+  String get profile_my_account => 'میرا اکاؤنٹ';
+
+  @override
   String get profile_connect_account => 'میرا اکاؤنٹ منسلک کریں';
 
   @override

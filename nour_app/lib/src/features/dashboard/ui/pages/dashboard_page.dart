@@ -17,6 +17,8 @@ import 'package:nour/src/features/impact/ui/state_management/impact_provider.dar
 import 'package:nour/src/features/impact/ui/widgets/impact_project_card_widget.dart';
 import 'package:nour/src/features/premium/ui/widgets/premium_avatar_ring.dart';
 import 'package:nour/src/features/premium/ui/widgets/premium_unlock_link.dart';
+import 'package:nour/src/features/auth/ui/state_management/auth_provider.dart';
+import 'package:nour/src/features/profile/domain/profile_display_name.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 import 'package:nour/src/features/quiz/ui/widgets/quiz_picker_sheet.dart';
 import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
@@ -145,7 +147,11 @@ class DashboardPage extends HookConsumerWidget {
 
     return Scaffold(
       appBar: UIProfileAppBar(
-        name: profile?.name ?? l10n.profile_guest,
+        name: profileDisplayName(
+          l10n,
+          name: profile?.name,
+          isAnonymous: ref.watch(authSessionProvider.select((s) => s.isAnonymous)),
+        ),
         avatarUrl: profile?.avatar,
         greeting: l10n.common_assalamu_alaykum,
         // Premium upsell (04 §6): glowing "Unlock Nour Premium" under the name.

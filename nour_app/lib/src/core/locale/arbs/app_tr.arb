@@ -145,6 +145,7 @@
   "auth_link_success": "Hesabınız bağlandı",
   "profile_title": "Profil",
   "profile_guest": "Misafir",
+  "profile_my_account": "Hesabım",
   "profile_connect_account": "Hesabımı bağla",
   "profile_logout": "Çıkış yap",
   "profile_journey": "Yolculuk",

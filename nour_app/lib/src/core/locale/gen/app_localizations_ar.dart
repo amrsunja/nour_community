@@ -466,6 +466,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profile_guest => 'زائر';
 
   @override
+  String get profile_my_account => 'حسابي';
+
+  @override
   String get profile_connect_account => 'ربط حسابي';
 
   @override

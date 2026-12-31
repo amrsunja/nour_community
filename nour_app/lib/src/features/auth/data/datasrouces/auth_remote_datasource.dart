@@ -18,6 +18,19 @@ final authRemoteDataProvider = Provider(
   (ref) => AuthRemoteDatasource(),
 );
 
+/// What Apple returned for one sign in, before the account is connected.
+typedef AppleSignInCredential = ({
+  String idToken,
+  String rawNonce,
+  String? email,
+
+  /// Apple's stable user id (`sub`).
+  String? appleUserId,
+
+  /// Only sent the FIRST time the user authorizes Nour, null afterwards.
+  String? name,
+});
+
 class AuthRemoteDatasource {
 
   Future<void> signInAnonymously() async {
@@ -215,7 +228,7 @@ class AuthRemoteDatasource {
         accessToken: accessToken,
         email: account.email,
       );
-      await _saveAccountName(cleanAccountName([account.displayName]));
+      await saveAccountName(cleanAccountName([account.displayName]));
     } on ServerException {
       rethrow;
     } on AuthException catch (e) {
@@ -227,15 +240,14 @@ class AuthRemoteDatasource {
     }
   }
 
-  /// Native Apple sign in connected to the current ANONYMOUS session using a
-  /// hashed nonce. Same link-or-signin logic as [signInWithGoogle].
+  /// Step 1 of the native Apple sign in: shows the Apple sheet (hashed nonce).
   ///
   /// Apple only returns the email on the FIRST authorization, so the email is
-  /// read from the id-token `email` claim ([_emailFromJwt]) rather than the
-  /// credential. The name is also returned only once and is NOT in the
-  /// id-token, so Supabase never sees it: [_saveAccountName] keeps it.
-  Future<void> signInWithApple() async {
-    try {
+  /// read from the id-token `email` claim rather than the credential. The name
+  /// is also returned only once and is NOT in the id-token, so Supabase never
+  /// sees it: the caller must store it before [connectApple], which can fail.
+  Future<AppleSignInCredential> requestAppleCredential() {
+    return _guardApple(() async {
       final rawNonce = _generateNonce();
       final hashedNonce = _sha256(rawNonce);
 
@@ -252,15 +264,37 @@ class AuthRemoteDatasource {
         throw ServerException(type: .unauthorized, messageKey: ApiErrorKey.authMissingAppleToken);
       }
 
-      await _connectIdentity(
-        provider: OAuthProvider.apple,
+      final name = cleanAccountName([credential.givenName, credential.familyName]);
+      final email = credential.email ?? _claimFromJwt(idToken, 'email');
+      // Never log the name or the email themselves.
+      talker.info('Apple sign in: name shared = ${name != null}, email shared = ${email != null}');
+
+      return (
         idToken: idToken,
-        nonce: rawNonce,
-        email: credential.email ?? _emailFromJwt(idToken),
+        rawNonce: rawNonce,
+        email: email,
+        appleUserId: _claimFromJwt(idToken, 'sub'),
+        name: name,
       );
-      await _saveAccountName(
-        cleanAccountName([credential.givenName, credential.familyName]),
-      );
+    });
+  }
+
+  /// Step 2: connects the Apple identity to the current ANONYMOUS session.
+  /// Same link-or-signin logic as [signInWithGoogle].
+  Future<void> connectApple(AppleSignInCredential credential) {
+    return _guardApple(
+      () => _connectIdentity(
+        provider: OAuthProvider.apple,
+        idToken: credential.idToken,
+        nonce: credential.rawNonce,
+        email: credential.email,
+      ),
+    );
+  }
+
+  Future<T> _guardApple<T>(Future<T> Function() action) async {
+    try {
+      return await action();
     } on ServerException {
       rethrow;
     } on SignInWithAppleAuthorizationException catch (e) {
@@ -284,6 +318,8 @@ class AuthRemoteDatasource {
   /// - ANONYMOUS session + [email] NOT owned by a permanent account ->
   ///   [linkIdentityWithIdToken] attaches the identity to the current anonymous
   ///   user, keeping the same `auth.uid()`. All owned rows stay attached.
+  /// - ANONYMOUS session + no [email] (Apple does not always share it) -> the
+  ///   link is still tried, otherwise the guest's progress would be lost.
   /// - existing permanent account (or already-permanent session) ->
   ///   [signInWithIdToken] signs into that account; the anonymous session is
   ///   discarded (same trade-off as the OTP existing-account path).
@@ -302,11 +338,10 @@ class AuthRemoteDatasource {
     // runs as `anon` -> 42501 permission denied, which used to abort the whole
     // Google/Apple login.
     var canLink = supabaseClient.auth.currentSession != null &&
-        isAnonymous() &&
-        email != null &&
-        email.isNotEmpty;
+        isAnonymous();
+    final hasEmail = email != null && email.isNotEmpty;
 
-    if (canLink) {
+    if (canLink && hasEmail) {
       try {
         canLink = !(await _emailExists(email));
       } on ServerException {
@@ -329,7 +364,8 @@ class AuthRemoteDatasource {
         // The identity/email is already owned by another user even though
         // _emailExists missed it (or was unavailable) -> fall through to a
         // normal id-token sign in.
-        if (e.code != 'identity_already_exists' && e.code != 'email_exists') {
+        // Without an email the link is best effort: never block the login.
+        if (hasEmail && e.code != 'identity_already_exists' && e.code != 'email_exists') {
           rethrow;
         }
       }
@@ -344,32 +380,35 @@ class AuthRemoteDatasource {
   }
 
   /// Keeps the provider [name] in the auth user metadata, unless it already
-  /// holds one. Best effort: a missing name never fails the sign in.
-  Future<void> _saveAccountName(String? name) async {
-    if (name == null) return;
+  /// holds one. Best effort: a missing name never fails the sign in. Returns
+  /// false when [name] could not be saved.
+  Future<bool> saveAccountName(String? name) async {
+    if (name == null) return true;
     final metadata = supabaseClient.auth.currentUser?.userMetadata;
-    if (connectedAccountName(userMetadata: metadata) != null) return;
+    if (connectedAccountName(userMetadata: metadata) != null) return true;
     try {
       await supabaseClient.auth.updateUser(
         UserAttributes(data: {'full_name': name}),
       );
+      return true;
     } catch (e) {
       talker.warning('saveAccountName failed: ${e.runtimeType}');
+      return false;
     }
   }
 
-  /// Reads the `email` claim from an unverified JWT payload. The token is still
+  /// Reads a text [claim] from an unverified JWT payload. The token is still
   /// verified server-side by Supabase; this is only used to decide the link vs
-  /// sign-in branch.
-  String? _emailFromJwt(String token) {
+  /// sign-in branch and to match a locally stored name.
+  String? _claimFromJwt(String token, String claim) {
     try {
       final parts = token.split('.');
       if (parts.length != 3) return null;
       final payload = json.decode(
         utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))),
       ) as Map<String, dynamic>;
-      final email = payload['email'];
-      return email is String ? email : null;
+      final value = payload[claim];
+      return value is String ? value : null;
     } catch (_) {
       return null;
     }

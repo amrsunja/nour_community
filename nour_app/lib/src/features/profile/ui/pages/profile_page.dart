@@ -13,6 +13,7 @@ import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/core/utils/url_launcher_service.dart';
 import 'package:nour/src/features/auth/ui/state_management/auth_provider.dart';
 import 'package:nour/src/features/mosques/ui/widgets/my_mosques_sheet.dart';
+import 'package:nour/src/features/profile/domain/profile_display_name.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 import 'package:nour/src/features/profile/ui/widgets/delete_account_sheet.dart';
@@ -39,10 +40,10 @@ class ProfilePage extends HookConsumerWidget {
     // authProvider.isLoading, which drops before authorization() finishes.
     final isLoggingOut = useState(false);
 
-    final name = (profile?.name?.trim().isNotEmpty ?? false)
-        ? profile!.name!.trim()
-        : l10n.profile_guest;
-    final handle = _handle(profile?.name, session.email);
+    final name = profileDisplayName(l10n, name: profile?.name, isAnonymous: session.isAnonymous);
+    // Apple may share neither name nor email: still show the user is connected.
+    final handle = _handle(profile?.name, session.email) ??
+        (session.isAnonymous ? null : l10n.auth_link_success);
 
     Future<void> onConnect() => context.router.push(SignInRoute());
 

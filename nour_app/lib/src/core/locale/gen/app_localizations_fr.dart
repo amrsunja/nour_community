@@ -481,6 +481,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profile_guest => 'Invité';
 
   @override
+  String get profile_my_account => 'Mon compte';
+
+  @override
   String get profile_connect_account => 'Connecter mon compte';
 
   @override

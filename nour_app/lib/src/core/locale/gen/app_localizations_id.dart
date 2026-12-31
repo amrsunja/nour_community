@@ -476,6 +476,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get profile_guest => 'Tamu';
 
   @override
+  String get profile_my_account => 'Akun saya';
+
+  @override
   String get profile_connect_account => 'Hubungkan akunku';
 
   @override

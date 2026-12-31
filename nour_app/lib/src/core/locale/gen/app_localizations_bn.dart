@@ -478,6 +478,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get profile_guest => 'অতিথি';
 
   @override
+  String get profile_my_account => 'আমার অ্যাকাউন্ট';
+
+  @override
   String get profile_connect_account => 'আমার অ্যাকাউন্ট সংযুক্ত করুন';
 
   @override

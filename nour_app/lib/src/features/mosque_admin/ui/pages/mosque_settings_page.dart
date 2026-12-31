@@ -11,6 +11,7 @@ import 'package:nour/src/features/auth/ui/state_management/auth_provider.dart';
 import 'package:nour/src/features/mosque_admin/ui/widgets/mosque_settings_avatar.dart';
 import 'package:nour/src/features/mosques/data/models/mosque_enums.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
+import 'package:nour/src/features/profile/domain/profile_display_name.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 import 'package:nour/src/features/profile/ui/widgets/delete_account_sheet.dart';
 import 'package:nour/src/features/profile/ui/widgets/profile_menu_row.dart';
@@ -37,9 +38,7 @@ class MosqueSettingsPage extends HookConsumerWidget {
 
     final name = (mosque?.name.trim().isNotEmpty ?? false)
         ? mosque!.name.trim()
-        : ((profile?.name?.trim().isNotEmpty ?? false)
-            ? profile!.name!.trim()
-            : l10n.profile_guest);
+        : profileDisplayName(l10n, name: profile?.name, isAnonymous: session.isAnonymous);
     final handle = _handle(mosque?.city ?? profile?.name, session.email);
 
     Future<void> onLogout() async {

@@ -145,6 +145,7 @@
   "auth_link_success": "আপনার অ্যাকাউন্ট সংযুক্ত হয়েছে",
   "profile_title": "প্রোফাইল",
   "profile_guest": "অতিথি",
+  "profile_my_account": "আমার অ্যাকাউন্ট",
   "profile_connect_account": "আমার অ্যাকাউন্ট সংযুক্ত করুন",
   "profile_logout": "লগআউট",
   "profile_journey": "যাত্রা",

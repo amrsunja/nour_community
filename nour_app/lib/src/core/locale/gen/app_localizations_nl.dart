@@ -474,6 +474,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get profile_guest => 'Gast';
 
   @override
+  String get profile_my_account => 'Mijn account';
+
+  @override
   String get profile_connect_account => 'Mijn account koppelen';
 
   @override
