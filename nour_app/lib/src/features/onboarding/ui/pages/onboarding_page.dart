@@ -91,59 +91,61 @@ class OnboardingPage extends HookConsumerWidget {
 
     return UIGradientLinedScaffold(
       resizeToAvoidBottomInset: false,
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: kPageHorzPadding, vertical: 4),
-            child: Row(
-                mainAxisAlignment: .spaceBetween,
-                children: [
-                  UIIcon(
-                    UIIconsToken.icons.chevronLeft,
-                    color: UIColorsToken.yellow,
-                    onTap: onBack,
-                  ),
+      body: UIBackButtonOverlay(
+        onBack: onBack,
+        start: kPageHorzPadding,
+        top: 4,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: kPageHorzPadding, vertical: 4),
+              child: Row(
+                  mainAxisAlignment: .spaceBetween,
+                  children: [
+                    // Room for the back button.
+                    const SizedBox(width: 24, height: 24),
 
-                  AnimatedOpacity(
-                    opacity: canSkip ? 1 : 0,
-                    duration: Durations.medium2,
-                    child: UITap(
-                      onTap: () async {
-                        if (!canSkip) return ;
+                    AnimatedOpacity(
+                      opacity: canSkip ? 1 : 0,
+                      duration: Durations.medium2,
+                      child: UITap(
+                        onTap: () async {
+                          if (!canSkip) return ;
 
-                        provider.changePage(OnboardingStep.last);
-                      },
-                      child: Text(
-                        l10n.onboarding_skip,
-                        style: theme.typo.inter.bodyMedium,
+                          provider.changePage(OnboardingStep.last);
+                        },
+                        child: Text(
+                          l10n.onboarding_skip,
+                          style: theme.typo.inter.bodyMedium,
+                        ),
                       ),
-                    ),
-                  )
+                    )
+                  ],
+                ),
+            ).animate(effects: [FadeEffect()]),
+            Expanded(
+              child: PageView(
+                controller: pageController,
+                physics: NeverScrollableScrollPhysics(),
+                children: [
+                  OnboardingScreen2(),
+                  OnboardingScreen3(),
+                  OnboardingScreen4(),
+                  OnboardingScreen5(),
+                  OnboardingScreenMosque(),
+                  OnboardingScreen6(),
+                  OnboardingScreen7(),
+                  OnboardingScreen8(),
+                  OnboardingScreen9(),
                 ],
               ),
-          ).animate(effects: [FadeEffect()]),
-          Expanded(
-            child: PageView(
-              controller: pageController,
-              physics: NeverScrollableScrollPhysics(),
-              children: [
-                OnboardingScreen2(),
-                OnboardingScreen3(),
-                OnboardingScreen4(),
-                OnboardingScreen5(),
-                OnboardingScreenMosque(),
-                OnboardingScreen6(),
-                OnboardingScreen7(),
-                OnboardingScreen8(),
-                OnboardingScreen9(),
-              ],
             ),
-          ),
-          UISliderProgressBar(
-            totalCount: OnboardingStep.pageCount,
-            currentIndex: currentPage
-          ),
-        ],
+            UISliderProgressBar(
+              totalCount: OnboardingStep.pageCount,
+              currentIndex: currentPage
+            ),
+          ],
+        ),
       ),
     ).animate(effects: [FadeEffect(duration: Duration(milliseconds: 600))]);
   }

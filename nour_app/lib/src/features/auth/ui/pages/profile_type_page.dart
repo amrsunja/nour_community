@@ -97,122 +97,118 @@ class ProfileTypePage extends HookConsumerWidget {
     }
 
     return UIGradientLinedScaffold(
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 30),
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: UIIcon(
-                  UIIconsToken.icons.chevronLeft,
-                  color: UIColorsToken.yellow,
-                  onTap: isLoading ? null : nav.toWelcome,
-                ),
-              ),
-            ),
-            Expanded(
-              child: Center(
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      UIAppearAnimation(
-                        delay: const Duration(milliseconds: 100),
-                        child: Text(
-                          l10n.profile_type_title,
-                          textAlign: TextAlign.center,
-                          style: theme.typo.inter.display.copyWith(color: UIColorsToken.white),
+      body: UIBackButtonOverlay(
+        onBack: isLoading ? null : nav.toWelcome,
+        start: 30,
+        top: 4,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 30),
+          child: Column(
+            children: [
+              // Room for the back button.
+              const SizedBox(height: 32),
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        UIAppearAnimation(
+                          delay: const Duration(milliseconds: 100),
+                          child: Text(
+                            l10n.profile_type_title,
+                            textAlign: TextAlign.center,
+                            style: theme.typo.inter.display.copyWith(color: UIColorsToken.white),
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 32),
-                      UIAppearAnimation(
-                        delay: const Duration(milliseconds: 250),
-                        offsetY: 18,
-                        child: _TypeCard(
-                          title: l10n.profile_type_mosque_title,
-                          subtitle: l10n.profile_type_mosque_subtitle,
-                          image: Assets.images.masjid,
-                          selected: selected.value == _ProfileType.mosqueManager,
-                          onTap: () => select(_ProfileType.mosqueManager),
+                        const SizedBox(height: 32),
+                        UIAppearAnimation(
+                          delay: const Duration(milliseconds: 250),
+                          offsetY: 18,
+                          child: _TypeCard(
+                            title: l10n.profile_type_mosque_title,
+                            subtitle: l10n.profile_type_mosque_subtitle,
+                            image: Assets.images.masjid,
+                            selected: selected.value == _ProfileType.mosqueManager,
+                            onTap: () => select(_ProfileType.mosqueManager),
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      UIAppearAnimation(
-                        delay: const Duration(milliseconds: 350),
-                        offsetY: 18,
-                        child: _TypeCard(
-                          title: l10n.profile_type_user_title,
-                          subtitle: l10n.profile_type_user_subtitle,
-                          image: Assets.images.prayMuslim,
-                          selected: selected.value == _ProfileType.worshipper,
-                          onTap: () => select(_ProfileType.worshipper),
+                        const SizedBox(height: 12),
+                        UIAppearAnimation(
+                          delay: const Duration(milliseconds: 350),
+                          offsetY: 18,
+                          child: _TypeCard(
+                            title: l10n.profile_type_user_title,
+                            subtitle: l10n.profile_type_user_subtitle,
+                            image: Assets.images.prayMuslim,
+                            selected: selected.value == _ProfileType.worshipper,
+                            onTap: () => select(_ProfileType.worshipper),
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 24),
-                      // Required acceptance, scrolls with the cards.
-                      UIAppearAnimation(
-                        delay: const Duration(milliseconds: 500),
-                        offsetY: 12,
-                        child: Column(
-                          key: consentKey,
-                          children: [
-                            LegalConsentCheckbox(
-                              value: acceptedTerms.value,
-                              showError: showConsentError.value,
-                              onChanged: (v) => acceptedTerms.value = v,
-                              text: isWorshipper
-                                  ? l10n.legal_consent_terms_user(m('terms'), m('privacy'))
-                                  : l10n.legal_consent_terms_mosque(m('terms'), m('privacy'), m('mosqueTerms'), m('dpa')),
-                              links: links,
-                            ),
-                            if (isWorshipper)
+                        const SizedBox(height: 24),
+                        // Required acceptance, scrolls with the cards.
+                        UIAppearAnimation(
+                          delay: const Duration(milliseconds: 500),
+                          offsetY: 12,
+                          child: Column(
+                            key: consentKey,
+                            children: [
                               LegalConsentCheckbox(
-                                value: acceptedReligiousData.value,
+                                value: acceptedTerms.value,
                                 showError: showConsentError.value,
-                                onChanged: (v) => acceptedReligiousData.value = v,
-                                text: l10n.legal_consent_religious_data(m('privacy')),
+                                onChanged: (v) => acceptedTerms.value = v,
+                                text: isWorshipper
+                                    ? l10n.legal_consent_terms_user(m('terms'), m('privacy'))
+                                    : l10n.legal_consent_terms_mosque(m('terms'), m('privacy'), m('mosqueTerms'), m('dpa')),
                                 links: links,
                               ),
-                          ],
+                              if (isWorshipper)
+                                LegalConsentCheckbox(
+                                  value: acceptedReligiousData.value,
+                                  showError: showConsentError.value,
+                                  onChanged: (v) => acceptedReligiousData.value = v,
+                                  text: l10n.legal_consent_religious_data(m('privacy')),
+                                  links: links,
+                                ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            const UISpace.vert(12),
-            UIAppearAnimation(
-              delay: const Duration(milliseconds: 600),
-              offsetY: 16,
-              child: UIButton.primary(
-                label: l10n.onboarding_lets_get_started,
-                fullWidth: true,
-                isBusy: isLoading,
-                onTap: onStart,
+              const UISpace.vert(12),
+              UIAppearAnimation(
+                delay: const Duration(milliseconds: 600),
+                offsetY: 16,
+                child: UIButton.primary(
+                  label: l10n.onboarding_lets_get_started,
+                  fullWidth: true,
+                  isBusy: isLoading,
+                  onTap: onStart,
+                ),
               ),
-            ),
-            // Worshipper path: a family invite code typed here replaces
-            // deferred deep links (05 §6.4, 06 §2.5). Stored only; the join
-            // preview opens after onboarding + account link.
-            if (selected.value == _ProfileType.worshipper) ...[
-              const UISpace.vert(16),
-              UIButton.textual(
-                label: l10n.family_have_code,
-                fullWidth: true,
-                onTap: isLoading
-                    ? null
-                    : () async {
-                        if (!ensureConsent()) return;
-                        final saved = await FamilyCodeEntrySheet.show(context);
-                        if (saved) await onStart();
-                      },
-              ),
+              // Worshipper path: a family invite code typed here replaces
+              // deferred deep links (05 §6.4, 06 §2.5). Stored only; the join
+              // preview opens after onboarding + account link.
+              if (selected.value == _ProfileType.worshipper) ...[
+                const UISpace.vert(16),
+                UIButton.textual(
+                  label: l10n.family_have_code,
+                  fullWidth: true,
+                  onTap: isLoading
+                      ? null
+                      : () async {
+                          if (!ensureConsent()) return;
+                          final saved = await FamilyCodeEntrySheet.show(context);
+                          if (saved) await onStart();
+                        },
+                ),
+              ],
+              const UISpace.vert(10),
             ],
-            const UISpace.vert(10),
-          ],
+          ),
         ),
       ),
     );

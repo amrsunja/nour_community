@@ -62,53 +62,59 @@ class MosqueOnboardingPage extends HookConsumerWidget {
       // content makes room for the keyboard, which lets each step's scroll view
       // bring the focused field into view.
       resizeToAvoidBottomInset: false,
-      body: Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: kPageHorzPadding, vertical: 4),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  UIIcon(UIIconsToken.icons.chevronLeft, color: UIColorsToken.yellow, onTap: onBack),
-                  if (canSkip)
+      body: UIBackButtonOverlay(
+        onBack: onBack,
+        start: kPageHorzPadding,
+        top: 4,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: kPageHorzPadding, vertical: 4),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // Room for the back button.
+                    const SizedBox(width: 24, height: 24),
+                    if (canSkip)
+                      UITap(
+                        onTap: presenter.skipFeatures,
+                        child: Text(l10n.onboarding_skip, style: theme.typo.inter.bodyMedium),
+                      ),
+                    /*
+                  else
                     UITap(
-                      onTap: presenter.skipFeatures,
-                      child: Text(l10n.onboarding_skip, style: theme.typo.inter.bodyMedium),
+                      onTap: onStartOver,
+                      child: Text(
+                        l10n.mosque_onboarding_start_over,
+                        style: theme.typo.inter.bodyMedium.copyWith(color: UIColorsToken.textParagraph),
+                      ),
                     ),
-                  /*
-                else
-                  UITap(
-                    onTap: onStartOver,
-                    child: Text(
-                      l10n.mosque_onboarding_start_over,
-                      style: theme.typo.inter.bodyMedium.copyWith(color: UIColorsToken.textParagraph),
-                    ),
-                  ),
-                  */
-                ],
+                    */
+                  ],
+                ),
+              ).animate(effects: [FadeEffect()]),
+              Expanded(
+                child: !state.restored
+                    ? const Center(child: UICircularProgressBar())
+                    : PageView(
+                        controller: pageController,
+                        physics: const NeverScrollableScrollPhysics(),
+                        children: const [
+                          MosqueOnboardingAnnouncementsScreen(),
+                          MosqueOnboardingFundsScreen(),
+                          MosqueOnboardingCalendarScreen(),
+                          MosqueOnboardingCountryScreen(),
+                          MosqueOnboardingLanguageScreen(),
+                          MosqueOnboardingRegisterScreen(),
+                          MosqueOnboardingAccountScreen(),
+                        ],
+                      ),
               ),
-            ).animate(effects: [FadeEffect()]),
-            Expanded(
-              child: !state.restored
-                  ? const Center(child: UICircularProgressBar())
-                  : PageView(
-                      controller: pageController,
-                      physics: const NeverScrollableScrollPhysics(),
-                      children: const [
-                        MosqueOnboardingAnnouncementsScreen(),
-                        MosqueOnboardingFundsScreen(),
-                        MosqueOnboardingCalendarScreen(),
-                        MosqueOnboardingCountryScreen(),
-                        MosqueOnboardingLanguageScreen(),
-                        MosqueOnboardingRegisterScreen(),
-                        MosqueOnboardingAccountScreen(),
-                      ],
-                    ),
-            ),
-            UISliderProgressBar(totalCount: MosqueOnboardingState.pageCount, currentIndex: state.pageIndex),
-          ],
+              UISliderProgressBar(totalCount: MosqueOnboardingState.pageCount, currentIndex: state.pageIndex),
+            ],
+          ),
         ),
       ),
     ).animate(effects: [FadeEffect(duration: const Duration(milliseconds: 600))]);

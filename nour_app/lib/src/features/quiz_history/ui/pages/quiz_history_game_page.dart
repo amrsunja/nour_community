@@ -166,12 +166,8 @@ class _GameAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ),
             PositionedDirectional(
-              start: 12,
-              child: Semantics(
-                button: true,
-                label: closeLabel,
-                child: UIIcon(UIIconsToken.icons.x, color: UIColorsToken.yellow, onTap: onClose),
-              ),
+              start: 0,
+              child: UIBackButton(icon: UIIconsToken.icons.x, semanticLabel: closeLabel, onTap: onClose),
             ),
           ],
         ),

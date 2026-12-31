@@ -93,105 +93,109 @@ class DuaWallCreatePage extends HookConsumerWidget {
       backgroundColor: UIColorsToken.bgPrimary,
       body: SafeArea(
         bottom: false,
-        child: Padding(
-          // Figma: Post button 24 px above the screen bottom (more only when
-          // the system inset is larger, e.g. Android 3-button navigation).
-          padding: EdgeInsets.fromLTRB(16, 10, 16, math.max(24, MediaQuery.paddingOf(context).bottom)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    DuaWallHeader(
-                      title: editing == null ? l10n.dua_wall_create_title : l10n.dua_wall_edit_title,
-                      onBack: () => context.router.maybePop(),
-                    ),
-                    const SizedBox(height: 32),
-                    Text(l10n.dua_wall_create_label, style: typo.headline),
-                    const SizedBox(height: 12),
-                    Flexible(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxHeight: 383),
-                        child: Container(
-                          padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 12, 16),
-                          decoration: BoxDecoration(color: DuaWallColors.bgLow, borderRadius: BorderRadius.circular(8)),
-                          child: TextField(
-                            controller: controller,
-                            onChanged: presenter.setText,
-                            expands: true,
-                            maxLines: null,
-                            minLines: null,
-                            textAlign: TextAlign.center,
-                            textAlignVertical: TextAlignVertical.top,
-                            keyboardType: TextInputType.multiline,
-                            // The user continues the "May Allah…" sentence.
-                            textCapitalization: prefix != null ? TextCapitalization.none : TextCapitalization.sentences,
-                            cursorColor: UIColorsToken.yellow,
-                            inputFormatters: formatters,
-                            style: typo.bodyLarge,
-                            decoration: InputDecoration(
-                              isCollapsed: true,
-                              border: InputBorder.none,
-                              hintText: '${(prefix ?? DuaWallPrefix(l10n.dua_wall_prefix)).words}...',
-                              hintStyle: typo.bodyLarge.copyWith(color: DuaWallColors.whiteLow),
+        child: UIBackButtonOverlay(
+          onBack: () => context.router.maybePop(),
+          start: 16,
+          top: 10,
+          child: Padding(
+            // Figma: Post button 24 px above the screen bottom (more only when
+            // the system inset is larger, e.g. Android 3-button navigation).
+            padding: EdgeInsets.fromLTRB(16, 10, 16, math.max(24, MediaQuery.paddingOf(context).bottom)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      DuaWallHeader(
+                        title: editing == null ? l10n.dua_wall_create_title : l10n.dua_wall_edit_title,
+                      ),
+                      const SizedBox(height: 32),
+                      Text(l10n.dua_wall_create_label, style: typo.headline),
+                      const SizedBox(height: 12),
+                      Flexible(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxHeight: 383),
+                          child: Container(
+                            padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 12, 16),
+                            decoration: BoxDecoration(color: DuaWallColors.bgLow, borderRadius: BorderRadius.circular(8)),
+                            child: TextField(
+                              controller: controller,
+                              onChanged: presenter.setText,
+                              expands: true,
+                              maxLines: null,
+                              minLines: null,
+                              textAlign: TextAlign.center,
+                              textAlignVertical: TextAlignVertical.top,
+                              keyboardType: TextInputType.multiline,
+                              // The user continues the "May Allah…" sentence.
+                              textCapitalization: prefix != null ? TextCapitalization.none : TextCapitalization.sentences,
+                              cursorColor: UIColorsToken.yellow,
+                              inputFormatters: formatters,
+                              style: typo.bodyLarge,
+                              decoration: InputDecoration(
+                                isCollapsed: true,
+                                border: InputBorder.none,
+                                hintText: '${(prefix ?? DuaWallPrefix(l10n.dua_wall_prefix)).words}...',
+                                hintStyle: typo.bodyLarge.copyWith(color: DuaWallColors.whiteLow),
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: Text(
-                        '${state.length}/${DuaWallRules.maxLength}',
-                        style: typo.bodySmall.copyWith(color: overLimit ? UIColorsToken.red : DuaWallColors.whiteLow),
+                      const SizedBox(height: 4),
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: Text(
+                          '${state.length}/${DuaWallRules.maxLength}',
+                          style: typo.bodySmall.copyWith(color: overLimit ? UIColorsToken.red : DuaWallColors.whiteLow),
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 32),
-                    Text(l10n.dua_wall_post_as, style: typo.headline),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _PostAsOption(
-                            icon: Assets.icons.duaWallEyeOff,
-                            label: l10n.dua_wall_anonymous,
-                            selected: state.isAnonymous,
-                            onTap: () => presenter.setAnonymous(true),
+                      const SizedBox(height: 32),
+                      Text(l10n.dua_wall_post_as, style: typo.headline),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _PostAsOption(
+                              icon: Assets.icons.duaWallEyeOff,
+                              label: l10n.dua_wall_anonymous,
+                              selected: state.isAnonymous,
+                              onTap: () => presenter.setAnonymous(true),
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: _PostAsOption(
-                            icon: Assets.icons.duaWallUser,
-                            label: firstName.isEmpty ? l10n.dua_wall_post_as_profile : firstName,
-                            selected: !state.isAnonymous,
-                            onTap: () => presenter.setAnonymous(false),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: _PostAsOption(
+                              icon: Assets.icons.duaWallUser,
+                              label: firstName.isEmpty ? l10n.dua_wall_post_as_profile : firstName,
+                              selected: !state.isAnonymous,
+                              onTap: () => presenter.setAnonymous(false),
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 24),
-              DuaWallPrimaryButton(
-                label: editing == null ? l10n.dua_wall_post : l10n.common_save,
-                isBusy: state.isSubmitting,
-                // Always bright like Figma; an invalid text explains why on tap.
-                onTap: state.isSubmitting
-                    ? null
-                    : () {
-                        if (state.canSubmit) {
-                          submit();
-                        } else {
-                          ref.read(snackbarProvider).showInfo(l10n.error_api_dua_invalid_length);
-                        }
-                      },
-              ),
-            ],
+                const SizedBox(height: 24),
+                DuaWallPrimaryButton(
+                  label: editing == null ? l10n.dua_wall_post : l10n.common_save,
+                  isBusy: state.isSubmitting,
+                  // Always bright like Figma; an invalid text explains why on tap.
+                  onTap: state.isSubmitting
+                      ? null
+                      : () {
+                          if (state.canSubmit) {
+                            submit();
+                          } else {
+                            ref.read(snackbarProvider).showInfo(l10n.error_api_dua_invalid_length);
+                          }
+                        },
+                ),
+              ],
+            ),
           ),
         ),
       ),

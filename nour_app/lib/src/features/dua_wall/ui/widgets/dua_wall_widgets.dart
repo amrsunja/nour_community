@@ -86,14 +86,15 @@ abstract final class DuaWallFormat {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Header: back chevron · title · optional trailing action (Figma "Frame 6")
+// Header: title · optional trailing action (Figma "Frame 6")
 // ─────────────────────────────────────────────────────────────────────────────
 
+/// The back chevron is a [UIBackButtonOverlay] around the page: this header is
+/// too short to hold its tap area.
 class DuaWallHeader extends StatelessWidget {
-  const DuaWallHeader({super.key, required this.title, this.onBack, this.trailing = const []});
+  const DuaWallHeader({super.key, required this.title, this.trailing = const []});
 
   final String title;
-  final VoidCallback? onBack;
   final List<Widget> trailing;
 
   @override
@@ -114,25 +115,13 @@ class DuaWallHeader extends StatelessWidget {
             ),
           ),
           Row(
-            children: [
-              if (onBack != null)
-                DuaWallIconButton(
-                  icon: Directionality.of(context) == TextDirection.rtl
-                      ? Transform.flip(flipX: true, child: _chevron())
-                      : _chevron(),
-                  onTap: onBack!,
-                  semanticLabel: MaterialLocalizations.of(context).backButtonTooltip,
-                ),
-              const Spacer(),
-              ...trailing,
-            ],
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: trailing,
           ),
         ],
       ),
     );
   }
-
-  Widget _chevron() => UIIconsToken.toIcon(UIIconsToken.icons.chevronLeft, color: UIColorsToken.yellow, size: 24);
 }
 
 /// 24 px icon with a 44 px hit area (Apple HIG) that doesn't change layout.

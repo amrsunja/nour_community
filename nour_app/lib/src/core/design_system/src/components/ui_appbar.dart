@@ -8,8 +8,8 @@ import 'package:nour/src/core/design_system/design_system.dart';
 ///
 /// - [onBack]: when non-null, renders a leading back chevron.
 /// - [title]: centered title text.
-/// - [leadingIcons]: extra widgets placed on the leading edge, after the back
-///   button (e.g. custom action icons).
+/// - [leadingIcons]: extra widgets placed on the trailing edge (e.g. custom
+///   action icons).
 class UIAppBar extends StatelessWidget implements PreferredSizeWidget {
   const UIAppBar({
     super.key,
@@ -49,28 +49,26 @@ class UIAppBar extends StatelessWidget implements PreferredSizeWidget {
                   style: typo.inter.title.copyWith(color: UIColorsToken.white),
                 ),
               ),
-            Positioned.fill(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+            if (onBack != null)
+              PositionedDirectional(
+                start: 0,
+                top: 0,
+                bottom: 0,
+                child: Center(child: UIBackButton(onTap: onBack)),
+              ),
+            // Above the back button, so a wide action keeps its own taps.
+            if (leadingIcons.isNotEmpty)
+              PositionedDirectional(
+                start: 36,
+                end: 12,
+                top: 0,
+                bottom: 0,
                 child: Row(
-                  mainAxisAlignment: .spaceBetween,
-                  children: [
-                    if (onBack != null)
-                      UIIcon(
-                        UIIconsToken.icons.chevronLeft,
-                        color: UIColorsToken.yellow,
-                        onTap: onBack,
-                      ),
-                    Row(
-                      spacing: 8,
-                      children: [
-                        ...leadingIcons,
-                      ],
-                    )
-                  ],
+                  mainAxisAlignment: .end,
+                  spacing: 8,
+                  children: leadingIcons,
                 ),
               ),
-            ),
           ],
         ),
       ),
