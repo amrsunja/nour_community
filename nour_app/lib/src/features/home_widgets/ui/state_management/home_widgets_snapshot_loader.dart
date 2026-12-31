@@ -17,6 +17,7 @@ import 'package:nour/src/features/mosques/ui/state_management/my_mosques_provide
 import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 import 'package:nour/src/features/premium/ui/state_management/reciter_access_provider.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
+import 'package:nour/src/features/profile/ui/state_management/reward_provider.dart';
 import 'package:nour/src/features/quran/data/quran_repo.dart';
 import 'package:nour/src/features/tools/data/models/prayer_settings_model.dart';
 import 'package:nour/src/features/tools/data/prayer_settings_repo.dart';
@@ -142,7 +143,7 @@ class HomeWidgetsSnapshotLoader {
       // Another language may use another transliteration.
       ayahs: _ayahs(now, previous?.locale == lang ? previous!.ayahs : const []),
       tasbih: await _tasbih(now, previous?.tasbih),
-      streak: _streak() ?? previous?.streak,
+      streak: _streak(now, previous?.streak),
     );
   }
 
@@ -233,14 +234,19 @@ class HomeWidgetsSnapshotLoader {
     );
   }
 
-  /// Null while the profile isn't loaded: 0 is never written by default.
-  WidgetStreakModel? _streak() {
+  /// What isn't loaded keeps its previous value: 0 is never written by default.
+  WidgetStreakModel? _streak(DateTime now, WidgetStreakModel? previous) {
     final profile = ref.read(profileProvider).profile;
-    if (profile == null) return null;
+    if (profile == null) return previous;
     final last = profile.lastStreakDate;
+    final completed = ref.read(rewardProvider).completedDays;
+    final monday = widgetDate(DateTime(now.year, now.month, now.day - now.weekday + 1));
     return WidgetStreakModel(
       days: profile.streakDays,
       lastCounted: last == null ? null : widgetDate(last),
+      completed: completed == null
+          ? previous?.completed ?? const []
+          : (completed.map(widgetDate).where((d) => d.compareTo(monday) >= 0).toList()..sort()),
       label: _l10n.home_widget_streak_days(profile.streakDays),
       labelZero: _l10n.home_widget_streak_days(0),
     );

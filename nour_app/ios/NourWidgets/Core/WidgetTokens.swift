@@ -15,7 +15,8 @@ enum WidgetTokens {
   /// `textParagraph`
   static let textParagraph = Color.white.opacity(0.6)
 
-  /// `bgPriYellow`, first colour: progress in the mockups.
+  /// `bgPriYellow`, first colour: progress in the mockups, and the completed
+  /// day of `UIStreakDay` followed by a skipped one.
   static let gold = Color(hex: 0xC59F54)
   /// `pastelGreen`
   static let pastelGreen = Color(hex: 0x00A280)

@@ -144,12 +144,13 @@ private struct DayCircle: View {
     let color: Color = {
       switch state {
       case .validated: return WidgetTokens.dayValidated
-      case .actual: return WidgetTokens.gold
+      case .interrupted: return WidgetTokens.gold
+      case .actual: return .white
       case .missed: return WidgetTokens.dayMissed
       case .upcoming: return .white.opacity(0.3)
       }
     }()
-    let filled = state == .validated || state == .actual
+    let filled = state != .missed && state != .upcoming
     // One colour (tinted, StandBy at night): a full circle would hide the
     // letter, so filled days are translucent.
     let fill = renderingMode == .fullColor ? color : color.opacity(0.35)
@@ -158,7 +159,7 @@ private struct DayCircle: View {
       if filled { Circle().fill(fill).padding(scale(5)) }
       Text(letter)
         .font(scale.font(17, .semibold))
-        .foregroundColor(.white)
+        .foregroundColor(state == .actual && renderingMode == .fullColor ? .black : .white)
         .lineLimit(1)
         .minimumScaleFactor(0.5)
         .padding(.horizontal, scale(4))

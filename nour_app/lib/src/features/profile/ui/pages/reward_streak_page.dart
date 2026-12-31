@@ -38,7 +38,7 @@ class RewardStreakPage extends ConsumerWidget {
     final l10n = ref.watch(l10nProvider);
     final nav = ref.read(navigationServicesProvider);
     final completedDays =
-        ref.watch(rewardProvider.select((s) => s.completedDays));
+        ref.watch(rewardProvider.select((s) => s.completedDays)) ?? const [];
 
     return RewardScaffold(
       // A completed 7-day streak is a significant milestone (achievement_2);

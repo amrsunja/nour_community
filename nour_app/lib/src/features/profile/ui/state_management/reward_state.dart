@@ -8,10 +8,11 @@ import '../../data/models/reward_models.dart';
 class RewardState extends Equatable {
   final DailyActivityModel? activity;
 
-  /// Dates of the days counted for the streak, for the week rows.
-  final List<DateTime> completedDays;
+  /// Dates of the days counted for the streak, for the week rows. Null until
+  /// the first snapshot.
+  final List<DateTime>? completedDays;
 
-  const RewardState({this.activity, this.completedDays = const []});
+  const RewardState({this.activity, this.completedDays});
 
   RewardState copyWith({
     DailyActivityModel? activity,

@@ -521,16 +521,18 @@ class PremiumPainter(
     val color =
         when (state) {
           StreakState.DayState.VALIDATED -> WidgetTokens.dayValidated
-          StreakState.DayState.ACTUAL -> WidgetTokens.gold
+          StreakState.DayState.INTERRUPTED -> WidgetTokens.gold
+          StreakState.DayState.ACTUAL -> Color.WHITE
           StreakState.DayState.MISSED -> WidgetTokens.dayMissed
           StreakState.DayState.UPCOMING -> WidgetTokens.white(0.3f)
         }
     val cx = if (c.rtl) c.w - x else x
     c.canvas.drawCircle(cx, y, radius, c.stroke(color, 1.2f))
-    if (state == StreakState.DayState.VALIDATED || state == StreakState.DayState.ACTUAL) {
+    if (state != StreakState.DayState.MISSED && state != StreakState.DayState.UPCOMING) {
       c.canvas.drawCircle(cx, y, radius - 5, c.fill(color))
     }
-    c.text(letter, x, y, c.paint(17f, Color.WHITE, MockupCanvas.MEDIUM), radius * 1.6f, Side.CENTER)
+    val letterColor = if (state == StreakState.DayState.ACTUAL) Color.BLACK else Color.WHITE
+    c.text(letter, x, y, c.paint(17f, letterColor, MockupCanvas.MEDIUM), radius * 1.6f, Side.CENTER)
   }
 
   // ── State views (base guide §8.2, §8.3) ───────────────────────────────────

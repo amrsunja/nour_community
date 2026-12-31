@@ -58,7 +58,8 @@ class WidgetTexts(private val context: Context, private val snapshot: WidgetSnap
 
   fun day(state: StreakState.DayState): String =
       when (state) {
-        StreakState.DayState.VALIDATED -> text("dayDone", R.string.widget_day_done)
+        StreakState.DayState.VALIDATED,
+        StreakState.DayState.INTERRUPTED -> text("dayDone", R.string.widget_day_done)
         StreakState.DayState.MISSED -> text("dayMissed", R.string.widget_day_missed)
         StreakState.DayState.ACTUAL -> text("dayToday", R.string.widget_day_today)
         StreakState.DayState.UPCOMING -> text("dayUpcoming", R.string.widget_day_upcoming)

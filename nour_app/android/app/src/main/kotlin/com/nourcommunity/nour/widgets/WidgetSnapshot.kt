@@ -86,6 +86,8 @@ data class WidgetSnapshot(
   data class Streak(
       val days: Int,
       val lastCounted: String?,
+      /** Completed days of the week. Empty in documents of older app versions. */
+      val completed: List<String>,
       val label: String,
       val labelZero: String,
   )
@@ -159,7 +161,13 @@ data class WidgetSnapshot(
             streak =
                 section {
                   root.optJSONObject("streak")?.let {
-                    Streak(it.getInt("days"), it.text("lastCounted"), it.getString("label"), it.getString("labelZero"))
+                    Streak(
+                        days = it.getInt("days"),
+                        lastCounted = it.text("lastCounted"),
+                        completed = it.optJSONArray("completed").strings(),
+                        label = it.getString("label"),
+                        labelZero = it.getString("labelZero"),
+                    )
                   }
                 },
         )

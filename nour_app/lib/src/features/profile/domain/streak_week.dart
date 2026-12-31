@@ -29,10 +29,7 @@ int streakOn(DateTime today, {required int days, required DateTime? lastCounted}
 ///
 /// A day is completed when it is in [completedDays] or inside the run of [days]
 /// ending at [lastCounted], so the row is still right for the current streak
-/// while [completedDays] is loading.
-///
-/// The home-screen widgets only receive the current run, so their week has no
-/// `interrupted` day (`week` in streak_cases.json covers them, not this).
+/// while [completedDays] is loading. Same native twins as [streakOn].
 List<UIStreakDayState> streakWeek(
   DateTime today, {
   required int days,
