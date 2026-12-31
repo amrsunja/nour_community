@@ -61,6 +61,14 @@ class AuthRemoteDatasource {
         (user.identities ?? const []).any((i) => i.provider == 'apple');
   }
 
+  /// Apple's stable user id (`sub`) linked to the active account, if known.
+  String? appleUserId() {
+    for (final identity in supabaseClient.auth.currentUser?.identities ?? const <UserIdentity>[]) {
+      if (identity.provider == 'apple') return identity.id;
+    }
+    return null;
+  }
+
   Future<bool> logout() async {
     // Supabase persists the session locally; if a session is present,
     // the user is considered authenticated.

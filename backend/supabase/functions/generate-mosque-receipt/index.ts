@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
 
   // ── 1. Resolve the scope ──────────────────────────────────────────────────
   let mosqueId: number;
-  let donorId: string;
+  let donorId: string | null; // null: the donor deleted their account
   let year: number;
   let txIds: number[] = [];
 
@@ -155,6 +155,9 @@ Deno.serve(async (req) => {
       reused: true,
     });
   }
+
+  // The identity a new document needs is gone with the account.
+  if (!donorId) return json({ error: "donor_deleted" }, 410);
 
   if (stale && existing) {
     // Documents are never deleted, only superseded: the number stays burnt.
@@ -330,6 +333,13 @@ Deno.serve(async (req) => {
       country_code: country,
       template_key: renderer.templateKey,
       template_version: renderer.templateVersion,
+      donor_snapshot: {
+        full_name: donor.name,
+        address_line: donor.addressLine,
+        postal_code: donor.postalCode,
+        city: donor.city,
+        country_code: donor.countryCode,
+      },
       issuer_snapshot: {
         legal_name: issuer.legalName,
         address_line: issuer.addressLine,

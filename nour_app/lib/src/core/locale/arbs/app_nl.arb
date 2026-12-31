@@ -249,6 +249,8 @@
   "profile_delete_account_message": "Al je gegevens worden permanent verwijderd en kunnen niet worden hersteld. Weet je zeker dat je wilt doorgaan?",
   "profile_delete_account_confirm": "Verwijderen",
   "profile_delete_account_cancel": "Annuleren",
+  "profile_delete_apple_notice": "Apple vraagt je om een bevestiging, zodat we de toegang van Nour tot je Apple Account kunnen verwijderen. Je Nour-account wordt ook verwijderd als je deze stap overslaat.",
+  "profile_delete_apple_manual": "Ga naar account.apple.com en open ‘Log in met Apple’ om Nour uit je Apple Account te verwijderen.",
   "l10nDashboard": "☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠ DASHBOARD ☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠",
   "dashboard_daily_dhikr_goal": "Dagelijks Dhikr-doel",
   "dashboard_dhikr_goal_progress": "{current}/{goal}  dhikr per dag",

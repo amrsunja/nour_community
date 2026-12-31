@@ -1,9 +1,12 @@
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/core/utils/app_store_name.dart';
+import 'package:nour/src/features/auth/ui/state_management/auth_provider.dart';
 import 'package:nour/src/features/premium/data/models/premium_status_model.dart';
 import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 
@@ -35,6 +38,9 @@ class DeleteAccountSheet extends ConsumerWidget {
     final ownSubscription = ref.watch(isPremiumProvider) &&
         status.source == PremiumSource.own &&
         status.willRenew != false;
+    // The Apple sheet shown next must not look like a way to cancel. Off iOS
+    // there is no such sheet: the user removes the access themselves.
+    final isAppleAccount = ref.watch(authSessionProvider.select((s) => s.isAppleAccount));
 
     return SafeArea(
       top: false,
@@ -55,6 +61,14 @@ class DeleteAccountSheet extends ConsumerWidget {
               style: theme.typo.inter.bodyMedium
                   .copyWith(color: UIColorsToken.textParagraph),
             ),
+            if (isAppleAccount) ...[
+              const SizedBox(height: 12),
+              Text(
+                Platform.isIOS ? l10n.profile_delete_apple_notice : l10n.profile_delete_apple_manual,
+                style: theme.typo.inter.bodySmall
+                    .copyWith(color: UIColorsToken.textParagraph),
+              ),
+            ],
             if (ownSubscription) ...[
               const SizedBox(height: 16),
               Container(

@@ -1406,6 +1406,18 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get profile_delete_account_cancel;
 
+  /// No description provided for @profile_delete_apple_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple will ask you to confirm, so we can remove Nour\'s access to your Apple Account. Your Nour account is deleted even if you skip this step.'**
+  String get profile_delete_apple_notice;
+
+  /// No description provided for @profile_delete_apple_manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To remove Nour from your Apple Account, go to account.apple.com and open “Sign in with Apple”.'**
+  String get profile_delete_apple_manual;
+
   /// No description provided for @l10nDashboard.
   ///
   /// In en, this message translates to:

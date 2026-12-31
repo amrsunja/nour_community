@@ -702,6 +702,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profile_delete_account_cancel => 'Abbrechen';
 
   @override
+  String get profile_delete_apple_notice =>
+      'Apple bittet dich um eine Bestätigung, damit wir den Zugriff von Nour auf deinen Apple Account entfernen können. Dein Nour-Konto wird auch gelöscht, wenn du diesen Schritt überspringst.';
+
+  @override
+  String get profile_delete_apple_manual =>
+      'Um Nour aus deinem Apple Account zu entfernen, öffne account.apple.com und dort „Mit Apple anmelden“.';
+
+  @override
   String get l10nDashboard =>
       '☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠ DASHBOARD ☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠';
 

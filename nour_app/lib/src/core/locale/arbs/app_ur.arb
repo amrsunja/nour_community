@@ -249,6 +249,8 @@
   "profile_delete_account_message": "آپ کا تمام ڈیٹا مستقل طور پر حذف کر دیا جائے گا اور بحال نہیں کیا جا سکے گا۔ کیا آپ واقعی جاری رکھنا چاہتے ہیں؟",
   "profile_delete_account_confirm": "حذف کریں",
   "profile_delete_account_cancel": "منسوخ کریں",
+  "profile_delete_apple_notice": "Apple آپ سے تصدیق مانگے گا تاکہ ہم آپ کے Apple اکاؤنٹ تک Nour کی رسائی ختم کر سکیں۔ اگر آپ یہ مرحلہ چھوڑ دیں تب بھی آپ کا Nour اکاؤنٹ حذف ہو جائے گا۔",
+  "profile_delete_apple_manual": "اپنے Apple اکاؤنٹ سے Nour کو ہٹانے کے لیے account.apple.com پر جائیں اور ”Sign in with Apple“ کھولیں۔",
   "l10nDashboard": "☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠ DASHBOARD ☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠",
   "dashboard_daily_dhikr_goal": "روزانہ ذکر کا ہدف",
   "dashboard_dhikr_goal_progress": "{current}/{goal}  ذکر روزانہ",

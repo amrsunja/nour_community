@@ -177,3 +177,11 @@ verify_jwt = false
 # Zakat calculator Nisab (live gold/silver prices, cached). Caller JWT required.
 [functions.zakat-nisab]
 verify_jwt = true
+
+# Account deletion: revokes Sign in with Apple (App Store guideline 5.1.1(v)).
+[functions.revoke-apple-token]
+verify_jwt = true
+
+# Stops recurring donations of deleted accounts. Internal key, no Supabase JWT.
+[functions.cancel-orphan-subscriptions]
+verify_jwt = false

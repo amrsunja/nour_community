@@ -503,10 +503,18 @@ class AuthPresenter extends Presenter<AuthState> {
   /// Permanently deletes the user's account (all owned data is cascade-deleted
   /// server-side) and clears the local session and per-user state. Mirrors
   /// [logout]: the caller sends the user to Welcome.
+  ///
+  /// Sign in with Apple is revoked first, because it needs the session. A
+  /// failed revocation never blocks the deletion: the user is told how to
+  /// remove Nour from their Apple Account instead.
   Future<bool> deleteUser() async {
     if (state.isLoading) return false;
     state = state.copyWith(isLoading: true);
+    final appleRevoked = await repo.revokeAppleAccess();
     final ok = await _endSession(delete: true);
+    if (ok && !appleRevoked) {
+      appEvents.send(ShowInfoMessageEvent(ref.read(l10nProvider).profile_delete_apple_manual));
+    }
     state = state.copyWith(isLoading: false);
     return ok;
   }
