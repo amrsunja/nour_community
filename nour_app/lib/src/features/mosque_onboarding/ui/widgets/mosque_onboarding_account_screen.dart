@@ -1,11 +1,9 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:nour/gen/assets.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
@@ -197,18 +195,10 @@ class MosqueOnboardingAccountScreen extends HookConsumerWidget {
           ],
         ),
         const UISpace.vert(20),
-        Row(
-          children: [
-            Expanded(
-              child: SocialAuthButton(image: Assets.images.google, enabled: !isLoading, onTap: onGoogle),
-            ),
-            if (Platform.isIOS) ...[
-              const UISpace.horz(16),
-              Expanded(
-                child: SocialAuthButton(image: Assets.images.apple, enabled: !isLoading, onTap: onApple),
-              ),
-            ],
-          ],
+        SocialAuthButtons(
+          enabled: !isLoading,
+          onApple: onApple,
+          onGoogle: onGoogle,
         ),
         const UISpace.vert(24),
         Text(

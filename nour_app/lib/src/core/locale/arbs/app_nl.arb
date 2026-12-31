@@ -136,6 +136,8 @@
   "auth_otp_required": "Voer de code in",
   "auth_otp_invalid": "Voer de 6-cijferige code in",
   "auth_or_sign_up_with": "of met",
+  "auth_sign_in_with_apple": "Log in met Apple",
+  "auth_sign_in_with_google": "Log in met Google",
   "auth_connect": "Koppelen",
   "auth_have_account_sign_in": "Heb je al een account? Inloggen",
   "auth_email_required": "Voer je e-mailadres in",

@@ -453,6 +453,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get auth_or_sign_up_with => 'ou avec';
 
   @override
+  String get auth_sign_in_with_apple => 'Se connecter avec Apple';
+
+  @override
+  String get auth_sign_in_with_google => 'Se connecter avec Google';
+
+  @override
   String get auth_connect => 'Connecter';
 
   @override

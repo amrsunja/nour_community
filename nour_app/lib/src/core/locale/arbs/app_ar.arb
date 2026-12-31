@@ -136,6 +136,8 @@
   "auth_otp_required": "يرجى إدخال الرمز",
   "auth_otp_invalid": "أدخل الرمز المكوّن من 6 أرقام",
   "auth_or_sign_up_with": "أو مع",
+  "auth_sign_in_with_apple": "تسجيل الدخول باستخدام Apple",
+  "auth_sign_in_with_google": "تسجيل الدخول باستخدام Google",
   "auth_connect": "ربط الحساب",
   "auth_have_account_sign_in": "لديك حساب بالفعل؟ تسجيل الدخول",
   "auth_email_required": "يرجى إدخال بريدك الإلكتروني",

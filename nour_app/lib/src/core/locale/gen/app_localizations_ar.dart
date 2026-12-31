@@ -439,6 +439,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get auth_or_sign_up_with => 'أو مع';
 
   @override
+  String get auth_sign_in_with_apple => 'تسجيل الدخول باستخدام Apple';
+
+  @override
+  String get auth_sign_in_with_google => 'تسجيل الدخول باستخدام Google';
+
+  @override
   String get auth_connect => 'ربط الحساب';
 
   @override

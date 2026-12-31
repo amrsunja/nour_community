@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:nour/src/core/routing/navigation_services.dart';
@@ -12,7 +11,6 @@ import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/core/providers/widgets/snackbar_provider.dart';
 import 'package:nour/src/core/utils/constants/constants.dart';
-import 'package:nour/gen/assets.gen.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/mosque_onboarding/data/datasources/mosque_onboarding_local_datasource.dart';
 
@@ -225,26 +223,10 @@ class SignInPage extends HookConsumerWidget {
                             const UISpace.vert(28),
                             _OrDivider(label: l10n.auth_or_sign_up_with),
                             const UISpace.vert(20),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: SocialAuthButton(
-                                    image: Assets.images.google,
-                                    enabled: !isLoading,
-                                    onTap: onGoogle,
-                                  ),
-                                ),
-                                if (Platform.isIOS) ...[
-                                  const UISpace.horz(16),
-                                  Expanded(
-                                    child: SocialAuthButton(
-                                      image: Assets.images.apple,
-                                      enabled: !isLoading,
-                                      onTap: onApple,
-                                    ),
-                                  ),
-                                ]
-                              ],
+                            SocialAuthButtons(
+                              enabled: !isLoading,
+                              onApple: onApple,
+                              onGoogle: onGoogle,
                             ),
                           ],
                         ),

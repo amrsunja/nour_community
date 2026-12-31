@@ -450,6 +450,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get auth_or_sign_up_with => 'অথবা';
 
   @override
+  String get auth_sign_in_with_apple => 'Apple দিয়ে সাইন ইন করুন';
+
+  @override
+  String get auth_sign_in_with_google => 'Google দিয়ে সাইন ইন করুন';
+
+  @override
   String get auth_connect => 'সংযুক্ত করুন';
 
   @override

@@ -448,6 +448,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get auth_or_sign_up_with => 'atau dengan';
 
   @override
+  String get auth_sign_in_with_apple => 'Daftar masuk dengan Apple';
+
+  @override
+  String get auth_sign_in_with_google => 'Daftar masuk dengan Google';
+
+  @override
   String get auth_connect => 'Sambung';
 
   @override
