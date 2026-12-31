@@ -27,6 +27,7 @@ import 'package:nour/src/features/onboarding/domain/onboarding_step.dart';
 import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 import 'package:nour/src/features/premium/ui/state_management/reciter_wish_provider.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
+import 'package:nour/src/features/profile/ui/state_management/reward_provider.dart';
 import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 
 import '../../data/auth_repo.dart';
@@ -258,6 +259,7 @@ class AuthPresenter extends Presenter<AuthState> {
         // the onboarding would otherwise act on a profile that no longer
         // has a session behind it ("not connected" on every save).
         ref.read(profileProvider.notifier).clear();
+        ref.read(rewardProvider.notifier).clear();
         ref.read(myMosquesProvider.notifier).clear();
         ref.read(familyProvider.notifier).clear();
         ref.invalidate(reciterWishProvider);

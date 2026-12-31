@@ -106,6 +106,7 @@ final class PremiumWidgetsTests: XCTestCase {
     let name: String
     let days: Int
     let lastCounted: String?
+    let completed: [String]?
     let today: String
     let streak: Int
     let art: String
@@ -115,7 +116,9 @@ final class PremiumWidgetsTests: XCTestCase {
   func testStreak() throws {
     for c in try fixture("streak_cases", as: [StreakCase].self) {
       let state = StreakState(
-        days: c.days, lastCounted: LocalDay(c.lastCounted), today: try XCTUnwrap(LocalDay(c.today)))
+        days: c.days, lastCounted: LocalDay(c.lastCounted),
+        completed: (c.completed ?? []).compactMap { LocalDay($0) },
+        today: try XCTUnwrap(LocalDay(c.today)))
       XCTAssertEqual(state.days, c.streak, c.name)
       XCTAssertEqual(state.artwork.rawValue, c.art, c.name)
       XCTAssertEqual(state.week.map(\.rawValue), c.week, c.name)

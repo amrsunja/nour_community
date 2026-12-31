@@ -90,7 +90,10 @@ class PremiumWidgetsTest {
       val state =
           StreakState.of(
               case.getInt("days"), LocalDay.parse(case.text("lastCounted")),
-              LocalDay.parse(case.getString("today"))!!)
+              LocalDay.parse(case.getString("today"))!!,
+              case.optJSONArray("completed")
+                  ?.let { days -> List(days.length()) { LocalDay.parse(days.getString(it))!! } }
+                  .orEmpty())
       assertEquals(name, case.getInt("streak"), state.days)
       assertEquals(name, case.getString("art"), state.artwork.name.lowercase())
       val week = case.getJSONArray("week")

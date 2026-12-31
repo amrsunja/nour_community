@@ -13,6 +13,7 @@ import 'package:nour/src/features/mosques/ui/state_management/my_mosques_provide
 import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
 import 'package:nour/src/features/premium/ui/state_management/reciter_access_provider.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
+import 'package:nour/src/features/profile/ui/state_management/reward_provider.dart';
 import 'package:nour/src/features/tools/ui/state_management/prayer_times_provider.dart';
 
 import '../../data/home_widgets_repo.dart';
@@ -60,6 +61,7 @@ final homeWidgetsListenerProvider = Provider<void>((ref) {
     profileProvider.select((s) => (s.profile?.streakDays, s.profile?.lastStreakDate, s.profile?.isMosqueAccount)),
     sync,
   );
+  ref.listen<List<DateTime>?>(rewardProvider.select((s) => s.completedDays), sync);
   ref.listen(dhikrProvider.select((s) => (s.dhikrs, s.progressByDhikrId, s.progressDay)), sync);
   ref.listen(playbackReciterProvider, sync);
 

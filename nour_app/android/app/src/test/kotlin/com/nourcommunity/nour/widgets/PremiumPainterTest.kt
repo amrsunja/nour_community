@@ -81,6 +81,14 @@ class PremiumPainterTest {
                 snapshot)
           }
         }
+        if (size == WidgetSize.MEDIUM) {
+          // Every colour of the week row: Monday completed then skipped, today not done.
+          draw("${language}_streak_interrupted", WidgetKind.STREAK, size,
+              WidgetContent.Flames(
+                  StreakState.of(1, LocalDay.parse("2026-12-23"), today, listOf(LocalDay.parse("2026-12-21")!!)),
+                  if (rtl) "يوم متتالٍ" else "Streak day"),
+              snapshot)
+        }
         draw("${language}_locked", WidgetKind.TASBIH, size, WidgetContent.Locked, snapshot)
         draw("${language}_refresh", WidgetKind.STREAK, size, WidgetContent.Refresh, snapshot)
       }

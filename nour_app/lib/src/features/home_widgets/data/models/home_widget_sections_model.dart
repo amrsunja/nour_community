@@ -245,12 +245,21 @@ class WidgetTasbihModel extends Equatable {
 }
 
 class WidgetStreakModel extends Equatable {
-  const WidgetStreakModel({required this.days, required this.lastCounted, required this.label, required this.labelZero});
+  const WidgetStreakModel({
+    required this.days,
+    required this.lastCounted,
+    this.completed = const [],
+    required this.label,
+    required this.labelZero,
+  });
 
   /// Length of the run ending at [lastCounted]. Native code shows 0 by itself
   /// once [lastCounted] is older than yesterday.
   final int days;
   final String? lastCounted;
+
+  /// Completed days of the current week, sorted: those outside the run too.
+  final List<String> completed;
 
   /// "Streak days" in the plural form of [days], and of 0.
   final String label;
@@ -261,13 +270,22 @@ class WidgetStreakModel extends Equatable {
     return WidgetStreakModel(
       days: raw['days'] as int,
       lastCounted: raw['lastCounted'] as String?,
+      completed: [
+        if (raw['completed'] case final List days) ...days.whereType<String>(),
+      ],
       label: raw['label'] as String? ?? '',
       labelZero: raw['labelZero'] as String? ?? '',
     );
   }
 
-  Json toJson() => {'days': days, 'lastCounted': lastCounted, 'label': label, 'labelZero': labelZero};
+  Json toJson() => {
+        'days': days,
+        'lastCounted': lastCounted,
+        'completed': completed,
+        'label': label,
+        'labelZero': labelZero,
+      };
 
   @override
-  List<Object?> get props => [days, lastCounted, label, labelZero];
+  List<Object?> get props => [days, lastCounted, completed, label, labelZero];
 }

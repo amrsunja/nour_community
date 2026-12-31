@@ -122,6 +122,8 @@ struct WidgetSnapshot: Equatable {
   struct Streak: Decodable, Equatable {
     let days: Int
     let lastCounted: String?
+    /// Completed days of the week. Nil in documents of older app versions.
+    var completed: [String]?
     let label: String
     let labelZero: String
   }

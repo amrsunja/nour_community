@@ -73,7 +73,10 @@ sealed interface WidgetContent {
             WidgetKind.TASBIH -> snapshot?.tasbih?.let { TasbihState.of(it, taps, today) }?.let(::Beads)
             else ->
                 snapshot?.streak?.let { streak ->
-                  val state = StreakState.of(streak.days, LocalDay.parse(streak.lastCounted), today)
+                  val state =
+                      StreakState.of(
+                          streak.days, LocalDay.parse(streak.lastCounted), today,
+                          streak.completed.mapNotNull(LocalDay::parse))
                   Flames(state, if (state.days == 0) streak.labelZero else streak.label)
                 }
           }

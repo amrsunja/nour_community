@@ -163,7 +163,7 @@ Add optional sections to the existing JSON document:
     "items": [ { "id": 1, "arabic": "…", "name": "SubhanAllah", "target": 33, "count": 16 } ],
     "appliedBatches": []
   },
-  "streak": { "days": 22, "lastCounted": "2026-07-04" }
+  "streak": { "days": 22, "lastCounted": "2026-07-04", "completed": ["2026-06-29", "…", "2026-07-04"] }
 }
 ```
 
@@ -403,7 +403,8 @@ Colours match `UIStreakDay`:
 | Day | Look |
 |---|---|
 | Completed | Green, filled |
-| Today, not completed yet | Gold, filled |
+| Completed, but the next day was skipped | Gold, filled |
+| Today, not completed yet | White, filled, black letter |
 | Past, missed | Red outline |
 | Future | Grey outline |
 
@@ -415,7 +416,7 @@ Use the rule of `_weekStates` in `dashboard_page.dart`, but with `streak_days` i
 
 ### 7.4 Updating
 
-Reload when `streakDays` or `lastStreakDate` changes in `profileProvider`, which is live while the app is open. If the profile failed to load, keep the previous section: never write 0 because data is missing.
+Reload when `streakDays` or `lastStreakDate` changes in `profileProvider`, or `completedDays` in `rewardProvider`, which are live while the app is open. `completed` holds the completed days of the current week, so that days outside the current run are not drawn as missed. If the profile failed to load, keep the previous section: never write 0 because data is missing.
 
 ---
 

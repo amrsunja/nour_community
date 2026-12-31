@@ -50,7 +50,7 @@ struct WidgetTexts {
 
   func day(_ state: StreakState.DayState) -> String {
     switch state {
-    case .validated: return text("dayDone", "widget_day_done")
+    case .validated, .interrupted: return text("dayDone", "widget_day_done")
     case .missed: return text("dayMissed", "widget_day_missed")
     case .actual: return text("dayToday", "widget_day_today")
     case .upcoming: return text("dayUpcoming", "widget_day_upcoming")

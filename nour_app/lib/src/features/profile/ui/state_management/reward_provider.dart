@@ -60,13 +60,18 @@ class RewardPresenter extends EventPresenter<RewardState, RewardEvent> {
 
   /// Idempotent — safe to call on every `HomePage` mount.
   void init() {
-    _sub?.cancel();
-    // The provider outlives a sign-out: drop the previous user's days.
-    state = const RewardState();
+    clear();
     _sub = repo.watchActivity().listen(
       _onActivity,
       onError: (Object e) => talker.error('reward realtime: $e'),
     );
+  }
+
+  /// The provider outlives a sign-out: drops the previous user's days.
+  void clear() {
+    _sub?.cancel();
+    _sub = null;
+    state = const RewardState();
   }
 
   void _onActivity(List<DailyActivityModel> rows) {

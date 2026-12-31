@@ -83,7 +83,7 @@ class DashboardPage extends HookConsumerWidget {
       lastCounted: profile?.lastStreakDate,
     );
     final completedDays =
-        ref.watch(rewardProvider.select((s) => s.completedDays));
+        ref.watch(rewardProvider.select((s) => s.completedDays)) ?? const [];
     final dhikrsCount = dhikrState.dhikrs
         .fold(0, (count, d) => count + dhikrState.currentCountOf(d.id));
     final dhikrGoal = 33;

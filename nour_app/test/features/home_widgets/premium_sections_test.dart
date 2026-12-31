@@ -58,6 +58,7 @@ HomeWidgetSnapshotModel _snapshot({
       streak: WidgetStreakModel(
         days: streak,
         lastCounted: '2026-12-25',
+        completed: const ['2026-12-23', '2026-12-25'],
         label: 'Streak days',
         labelZero: 'Streak days',
       ),
@@ -97,9 +98,18 @@ void main() {
       expect(json['streak'], {
         'days': 22,
         'lastCounted': '2026-12-25',
+        'completed': ['2026-12-23', '2026-12-25'],
         'label': 'Streak days',
         'labelZero': 'Streak days',
       });
+    });
+
+    test('a streak written before `completed` existed is still read', () {
+      final json = _roundTrip(_snapshot());
+      (json['streak'] as Map).remove('completed');
+      final streak = HomeWidgetSnapshotModel.fromJson(json)!.streak!;
+      expect((streak.days, streak.lastCounted), (22, '2026-12-25'));
+      expect(streak.completed, isEmpty);
     });
 
     test('a document of the free version is still read', () {
