@@ -288,7 +288,7 @@ class AuthPresenter extends Presenter<AuthState> {
   /// Uses the name of the connected Google / Apple account when the profile
   /// has none. A name typed by the user is never replaced.
   Future<void> _fillNameFromAccount() async {
-    final name = repo.currentAccountName();
+    final name = await repo.resolveAccountName();
     if (name == null) return;
     await ref.read(profileProvider.notifier).fillMissingName(name);
   }

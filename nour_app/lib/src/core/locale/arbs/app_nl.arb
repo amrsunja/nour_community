@@ -145,6 +145,7 @@
   "auth_link_success": "Je account is gekoppeld",
   "profile_title": "Profiel",
   "profile_guest": "Gast",
+  "profile_my_account": "Mijn account",
   "profile_connect_account": "Mijn account koppelen",
   "profile_logout": "Uitloggen",
   "profile_journey": "Reis",

@@ -477,6 +477,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profile_guest => 'Гость';
 
   @override
+  String get profile_my_account => 'Мой аккаунт';
+
+  @override
   String get profile_connect_account => 'Привязать мой аккаунт';
 
   @override

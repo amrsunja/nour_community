@@ -145,6 +145,7 @@
   "auth_link_success": "Dein Konto ist verbunden",
   "profile_title": "Profil",
   "profile_guest": "Gast",
+  "profile_my_account": "Mein Konto",
   "profile_connect_account": "Mein Konto verbinden",
   "profile_logout": "Abmelden",
   "profile_journey": "Weg",

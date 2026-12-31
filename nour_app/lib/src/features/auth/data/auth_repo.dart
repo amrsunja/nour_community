@@ -48,7 +48,20 @@ class AuthRepo {
 
   String? currentEmail() => remoteDatasource.currentEmail();
 
-  String? currentAccountName() => remoteDatasource.currentAccountName();
+  /// Name shared by the connected Google / Apple account, if any.
+  ///
+  /// Also saves an Apple name still waiting on the phone because the first
+  /// sign in, or the save itself, failed.
+  Future<String?> resolveAccountName() async {
+    final appleUserId = remoteDatasource.appleUserId();
+    final pending = appleUserId == null
+        ? null
+        : await localDatasource.pendingAppleName(appleUserId);
+    if (pending != null && await remoteDatasource.saveAccountName(pending)) {
+      await localDatasource.clearPendingAppleName();
+    }
+    return remoteDatasource.currentAccountName() ?? pending;
+  }
 
   bool isAppleAccount() => remoteDatasource.isAppleAccount();
 
@@ -77,7 +90,17 @@ class AuthRepo {
 
   Future<SuccessOrError<void>> signInWithApple() async {
 		return await Failure.exceptionsCatcher<void>(() async {
-      await remoteDatasource.signInWithApple();
+      final credential = await remoteDatasource.requestAppleCredential();
+      // Apple never sends the name again: keep it before anything can fail.
+      final appleUserId = credential.appleUserId;
+      final name = credential.name;
+      if (appleUserId != null && name != null) {
+        await localDatasource.savePendingAppleName(appleUserId: appleUserId, name: name);
+      }
+      await remoteDatasource.connectApple(credential);
+      if (name != null && await remoteDatasource.saveAccountName(name)) {
+        await localDatasource.clearPendingAppleName();
+      }
 		});
   }
 
@@ -94,6 +117,7 @@ class AuthRepo {
   Future<SuccessOrError<void>> deleteUser() async {
 		return await Failure.exceptionsCatcher<void>(() async {
       await remoteDatasource.deleteUser();
+      await localDatasource.clearPendingAppleName();
 		});
   }
 }

@@ -145,6 +145,7 @@
   "auth_link_success": "تم ربط حسابك",
   "profile_title": "الملف الشخصي",
   "profile_guest": "زائر",
+  "profile_my_account": "حسابي",
   "profile_connect_account": "ربط حسابي",
   "profile_logout": "تسجيل الخروج",
   "profile_journey": "الرحلة",

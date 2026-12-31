@@ -475,6 +475,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get profile_guest => 'Tetamu';
 
   @override
+  String get profile_my_account => 'Akaun saya';
+
+  @override
   String get profile_connect_account => 'Sambungkan akaun saya';
 
   @override

@@ -145,6 +145,7 @@
   "auth_link_success": "Ваш аккаунт привязан",
   "profile_title": "Профиль",
   "profile_guest": "Гость",
+  "profile_my_account": "Мой аккаунт",
   "profile_connect_account": "Привязать мой аккаунт",
   "profile_logout": "Выйти",
   "profile_journey": "Путь",

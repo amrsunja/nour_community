@@ -42,6 +42,7 @@ class ProfileTypePage extends HookConsumerWidget {
     final acceptedTerms = useState(false);
     final acceptedReligiousData = useState(false);
     final showConsentError = useState(false);
+    final consentKey = useMemoized(GlobalKey.new);
     final isWorshipper = selected.value == _ProfileType.worshipper;
     final canStart = acceptedTerms.value && (!isWorshipper || acceptedReligiousData.value);
 
@@ -69,6 +70,16 @@ class ProfileTypePage extends HookConsumerWidget {
       if (canStart) return true;
       showConsentError.value = true;
       HapticFeedback.mediumImpact();
+      // The boxes may be scrolled out of view on small screens.
+      final consentContext = consentKey.currentContext;
+      if (consentContext != null) {
+        Scrollable.ensureVisible(
+          consentContext,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        );
+      }
       ref.read(appEventProvider).send(ShowInfoMessageEvent(l10n.legal_consent_required));
       return false;
     }
@@ -139,38 +150,40 @@ class ProfileTypePage extends HookConsumerWidget {
                           onTap: () => select(_ProfileType.worshipper),
                         ),
                       ),
+                      const SizedBox(height: 24),
+                      // Required acceptance, scrolls with the cards.
+                      UIAppearAnimation(
+                        delay: const Duration(milliseconds: 500),
+                        offsetY: 12,
+                        child: Column(
+                          key: consentKey,
+                          children: [
+                            LegalConsentCheckbox(
+                              value: acceptedTerms.value,
+                              showError: showConsentError.value,
+                              onChanged: (v) => acceptedTerms.value = v,
+                              text: isWorshipper
+                                  ? l10n.legal_consent_terms_user(m('terms'), m('privacy'))
+                                  : l10n.legal_consent_terms_mosque(m('terms'), m('privacy'), m('mosqueTerms'), m('dpa')),
+                              links: links,
+                            ),
+                            if (isWorshipper)
+                              LegalConsentCheckbox(
+                                value: acceptedReligiousData.value,
+                                showError: showConsentError.value,
+                                onChanged: (v) => acceptedReligiousData.value = v,
+                                text: l10n.legal_consent_religious_data(m('privacy')),
+                                links: links,
+                              ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
               ),
             ),
-            // Required acceptance, right above the primary button.
-            UIAppearAnimation(
-              delay: const Duration(milliseconds: 500),
-              offsetY: 12,
-              child: Column(
-                children: [
-                  LegalConsentCheckbox(
-                    value: acceptedTerms.value,
-                    showError: showConsentError.value,
-                    onChanged: (v) => acceptedTerms.value = v,
-                    text: isWorshipper
-                        ? l10n.legal_consent_terms_user(m('terms'), m('privacy'))
-                        : l10n.legal_consent_terms_mosque(m('terms'), m('privacy'), m('mosqueTerms'), m('dpa')),
-                    links: links,
-                  ),
-                  if (isWorshipper)
-                    LegalConsentCheckbox(
-                      value: acceptedReligiousData.value,
-                      showError: showConsentError.value,
-                      onChanged: (v) => acceptedReligiousData.value = v,
-                      text: l10n.legal_consent_religious_data(m('privacy')),
-                      links: links,
-                    ),
-                  const UISpace.vert(12),
-                ],
-              ),
-            ),
+            const UISpace.vert(12),
             UIAppearAnimation(
               delay: const Duration(milliseconds: 600),
               offsetY: 16,

@@ -152,6 +152,7 @@
   "auth_link_success": "Your account is connected",
   "profile_title": "Profile",
   "profile_guest": "Guest",
+  "profile_my_account": "My account",
   "profile_connect_account": "Connect my account",
   "profile_logout": "Logout",
   "profile_journey": "Journey",

@@ -479,6 +479,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profile_guest => 'Misafir';
 
   @override
+  String get profile_my_account => 'Hesabım';
+
+  @override
   String get profile_connect_account => 'Hesabımı bağla';
 
   @override
