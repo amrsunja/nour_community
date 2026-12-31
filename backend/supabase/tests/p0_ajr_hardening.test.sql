@@ -96,9 +96,9 @@ select is((select count(*)::int from public.ajr_log
 -- P0.3 — internal helpers are service-role only
 -- ---------------------------------------------------------------------------
 select throws_ok($$select public.fn_mark_daily_activity('a0000000-0000-4000-8000-000000000001', 'dhikr', current_date)$$,
-  '42501', 'P0.3 authenticated cannot execute fn_mark_daily_activity');
+  '42501', null, 'P0.3 authenticated cannot execute fn_mark_daily_activity');
 select throws_ok($$select public.fn_sync_daily_dhikr_totals('a0000000-0000-4000-8000-000000000001', current_date)$$,
-  '42501', 'P0.3 authenticated cannot execute fn_sync_daily_dhikr_totals');
+  '42501', null, 'P0.3 authenticated cannot execute fn_sync_daily_dhikr_totals');
 
 reset role;
 select ok(not has_function_privilege('anon', 'public.fn_mark_daily_activity(uuid,text,date)', 'execute')

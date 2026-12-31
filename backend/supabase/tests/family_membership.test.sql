@@ -319,7 +319,7 @@ select throws_ok($$insert into public.family_members (group_id, user_id, role)
 select throws_ok($$insert into public.family_members (group_id, user_id, role)
                    values (nour_test.group_of('c0000000-0000-4000-8000-000000000011'),
                            'c0000000-0000-4000-8000-000000000003', 'member')$$,
-  '23505', 'unique index: one group per user (F2)');
+  '23505', null, 'unique index: one group per user (F2)');
 select ok(not has_table_privilege('authenticated', 'public.family_members', 'insert')
           and not has_table_privilege('authenticated', 'public.family_invites', 'update')
           and not has_table_privilege('authenticated', 'public.family_groups', 'delete'),
