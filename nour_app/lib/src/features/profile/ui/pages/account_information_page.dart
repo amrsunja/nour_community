@@ -54,7 +54,6 @@ class AccountInformationPage extends HookConsumerWidget {
       final time = selectedTime.value;
       if (time != null && time != profile?.dailyPracticeTime) {
         if (!await presenter.updateDailyPracticeTime(time)) return;
-        profile?.dailyPracticeTime = time;
       }
 
       final level = selectedLevel.value;

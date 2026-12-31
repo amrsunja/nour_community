@@ -11,6 +11,12 @@
 class FontFamily {
   FontFamily._();
 
+  /// Font family: AThuluth
+  static const String aThuluth = 'AThuluth';
+
+  /// Font family: AmiriQuran
+  static const String amiriQuran = 'AmiriQuran';
+
   /// Font family: Saans
   static const String saans = 'Saans';
 }

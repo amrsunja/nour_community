@@ -4,6 +4,7 @@ import java.io.FileInputStream
 plugins {
     id("com.android.application")
     id("kotlin-android")
+    id("org.jetbrains.kotlin.plugin.compose")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
     id("com.google.gms.google-services")
@@ -26,6 +27,19 @@ android {
 
         // Flag to enable support for the new language APIs
         isCoreLibraryDesugaringEnabled = true
+    }
+
+    buildFeatures {
+        // Home widgets (Jetpack Glance, brought in by home_widget).
+        compose = true
+    }
+
+    testOptions {
+        // The widgets' pictures and Flutter's Quran font.
+        unitTests.isIncludeAndroidResources = true
+        // Robolectric starts every receiver of the manifest; Amazon's billing one
+        // (brought in by RevenueCat) is old bytecode that the JVM refuses to verify.
+        unitTests.all { it.jvmArgs("-XX:+UnlockDiagnosticVMOptions", "-XX:-BytecodeVerificationRemote") }
     }
 
     kotlinOptions {
@@ -76,6 +90,17 @@ dependencies {
     // flutter_stripe: MaterialComponents theme + AppCompat activity requirements.
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
+
+    // Recitation of the ayah widget. Same version as just_audio, which brings ExoPlayer.
+    implementation("androidx.media3:media3-exoplayer:1.4.1")
+    implementation("androidx.media3:media3-session:1.4.1")
+
+    // Home widgets state tests (android.jar only has org.json stubs).
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
+    // Real text layout and drawing, to check the Premium widgets without a device.
+    testImplementation("org.robolectric:robolectric:4.16")
+    testImplementation("androidx.test:core:1.6.1")
 
     // Add the dependencies for any other desired Firebase products
     // https://firebase.google.com/docs/android/setup#available-libraries

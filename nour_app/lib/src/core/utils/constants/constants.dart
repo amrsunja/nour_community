@@ -12,6 +12,13 @@ const String kSupportUrl = 'mailto:$kSupportEmail';
 const String kTermsOfUseUrl = '$website/terms-of-use';
 const String kPrivacyPolicyUrl = '$website/privacy-policy';
 const String kAboutSawmUrl = '$website/about';
+const String kLegalNoticeUrl = '$website/legal-notice';
+const String kSubscriptionTermsUrl = '$website/subscription-terms';
+const String kDonationTermsUrl = '$website/donation-terms';
+const String kCommunityGuidelinesUrl = '$website/community-guidelines';
+const String kSubprocessorsUrl = '$website/subprocessors';
+const String kMosqueTermsUrl = '$website/mosque-terms';
+const String kMosqueDpaUrl = '$website/mosque-dpa';
 
 const double kPageHorzPadding = 16;
 

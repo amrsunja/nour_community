@@ -7,6 +7,7 @@ import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/core/utils/constants/constants.dart';
+import 'package:nour/src/features/quran_player/ui/state_management/quran_player_provider.dart';
 
 import '../state_management/impact_provider.dart';
 import '../widgets/impact_category_tabs.dart';
@@ -69,7 +70,7 @@ class ImpactPage extends HookConsumerWidget {
 }
 
 /// Loading / error / empty / list states for the projects feed.
-class _ProjectsList extends StatelessWidget {
+class _ProjectsList extends ConsumerWidget {
   const _ProjectsList({
     required this.isLoading,
     required this.hasError,
@@ -89,7 +90,9 @@ class _ProjectsList extends StatelessWidget {
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Room for the Quran mini-player above the nav bar.
+    final miniPlayerInset = ref.watch(quranMiniPlayerInsetProvider);
     if (isLoading && isEmpty) {
       return const Center(child: UICircularProgressBar());
     }
@@ -103,7 +106,7 @@ class _ProjectsList extends StatelessWidget {
           ? const _ImpactEmpty()
           : ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 74),
+              padding: EdgeInsets.fromLTRB(16, 4, 16, 74 + miniPlayerInset),
               itemCount: itemCount,
               separatorBuilder: (_, __) => const UISpace.vert(20),
               itemBuilder: itemBuilder,

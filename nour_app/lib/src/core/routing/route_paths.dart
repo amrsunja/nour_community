@@ -114,6 +114,9 @@ abstract class RoutePaths {
 
   static const dailyAyah = 'daily-ayah';
 
+  /// Full-screen Quran player (the session lives in `quranPlayerProvider`).
+  static const quranPlayer = 'quran-player';
+
   // Hadith
 
   /// `hadith-collection/3` — `:id` is the collection id.
@@ -132,14 +135,39 @@ abstract class RoutePaths {
 
   static const dailyDua = 'daily-dua';
 
+  // Dua Wall (Devis AD202610-12 "Mur des Dua")
+  static const duaWall = 'dua-wall';
+  static const duaWallCreate = 'dua-wall/create';
+  static const duaWallShared = 'dua-wall/shared';
+  /// "My duas" — also the target of the Ameen push (`/dua-wall/mine`).
+  static const duaWallMine = 'dua-wall/mine';
+
   // Quiz
   static const quiz = 'quiz';
+
+  // Quiz History (Devis AD202610-13): universes → map → level
+  static const quizHistory = 'quiz-history';
+  /// `quiz-history/universe/prophets` — `:universe` is the universe id.
+  static String quizHistoryMap({String? universe}) => 'quiz-history/universe/${universe ?? ':universe'}';
+  static const quizHistoryGame = 'quiz-history/play';
 
   // Tools
   static const prayerTimes = 'prayer-times';
   static const hijriCalendar = 'hijri-calendar';
   static const qiblaFinder = 'qibla-finder';
   static const zakatCalculator = 'zakat-calculator';
+
+  // Premium (docs/v2_premium/04). `premium?ctx=` = paywall (also the deep link).
+  static const paywall = 'premium';
+  /// `premium-welcome?plan=` — shown once after a server-confirmed purchase.
+  static const premiumWelcome = 'premium-welcome';
+  static const manageSubscription = 'settings/subscription';
+
+  // Family Pack (docs/v2_premium/05 §6.2)
+  static const familyHub = 'family';
+  /// `family/join?code=K7Q2MX&entry=link`
+  static const familyJoin = 'family/join';
+  static const familyScan = 'family/scan';
 
   // Rewards (full-screen celebratory pages over the navbar)
   static const rewardStreak = 'reward-streak';

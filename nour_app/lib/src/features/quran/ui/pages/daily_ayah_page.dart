@@ -4,11 +4,10 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
-import 'package:nour/src/core/utils/enums/reciter_type.dart';
+import 'package:nour/src/features/premium/ui/state_management/reciter_access_provider.dart';
 import 'package:nour/src/core/utils/islamic_tools/quran_tool.dart';
 import 'package:nour/src/core/utils/share_services.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
-import 'package:nour/src/features/settings/ui/state_management/settings_provider.dart';
 
 import '../state_management/quran_provider.dart';
 import '../widgets/ayah_reader_card_widget.dart';
@@ -31,10 +30,14 @@ class DailyAyahPage extends HookConsumerWidget {
     final analytics = ref.read(analyticsRepoProvider);
     final state = ref.watch(quranProvider);
 
-    final reciter = ref.watch(
-          settingsProvider.select((s) => s.data?.favoriteReciter),
-        ) ??
-        ReciterType.defaultReciter;
+    // Premium reciters fall back to a free one for free users (04 §5.4).
+    final reciter = ref.watch(playbackReciterProvider);
+    useEffect(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) maybeShowReciterFallbackNotice(context, ref);
+      });
+      return null;
+    }, const []);
 
     final ayah =
         useMemoized(() => presenter.getDailyAyah(langCode: langCode), [langCode]);

@@ -11,52 +11,25 @@ import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/core/utils/islamic_tools/islamic_tools.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/dhikr/ui/state_management/dhikr_provider.dart';
+import 'package:nour/src/features/dua_wall/ui/widgets/dua_wall_dashboard_strip.dart';
 import 'package:nour/src/features/impact/data/models/impact_project_model.dart';
 import 'package:nour/src/features/impact/ui/state_management/impact_provider.dart';
 import 'package:nour/src/features/impact/ui/widgets/impact_project_card_widget.dart';
+import 'package:nour/src/features/premium/ui/widgets/premium_avatar_ring.dart';
+import 'package:nour/src/features/premium/ui/widgets/premium_unlock_link.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
+import 'package:nour/src/features/quiz/ui/widgets/quiz_picker_sheet.dart';
+import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosques_provider.dart';
 import 'package:nour/src/features/mosques/ui/widgets/mosque_card_home.dart';
 import 'package:nour/src/features/tools/ui/state_management/prayer_times_provider.dart';
 import 'package:nour/src/features/tools/ui/widgets/next_prayer_widget.dart';
+import 'package:nour/src/features/quran_player/ui/state_management/quran_player_provider.dart';
+import 'package:nour/src/features/profile/domain/streak_week.dart';
 
 @RoutePage()
 class DashboardPage extends HookConsumerWidget {
   const DashboardPage({super.key});
-
-  /// Builds Mon→Sun day states for the current week from the authoritative
-  /// streak: a day is [validated] when its calendar date falls inside the
-  /// streak window `[lastStreakDate - (streak-1) … lastStreakDate]`. Past
-  /// days outside that window are [missed], future days [upcoming]. Today is
-  /// [validated] if already counted, otherwise [actual].
-  List<UIStreakDayState> _weekStates(int streak, DateTime? lastStreakDate) {
-    final today = DateUtils.dateOnly(DateTime.now());
-    final todayIdx = today.weekday - 1; // 0 = Monday
-    final weekStart = DateUtils.addDaysToDate(today, -todayIdx);
-
-    // Normalize to UTC midnight so day diffs are exact (DST-safe).
-    final last = lastStreakDate == null
-        ? null
-        : DateTime.utc(
-            lastStreakDate.year, lastStreakDate.month, lastStreakDate.day);
-
-    bool isValidated(DateTime day) {
-      if (last == null || streak <= 0) return false;
-      final d = DateTime.utc(day.year, day.month, day.day);
-      if (d.isAfter(last)) return false;
-      return last.difference(d).inDays < streak;
-    }
-
-    return List.generate(7, (i) {
-      if (i > todayIdx) return UIStreakDayState.upcoming;
-      final day = DateUtils.addDaysToDate(weekStart, i);
-      final validated = isValidated(day);
-      if (i == todayIdx) {
-        return validated ? UIStreakDayState.validated : UIStreakDayState.actual;
-      }
-      return validated ? UIStreakDayState.validated : UIStreakDayState.missed;
-    });
-  }
 
   static AssetGenImage _slotImage(PrayerSlot slot) {
     final images = Assets.images;
@@ -91,17 +64,44 @@ class DashboardPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Room for the Quran mini-player above the nav bar.
+    final miniPlayerInset = ref.watch(quranMiniPlayerInsetProvider);
     final l10n = ref.watch(l10nProvider);
     final nav = ref.read(navigationServicesProvider);
     final analytics = ref.read(analyticsRepoProvider);
     final dhikrState = ref.watch(dhikrProvider);
     final profile = ref.watch(profileProvider).profile;
     final streak = profile?.currentStreak ?? 0;
+    final streakDays = profile?.streakDays ?? 0;
     final dhikrsCount = dhikrState.dhikrs
         .fold(0, (count, d) => count + dhikrState.currentCountOf(d.id));
     final dhikrGoal = 33;
 
     final prayerState = ref.watch(prayerTimesProvider);
+    final quizHistoryEnabled =
+        ref.watch(appConfigProvider.select((c) => c.quizHistoryEnabled));
+
+    /// Quiz quick action: pick Daily quiz or Universes (both count for the
+    /// streak). Straight to the daily quiz while Universes are switched off.
+    Future<void> onQuizTap() async {
+      AppVibrations.buttonClick();
+      if (!quizHistoryEnabled) {
+        analytics.trackFeatureOpen('quiz', source: 'dashboard');
+        nav.toQuiz();
+        return;
+      }
+      final pick = await QuizPickerSheet.show(context);
+      switch (pick) {
+        case QuizPick.daily:
+          analytics.trackFeatureOpen('quiz', source: 'dashboard');
+          nav.toQuiz();
+        case QuizPick.universes:
+          analytics.trackFeatureOpen('quiz_history', source: 'dashboard');
+          nav.toQuizHistory();
+        case null:
+          break;
+      }
+    }
     // Top 3 impact projects for the dashboard carousel; the rest live behind
     // "See all projects" on the Impact tab.
     final impactProjects =
@@ -148,6 +148,10 @@ class DashboardPage extends HookConsumerWidget {
         name: profile?.name ?? l10n.profile_guest,
         avatarUrl: profile?.avatar,
         greeting: l10n.common_assalamu_alaykum,
+        // Premium upsell (04 §6): glowing "Unlock Nour Premium" under the name.
+        subtitle: const PremiumUnlockLink(),
+        avatarDecorator: (avatar) =>
+            PremiumAvatarRing(avatarSize: 48, child: avatar),
         onAvatarTap: () => ref.read(navigationServicesProvider).toProfile(),
         trailing: UIStreakCard(current: streak, total: 7),
       ),
@@ -158,8 +162,17 @@ class DashboardPage extends HookConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               UIStreakWeek(
-                states: _weekStates(streak, profile?.lastStreakDate),
-                streakCount: streak,
+                states: streakWeek(
+                  DateTime.now(),
+                  days: streakDays,
+                  lastCounted: profile?.lastStreakDate,
+                ),
+                // 0 once broken, like the home-screen widget.
+                streakCount: streakOn(
+                  DateTime.now(),
+                  days: streakDays,
+                  lastCounted: profile?.lastStreakDate,
+                ),
                 dayTags: [
                   l10n.common_monday_tag,
                   l10n.common_tuesday_tag,
@@ -199,7 +212,7 @@ class DashboardPage extends HookConsumerWidget {
                     Expanded(
                       child: _QuickActionCard(
                         asset: Assets.images.illustration12,
-                        label: l10n.tools_daily_ayah,
+                        label: l10n.dashboard_quick_ayah,
                         points: 5,
                         onTap: () {
                           analytics.trackDailyVerseView();
@@ -211,7 +224,7 @@ class DashboardPage extends HookConsumerWidget {
                     Expanded(
                       child: _QuickActionCard(
                         asset: Assets.images.illustration13,
-                        label: l10n.tools_daily_dua,
+                        label: l10n.dashboard_quick_dua,
                         points: 5,
                         onTap: () {
                           analytics.trackDailyDuaRecite(period: 'daily');
@@ -223,12 +236,9 @@ class DashboardPage extends HookConsumerWidget {
                     Expanded(
                       child: _QuickActionCard(
                         asset: Assets.images.illustration14,
-                        label: l10n.tools_daily_quiz,
+                        label: l10n.dashboard_quick_quiz,
                         points: 10,
-                        onTap: () {
-                          analytics.trackFeatureOpen('quiz', source: 'dashboard');
-                          nav.toQuiz();
-                        },
+                        onTap: onQuizTap,
                       ),
                     ),
                   ],
@@ -257,6 +267,9 @@ class DashboardPage extends HookConsumerWidget {
                 delay: Duration(milliseconds: 180),
                 child: MosqueCardHome(),
               ),
+
+              // ---------------- Dua wall (Premium) ----------------
+              const DuaWallDashboardStrip(padding: EdgeInsets.only(top: 24)),
 
               // ---------------- Quick tools ----------------
               const UISpace.vert(24),
@@ -318,7 +331,7 @@ class DashboardPage extends HookConsumerWidget {
                 ),
               ],
 
-              UISpace.vert(100)
+              UISpace.vert(100 + miniPlayerInset)
             ],
           ),
         ),

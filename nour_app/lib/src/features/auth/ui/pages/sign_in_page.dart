@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:nour/src/core/routing/navigation_services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -22,7 +23,11 @@ const _kResendCooldown = 60;
 
 @RoutePage()
 class SignInPage extends HookConsumerWidget {
-  const SignInPage({super.key});
+  const SignInPage({super.key, this.reason = SignInReason.generic});
+
+  /// Changes the subtitle only (premium: "to start your free trial", family:
+  /// "to join the family"). The flow is identical.
+  final SignInReason reason;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -50,7 +55,7 @@ class SignInPage extends HookConsumerWidget {
 
     Future<void> close() async {
       if (context.router.canPop()) {
-        await context.router.maybePop();
+        await context.router.maybePop(true);
       }
     }
 
@@ -168,7 +173,11 @@ class SignInPage extends HookConsumerWidget {
                             ),
                             const UISpace.vert(8),
                             Text(
-                              l10n.auth_connect_subtitle,
+                              switch (reason) {
+                                SignInReason.premium => l10n.auth_connect_subtitle_premium,
+                                SignInReason.family => l10n.auth_connect_subtitle_family,
+                                SignInReason.generic => l10n.auth_connect_subtitle,
+                              },
                               textAlign: TextAlign.center,
                               style: theme.typo.inter.bodyLarge.copyWith(
                                 color: UIColorsToken.textParagraph,

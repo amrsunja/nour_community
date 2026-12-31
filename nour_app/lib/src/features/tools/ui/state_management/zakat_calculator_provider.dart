@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/utils/enums/currency_type.dart';
 import 'package:nour/src/core/utils/islamic_tools/zakat_tool.dart';
@@ -14,26 +12,24 @@ final zakatCalculatorProvider =
   return ZakatCalculatorPresenter(ref.read(zakatRepoProvider));
 });
 
+/// The Nisab table (live gold / silver prices, every currency) is fetched once
+/// per screen; every input or currency change is then computed locally and
+/// instantly.
 class ZakatCalculatorPresenter extends Presenter<ZakatCalculatorState> {
-  ZakatCalculatorPresenter(this._remote)
-      : super(const ZakatCalculatorState());
+  ZakatCalculatorPresenter(this._repo) : super(const ZakatCalculatorState());
 
-  final ZakatRepo _remote;
+  final ZakatRepo _repo;
 
-  /// Debounce so we don't hit the API on every keystroke.
-  static const _debounce = Duration(milliseconds: 700);
-  Timer? _timer;
-
-  /// Monotonic token so a slow in-flight response can't overwrite a newer one.
-  int _requestId = 0;
+  bool _fetching = false;
 
   void init() {
     state = state.copyWith(ready: true);
-    _onInputChanged();
+    _recompute();
+    if (state.nisab == null || state.nisab!.stale) _fetchNisab();
   }
 
   // ── Field setters ─────────────────────────────────────────────────────────
-  void setCurrency(CurrencyType c) => state = state.copyWith(currency: c);
+  void setCurrency(CurrencyType c) => _set(state.copyWith(currency: c));
 
   void setGold(double v) => _set(state.copyWith(gold: v));
   void setSilver(double v) => _set(state.copyWith(silver: v));
@@ -45,94 +41,48 @@ class ZakatCalculatorPresenter extends Presenter<ZakatCalculatorState> {
   void setPersonalDebts(double v) => _set(state.copyWith(personalDebts: v));
   void setBillsDue(double v) => _set(state.copyWith(billsDue: v));
 
-  /// Clears every input back to zero (keeps the chosen currency).
+  /// Clears every input back to zero (keeps the currency and the Nisab).
   void reset() {
-    _timer?.cancel();
-    state = ZakatCalculatorState(ready: state.ready, currency: state.currency);
-    _onInputChanged();
+    _set(ZakatCalculatorState(
+      ready: state.ready,
+      currency: state.currency,
+      nisab: state.nisab,
+      loading: state.loading,
+      apiError: state.apiError,
+    ));
   }
 
   void _set(ZakatCalculatorState next) {
     state = next;
-    _onInputChanged();
+    _recompute();
   }
 
-  /// Instant local snapshot + debounced authoritative API call.
-  void _onInputChanged() {
-    // Provisional figures so the UI updates immediately while we wait.
+  void _recompute() {
+    final nisab = state.nisab;
     state = state.copyWith(
-      result: ZakatTool.fallback(state.input, nisab: state.lastNisab),
-      loading: state.input.netAssets > 0,
-      apiError: false,
-    );
-
-    _timer?.cancel();
-    _timer = Timer(_debounce, _fetch);
-  }
-
-  Future<void> _fetch() async {
-    final input = state.input;
-    final net = input.netAssets;
-
-    // Below or at zero net → nothing zakatable, skip the network round-trip.
-    if (net <= 0) {
-      if (!mounted) return;
-      state = state.copyWith(
-        result: ZakatTool.aggregate(input),
-        loading: false,
-        apiError: false,
-      );
-      return;
-    }
-
-    final id = ++_requestId;
-      final api = await _remote.calculateMoneyZakat(net);
-      if (!mounted || id != _requestId) return;
-
-      api.when(
-        (s) {
-          if (s.isError) {
-            _applyFallback(input, apiError: true);
-            return;
-          }
-
-          final nisab = s.nisabSilverUsd ?? state.lastNisab ?? 0;
-          state = state.copyWith(
-            lastNisab: s.nisabSilverUsd,
-            loading: false,
-            apiError: false,
-            result: ZakatResult(
-              totalAssets: input.totalAssets,
-              totalDebts: input.totalDebts,
-              netAssets: net,
-              nisabThreshold: nisab,
-              isAboveNisab: s.aboveNisab,
-              zakatDue: s.zakatDue,
-              rate: ZakatTool.zakatRate,
-              fromApi: true,
-            ),
-          );
-
-        },
-        (error) {
-          talker.handle(error, null, 'Zakat API call failed');
-          if (!mounted || id != _requestId) return;
-          _applyFallback(input, apiError: true);
-        }
-      );
-  }
-
-  void _applyFallback(ZakatInput input, {required bool apiError}) {
-    state = state.copyWith(
-      loading: false,
-      apiError: apiError,
-      result: ZakatTool.fallback(input, nisab: state.lastNisab),
+      result: ZakatTool.calculate(
+        state.input,
+        nisab: nisab?.nisabFor(state.currency),
+        live: nisab != null && !nisab.stale,
+      ),
     );
   }
 
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
+  Future<void> _fetchNisab() async {
+    if (_fetching) return;
+    _fetching = true;
+    state = state.copyWith(loading: true);
+    final res = await _repo.getNisab();
+    _fetching = false;
+    if (!mounted) return;
+
+    res.when(
+      (nisab) => state = state.copyWith(nisab: nisab, loading: false, apiError: nisab.stale),
+      (failure) {
+        talker.warning('Zakat Nisab unavailable: $failure');
+        state = state.copyWith(loading: false, apiError: true);
+      },
+    );
+    _recompute();
   }
 }

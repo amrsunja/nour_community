@@ -234,7 +234,9 @@ class UIButton extends StatelessWidget {
         if (text == null) return null;
 
         if (!bounded) return text;
-        return Flexible(child: text);
+        // Long translated labels (fr/de/nl CTAs) shrink to fit instead of
+        // being cut with an ellipsis.
+        return Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: text));
       }
 
       final text = textCell();

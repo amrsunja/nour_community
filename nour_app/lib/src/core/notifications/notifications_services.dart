@@ -1,6 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:nour/src/core/routing/route_paths.dart';
+import 'package:nour/src/core/utils/constants/constants.dart';
+import 'package:nour/src/core/utils/talker/talker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
@@ -29,6 +34,37 @@ abstract class NotificationIds {
   // Remote pushes mirrored in the foreground (Android): 5000..5999
   static const int pushBase = 5000;
   static const int pushEnd = 5999;
+
+  static bool isPush(int? id) => id != null && id >= pushBase && id <= pushEnd;
+
+  /// Deep link opened when a local reminder with this [id] is tapped
+  /// (docs/v2_premium/06 §2.2). Also the fallback for reminders scheduled
+  /// before payloads existed. `null` for mirrored pushes (their payload is
+  /// the push `data.link`).
+  ///
+  /// Adhkar reminders open the adhkar list (its "recommended now" card shows
+  /// the morning / evening set): subcategory ids are database-generated, so
+  /// `adhkar/<id>` can't be built reliably on the client.
+  static String? linkFor(int? id) {
+    if (id == null) return null;
+    if (id == dailyAyah) return _link(RoutePaths.dailyAyah);
+    if (id >= prayersBase && id <= prayersEnd) return _link(RoutePaths.prayerTimes);
+    if (id >= morningAdhkarBase && id <= morningAdhkarEnd) return _link(RoutePaths.adhkarsList);
+    if (id >= eveningAdhkarBase && id <= eveningAdhkarEnd) return _link(RoutePaths.adhkarsList);
+    return null;
+  }
+
+  static String _link(String path) => '$website/$path';
+}
+
+/// A tapped local notification: [link] is routed to `DeepLinksServices.open`
+/// by the deep link listener. [isPush] = an FCM push mirrored in the
+/// foreground (Android).
+class LocalNotificationTap {
+  const LocalNotificationTap({required this.link, required this.isPush});
+
+  final String link;
+  final bool isPush;
 }
 
 final notificationsServicesProvider = Provider(
@@ -42,14 +78,48 @@ class NotificationsServices {
 
   bool get isInitialized => _isInitialized;
 
+  final _tapController = StreamController<LocalNotificationTap>.broadcast();
+  LocalNotificationTap? _launchTap;
+
+  /// Taps on local notifications while the app is running.
+  Stream<LocalNotificationTap> get onTapped => _tapController.stream;
+
+  /// The notification tap that launched the app (cold start), consumed once.
+  LocalNotificationTap? takeLaunchTap() {
+    final tap = _launchTap;
+    _launchTap = null;
+    return tap;
+  }
+
+  /// Registers the tap handlers without ever prompting: [initialize] asks for
+  /// the iOS permission, so it only runs here when notifications are already
+  /// allowed (otherwise no reminder can be on screen anyway).
+  Future<void> initializeIfPermitted() async {
+    if (_isInitialized) return;
+    try {
+      if (!await Permission.notification.isGranted) return;
+      await initialize();
+    } catch (e, st) {
+      talker.handle(e, st, 'local notifications init');
+    }
+  }
+
   Future<bool> requestPermissions() async {
     final response = await Permission.notification.request();
 
     return response.isGranted;
   }
 
-  // Initialization
-  Future<void> initialize() async {
+  Future<void>? _initializing;
+
+  // Initialization (single flight: app start, onboarding, schedulers and the
+  // deep link listener may all call it concurrently).
+  Future<void> initialize() {
+    if (_isInitialized) return Future.value();
+    return _initializing ??= _initialize().whenComplete(() => _initializing = null);
+  }
+
+  Future<void> _initialize() async {
     if (_isInitialized) return ;
 
     // 1. Initialize the timezone database
@@ -80,8 +150,39 @@ class NotificationsServices {
       iOS: iosSettings
     );
 
-    await notificationPlugin.initialize(initSettings);
+    await notificationPlugin.initialize(
+      initSettings,
+      onDidReceiveNotificationResponse: _onResponse,
+    );
     _isInitialized = true;
+
+    try {
+      final launch = await notificationPlugin.getNotificationAppLaunchDetails();
+      final response = launch?.notificationResponse;
+      if ((launch?.didNotificationLaunchApp ?? false) && response != null) {
+        _launchTap = _tapFor(response);
+      }
+    } catch (e, st) {
+      talker.handle(e, st, 'local notifications launch details');
+    }
+  }
+
+  void _onResponse(NotificationResponse response) {
+    final tap = _tapFor(response);
+    if (tap == null) return;
+    // Nobody listens yet (deep link listener not started): keep it like a
+    // launch tap so it's replayed once.
+    _tapController.hasListener ? _tapController.add(tap) : _launchTap = tap;
+  }
+
+  LocalNotificationTap? _tapFor(NotificationResponse response) {
+    if (response.notificationResponseType != NotificationResponseType.selectedNotification) {
+      return null;
+    }
+    final payload = response.payload;
+    final link = (payload != null && payload.isNotEmpty) ? payload : NotificationIds.linkFor(response.id);
+    if (link == null) return null;
+    return LocalNotificationTap(link: link, isPush: NotificationIds.isPush(response.id));
   }
 
   /// Default notification sound, bundled on both platforms:
@@ -154,6 +255,7 @@ class NotificationsServices {
       notificationDetails(),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time, // This makes it repeat daily
+      payload: NotificationIds.linkFor(id),
     );
   }
 
@@ -174,6 +276,7 @@ class NotificationsServices {
       when,
       notificationDetails(),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      payload: NotificationIds.linkFor(id),
     );
   }
 
@@ -194,6 +297,7 @@ class NotificationsServices {
       notificationDetails(),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
+      payload: NotificationIds.linkFor(id),
     );
   }
 

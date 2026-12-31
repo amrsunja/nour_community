@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 
@@ -121,7 +122,7 @@ class MosquePostCard extends StatelessWidget {
                         'إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ',
                         textAlign: TextAlign.center,
                         textDirection: TextDirection.rtl,
-                        style: theme.typo.inter.largeTitle.copyWith(color: UIColorsToken.white),
+                        style: theme.typo.inter.largeTitle.copyWith(fontFamily: FontFamily.amiriQuran, color: UIColorsToken.white),
                       ),
                     ),
                   ],

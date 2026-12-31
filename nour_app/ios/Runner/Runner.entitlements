@@ -17,5 +17,9 @@
 		<string>applinks:nour-community.com</string>
 		<string>webcredentials:nour-community.com</string>
 	</array>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.nourcommunity.nour</string>
+	</array>
 </dict>
 </plist>

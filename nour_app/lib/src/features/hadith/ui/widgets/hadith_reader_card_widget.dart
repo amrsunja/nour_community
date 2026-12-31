@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 
@@ -123,6 +124,7 @@ class HadithReaderCardWidget extends StatelessWidget {
             textDirection: TextDirection.rtl,
             textAlign: TextAlign.center,
             style: typo.inter.bodyLarge.copyWith(
+              fontFamily: FontFamily.amiriQuran,
               color: UIColorsToken.white,
               height: 2.0,
               fontWeight: FontWeight.w500,

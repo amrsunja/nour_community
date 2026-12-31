@@ -306,6 +306,14 @@ class AppRouter extends RootStackRouter {
               path: RoutePaths.dailyAyah,
               page: DailyAyahRoute.page,
             ),
+            // Fade in while the surah name flies (Hero) from the mini-player into
+            // the player title.
+            customRoute(
+              path: RoutePaths.quranPlayer,
+              page: QuranPlayerRoute.page,
+              transitionsBuilder: TransitionsBuilders.fadeIn,
+              durationInMilliseconds: 450,
+            ),
 
             /// Hadith (full-screen over the bottom navbar)
             AutoRoute(
@@ -331,10 +339,48 @@ class AppRouter extends RootStackRouter {
               page: DailyDuaRoute.page,
             ),
 
+            /// Dua Wall (full-screen over the bottom navbar)
+            AutoRoute(
+              path: RoutePaths.duaWall,
+              page: DuaWallRoute.page,
+            ),
+            AutoRoute(
+              path: RoutePaths.duaWallCreate,
+              page: DuaWallCreateRoute.page,
+            ),
+            customRoute(
+              path: RoutePaths.duaWallShared,
+              page: DuaWallSharedRoute.page,
+              transitionsBuilder: TransitionsBuilders.fadeIn,
+              durationInMilliseconds: 400,
+            ),
+            AutoRoute(
+              path: RoutePaths.duaWallMine,
+              page: DuaWallMineRoute.page,
+            ),
+
             /// Quiz (full-screen over the bottom navbar)
             AutoRoute(
               path: RoutePaths.quiz,
               page: QuizRoute.page,
+            ),
+
+            /// Quiz History (full-screen over the bottom navbar)
+            AutoRoute(
+              path: RoutePaths.quizHistory,
+              page: QuizHistoryUniversesRoute.page,
+            ),
+            customRoute(
+              path: RoutePaths.quizHistoryMap(),
+              page: QuizHistoryMapRoute.page,
+              transitionsBuilder: TransitionsBuilders.fadeIn,
+              durationInMilliseconds: 450,
+            ),
+            customRoute(
+              path: RoutePaths.quizHistoryGame,
+              page: QuizHistoryGameRoute.page,
+              transitionsBuilder: TransitionsBuilders.slideBottom,
+              durationInMilliseconds: 350,
             ),
 
             /// Tools (full-screen over the bottom navbar)
@@ -353,6 +399,40 @@ class AppRouter extends RootStackRouter {
             AutoRoute(
               path: RoutePaths.zakatCalculator,
               page: ZakatCalculatorRoute.page,
+            ),
+
+            /// Premium (paywall = slide-up modal, welcome = fade celebration)
+            customRoute(
+              path: RoutePaths.paywall,
+              page: PaywallRoute.page,
+              transitionsBuilder: TransitionsBuilders.slideBottom,
+              durationInMilliseconds: 350,
+            ),
+            customRoute(
+              path: RoutePaths.premiumWelcome,
+              page: PremiumWelcomeRoute.page,
+              transitionsBuilder: TransitionsBuilders.fadeIn,
+              durationInMilliseconds: 400,
+            ),
+            AutoRoute(
+              path: RoutePaths.manageSubscription,
+              page: ManageSubscriptionRoute.page,
+            ),
+
+            /// Family Pack
+            AutoRoute(
+              path: RoutePaths.familyHub,
+              page: FamilyHubRoute.page,
+            ),
+            customRoute(
+              path: RoutePaths.familyJoin,
+              page: FamilyJoinRoute.page,
+              transitionsBuilder: TransitionsBuilders.slideBottom,
+              durationInMilliseconds: 350,
+            ),
+            AutoRoute(
+              path: RoutePaths.familyScan,
+              page: FamilyScanRoute.page,
             ),
 
             /// Rewards (full-screen over the bottom navbar, fade-in pop)

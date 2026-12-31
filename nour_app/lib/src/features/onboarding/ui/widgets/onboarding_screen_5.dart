@@ -37,7 +37,6 @@ class OnboardingScreen5 extends HookConsumerWidget {
 
       final ok = await profilePresenter.updateDailyPracticeTime(minutes);
       if (ok) {
-        profile?.dailyPracticeTime = minutes;
         onboarding.changePage(OnboardingStep.mosque);
       }
     }

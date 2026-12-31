@@ -40,6 +40,9 @@ enum ApiErrorKey {
   quizUnexpectedSubmitResponse,
   quizSubmitFailed,
 
+  // Zakat
+  zakatPricesUnavailable,
+
   // Favorites
   favoritesAyahsLoadFailed,
   favoritesAdhkarsLoadFailed,
@@ -129,6 +132,7 @@ enum ApiErrorKey {
   mosqueRegisterAnonymous,
   mosqueRegisterInvalidSiren,
   mosqueRegisterInvalidRna,
+  mosqueRegisterInvalidRegistrationNumber,
   mosqueRegisterDuplicate,
   mosquePostLimitReached,
   mosqueBroadcastQuotaExceeded,
@@ -158,4 +162,60 @@ enum ApiErrorKey {
   mosqueSignatureUploadFailed,
   mosqueStripeFailed,
   mosqueDonationsNotVerified,
+
+  // Premium (docs/v2_premium/03 §7.2)
+  purchasePending,
+  alreadySubscribed,
+  purchaseOwnedByOtherAccount,
+  storeUnavailable,
+  purchasesNotAllowed,
+  purchaseFailed,
+  accountRequired,
+  storeSyncFailed,
+  premiumStatusLoadFailed,
+  offeringsLoadFailed,
+
+  // Family (docs/v2_premium/05 §12)
+  inviteInvalid,
+  inviteExpired,
+  familyFull,
+  familyInactive,
+  alreadyInFamily,
+  alreadyMember,
+  cannotJoinOwnFamily,
+  familyJoinLimit,
+  tooManyAttempts,
+  tooManyInvites,
+  notFamilyOwner,
+  notFamilyMember,
+  ownerCannotLeave,
+  familyGoalLimit,
+  familyGoalDuplicate,
+  familyGoalInvalid,
+  ramadanNotActive,
+  familyInvalidName,
+  familyLoadFailed,
+  familyActionFailed,
+
+  // Dua Wall (Devis AD202610-12)
+  premiumRequired,
+  duaDailyLimit,
+  duaInvalidLength,
+  duaNotFound,
+  cannotAmeenOwnDua,
+  cannotReportOwnDua,
+  duaWallLoadFailed,
+  duaWallActionFailed,
+
+  // Quiz History (Devis AD202610-13)
+  qhDisabled,
+  qhNotFound,
+  qhLevelLocked,
+  qhNoEnergy,
+  qhAttemptClosed,
+  qhLoadFailed,
+  qhActionFailed,
+
+  // Legal acceptance (onboarding profile type)
+  legalAcceptFailed,
 }

@@ -33,9 +33,12 @@ abstract final class UIBottomSheet {
     bool useSafeArea = false,
     bool showHandle = true,
     double borderRadius = radius,
+    /// Show above everything (nested routers, the home nav bar).
+    bool useRootNavigator = false,
   }) {
     return showModalBottomSheet<T>(
       context: context,
+      useRootNavigator: useRootNavigator,
       backgroundColor: Colors.transparent,
       elevation: 0,
       isScrollControlled: isScrollControlled,

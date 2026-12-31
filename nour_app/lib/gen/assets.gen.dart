@@ -44,6 +44,33 @@ class $AssetsIconsGen {
   /// File path: assets/icons/dhikr.svg
   String get dhikr => 'assets/icons/dhikr.svg';
 
+  /// File path: assets/icons/dua_wall_chevrons_up.svg
+  String get duaWallChevronsUp => 'assets/icons/dua_wall_chevrons_up.svg';
+
+  /// File path: assets/icons/dua_wall_cloud_off.svg
+  String get duaWallCloudOff => 'assets/icons/dua_wall_cloud_off.svg';
+
+  /// File path: assets/icons/dua_wall_crown.svg
+  String get duaWallCrown => 'assets/icons/dua_wall_crown.svg';
+
+  /// File path: assets/icons/dua_wall_eye_off.svg
+  String get duaWallEyeOff => 'assets/icons/dua_wall_eye_off.svg';
+
+  /// File path: assets/icons/dua_wall_hand.svg
+  String get duaWallHand => 'assets/icons/dua_wall_hand.svg';
+
+  /// File path: assets/icons/dua_wall_pencil.svg
+  String get duaWallPencil => 'assets/icons/dua_wall_pencil.svg';
+
+  /// File path: assets/icons/dua_wall_user.svg
+  String get duaWallUser => 'assets/icons/dua_wall_user.svg';
+
+  /// File path: assets/icons/dua_wall_users.svg
+  String get duaWallUsers => 'assets/icons/dua_wall_users.svg';
+
+  /// File path: assets/icons/dua_wall_x.svg
+  String get duaWallX => 'assets/icons/dua_wall_x.svg';
+
   /// File path: assets/icons/earth.svg
   String get earth => 'assets/icons/earth.svg';
 
@@ -152,6 +179,15 @@ class $AssetsIconsGen {
     copy,
     curone,
     dhikr,
+    duaWallChevronsUp,
+    duaWallCloudOff,
+    duaWallCrown,
+    duaWallEyeOff,
+    duaWallHand,
+    duaWallPencil,
+    duaWallUser,
+    duaWallUsers,
+    duaWallX,
     earth,
     emptyCalendar,
     gallery,
@@ -209,8 +245,28 @@ class $AssetsImagesGen {
   AssetGenImage get donationIllustration =>
       const AssetGenImage('assets/images/donation_illustration.png');
 
+  /// File path: assets/images/dua_wall_hands.png
+  AssetGenImage get duaWallHands =>
+      const AssetGenImage('assets/images/dua_wall_hands.png');
+
+  /// File path: assets/images/dua_wall_moon.png
+  AssetGenImage get duaWallMoon =>
+      const AssetGenImage('assets/images/dua_wall_moon.png');
+
+  /// File path: assets/images/dua_wall_thuluth.png
+  AssetGenImage get duaWallThuluth =>
+      const AssetGenImage('assets/images/dua_wall_thuluth.png');
+
+  /// File path: assets/images/energy.png
+  AssetGenImage get energy => const AssetGenImage('assets/images/energy.png');
+
   /// File path: assets/images/google.png
   AssetGenImage get google => const AssetGenImage('assets/images/google.png');
+
+  /// File path: assets/images/home_screen_widget_background_decoration.png
+  AssetGenImage get homeScreenWidgetBackgroundDecoration => const AssetGenImage(
+    'assets/images/home_screen_widget_background_decoration.png',
+  );
 
   /// File path: assets/images/illustration_1.png
   AssetGenImage get illustration1 =>
@@ -430,6 +486,34 @@ class $AssetsImagesGen {
   AssetGenImage get prayerTimeMaghrib =>
       const AssetGenImage('assets/images/prayer_time_maghrib.png');
 
+  /// File path: assets/images/premium_crown.png
+  AssetGenImage get premiumCrown =>
+      const AssetGenImage('assets/images/premium_crown.png');
+
+  /// File path: assets/images/premium_dua_posts.png
+  AssetGenImage get premiumDuaPosts =>
+      const AssetGenImage('assets/images/premium_dua_posts.png');
+
+  /// File path: assets/images/premium_lantern.png
+  AssetGenImage get premiumLantern =>
+      const AssetGenImage('assets/images/premium_lantern.png');
+
+  /// File path: assets/images/premium_latern.png
+  AssetGenImage get premiumLatern =>
+      const AssetGenImage('assets/images/premium_latern.png');
+
+  /// File path: assets/images/premium_reciters.png
+  AssetGenImage get premiumReciters =>
+      const AssetGenImage('assets/images/premium_reciters.png');
+
+  /// File path: assets/images/premium_star.png
+  AssetGenImage get premiumStar =>
+      const AssetGenImage('assets/images/premium_star.png');
+
+  /// File path: assets/images/quran_player_artwork.png
+  AssetGenImage get quranPlayerArtwork =>
+      const AssetGenImage('assets/images/quran_player_artwork.png');
+
   /// File path: assets/images/star.png
   AssetGenImage get star => const AssetGenImage('assets/images/star.png');
 
@@ -440,7 +524,12 @@ class $AssetsImagesGen {
     bgCardArabicImage,
     compassLines,
     donationIllustration,
+    duaWallHands,
+    duaWallMoon,
+    duaWallThuluth,
+    energy,
     google,
+    homeScreenWidgetBackgroundDecoration,
     illustration1,
     illustration10,
     illustration11,
@@ -496,8 +585,25 @@ class $AssetsImagesGen {
     prayerTimeFajr,
     prayerTimeIsha,
     prayerTimeMaghrib,
+    premiumCrown,
+    premiumDuaPosts,
+    premiumLantern,
+    premiumLatern,
+    premiumReciters,
+    premiumStar,
+    quranPlayerArtwork,
     star,
   ];
+}
+
+class $AssetsLicensesGen {
+  const $AssetsLicensesGen();
+
+  /// File path: assets/licenses/AmiriQuran-OFL.txt
+  String get amiriQuranOFL => 'assets/licenses/AmiriQuran-OFL.txt';
+
+  /// List of all assets
+  List<String> get values => [amiriQuranOFL];
 }
 
 class $AssetsLottiesGen {
@@ -580,6 +686,7 @@ class Assets {
   static const String aEnv = '.env';
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
+  static const $AssetsLicensesGen licenses = $AssetsLicensesGen();
   static const $AssetsLottiesGen lotties = $AssetsLottiesGen();
   static const $AssetsSoundsGen sounds = $AssetsSoundsGen();
 

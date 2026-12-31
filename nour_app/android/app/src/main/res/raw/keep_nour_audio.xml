@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- audio_service looks the notification icon up by name at runtime
+     (androidNotificationIcon: 'drawable/ic_stat_nour'), so the release
+     resource shrinker can't see it is used. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_nour" />

@@ -106,6 +106,9 @@ class ServerFailure extends Failure {
         return l.error_api_quiz_unexpected_submit_response;
       case ApiErrorKey.quizSubmitFailed:
         return l.error_api_quiz_submit_failed;
+      // Zakat
+      case ApiErrorKey.zakatPricesUnavailable:
+        return l.error_api_zakat_prices_unavailable;
       // Favorites
       case ApiErrorKey.favoritesAyahsLoadFailed:
         return l.error_api_favorites_ayahs_load_failed;
@@ -254,6 +257,8 @@ class ServerFailure extends Failure {
         return l.error_api_mosque_register_invalid_siren;
       case ApiErrorKey.mosqueRegisterInvalidRna:
         return l.error_api_mosque_register_invalid_rna;
+      case ApiErrorKey.mosqueRegisterInvalidRegistrationNumber:
+        return l.error_api_mosque_register_invalid_registration_number;
       case ApiErrorKey.mosqueRegisterDuplicate:
         return l.error_api_mosque_register_duplicate;
       case ApiErrorKey.mosquePostLimitReached:
@@ -310,6 +315,103 @@ class ServerFailure extends Failure {
         return l.error_api_mosque_stripe_failed;
       case ApiErrorKey.mosqueDonationsNotVerified:
         return l.error_api_mosque_donations_not_verified;
+      // Premium (docs/v2_premium/03 §7.2)
+      case ApiErrorKey.purchasePending:
+        return l.error_api_purchase_pending;
+      case ApiErrorKey.alreadySubscribed:
+        return l.error_api_already_subscribed;
+      case ApiErrorKey.purchaseOwnedByOtherAccount:
+        return l.error_api_purchase_owned_by_other_account;
+      case ApiErrorKey.storeUnavailable:
+        return l.error_api_store_unavailable;
+      case ApiErrorKey.purchasesNotAllowed:
+        return l.error_api_purchases_not_allowed;
+      case ApiErrorKey.purchaseFailed:
+        return l.error_api_purchase_failed;
+      case ApiErrorKey.accountRequired:
+        return l.error_api_account_required;
+      case ApiErrorKey.storeSyncFailed:
+        return l.error_api_store_sync_failed;
+      case ApiErrorKey.premiumStatusLoadFailed:
+        return l.error_api_premium_status_load_failed;
+      case ApiErrorKey.offeringsLoadFailed:
+        return l.error_api_offerings_load_failed;
+      // Family (docs/v2_premium/05 §12)
+      case ApiErrorKey.inviteInvalid:
+        return l.error_api_invite_invalid;
+      case ApiErrorKey.inviteExpired:
+        return l.error_api_invite_expired;
+      case ApiErrorKey.familyFull:
+        return l.error_api_family_full;
+      case ApiErrorKey.familyInactive:
+        return l.error_api_family_inactive;
+      case ApiErrorKey.alreadyInFamily:
+        return l.error_api_already_in_family;
+      case ApiErrorKey.alreadyMember:
+        return l.error_api_already_member;
+      case ApiErrorKey.cannotJoinOwnFamily:
+        return l.error_api_cannot_join_own_family;
+      case ApiErrorKey.familyJoinLimit:
+        return l.error_api_family_join_limit;
+      case ApiErrorKey.tooManyAttempts:
+        return l.error_api_too_many_attempts;
+      case ApiErrorKey.tooManyInvites:
+        return l.error_api_too_many_invites;
+      case ApiErrorKey.notFamilyOwner:
+        return l.error_api_not_family_owner;
+      case ApiErrorKey.notFamilyMember:
+        return l.error_api_not_family_member;
+      case ApiErrorKey.ownerCannotLeave:
+        return l.error_api_owner_cannot_leave;
+      case ApiErrorKey.familyGoalLimit:
+        return l.error_api_family_goal_limit;
+      case ApiErrorKey.familyGoalDuplicate:
+        return l.error_api_family_goal_duplicate;
+      case ApiErrorKey.familyGoalInvalid:
+        return l.error_api_family_goal_invalid;
+      case ApiErrorKey.ramadanNotActive:
+        return l.error_api_ramadan_not_active;
+      case ApiErrorKey.familyInvalidName:
+        return l.error_api_family_invalid_name;
+      case ApiErrorKey.familyLoadFailed:
+        return l.error_api_family_load_failed;
+      case ApiErrorKey.familyActionFailed:
+        return l.error_api_family_action_failed;
+      // Dua Wall (Devis AD202610-12)
+      case ApiErrorKey.premiumRequired:
+        return l.error_api_premium_required;
+      case ApiErrorKey.duaDailyLimit:
+        return l.error_api_dua_daily_limit;
+      case ApiErrorKey.duaInvalidLength:
+        return l.error_api_dua_invalid_length;
+      case ApiErrorKey.duaNotFound:
+        return l.error_api_dua_not_found;
+      case ApiErrorKey.cannotAmeenOwnDua:
+        return l.error_api_cannot_ameen_own_dua;
+      case ApiErrorKey.cannotReportOwnDua:
+        return l.error_api_cannot_report_own_dua;
+      case ApiErrorKey.duaWallLoadFailed:
+        return l.error_api_dua_wall_load_failed;
+      case ApiErrorKey.duaWallActionFailed:
+        return l.error_api_dua_wall_action_failed;
+      // Quiz History (Devis AD202610-13)
+      case ApiErrorKey.qhDisabled:
+        return l.error_api_qh_disabled;
+      case ApiErrorKey.qhNotFound:
+        return l.error_api_qh_not_found;
+      case ApiErrorKey.qhLevelLocked:
+        return l.error_api_qh_level_locked;
+      case ApiErrorKey.qhNoEnergy:
+        return l.error_api_qh_no_energy;
+      case ApiErrorKey.qhAttemptClosed:
+        return l.error_api_qh_attempt_closed;
+      case ApiErrorKey.qhLoadFailed:
+        return l.error_api_qh_load_failed;
+      case ApiErrorKey.qhActionFailed:
+        return l.error_api_qh_action_failed;
+      // Legal acceptance (onboarding profile type)
+      case ApiErrorKey.legalAcceptFailed:
+        return l.error_api_legal_accept_failed;
     }
   }
 }

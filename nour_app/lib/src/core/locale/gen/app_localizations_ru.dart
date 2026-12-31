@@ -714,7 +714,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dashboard_start_dhikr => 'Начать зикр';
 
   @override
-  String get dashboard_quick_actions => 'Быстрые действия';
+  String get dashboard_quick_actions => 'Ежедневные быстрые действия';
+
+  @override
+  String get dashboard_quick_ayah => 'Аят';
+
+  @override
+  String get dashboard_quick_dua => 'Дуа';
+
+  @override
+  String get dashboard_quick_quiz => 'Викторина';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'Делитесь своими дуа и говорите «Амин» на дуа сообщества';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty => 'Поделитесь первым дуа сегодня';
 
   @override
   String get dashboard_next_prayer => 'Следующий намаз';
@@ -1452,6 +1468,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'Не удалось отправить викторину.';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'Не удалось получить текущие цены на золото и серебро.';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -2303,7 +2323,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mosque_register_siren => 'SIREN';
 
   @override
-  String get mosque_register_siren_invalid => 'SIREN должен состоять из 9 цифр';
+  String get mosque_register_siren_invalid =>
+      'Введите действительный SIREN (9 цифр)';
+
+  @override
+  String get mosque_register_registration_number =>
+      'Официальный регистрационный номер';
+
+  @override
+  String get mosque_register_registration_number_help =>
+      'Номер из свидетельства о регистрации, выданного органом, который зарегистрировал вашу мечеть или организацию.';
+
+  @override
+  String get mosque_register_registration_number_invalid =>
+      'Только латинские буквы, цифры, пробелы и . / - (от 3 до 50 символов)';
 
   @override
   String get mosque_register_cta => 'Подтвердить';
@@ -2394,6 +2427,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get error_api_mosque_register_invalid_siren =>
       'Номер SIREN недействителен.';
+
+  @override
+  String get error_api_mosque_register_invalid_registration_number =>
+      'Официальный регистрационный номер недействителен.';
 
   @override
   String get error_api_mosque_register_invalid_rna =>
@@ -2501,6 +2538,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get admin_mosque_duplicate_siren =>
       '⚠ Другая мечеть использует этот SIREN';
+
+  @override
+  String get admin_mosque_duplicate_registration =>
+      '⚠ Другая мечеть в этой стране использует этот регистрационный номер';
 
   @override
   String get admin_mosque_empty => 'Нет мечетей с таким статусом.';
@@ -4195,4 +4236,1607 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get error_api_mosque_donations_not_verified =>
       'Мечеть должна быть подтверждена, прежде чем настраивать пожертвования.';
+
+  @override
+  String get auth_connect_subtitle_premium =>
+      'Создайте бесплатный аккаунт, чтобы начать пробный период. Ваш прогресс сохранится.';
+
+  @override
+  String get auth_connect_subtitle_family =>
+      'Создайте бесплатный аккаунт, чтобы присоединиться к семье. Ваш прогресс сохранится.';
+
+  @override
+  String get common_close => 'Закрыть';
+
+  @override
+  String get deeplink_invite_invalid =>
+      'Эта ссылка-приглашение недействительна';
+
+  @override
+  String get error_api_purchase_pending =>
+      'Платёж ожидает подтверждения. Premium откроется, как только он будет подтверждён.';
+
+  @override
+  String get error_api_already_subscribed =>
+      'У вас уже есть эта подписка. Восстанавливаем покупку…';
+
+  @override
+  String get error_api_purchase_owned_by_other_account =>
+      'Эта покупка привязана к другому аккаунту Nour. Войдите в этот аккаунт.';
+
+  @override
+  String get error_api_store_unavailable =>
+      'Магазин сейчас недоступен. Попробуйте ещё раз.';
+
+  @override
+  String get error_api_purchases_not_allowed =>
+      'Покупки на этом устройстве отключены.';
+
+  @override
+  String get error_api_purchase_failed =>
+      'Не удалось завершить покупку. Деньги не списаны.';
+
+  @override
+  String get error_api_account_required => 'Сначала создайте аккаунт.';
+
+  @override
+  String get error_api_store_sync_failed =>
+      'Не удалось проверить вашу подписку. Попробуйте ещё раз.';
+
+  @override
+  String get error_api_premium_status_load_failed =>
+      'Не удалось загрузить статус Premium.';
+
+  @override
+  String get error_api_offerings_load_failed => 'Тарифы сейчас недоступны.';
+
+  @override
+  String get error_api_invite_invalid =>
+      'Этот код недействителен. Проверьте его и попробуйте ещё раз.';
+
+  @override
+  String get error_api_invite_expired =>
+      'Срок действия приглашения истёк. Попросите новый код.';
+
+  @override
+  String get error_api_family_full => 'В этой семье нет мест (5 человек).';
+
+  @override
+  String get error_api_family_inactive =>
+      'Этот Семейный пакет сейчас неактивен.';
+
+  @override
+  String get error_api_already_in_family =>
+      'Вы уже состоите в семье. Сначала выйдите из неё, чтобы присоединиться к другой.';
+
+  @override
+  String get error_api_already_member => 'Вы уже участник этой семьи.';
+
+  @override
+  String get error_api_cannot_join_own_family =>
+      'Это код вашей собственной семьи.';
+
+  @override
+  String get error_api_family_join_limit =>
+      'Эта семья достигла годового лимита новых участников.';
+
+  @override
+  String get error_api_too_many_attempts =>
+      'Слишком много попыток. Подождите несколько минут и попробуйте снова.';
+
+  @override
+  String get error_api_too_many_invites =>
+      'Сегодня отправлено слишком много приглашений. Попробуйте завтра.';
+
+  @override
+  String get error_api_not_family_owner =>
+      'Это может сделать только владелец семьи.';
+
+  @override
+  String get error_api_not_family_member => 'Вы не участник этой семьи.';
+
+  @override
+  String get error_api_owner_cannot_leave =>
+      'Как владелец, вы можете закрыть семью вместо того, чтобы выйти из неё.';
+
+  @override
+  String get error_api_family_goal_limit =>
+      'У вашей семьи уже 3 активные цели.';
+
+  @override
+  String get error_api_family_goal_duplicate => 'Эта цель уже идёт.';
+
+  @override
+  String get error_api_family_goal_invalid => 'Эта цель недоступна.';
+
+  @override
+  String get error_api_ramadan_not_active =>
+      'Цели Рамадана открываются во время Рамадана.';
+
+  @override
+  String get error_api_family_invalid_name =>
+      'Название семьи должно содержать не более 40 символов.';
+
+  @override
+  String get error_api_family_load_failed => 'Не удалось загрузить вашу семью.';
+
+  @override
+  String get error_api_family_action_failed =>
+      'Что-то пошло не так. Попробуйте ещё раз.';
+
+  @override
+  String get paywall_title_default => 'Ваша практика без ограничений.';
+
+  @override
+  String get paywall_subtitle_default =>
+      'Откройте Nour полностью и укрепляйте свой дин каждый день.';
+
+  @override
+  String get paywall_title_dua_wall => 'Поделитесь своим дуа с сообществом';
+
+  @override
+  String get paywall_subtitle_dua_wall =>
+      'Публикуйте свои дуа и получайте «Амин» от всего сообщества.';
+
+  @override
+  String get paywall_title_reciter => 'Откройте любимых чтецов';
+
+  @override
+  String get paywall_subtitle_reciter =>
+      'Слушайте Коран голосом, который трогает ваше сердце.';
+
+  @override
+  String get paywall_title_family => 'Nour Premium для всей семьи';
+
+  @override
+  String get paywall_subtitle_family =>
+      'До 5 человек, одна подписка и семейное пространство, чтобы расти вместе.';
+
+  @override
+  String get paywall_title_widget => 'Nour на главном экране';
+
+  @override
+  String get paywall_subtitle_widget =>
+      'Азкары и время намаза одним взглядом с виджетами Premium.';
+
+  @override
+  String get paywall_benefit_dua_wall => 'Стена дуа';
+
+  @override
+  String get paywall_benefit_dua_wall_desc =>
+      'Просите дуа и делайте дуа вместе с сообществом';
+
+  @override
+  String get paywall_benefit_reciters => 'Чтецы Premium';
+
+  @override
+  String get paywall_benefit_reciters_desc => 'Полная настройка аудио';
+
+  @override
+  String get paywall_benefit_widgets => 'Виджеты Premium';
+
+  @override
+  String get paywall_benefit_widgets_desc =>
+      'Азкары и намазы на главном экране';
+
+  @override
+  String get paywall_benefit_family => 'Семейный пакет';
+
+  @override
+  String get paywall_benefit_family_desc =>
+      'Делитесь Premium и прогрессом с 4 близкими';
+
+  @override
+  String get paywall_select_plan => 'Выберите тариф';
+
+  @override
+  String get paywall_select_plan_trial =>
+      'Выберите тариф для бесплатного пробного периода';
+
+  @override
+  String get paywall_offer_annual => 'Годовой';
+
+  @override
+  String get paywall_offer_monthly => 'Месячный';
+
+  @override
+  String get paywall_offer_family => 'Семейный';
+
+  @override
+  String get paywall_per_year => '/год';
+
+  @override
+  String get paywall_per_month => '/мес.';
+
+  @override
+  String get paywall_per_week => '/нед.';
+
+  @override
+  String get paywall_badge_best_value => 'Выгоднее всего';
+
+  @override
+  String paywall_badge_save(int percent) {
+    return 'Экономия $percent%';
+  }
+
+  @override
+  String paywall_badge_family_people(int count) {
+    return 'Участников: $count';
+  }
+
+  @override
+  String paywall_annual_per_month(String price) {
+    return 'Всего $price/мес. при оплате за год';
+  }
+
+  @override
+  String paywall_trial_then(int days, String price) {
+    return '$days дн. бесплатно, затем $price';
+  }
+
+  @override
+  String paywall_intro_then(String introPrice, String price) {
+    return '$introPrice за первый год, затем $price';
+  }
+
+  @override
+  String paywall_billed(String price) {
+    return 'Списание: $price';
+  }
+
+  @override
+  String paywall_cta_start_trial(int days) {
+    return 'Начать бесплатный период ($days дн.)';
+  }
+
+  @override
+  String get paywall_cta_continue => 'Продолжить';
+
+  @override
+  String get paywall_cancel_anytime => 'Отменить можно в любой момент.';
+
+  @override
+  String get paywall_trial_reminder =>
+      'Мы напомним вам за 2 дня до окончания пробного периода.';
+
+  @override
+  String get paywall_restore => 'Восстановить покупки';
+
+  @override
+  String get paywall_terms => 'Условия использования';
+
+  @override
+  String get paywall_privacy => 'Политика конфиденциальности';
+
+  @override
+  String get paywall_close => 'Закрыть';
+
+  @override
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price. Оплата списывается с вашего аккаунта $store. Подписка продлевается автоматически, если её не отменить как минимум за 24 часа до окончания текущего периода. Управлять подпиской или отменить её можно в любой момент в настройках аккаунта магазина.';
+  }
+
+  @override
+  String get paywall_activating => 'Активируем ваш Premium…';
+
+  @override
+  String get paywall_activation_delayed =>
+      'Покупка получена. Идёт активация, мы сообщим вам, как только всё будет готово.';
+
+  @override
+  String get paywall_offers_error =>
+      'Не удалось загрузить тарифы. Проверьте подключение и попробуйте ещё раз.';
+
+  @override
+  String paywall_restore_none(String store) {
+    return 'Для этого аккаунта $store не найдено активной подписки.';
+  }
+
+  @override
+  String paywall_leave_family_title(String owner) {
+    return 'Сначала выйти из семьи $owner?';
+  }
+
+  @override
+  String get paywall_leave_family_desc =>
+      'Можно состоять только в одной семье. Выйдите из текущей семьи, чтобы оформить свой Семейный пакет.';
+
+  @override
+  String get paywall_leave_family_cta => 'Выйти и продолжить';
+
+  @override
+  String get paywall_teaser_cta_trial => 'Открыть бесплатный пробный период';
+
+  @override
+  String get paywall_teaser_cta_plans => 'Тарифы Premium';
+
+  @override
+  String get paywall_teaser_dua_title => 'Поделитесь своим дуа с сообществом';
+
+  @override
+  String get paywall_teaser_dua_1 => 'Публикуйте одно дуа в день';
+
+  @override
+  String get paywall_teaser_dua_1_desc =>
+      'Делитесь ежедневным намерением с сообществом';
+
+  @override
+  String get paywall_teaser_dua_2 => 'Получайте уведомления «Амин»';
+
+  @override
+  String get paywall_teaser_dua_2_desc =>
+      'Узнавайте, когда другие делают дуа за вас';
+
+  @override
+  String get paywall_teaser_dua_3 => 'История ваших дуа';
+
+  @override
+  String get paywall_teaser_dua_3_desc =>
+      'Сохраняйте каждое дуа, которым вы поделились';
+
+  @override
+  String get paywall_teaser_reciter_title => 'Откройте любимых чтецов';
+
+  @override
+  String get paywall_teaser_reciter_1 => 'Голоса Premium';
+
+  @override
+  String get paywall_teaser_reciter_1_desc =>
+      'Более широкий выбор чтецов Корана';
+
+  @override
+  String get paywall_teaser_reciter_2 => 'Найдите любимый стиль';
+
+  @override
+  String get paywall_teaser_reciter_2_desc =>
+      'Выберите тон и ритм, которые вам ближе';
+
+  @override
+  String get paywall_teaser_reciter_3 => 'Прослушайте перед выбором';
+
+  @override
+  String get paywall_teaser_reciter_3_desc =>
+      'Сначала послушайте, затем выберите чтеца';
+
+  @override
+  String get premium_badge => 'Premium';
+
+  @override
+  String get premium_got_it => 'Понятно';
+
+  @override
+  String get premium_see_premium => 'Смотреть Premium';
+
+  @override
+  String get premium_get_premium => 'Оформить Premium';
+
+  @override
+  String get premium_coming_soon => 'Скоро';
+
+  @override
+  String get premium_coming_soon_desc =>
+      'Nour Premium совсем скоро будет доступен, иншаАллах.';
+
+  @override
+  String get premium_banner_title => 'Откройте Nour Premium';
+
+  @override
+  String get premium_banner_subtitle =>
+      'Стена дуа, чтецы Premium и семейное пространство для вашей ежедневной практики.';
+
+  @override
+  String get premium_banner_cta => 'Открыть Premium';
+
+  @override
+  String get premium_banner_dismiss => 'Скрыть пока';
+
+  @override
+  String get premium_billing_issue =>
+      'Проблема с оплатой: обновите способ оплаты, чтобы сохранить Premium.';
+
+  @override
+  String premium_ended_title(String owner) {
+    return 'Семейный пакет $owner завершён';
+  }
+
+  @override
+  String get premium_ended_desc =>
+      'Функции Premium приостановлены. Вы можете оформить свой Premium или выйти из семьи.';
+
+  @override
+  String premium_reciter_fallback(String reciter, String fallback) {
+    return '$reciter — чтец Premium. Вместо него воспроизводится $fallback.';
+  }
+
+  @override
+  String get premium_welcome_title_solo => 'Добро пожаловать в Nour Premium';
+
+  @override
+  String get premium_welcome_subtitle_solo =>
+      'Пусть Аллах благословит ваш путь и приумножит ваш аджр.';
+
+  @override
+  String get premium_welcome_subtitle_trial =>
+      'Ваш бесплатный пробный период начался. Пусть Аллах благословит ваш путь и приумножит ваш аджр.';
+
+  @override
+  String get premium_welcome_title_family =>
+      'Альхамдулиллах! Ваш семейный тариф активен';
+
+  @override
+  String get premium_welcome_subtitle_family =>
+      'Пригласите до 4 человек, чтобы разделить с ними Nour Premium.';
+
+  @override
+  String get premium_welcome_cta_explore => 'Альхамдулиллах';
+
+  @override
+  String get premium_welcome_cta_invite => 'Поделиться приглашением';
+
+  @override
+  String get premium_trial_reminder_title =>
+      'Бесплатный пробный период закончится через 2 дня';
+
+  @override
+  String get premium_trial_reminder_body =>
+      'Подписка начнётся после пробного периода. Управлять ею можно в любой момент в Настройках.';
+
+  @override
+  String get settings_subscription_title => 'Подписка';
+
+  @override
+  String get settings_subscription_free => 'Nour Free';
+
+  @override
+  String settings_subscription_renews_on(String date) {
+    return 'Продление $date';
+  }
+
+  @override
+  String settings_subscription_ends_on(String date) {
+    return 'Заканчивается $date';
+  }
+
+  @override
+  String settings_subscription_trial_ends(String date) {
+    return 'Пробный период заканчивается $date';
+  }
+
+  @override
+  String settings_subscription_family_source(String owner) {
+    return 'Входит в Семейный пакет $owner';
+  }
+
+  @override
+  String get settings_subscription_offline =>
+      'Офлайн: показан последний известный статус';
+
+  @override
+  String get settings_subscription_manage => 'Управлять подпиской';
+
+  @override
+  String get settings_subscription_update_payment => 'Обновить';
+
+  @override
+  String get settings_subscription_see_plans => 'Смотреть тарифы';
+
+  @override
+  String get settings_subscription_upgrade_family => 'Перейти на Семейный';
+
+  @override
+  String get settings_subscription_double_payment =>
+      'Вы также оплачиваете собственный Premium. Его можно отменить в настройках магазина; мы никогда не отменяем подписку за вас.';
+
+  @override
+  String settings_subscription_store_note(String store) {
+    return 'Подписки оплачиваются и управляются через ваш аккаунт $store.';
+  }
+
+  @override
+  String profile_delete_subscription_warning(String store) {
+    return 'Подписка $store не отменяется автоматически при удалении аккаунта.';
+  }
+
+  @override
+  String profile_delete_subscription_warning_family(String store) {
+    return 'Подписка $store не отменяется автоматически, а ваша семья будет закрыта для всех участников.';
+  }
+
+  @override
+  String get push_kind_family_updates => 'Новости семьи';
+
+  @override
+  String get push_kind_family_updates_hint =>
+      'Когда кто-то присоединяется к семье или выходит из неё';
+
+  @override
+  String get push_kind_family_goals => 'Семейные цели';
+
+  @override
+  String get push_kind_family_goals_hint =>
+      'Новые цели и этапы, пройденные вместе';
+
+  @override
+  String get family_my_family => 'Моя семья';
+
+  @override
+  String get family_you => 'Вы';
+
+  @override
+  String get family_member_fallback => 'Участник';
+
+  @override
+  String get family_owner_fallback => 'владелец';
+
+  @override
+  String get family_former_member => 'Бывший участник';
+
+  @override
+  String get family_role_owner => 'Владелец';
+
+  @override
+  String get family_seat_pending => 'Ожидание';
+
+  @override
+  String get family_seat_invite => 'Пригласить';
+
+  @override
+  String family_seats_used(int used, int total) {
+    return 'Участников: $used/$total';
+  }
+
+  @override
+  String get family_have_code => 'У меня есть код приглашения в семью';
+
+  @override
+  String get family_have_code_desc =>
+      'Введите полученный код. Мы откроем приглашение, как только ваш аккаунт будет готов.';
+
+  @override
+  String get family_join_with_code => 'Присоединиться к семье по коду';
+
+  @override
+  String get family_join_title => 'Присоединиться к семье';
+
+  @override
+  String get family_join_subtitle =>
+      'Введите 6-значный код, которым с вами поделились.';
+
+  @override
+  String get family_join_scan => 'Сканировать QR-код';
+
+  @override
+  String family_join_invites_you(String owner) {
+    return '$owner приглашает вас присоединиться';
+  }
+
+  @override
+  String get family_join_plan_name => 'Семейный тариф Nour Premium';
+
+  @override
+  String family_join_members_count(int count, int total) {
+    return 'Участников: $count/$total';
+  }
+
+  @override
+  String get family_join_unlock => 'Что вы получите';
+
+  @override
+  String get family_join_cta => 'Присоединиться к тарифу';
+
+  @override
+  String get family_join_other_code => 'Ввести другой код';
+
+  @override
+  String get family_join_leave_current => 'Выйти из текущей семьи';
+
+  @override
+  String get family_join_in_other_family =>
+      'Вы уже состоите в другой семье. Сначала выйдите из неё, чтобы присоединиться к этой.';
+
+  @override
+  String get family_join_already_member => 'Вы уже состоите в этой семье.';
+
+  @override
+  String get family_join_own_premium_warning =>
+      'Вы уже оплачиваете Premium. После вступления вы можете отменить свою подписку в настройках магазина.';
+
+  @override
+  String family_joined_title(String owner) {
+    return 'Добро пожаловать в семью $owner';
+  }
+
+  @override
+  String get family_joined_subtitle =>
+      'Premium теперь открыт для вас. Растите вместе, иншаАллах.';
+
+  @override
+  String get family_open_hub => 'Открыть мою семью';
+
+  @override
+  String get family_scan_title => 'Сканировать приглашение';
+
+  @override
+  String get family_scan_hint => 'Наведите камеру на семейный QR-код.';
+
+  @override
+  String get family_scan_invalid =>
+      'Этот QR-код не является приглашением в семью Nour.';
+
+  @override
+  String get family_scan_permission_denied =>
+      'Для сканирования нужен доступ к камере. Вы также можете ввести код вручную.';
+
+  @override
+  String get family_scan_unavailable =>
+      'Камера недоступна. Вместо этого вы можете ввести код.';
+
+  @override
+  String get family_scan_open_settings => 'Открыть настройки';
+
+  @override
+  String get family_invite_title => 'Пригласить в семью';
+
+  @override
+  String get family_invite_subtitle =>
+      'Поделитесь этим кодом. Он одноразовый и действует 48 часов.';
+
+  @override
+  String get family_invite_code_label => 'Код приглашения';
+
+  @override
+  String family_invite_valid_hours(int hours) {
+    return 'Действует $hours ч';
+  }
+
+  @override
+  String family_invite_valid_minutes(int minutes) {
+    return 'Действует $minutes мин';
+  }
+
+  @override
+  String get family_invite_expired_label => 'Истёк';
+
+  @override
+  String get family_invite_show_qr => 'Показать QR-код';
+
+  @override
+  String get family_invite_qr_label => 'QR-код приглашения';
+
+  @override
+  String get family_invite_share => 'Поделиться приглашением';
+
+  @override
+  String get family_invite_copy => 'Скопировать код';
+
+  @override
+  String get family_invite_copied => 'Код скопирован';
+
+  @override
+  String get family_invite_new_code => 'Новый код';
+
+  @override
+  String get family_invite_revoke => 'Отозвать';
+
+  @override
+  String get family_invite_cta => 'Пригласить';
+
+  @override
+  String family_invite_share_message(String code, String link) {
+    return 'Присоединяйтесь к моей семье в Nour 🌙 Код $code (действует 48 ч). $link';
+  }
+
+  @override
+  String get family_full_label => 'Мест в семье нет';
+
+  @override
+  String get family_pending_invites => 'Ожидающие приглашения';
+
+  @override
+  String get family_hub_owner_title => 'Ваша семья';
+
+  @override
+  String family_hub_member_title(String owner) {
+    return 'Семья $owner';
+  }
+
+  @override
+  String get family_progress_title => 'Прогресс за сегодня';
+
+  @override
+  String family_streak_days(int days) {
+    return '$days дн.';
+  }
+
+  @override
+  String get family_chip_dhikr => 'Зикр';
+
+  @override
+  String get family_chip_quick_action => 'Действие дня';
+
+  @override
+  String get family_ajr_today => 'аджр сегодня';
+
+  @override
+  String get family_stats_ajr_today => 'Аджр семьи сегодня';
+
+  @override
+  String get family_stats_active_today => 'Активны сегодня';
+
+  @override
+  String family_ajr_points(int ajr) {
+    return '$ajr аджр';
+  }
+
+  @override
+  String get family_leaderboard_title => 'Топ-5';
+
+  @override
+  String get family_period_week => 'Неделя';
+
+  @override
+  String get family_period_month => 'Месяц';
+
+  @override
+  String get family_period_all => 'Всё время';
+
+  @override
+  String get family_leaderboard_all_hint =>
+      '«Всё время» учитывает аджр, заработанный с момента вступления в эту семью.';
+
+  @override
+  String get family_leaderboard_empty =>
+      'За этот период аджра пока нет. Начните с сегодняшнего зикра.';
+
+  @override
+  String get family_goals_title => 'Семейные цели';
+
+  @override
+  String get family_goals_empty_owner =>
+      'Начните цель и двигайтесь вперёд вместе, каждое действие считается.';
+
+  @override
+  String get family_goals_empty_member =>
+      'Целей пока нет. Владелец семьи может начать одну.';
+
+  @override
+  String get family_goal_new => 'Новая цель';
+
+  @override
+  String get family_goal_create_title => 'Выберите семейную цель';
+
+  @override
+  String get family_goal_dhikr => 'Семейный зикр';
+
+  @override
+  String get family_goal_dhikr_desc => 'Считается каждый завершённый зикр';
+
+  @override
+  String get family_goal_quiz => 'Семейная викторина';
+
+  @override
+  String get family_goal_quiz_desc => 'Считается каждая сыгранная викторина';
+
+  @override
+  String get family_goal_daily_dua => 'Одно дуа в день';
+
+  @override
+  String get family_goal_daily_dua_desc => 'Каждый участник читает дуа дня';
+
+  @override
+  String get family_goal_quran => 'Чтение Корана';
+
+  @override
+  String get family_goal_quran_desc => 'Каждый участник читает аят дня';
+
+  @override
+  String get family_goal_ramadan => 'Рамадан вместе';
+
+  @override
+  String get family_goal_ramadan_desc => 'Каждый день серии во время Рамадана';
+
+  @override
+  String family_goal_target(int target, int days) {
+    return 'Цель: $target за $days дн.';
+  }
+
+  @override
+  String family_goal_target_ramadan(int target) {
+    return 'Цель: $target за Рамадан';
+  }
+
+  @override
+  String family_goal_progress(int progress, int target) {
+    return '$progress / $target';
+  }
+
+  @override
+  String family_goal_days_left(int days) {
+    return 'Осталось дней: $days';
+  }
+
+  @override
+  String get family_goal_last_day => 'Последний день';
+
+  @override
+  String get family_goal_completed => 'Выполнено, Альхамдулиллах';
+
+  @override
+  String get family_goal_cancel => 'Остановить цель';
+
+  @override
+  String get family_goal_cancel_confirm =>
+      'Остановить эту цель для всей семьи?';
+
+  @override
+  String get family_leave => 'Выйти из семьи';
+
+  @override
+  String family_leave_confirm_title(String owner) {
+    return 'Выйти из семьи $owner?';
+  }
+
+  @override
+  String get family_leave_confirm_desc =>
+      'Вы сразу потеряете Premium, входящий в Семейный пакет.';
+
+  @override
+  String get family_left_message => 'Вы вышли из семьи.';
+
+  @override
+  String get family_remove => 'Удалить';
+
+  @override
+  String family_remove_confirm_title(String name) {
+    return 'Удалить $name из семьи?';
+  }
+
+  @override
+  String get family_remove_confirm_desc =>
+      'Этот участник сразу потеряет Premium. Вы сможете пригласить кого-то другого.';
+
+  @override
+  String get family_dissolve => 'Закрыть семью';
+
+  @override
+  String get family_dissolve_confirm_title => 'Закрыть вашу семью?';
+
+  @override
+  String get family_dissolve_confirm_desc =>
+      'Все участники сразу потеряют Premium. Ваша собственная подписка не отменяется.';
+
+  @override
+  String get family_rename => 'Переименовать семью';
+
+  @override
+  String get family_rename_hint => 'напр. Семья Рахмани';
+
+  @override
+  String get family_renew => 'Продлить';
+
+  @override
+  String get family_owner_inactive =>
+      'Ваш Семейный пакет завершён. Продлите его, чтобы вернуть Premium своей семье.';
+
+  @override
+  String get family_offline_chip => 'Офлайн';
+
+  @override
+  String get family_discover_title => 'Семейный пакет Nour';
+
+  @override
+  String get family_discover_desc =>
+      'Одна подписка до 5 человек и личное пространство, чтобы видеть прогресс друг друга и вместе достигать целей.';
+
+  @override
+  String get family_discover_cta => 'Узнать о Семейном пакете';
+
+  @override
+  String get family_upgrade_note =>
+      'Переход заменит ваш текущий тариф; магазин вернёт средства за неиспользованную часть.';
+
+  @override
+  String get family_restart_title => 'Настройте свою семью';
+
+  @override
+  String get family_restart_desc =>
+      'Ваш Семейный пакет активен. Пригласите до 4 человек, чтобы разделить его.';
+
+  @override
+  String get dua_wall_title => 'Стена дуа';
+
+  @override
+  String get dua_wall_my_duas => 'Мои дуа';
+
+  @override
+  String get dua_wall_share_cta => 'Поделиться дуа';
+
+  @override
+  String get dua_wall_time_just_now => 'Только что';
+
+  @override
+  String dua_wall_time_minutes(int n) {
+    return '$n мин назад';
+  }
+
+  @override
+  String dua_wall_time_hours(int n) {
+    return '$n ч назад';
+  }
+
+  @override
+  String dua_wall_time_days(int n) {
+    return '$n дн назад';
+  }
+
+  @override
+  String get dua_wall_anonymous => 'Анонимно';
+
+  @override
+  String dua_wall_ameen_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count сказали Амин',
+      many: '$count сказали Амин',
+      few: '$count сказали Амин',
+      one: '$count сказал Амин',
+      zero: 'Пока нет Амин',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dua_wall_in_review => 'На проверке';
+
+  @override
+  String get dua_wall_edit => 'Изменить';
+
+  @override
+  String get dua_wall_delete => 'Удалить';
+
+  @override
+  String get dua_wall_offline_title => 'Вы офлайн';
+
+  @override
+  String get dua_wall_offline_subtitle =>
+      'Ваша стена дуа и Амин обновятся автоматически, когда вы снова будете в сети.';
+
+  @override
+  String get dua_wall_empty_title => 'На стене тихо';
+
+  @override
+  String get dua_wall_empty_subtitle =>
+      'Будьте первым, кто поделится мольбой сегодня. Другие смогут присоединиться словом Амин.';
+
+  @override
+  String get dua_wall_delete_confirm_title => 'Удалить эту дуа?';
+
+  @override
+  String get dua_wall_delete_confirm_desc =>
+      'Она будет удалена со стены вместе с Амин. Ваша дуа на сегодня останется использованной.';
+
+  @override
+  String get dua_wall_daily_limit_title => 'Вы уже поделились дуа сегодня';
+
+  @override
+  String get dua_wall_daily_limit_desc =>
+      'Можно делиться одной дуа в день. Возвращайтесь завтра, ин ша Аллах.';
+
+  @override
+  String get dua_wall_report_title => 'Пожаловаться на дуа';
+
+  @override
+  String get dua_wall_report_desc =>
+      'Расскажите, что не так. После двух жалоб дуа скрывается, пока наша команда её не проверит.';
+
+  @override
+  String get dua_wall_report_reason_inappropriate => 'Неуместное содержание';
+
+  @override
+  String get dua_wall_report_reason_offensive =>
+      'Оскорбительное или ненавистническое';
+
+  @override
+  String get dua_wall_report_reason_spam => 'Спам или реклама';
+
+  @override
+  String get dua_wall_report_reason_other => 'Другое';
+
+  @override
+  String get dua_wall_report_thanks =>
+      'Спасибо. Эта дуа больше не будет вам показываться.';
+
+  @override
+  String get dua_wall_say_ameen => 'Сказать Амин';
+
+  @override
+  String get dua_wall_ameen_done => 'Вы сказали Амин';
+
+  @override
+  String get dua_wall_end_title => 'Вы прочитали все дуа';
+
+  @override
+  String get dua_wall_end_subtitle =>
+      'Возвращайтесь позже или поделитесь своей';
+
+  @override
+  String get dua_wall_swipe_hint => 'Смахните к следующей';
+
+  @override
+  String get dua_wall_create_title => 'Создать дуа';
+
+  @override
+  String get dua_wall_edit_title => 'Изменить мою дуа';
+
+  @override
+  String get dua_wall_create_label =>
+      'Поделитесь дуа, чтобы другие сказали Амин';
+
+  @override
+  String get dua_wall_prefix => 'Пусть Аллах';
+
+  @override
+  String get dua_wall_post_as => 'Опубликовать как';
+
+  @override
+  String get dua_wall_post_as_profile => 'Мой профиль';
+
+  @override
+  String get dua_wall_post => 'Опубликовать';
+
+  @override
+  String get dua_wall_shared_title => 'Ваша дуа опубликована';
+
+  @override
+  String get dua_wall_shared_subtitle =>
+      'Теперь она на стене. Сообщество может присоединиться словом Амин.';
+
+  @override
+  String get dua_wall_back_home => 'Вернуться на главную';
+
+  @override
+  String get dua_wall_mine_empty_title => 'Вы ещё не делились дуа';
+
+  @override
+  String get dua_wall_mine_empty_subtitle =>
+      'Поделитесь первой дуа, и сообщество скажет Амин вместе с вами.';
+
+  @override
+  String get push_kind_dua_ameen => 'Амин на мои дуа';
+
+  @override
+  String get push_kind_dua_ameen_hint =>
+      'Когда кто-то говорит Амин на вашу дуа';
+
+  @override
+  String get admin_tab_dua_wall => 'Стена дуа';
+
+  @override
+  String get admin_dua_wall_section_review => 'На проверке';
+
+  @override
+  String get admin_dua_wall_section_reported => 'С жалобами';
+
+  @override
+  String get admin_dua_wall_section_removed => 'Удалённые';
+
+  @override
+  String get admin_dua_wall_empty => 'Нечего проверять';
+
+  @override
+  String admin_dua_wall_reports_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count жалобы',
+      many: '$count жалоб',
+      few: '$count жалобы',
+      one: '$count жалоба',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_dua_wall_resolved => 'решено';
+
+  @override
+  String get admin_dua_wall_restore => 'Вернуть на стену';
+
+  @override
+  String get admin_dua_wall_remove => 'Удалить';
+
+  @override
+  String get admin_dua_wall_restored => 'Дуа возвращена на стену';
+
+  @override
+  String get admin_dua_wall_removed => 'Дуа удалена';
+
+  @override
+  String get error_api_premium_required =>
+      'Эта функция доступна участникам Premium.';
+
+  @override
+  String get error_api_dua_daily_limit =>
+      'Вы уже поделились дуа сегодня. Возвращайтесь завтра.';
+
+  @override
+  String get error_api_dua_invalid_length =>
+      'Дуа должна содержать от 3 до 280 символов.';
+
+  @override
+  String get error_api_dua_not_found => 'Эта дуа больше недоступна.';
+
+  @override
+  String get error_api_cannot_ameen_own_dua =>
+      'Нельзя сказать Амин на свою дуа.';
+
+  @override
+  String get error_api_cannot_report_own_dua =>
+      'Нельзя пожаловаться на свою дуа.';
+
+  @override
+  String get error_api_dua_wall_load_failed =>
+      'Не удалось загрузить стену дуа. Попробуйте ещё раз.';
+
+  @override
+  String get error_api_dua_wall_action_failed =>
+      'Что-то пошло не так. Попробуйте ещё раз.';
+
+  @override
+  String get nav_play => 'Играть';
+
+  @override
+  String get qh_universes_title => 'Вселенные';
+
+  @override
+  String get qh_universes_subtitle =>
+      'Выберите вселенную и начните путешествие';
+
+  @override
+  String get quiz_picker_title => 'Выберите викторину';
+
+  @override
+  String get quiz_picker_subtitle => 'Узнайте сегодня что-то новое — по-своему';
+
+  @override
+  String get quiz_picker_daily_subtitle =>
+      '5 вопросов вашего уровня каждый день';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'Путешествие по историям пророков, уровень за уровнем';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'Обе викторины засчитываются в вашу ежедневную серию';
+
+  @override
+  String qh_universe_levels(int passed, int total) {
+    return 'Уровни: $passed/$total';
+  }
+
+  @override
+  String qh_universe_chapters(int count) {
+    return 'Главы: $count';
+  }
+
+  @override
+  String get qh_enter => 'Войти';
+
+  @override
+  String get qh_continue => 'Продолжить';
+
+  @override
+  String get qh_coming_soon => 'Скоро появятся новые вселенные';
+
+  @override
+  String get qh_offline =>
+      'Нет подключения. Проверьте соединение и попробуйте снова.';
+
+  @override
+  String qh_chapter(int number) {
+    return 'Глава $number';
+  }
+
+  @override
+  String qh_level(int number) {
+    return 'Уровень $number';
+  }
+
+  @override
+  String qh_question_of(int current, int total) {
+    return 'Вопрос $current/$total';
+  }
+
+  @override
+  String qh_begin_ajr(int ajr) {
+    return 'Начать · +$ajr Аджр';
+  }
+
+  @override
+  String qh_continue_ajr(int ajr) {
+    return 'Продолжить · +$ajr Аджр';
+  }
+
+  @override
+  String get qh_replay => 'Сыграть ещё';
+
+  @override
+  String qh_pass_hint(int ajr) {
+    return 'Наберите $ajr Аджр, чтобы открыть следующий уровень';
+  }
+
+  @override
+  String get qh_locked_hint =>
+      'Пройдите предыдущий уровень, чтобы открыть этот';
+
+  @override
+  String get qh_no_energy_title => 'Энергия закончилась';
+
+  @override
+  String get qh_no_energy_body =>
+      'Энергия восстанавливается сама. Возвращайтесь скоро, чтобы продолжить игру.';
+
+  @override
+  String qh_no_energy_next(String time) {
+    return 'Следующая энергия через $time';
+  }
+
+  @override
+  String get qh_energy_full => 'Энергия заполнена';
+
+  @override
+  String get qh_got_it => 'Понятно';
+
+  @override
+  String get qh_quit_title => 'Покинуть уровень?';
+
+  @override
+  String get qh_quit_body =>
+      'Ваши ответы сохранены. Можно продолжить позже, не тратя энергию.';
+
+  @override
+  String get qh_quit_confirm => 'Выйти';
+
+  @override
+  String get qh_quit_cancel => 'Продолжить игру';
+
+  @override
+  String get qh_listen => 'Слушать';
+
+  @override
+  String get qh_result_passed_title => 'Уровень пройден!';
+
+  @override
+  String get qh_result_failed_title => 'Почти получилось';
+
+  @override
+  String qh_result_failed_body(int ajr) {
+    return 'Чтобы пройти уровень, нужно $ajr Аджр. Попробуйте ещё раз!';
+  }
+
+  @override
+  String qh_result_correct(int correct, int total) {
+    return 'Правильных ответов: $correct/$total';
+  }
+
+  @override
+  String get qh_result_score => 'Счёт';
+
+  @override
+  String get qh_result_ajr_label => 'Получено Аджр';
+
+  @override
+  String get qh_result_no_new_ajr =>
+      'Побейте свой лучший результат, чтобы получить больше Аджр на этом уровне.';
+
+  @override
+  String get qh_back_to_map => 'Вернуться к карте';
+
+  @override
+  String get qh_chapter_completed => 'Глава пройдена!';
+
+  @override
+  String get error_api_qh_disabled => 'Quiz History сейчас недоступен.';
+
+  @override
+  String get error_api_qh_not_found => 'Этот уровень больше недоступен.';
+
+  @override
+  String get error_api_qh_level_locked =>
+      'Пройдите предыдущий уровень, чтобы открыть этот.';
+
+  @override
+  String get error_api_qh_no_energy =>
+      'Энергия закончилась. Она восстановится сама.';
+
+  @override
+  String get error_api_qh_attempt_closed =>
+      'Эта игра завершена. Начните уровень заново с карты.';
+
+  @override
+  String get error_api_qh_load_failed =>
+      'Не удалось загрузить карту. Попробуйте снова.';
+
+  @override
+  String get error_api_qh_action_failed =>
+      'Что-то пошло не так. Попробуйте снова.';
+
+  @override
+  String get paywall_title_quiz_history => 'Проживите истории пророков';
+
+  @override
+  String get paywall_subtitle_quiz_history =>
+      'Откройте все уровни Quiz History и продолжайте путешествие.';
+
+  @override
+  String get paywall_benefit_quiz_history => 'Quiz History';
+
+  @override
+  String get paywall_benefit_quiz_history_desc =>
+      'Все главы историй пророков, уровень за уровнем';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter — Premium-голос';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'Выберите его сейчас. В конце настройки вы сможете начать бесплатный пробный период на $days дн. Сегодня платить ничего не нужно.';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'Выберите его сейчас. Вы сможете открыть его в конце настройки. Сегодня платить ничего не нужно.';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return 'Выбрать $reciter';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'Оставить бесплатный голос';
+
+  @override
+  String get reciter_your_pick => 'Ваш выбор';
+
+  @override
+  String get paywall_title_onboarding => 'Ваш Nour готов';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'Слушайте $reciter с Nour Premium';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'Ваш путь настроен. Попробуйте Premium бесплатно и пользуйтесь всем Nour уже сегодня.';
+
+  @override
+  String get paywall_plan_title => 'Ваш путь';
+
+  @override
+  String get paywall_plan_voice => 'Ваш чтец';
+
+  @override
+  String get paywall_plan_goal => 'Ежедневная цель';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return '$minutes мин в день';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'Ваша мечеть';
+
+  @override
+  String get paywall_plan_in_trial => 'Входит в пробный период';
+
+  @override
+  String get paywall_timeline_today => 'Сегодня';
+
+  @override
+  String get paywall_timeline_today_desc => 'Полный доступ к Nour Premium';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'День $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'Мы пришлём напоминание';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'Начинается подписка. Отменить можно в любой момент до этого.';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'Мне исполнилось 15 лет (или у меня есть разрешение родителей), я принимаю $terms и прочитал(а) $privacy.';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'Я уполномочен(а) представлять эту мечеть. Я принимаю $terms, $mosqueTerms и $dpa, а также прочитал(а) $privacy.';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'Я даю явное согласие на обработку Nour данных о моей религиозной практике (зикр, чтение Корана, отслеживаемые мечети, пожертвования) для работы приложения (см. $privacy). Я могу отозвать это согласие в любое время.';
+  }
+
+  @override
+  String get legal_consent_required => 'Отметьте флажки, чтобы продолжить.';
+
+  @override
+  String get legal_link_terms => 'Условия использования';
+
+  @override
+  String get legal_link_privacy => 'Политику конфиденциальности';
+
+  @override
+  String get legal_link_mosque_terms => 'Условия для мечетей-партнёров';
+
+  @override
+  String get legal_link_dpa => 'Соглашение об обработке данных';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'Не удалось сохранить ваше согласие. Проверьте подключение и попробуйте снова.';
+
+  @override
+  String get profile_section_nour => 'Информация и правовые документы';
+
+  @override
+  String get profile_community_guidelines => 'Правила сообщества';
+
+  @override
+  String get profile_subscription_terms => 'Условия подписки';
+
+  @override
+  String get profile_donation_terms => 'Условия пожертвований';
+
+  @override
+  String get profile_subprocessors => 'Обработчики данных';
+
+  @override
+  String get profile_legal_notice => 'Правовая информация';
+
+  @override
+  String get profile_mosque_terms => 'Условия для мечетей-партнёров';
+
+  @override
+  String get profile_mosque_dpa => 'Соглашение об обработке данных';
+
+  @override
+  String get quran_player_play => 'Воспроизвести';
+
+  @override
+  String get quran_player_pause => 'Пауза';
+
+  @override
+  String get quran_player_next_ayah => 'Следующий аят';
+
+  @override
+  String get quran_player_previous_ayah => 'Предыдущий аят';
+
+  @override
+  String get quran_player_close => 'Закрыть плеер';
+
+  @override
+  String get quran_player_choose_surah => 'Выберите суру';
+
+  @override
+  String get quran_player_choose_reciter => 'Выберите чтеца';
+
+  @override
+  String get quran_player_play_surah => 'Слушать суру';
+
+  @override
+  String get quran_player_now_playing => 'Сейчас играет';
+
+  @override
+  String get quran_player_basmala => 'Басмала';
+
+  @override
+  String quran_player_ayah_of(int current, int total) {
+    return 'Аят $current из $total';
+  }
+
+  @override
+  String get quran_player_volume => 'Громкость';
+
+  @override
+  String get home_widget_unlock_title => 'Время намаза с одного взгляда';
+
+  @override
+  String get home_widget_unlock_cta => 'Открыть с Premium';
+
+  @override
+  String get home_widget_refresh_title => 'Время намаза нужно обновить';
+
+  @override
+  String get home_widget_refresh_cta => 'Открыть Nour';
+
+  @override
+  String get home_widget_ayah_title => 'Аят дня';
+
+  @override
+  String get home_widget_read_ayah => 'Прочитать аят дня';
+
+  @override
+  String get home_widget_tasbih_title => 'Тасбих дня';
+
+  @override
+  String home_widget_of_target(int n) {
+    return 'из $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'Ваша серия';
+
+  @override
+  String get home_widget_week_title => 'Эта неделя';
+
+  @override
+  String get home_widget_mashallah => 'Машаллах!';
+
+  @override
+  String get home_widget_relight => 'Зажгите пламя снова';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Дня подряд',
+      many: 'Дней подряд',
+      few: 'Дня подряд',
+      one: 'День подряд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title => 'Виджет нужно обновить';
+
+  @override
+  String get home_widget_add_one => 'Добавить один';
+
+  @override
+  String get home_widget_next_dhikr => 'Следующий зикр';
+
+  @override
+  String get home_widget_play_ayah => 'Слушать аят дня';
+
+  @override
+  String get home_widget_pause_ayah => 'Остановить аят дня';
+
+  @override
+  String get home_widget_audio_unavailable => 'Аудио недоступно без сети';
+
+  @override
+  String get home_widget_show_translation => 'Показать перевод';
+
+  @override
+  String get home_widget_show_transliteration => 'Показать транслитерацию';
+
+  @override
+  String get home_widget_day_done => 'выполнено';
+
+  @override
+  String get home_widget_day_missed => 'пропущено';
+
+  @override
+  String get home_widget_day_today => 'ещё не выполнено';
+
+  @override
+  String get home_widget_day_upcoming => 'впереди';
 }

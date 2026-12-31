@@ -118,7 +118,7 @@ class PushPresenter extends Presenter<PushState> {
     final logId = int.tryParse(data['logId']?.toString() ?? '');
     if (logId != null) unawaited(remote.markOpened(logId));
     final link = data['link']?.toString();
-    if (link != null && link.isNotEmpty) await deepLinks.open(link);
+    if (link != null && link.isNotEmpty) await deepLinks.openString(link, source: DeepLinkSource.push);
   }
 
   Future<bool> setPref(String kind, bool enabled) async {

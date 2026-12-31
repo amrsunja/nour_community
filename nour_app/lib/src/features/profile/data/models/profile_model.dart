@@ -14,7 +14,12 @@ class ProfileModel extends Equatable {
   bool onboardingCompleted;
   int lastOnboardingScreen;
   int dailyPracticeTime;
+
+  /// Capped at 7 by the server ("x/7" pill). The real length is [streakDays].
   final int currentStreak;
+
+  /// Full number of consecutive days, ending at [lastStreakDate].
+  final int streakDays;
   final DateTime? lastStreakDate;
   final int earnedAjrCount;
   final bool isAdmin;
@@ -23,6 +28,9 @@ class ProfileModel extends Equatable {
   final String? countryCode;
   /// Per-kind push toggles; a missing key means enabled.
   final Map<String, dynamic> pushPrefs;
+  /// Set server-side (fn_mark_onboarding_paywall_shown) — the end-of-
+  /// onboarding paywall is shown once in a lifetime (04 §4).
+  final DateTime? onboardingPaywallShownAt;
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
@@ -36,15 +44,17 @@ class ProfileModel extends Equatable {
     required this.lastOnboardingScreen,
     required this.dailyPracticeTime,
     required this.currentStreak,
+    int? streakDays,
     required this.lastStreakDate,
     required this.earnedAjrCount,
     required this.isAdmin,
     this.accountType = AccountType.user,
     this.countryCode,
     this.pushPrefs = const {},
+    this.onboardingPaywallShownAt,
     required this.createdAt,
     required this.updatedAt,
-  });
+  }) : streakDays = streakDays ?? currentStreak;
 
   bool get isMosqueAccount => accountType == AccountType.mosque;
 
@@ -60,12 +70,15 @@ class ProfileModel extends Equatable {
     lastOnboardingScreen: json['last_onboarding_screen'],
     dailyPracticeTime: json['daily_practice_time'],
     currentStreak: json['current_streak'],
+    // Absent on a server without the streak_days migration.
+    streakDays: json['streak_days'] as int?,
     lastStreakDate: DateTime.tryParse(json['last_streak_date'] ?? ''),
     earnedAjrCount: json['earned_ajr_count'],
     isAdmin: json['is_admin'] ?? false,
     accountType: AccountType.fromString(json['account_type'] as String?),
     countryCode: json['country_code'] as String?,
     pushPrefs: (json['push_prefs'] as Map?)?.cast<String, dynamic>() ?? const {},
+    onboardingPaywallShownAt: DateTime.tryParse(json['onboarding_paywall_shown_at'] as String? ?? ''),
     createdAt: DateTime.tryParse(json['created_at'] ?? ''),
     updatedAt: DateTime.tryParse(json['updated_at'] ?? ''),
   );
@@ -83,12 +96,14 @@ class ProfileModel extends Equatable {
     int? lastOnboardingScreen,
     int? dailyPracticeTime,
     int? currentStreak,
+    int? streakDays,
     DateTime? lastStreakDate,
     int? earnedAjrCount,
     bool? isAdmin,
     AccountType? accountType,
     String? countryCode,
     Map<String, dynamic>? pushPrefs,
+    DateTime? onboardingPaywallShownAt,
   }) {
     return ProfileModel(
       id: id,
@@ -100,12 +115,14 @@ class ProfileModel extends Equatable {
       lastOnboardingScreen: lastOnboardingScreen ?? this.lastOnboardingScreen,
       dailyPracticeTime: dailyPracticeTime ?? this.dailyPracticeTime,
       currentStreak: currentStreak ?? this.currentStreak,
+      streakDays: streakDays ?? this.streakDays,
       lastStreakDate: lastStreakDate ?? this.lastStreakDate,
       earnedAjrCount: earnedAjrCount ?? this.earnedAjrCount,
       isAdmin: isAdmin ?? this.isAdmin,
       accountType: accountType ?? this.accountType,
       countryCode: countryCode ?? this.countryCode,
       pushPrefs: pushPrefs ?? this.pushPrefs,
+      onboardingPaywallShownAt: onboardingPaywallShownAt ?? this.onboardingPaywallShownAt,
       createdAt: createdAt,
       updatedAt: updatedAt,
     );
@@ -122,12 +139,14 @@ class ProfileModel extends Equatable {
     lastOnboardingScreen,
     dailyPracticeTime,
     currentStreak,
+    streakDays,
     lastStreakDate,
     earnedAjrCount,
     isAdmin,
     accountType,
     countryCode,
     pushPrefs,
+    onboardingPaywallShownAt,
     createdAt,
     updatedAt,
   ];

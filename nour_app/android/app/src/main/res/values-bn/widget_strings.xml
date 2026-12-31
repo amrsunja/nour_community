@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home widget texts used before the app wrote its snapshot (same as the ARB files). -->
+<resources>
+    <string name="widget_next_prayer">পরবর্তী নামাজ</string>
+    <string name="widget_refresh_title">নামাজের সময় হালনাগাদ করা দরকার</string>
+    <string name="widget_refresh_cta">Nour খুলুন</string>
+    <string name="widget_unlock_title">এক নজরে নামাজের সময়</string>
+    <string name="widget_unlock_cta">Premium দিয়ে আনলক করুন</string>
+    <string name="widget_prayer_description">পরবর্তী নামাজ ও বাকি সময়।</string>
+    <string name="widget_ayah_title">আজকের আয়াত</string>
+    <string name="widget_read_ayah">আজকের আয়াত পড়ুন</string>
+    <string name="widget_tasbih_title">আজকের তাসবিহ</string>
+    <string name="widget_streak_title">আপনার ধারাবাহিকতা</string>
+    <string name="widget_week_title">এই সপ্তাহ</string>
+    <string name="widget_mashallah">মাশাআল্লাহ!</string>
+    <string name="widget_relight">আপনার শিখা আবার জ্বালান</string>
+    <string name="widget_refresh_other_title">এই উইজেটটি রিফ্রেশ করা দরকার</string>
+    <string name="widget_add_one">একটি যোগ করুন</string>
+    <string name="widget_next_dhikr">পরবর্তী জিকির</string>
+    <string name="widget_play_ayah">আজকের আয়াত শুনুন</string>
+    <string name="widget_pause_ayah">আজকের আয়াত থামান</string>
+    <string name="widget_audio_unavailable">অফলাইনে অডিও পাওয়া যায় না</string>
+    <string name="widget_show_translation">অনুবাদ দেখান</string>
+    <string name="widget_show_transliteration">প্রতিবর্ণীকরণ দেখান</string>
+    <string name="widget_day_done">সম্পন্ন</string>
+    <string name="widget_day_missed">বাদ পড়েছে</string>
+    <string name="widget_day_today">এখনও সম্পন্ন হয়নি</string>
+    <string name="widget_day_upcoming">আসন্ন</string>
+    <string name="widget_sunrise">সূর্যোদয়</string>
+    <string name="widget_jumua">জুমুআ</string>
+    <string name="widget_sample_fajr">ফজর</string>
+    <string name="widget_sample_dhuhr">যোহর</string>
+    <string name="widget_sample_asr">আসর</string>
+    <string name="widget_sample_maghrib">মাগরিব</string>
+    <string name="widget_sample_isha">এশা</string>
+    <string name="widget_sample_of_33">/ 33</string>
+    <string name="widget_sample_streak">টানা দিন</string>
+    <string name="widget_sample_ayah_reference">Ash-Sharh · 94:6</string>
+    <string name="widget_sample_ayah_text">নিশ্চয় কষ্টের সাথে স্বস্তি রয়েছে।</string>
+    <string name="widget_sample_dhikr_1">সুবহানাল্লাহ</string>
+    <string name="widget_sample_dhikr_2">আলহামদুলিল্লাহ</string>
+    <string name="widget_sample_dhikr_3">আল্লাহু আকবার</string>
+    <string name="widget_ayah_description">প্রতিদিন কুরআনের একটি আয়াত।</string>
+    <string name="widget_tasbih_description">হোম স্ক্রিন থেকেই যিকির গণনা করুন।</string>
+    <string name="widget_streak_description">আপনার ধারাবাহিকতা ও সপ্তাহের দিনগুলো।</string>
+</resources>

@@ -15,11 +15,16 @@ class DhikrState extends Equatable {
   /// Total ajr earned today per `dhikrId` (from `ajr_log`). Reset-safe.
   final Map<int, int> earnedAjrByDhikrId;
 
+  /// Local date of [progressByDhikrId]; null until it was loaded once. "No
+  /// progress" is then unknown, not 0.
+  final DateTime? progressDay;
+
   const DhikrState({
     this.isLoading = false,
     this.dhikrs = const [],
     this.progressByDhikrId = const {},
     this.earnedAjrByDhikrId = const {},
+    this.progressDay,
   });
 
   /// Dhikrs started today but not yet completed → "Continue dhikr" block.
@@ -50,14 +55,16 @@ class DhikrState extends Equatable {
     List<DhikrModel>? dhikrs,
     Map<int, DhikrProgressModel>? progressByDhikrId,
     Map<int, int>? earnedAjrByDhikrId,
+    DateTime? progressDay,
   }) => DhikrState(
     isLoading: isLoading ?? this.isLoading,
     dhikrs: dhikrs ?? this.dhikrs,
     progressByDhikrId: progressByDhikrId ?? this.progressByDhikrId,
     earnedAjrByDhikrId: earnedAjrByDhikrId ?? this.earnedAjrByDhikrId,
+    progressDay: progressDay ?? this.progressDay,
   );
 
   @override
   List<Object?> get props =>
-      [isLoading, dhikrs, progressByDhikrId, earnedAjrByDhikrId];
+      [isLoading, dhikrs, progressByDhikrId, earnedAjrByDhikrId, progressDay];
 }

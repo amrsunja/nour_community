@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 
@@ -45,7 +46,7 @@ class SayDuaSheet extends StatelessWidget {
                   arabic,
                   textAlign: TextAlign.center,
                   textDirection: TextDirection.rtl,
-                  style: theme.typo.inter.largeTitle.copyWith(color: UIColorsToken.white, height: 1.8),
+                  style: theme.typo.inter.largeTitle.copyWith(fontFamily: FontFamily.amiriQuran, color: UIColorsToken.white, height: 1.8),
                 ),
                 const SizedBox(height: 12),
                 Text(transliteration, textAlign: TextAlign.center, style: theme.typo.inter.caption.copyWith(color: UIColorsToken.textParagraph)),
