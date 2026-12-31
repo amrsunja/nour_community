@@ -184,6 +184,19 @@ class ProfilePresenter extends Presenter<ProfileState> {
     );
   }
 
+  /// Saves [name] only when the profile has none yet. Runs in the background
+  /// of a sign in, so a failure is logged, never shown.
+  Future<void> fillMissingName(String name) async {
+    final profile = state.profile;
+    if (profile == null || (profile.name?.trim().isNotEmpty ?? false)) return;
+    final response = await repo.updateName(name);
+
+    response.when(
+      (_) => state = state.copyWith(profile: state.profile?.copyWith(name: name)),
+      (error) => talker.warning('fillMissingName failed: $error'),
+    );
+  }
+
   /// Persists the user's [gender] to the Supabase profile.
   Future<bool> updateGender(GenderType gender) async {
     state = state.copyWith(isLoading: true);

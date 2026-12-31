@@ -44,6 +44,10 @@ class AuthRepo {
 
   String? currentEmail() => remoteDatasource.currentEmail();
 
+  String? currentAccountName() => remoteDatasource.currentAccountName();
+
+  bool isAppleAccount() => remoteDatasource.isAppleAccount();
+
   /// Returns `true` when an OTP was sent (existing account -> must verify),
   /// `false` when the email was linked instantly to the anonymous session.
   Future<SuccessOrError<bool>> startEmailAuth({required String email}) async {

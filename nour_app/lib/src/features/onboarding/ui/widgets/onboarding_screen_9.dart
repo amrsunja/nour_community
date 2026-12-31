@@ -5,6 +5,7 @@ import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/core/utils/enums/gender_type.dart';
+import 'package:nour/src/features/auth/ui/state_management/auth_provider.dart';
 import 'package:nour/src/features/premium/ui/state_management/onboarding_paywall_provider.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 
@@ -20,6 +21,18 @@ class OnboardingScreen9 extends HookConsumerWidget {
     final isLoading = ref.watch(
       profileProvider.select((s) => s.isLoading),
     );
+
+    // Never ask for what the connected account already gave us. With Sign in
+    // with Apple the name is never asked, even when Apple did not return it
+    // (it does so only once): App Review guideline 4. It stays editable in
+    // the account information page. Read once so the field can't vanish while
+    // the user is on the screen.
+    final askName = useMemoized(() {
+      final session = ref.read(authSessionProvider);
+      if (session.isAppleAccount) return false;
+      final hasName = profile?.name?.trim().isNotEmpty ?? false;
+      return session.isAnonymous || !hasName;
+    });
 
     final nameController = useTextEditingController(text: profile?.name ?? '');
     final selectedGender = useState<GenderType?>(profile?.gender);
@@ -78,18 +91,20 @@ class OnboardingScreen9 extends HookConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 36),
-                  UIAppearAnimation(
-                    delay: const Duration(milliseconds: 320),
-                    offsetY: 18,
-                    child: UIInputField(
-                      controller: nameController,
-                      labelText: l10n.onboarding_screen_9_name_label,
-                      hintText: l10n.onboarding_screen_9_name_hint,
-                      keyboardType: TextInputType.name,
-                      textInputAction: TextInputAction.done,
+                  if (askName) ...[
+                    UIAppearAnimation(
+                      delay: const Duration(milliseconds: 320),
+                      offsetY: 18,
+                      child: UIInputField(
+                        controller: nameController,
+                        labelText: '${l10n.onboarding_screen_9_name_label} · ${l10n.common_optional}',
+                        hintText: l10n.onboarding_screen_9_name_hint,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.done,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 28),
+                    const SizedBox(height: 28),
+                  ],
                   UIAppearAnimation(
                     delay: const Duration(milliseconds: 460),
                     offsetY: 18,
