@@ -258,6 +258,7 @@
   "dashboard_daily_dhikr_goal": "هدف الذكر اليومي",
   "dashboard_dhikr_goal_progress": "{current}/{goal}  ذكر في اليوم",
   "dashboard_start_dhikr": "ابدأ الذكر",
+  "dashboard_streak_message": "{count, plural, zero{سلسلتك: {count} يوم!} one{سلسلتك: يوم واحد!} two{سلسلتك: يومان متتاليان!} few{سلسلتك: {count} أيام متتالية!} many{سلسلتك: {count} يومًا متتاليًا!} other{سلسلتك: {count} يوم متتالٍ!}}",
   "dashboard_quick_actions": "الإجراءات اليومية السريعة",
   "dashboard_quick_ayah": "آية",
   "dashboard_quick_dua": "دعاء",

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/features/profile/data/models/profile_model.dart';
 import 'package:nour/src/features/profile/domain/streak_week.dart';
 
@@ -15,9 +16,50 @@ void main() {
       final last = DateTime.tryParse(c['lastCounted'] as String? ?? '');
       final days = c['days'] as int;
       expect(streakOn(today, days: days, lastCounted: last), c['streak']);
-      expect([for (final d in streakWeek(today, days: days, lastCounted: last)) d.name], c['week']);
+      // The native widgets have no `interrupted` day: it is `validated` there.
+      final week = streakWeek(today, days: days, lastCounted: last)
+          .map((d) => d == UIStreakDayState.interrupted ? UIStreakDayState.validated : d);
+      expect([for (final d in week) d.name], c['week']);
     });
   }
+
+  group('streakWeek with the completed days', () {
+    // Monday 2026-12-21 → Sunday 2026-12-27.
+    DateTime dec(int day) => DateTime(2026, 12, day, 13);
+    const completed = UIStreakDayState.validated;
+    const interrupted = UIStreakDayState.interrupted;
+    const missed = UIStreakDayState.missed;
+    const today = UIStreakDayState.actual;
+    const later = UIStreakDayState.upcoming;
+
+    test('completed, skipped, completed today', () {
+      expect(
+        streakWeek(dec(25), days: 1, lastCounted: dec(25), completedDays: [dec(23), dec(25)]),
+        [missed, missed, interrupted, missed, completed, later, later],
+      );
+    });
+
+    test('same week, today not completed yet', () {
+      expect(
+        streakWeek(dec(25), days: 1, lastCounted: dec(23), completedDays: [dec(23)]),
+        [missed, missed, interrupted, missed, today, later, later],
+      );
+    });
+
+    test('yesterday stays green until today is over', () {
+      expect(
+        streakWeek(dec(24), days: 1, lastCounted: dec(23), completedDays: [dec(23)]),
+        [missed, missed, completed, today, later, later, later],
+      );
+    });
+
+    test('only the last day before the skipped one is interrupted', () {
+      expect(
+        streakWeek(dec(27), days: 2, lastCounted: dec(27), completedDays: [for (final d in [21, 22, 23, 26, 27]) dec(d)]),
+        [completed, completed, interrupted, missed, missed, completed, completed],
+      );
+    });
+  });
 
   group('ProfileModel.streakDays', () {
     Map<String, dynamic> row(Map<String, dynamic> extra) => {

@@ -258,6 +258,7 @@
   "dashboard_daily_dhikr_goal": "দৈনিক যিকিরের লক্ষ্য",
   "dashboard_dhikr_goal_progress": "{current}/{goal}  যিকির প্রতিদিন",
   "dashboard_start_dhikr": "যিকির শুরু করুন",
+  "dashboard_streak_message": "{count, plural, other{টানা {count} দিন চলছে!}}",
   "dashboard_quick_actions": "দৈনিক দ্রুত অ্যাকশন",
   "dashboard_quick_ayah": "আয়াত",
   "dashboard_quick_dua": "দোয়া",

@@ -258,6 +258,7 @@
   "dashboard_daily_dhikr_goal": "Günlük Zikir Hedefi",
   "dashboard_dhikr_goal_progress": "{current}/{goal}  zikir / gün",
   "dashboard_start_dhikr": "Zikre başla",
+  "dashboard_streak_message": "{count, plural, other{{count} günlük seridesiniz!}}",
   "dashboard_quick_actions": "Günlük hızlı işlemler",
   "dashboard_quick_ayah": "Ayet",
   "dashboard_quick_dua": "Dua",

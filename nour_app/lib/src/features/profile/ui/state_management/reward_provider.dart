@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/material.dart' show DateUtils;
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/core/utils/state_management/presenter.dart';
@@ -11,7 +12,7 @@ import '../../data/reward_repo.dart';
 import 'reward_event.dart';
 import 'reward_state.dart';
 
-/// Coordinator that watches the user's realtime `daily_activity` row and emits
+/// Coordinator that watches the user's realtime `daily_activity` rows and emits
 /// a single event the first time each reward becomes due — once per day,
 /// claimed atomically server-side.
 final rewardProvider =
@@ -49,7 +50,7 @@ class RewardPresenter extends EventPresenter<RewardState, RewardEvent> {
   /// Streak is capped at 7 days by the backend.
   static const int maxStreakDay = 7;
 
-  StreamSubscription<DailyActivityModel?>? _sub;
+  StreamSubscription<List<DailyActivityModel>>? _sub;
 
   /// In-flight guards: a claim's `seen` flip only echoes back via realtime
   /// after a round-trip, so we mute re-evaluation until then to avoid double
@@ -60,13 +61,26 @@ class RewardPresenter extends EventPresenter<RewardState, RewardEvent> {
   /// Idempotent — safe to call on every `HomePage` mount.
   void init() {
     _sub?.cancel();
-    _sub = repo.watchTodayActivity().listen(
+    // The provider outlives a sign-out: drop the previous user's days.
+    state = const RewardState();
+    _sub = repo.watchActivity().listen(
       _onActivity,
       onError: (Object e) => talker.error('reward realtime: $e'),
     );
   }
 
-  void _onActivity(DailyActivityModel? activity) {
+  void _onActivity(List<DailyActivityModel> rows) {
+    state = state.copyWith(
+      completedDays: [
+        for (final row in rows)
+          if (row.streakCounted) row.activityDate,
+      ],
+    );
+
+    final now = DateTime.now();
+    final activity = rows
+        .where((row) => DateUtils.isSameDay(row.activityDate, now))
+        .firstOrNull;
     if (activity == null) return;
     state = state.copyWith(activity: activity);
     _maybeStreakReward(activity);

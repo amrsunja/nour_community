@@ -1460,6 +1460,12 @@ abstract class AppLocalizations {
   /// **'Start dhikr'**
   String get dashboard_start_dhikr;
 
+  /// Dashboard week row, shown when it is tapped. One short line between two icons.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You\'re on a 1-day streak!} other{You\'re on a {count}-day streak!}}'**
+  String dashboard_streak_message(int count);
+
   /// No description provided for @dashboard_quick_actions.
   ///
   /// In en, this message translates to:

@@ -731,6 +731,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dashboard_start_dhikr => 'Начать зикр';
 
   @override
+  String dashboard_streak_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ваша серия: $count дня!',
+      many: 'Ваша серия: $count дней!',
+      few: 'Ваша серия: $count дня!',
+      one: 'Ваша серия: $count день!',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dashboard_quick_actions => 'Ежедневные быстрые действия';
 
   @override

@@ -726,6 +726,17 @@ class AppLocalizationsNl extends AppLocalizations {
   String get dashboard_start_dhikr => 'Dhikr starten';
 
   @override
+  String dashboard_streak_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Je reeks: $count dagen op rij!',
+      one: 'Je reeks: 1 dag op rij!',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get dashboard_quick_actions => 'Dagelijkse snelle acties';
 
   @override

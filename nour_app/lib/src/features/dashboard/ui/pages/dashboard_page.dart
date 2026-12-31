@@ -20,6 +20,7 @@ import 'package:nour/src/features/premium/ui/widgets/premium_unlock_link.dart';
 import 'package:nour/src/features/auth/ui/state_management/auth_provider.dart';
 import 'package:nour/src/features/profile/domain/profile_display_name.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
+import 'package:nour/src/features/profile/ui/state_management/reward_provider.dart';
 import 'package:nour/src/features/quiz/ui/widgets/quiz_picker_sheet.dart';
 import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosques_provider.dart';
@@ -75,6 +76,14 @@ class DashboardPage extends HookConsumerWidget {
     final profile = ref.watch(profileProvider).profile;
     final streak = profile?.currentStreak ?? 0;
     final streakDays = profile?.streakDays ?? 0;
+    // 0 once broken, like the home-screen widget.
+    final activeStreak = streakOn(
+      DateTime.now(),
+      days: streakDays,
+      lastCounted: profile?.lastStreakDate,
+    );
+    final completedDays =
+        ref.watch(rewardProvider.select((s) => s.completedDays));
     final dhikrsCount = dhikrState.dhikrs
         .fold(0, (count, d) => count + dhikrState.currentCountOf(d.id));
     final dhikrGoal = 33;
@@ -172,13 +181,10 @@ class DashboardPage extends HookConsumerWidget {
                   DateTime.now(),
                   days: streakDays,
                   lastCounted: profile?.lastStreakDate,
+                  completedDays: completedDays,
                 ),
-                // 0 once broken, like the home-screen widget.
-                streakCount: streakOn(
-                  DateTime.now(),
-                  days: streakDays,
-                  lastCounted: profile?.lastStreakDate,
-                ),
+                streakCount: activeStreak,
+                message: l10n.dashboard_streak_message(activeStreak),
                 dayTags: [
                   l10n.common_monday_tag,
                   l10n.common_tuesday_tag,
