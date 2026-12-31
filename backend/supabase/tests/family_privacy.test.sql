@@ -113,7 +113,7 @@ select is((select count(*)::int from public.family_groups), 0, 'RLS: no direct r
 select is((select count(*)::int from public.family_members), 0, 'RLS: no direct read of family_members');
 select is((select count(*)::int from public.family_invites), 0, 'RLS: no direct read of family_invites (codes)');
 select is((select count(*)::int from public.family_goals), 0, 'RLS: no direct read of family_goals');
-select throws_ok('select count(*) from public.push_outbox', '42501', 'push_outbox is not readable by clients');
+select throws_ok('select count(*) from public.push_outbox', '42501', null, 'push_outbox is not readable by clients');
 select is((select count(*)::int from public.family_join_attempts), 0, 'RLS: no direct read of family_join_attempts');
 reset role;
 

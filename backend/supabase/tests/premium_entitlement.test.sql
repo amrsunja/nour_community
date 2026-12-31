@@ -176,22 +176,22 @@ select is(public.fn_current_user_is_premium(), true, 'fn_current_user_is_premium
 select is((select count(*)::int from public.subscriptions), 1, 'a user only sees their own subscription row');
 select is((select count(*)::int from public.user_entitlements), 1, 'a user only sees their own entitlement row');
 select is((select is_premium from public.fn_my_premium_status()), true, 'fn_my_premium_status() reflects the caller');
-select throws_ok($$select public.fn_is_premium('b0000000-0000-4000-8000-000000000002')$$, '42501',
+select throws_ok($$select public.fn_is_premium('b0000000-0000-4000-8000-000000000002')$$, '42501', null,
   'authenticated cannot execute fn_is_premium(uuid)');
 select throws_ok($$select public.fn_rc_apply_snapshot('b0000000-0000-4000-8000-000000000002',
-                    '{"premium_expires_at":"infinity"}'::jsonb, 'evt_hack', 'HACK')$$, '42501',
+                    '{"premium_expires_at":"infinity"}'::jsonb, 'evt_hack', 'HACK')$$, '42501', null,
   'authenticated cannot execute fn_rc_apply_snapshot');
 select throws_ok($$insert into public.subscriptions (user_id, premium_expires_at)
-                   values ('b0000000-0000-4000-8000-000000000002', 'infinity')$$, '42501',
+                   values ('b0000000-0000-4000-8000-000000000002', 'infinity')$$, '42501', null,
   'authenticated cannot insert into subscriptions');
 select throws_ok($$update public.subscriptions set premium_expires_at = 'infinity'
-                    where user_id = 'b0000000-0000-4000-8000-000000000001'$$, '42501',
+                    where user_id = 'b0000000-0000-4000-8000-000000000001'$$, '42501', null,
   'authenticated cannot update their own subscription');
 select throws_ok($$insert into public.user_entitlements (user_id, is_premium)
-                   values ('b0000000-0000-4000-8000-000000000003', true)$$, '42501',
+                   values ('b0000000-0000-4000-8000-000000000003', true)$$, '42501', null,
   'authenticated cannot insert into user_entitlements');
 select throws_ok($$update public.user_entitlements set is_premium = true
-                    where user_id = 'b0000000-0000-4000-8000-000000000001'$$, '42501',
+                    where user_id = 'b0000000-0000-4000-8000-000000000001'$$, '42501', null,
   'authenticated cannot update user_entitlements');
 
 reset role;
