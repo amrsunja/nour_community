@@ -177,3 +177,7 @@ verify_jwt = false
 # Zakat calculator Nisab (live gold/silver prices, cached). Caller JWT required.
 [functions.zakat-nisab]
 verify_jwt = true
+
+# Stops recurring donations of deleted accounts. Internal key, no Supabase JWT.
+[functions.cancel-orphan-subscriptions]
+verify_jwt = false

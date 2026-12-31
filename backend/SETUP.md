@@ -137,3 +137,33 @@ Deploy in this order (07 §5). Flags `premium_enabled` / `family_enabled` stay *
 Tests: `supabase test db` (pgTAP files in `supabase/tests/`), `deno test supabase/functions/_shared/`,
 and the concurrency script `supabase/tests/concurrency/family_join_race.ts` (usage in its header).
 Monitoring queries: `docs/v2_premium/ops_queries.sql`.
+
+## Account deletion for users with donations
+
+`delete_account()` keeps the accounting rows (`transactions`, `donation_subscriptions`, `payouts`) and the issued
+mosque receipts, with `user_id` / `created_by` set to null. A recurring donation left without a user is cancelled
+**immediately** in Stripe by `cancel-orphan-subscriptions`, called every 5 minutes by the
+`orphan-subscriptions-cancel` cron job while there is something to cancel. A failure is retried without limit.
+
+Deploy in this order. Once the migration is live, donors can delete their account, so the job must be ready to stop
+their recurring donations:
+
+1. The cancelling function (nothing calls it before the migration):
+   ```bash
+   supabase functions deploy cancel-orphan-subscriptions --no-verify-jwt
+   ```
+2. Check that `pg_cron` and `pg_net` are enabled and that the Vault secrets of §8.4 exist.
+3. `supabase db push`
+4. The functions that use the new columns or the shared invoice code:
+   ```bash
+   supabase functions deploy generate-mosque-receipt confirm-payment confirm-mosque-payment
+   supabase functions deploy stripe-webhook stripe-connect-webhook --no-verify-jwt
+   ```
+
+Monitoring: recurring donations of deleted accounts that are still running in Stripe. Rows disappear within about
+5 minutes. `orphan_cancel_attempts` above 1, or a row that stays with 0, needs a look (function logs, cron job):
+
+```sql
+select id, status, orphan_cancel_attempts, orphan_cancel_tried_at from public.donation_subscriptions
+ where user_id is null and status <> 'canceled' and stripe_subscription_id is not null;
+```
