@@ -116,15 +116,20 @@ class DuaWallMinePage extends ConsumerWidget {
       backgroundColor: UIColorsToken.bgPrimary,
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-              child: DuaWallHeader(title: l10n.dua_wall_my_duas, onBack: () => context.router.maybePop()),
-            ),
-            const SizedBox(height: 22),
-            Expanded(child: body),
-          ],
+        child: UIBackButtonOverlay(
+          onBack: () => context.router.maybePop(),
+          start: 16,
+          top: 10,
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                child: DuaWallHeader(title: l10n.dua_wall_my_duas),
+              ),
+              const SizedBox(height: 22),
+              Expanded(child: body),
+            ],
+          ),
         ),
       ),
     );

@@ -79,29 +79,33 @@ class DuaWallPage extends HookConsumerWidget {
       body: DuaWallBackground(
         child: SafeArea(
           bottom: false,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-                child: DuaWallHeader(
-                  title: l10n.dua_wall_title,
-                  onBack: () => context.router.maybePop(),
-                  trailing: [
-                    // No Figma slot: entry to "My duas" for authors.
-                    if (isPremium) ...[
-                      DuaWallIconButton(
-                        semanticLabel: l10n.dua_wall_my_duas,
-                        icon: const Icon(Icons.history_rounded, size: 22, color: UIColorsToken.yellow),
-                        onTap: nav.toDuaWallMine,
-                      ),
-                      const SizedBox(width: 16),
+          child: UIBackButtonOverlay(
+            onBack: () => context.router.maybePop(),
+            start: 16,
+            top: 10,
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                  child: DuaWallHeader(
+                    title: l10n.dua_wall_title,
+                    trailing: [
+                      // No Figma slot: entry to "My duas" for authors.
+                      if (isPremium) ...[
+                        DuaWallIconButton(
+                          semanticLabel: l10n.dua_wall_my_duas,
+                          icon: const Icon(Icons.history_rounded, size: 22, color: UIColorsToken.yellow),
+                          onTap: nav.toDuaWallMine,
+                        ),
+                        const SizedBox(width: 16),
+                      ],
+                      DuaWallIconButton(semanticLabel: l10n.dua_wall_share_cta, icon: duaWallPlusIcon(), onTap: onCreate),
                     ],
-                    DuaWallIconButton(semanticLabel: l10n.dua_wall_share_cta, icon: duaWallPlusIcon(), onTap: onCreate),
-                  ],
+                  ),
                 ),
-              ),
-              Expanded(child: content),
-            ],
+                Expanded(child: content),
+              ],
+            ),
           ),
         ),
       ),
