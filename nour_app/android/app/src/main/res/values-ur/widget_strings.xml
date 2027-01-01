@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home widget texts used before the app wrote its snapshot (same as the ARB files). -->
+<resources>
+    <string name="widget_next_prayer">اگلی نماز</string>
+    <string name="widget_refresh_title">نماز کے اوقات تازہ کرنے ہیں</string>
+    <string name="widget_refresh_cta">Nour کھولیں</string>
+    <string name="widget_unlock_title">نماز کے اوقات ایک نظر میں</string>
+    <string name="widget_unlock_cta">Premium سے کھولیں</string>
+    <string name="widget_prayer_description">اگلی نماز اور باقی وقت۔</string>
+    <string name="widget_ayah_title">آج کی آیت</string>
+    <string name="widget_read_ayah">آج کی آیت پڑھیں</string>
+    <string name="widget_tasbih_title">آج کی تسبیح</string>
+    <string name="widget_streak_title">آپ کا تسلسل</string>
+    <string name="widget_week_title">اس ہفتے</string>
+    <string name="widget_mashallah">ماشاء اللہ!</string>
+    <string name="widget_relight">اپنا شعلہ پھر سے روشن کریں</string>
+    <string name="widget_refresh_other_title">اس ویجیٹ کو تازہ کرنے کی ضرورت ہے</string>
+    <string name="widget_add_one">ایک شامل کریں</string>
+    <string name="widget_next_dhikr">اگلا ذکر</string>
+    <string name="widget_play_ayah">آج کی آیت سنیں</string>
+    <string name="widget_pause_ayah">آج کی آیت روکیں</string>
+    <string name="widget_audio_unavailable">آف لائن آڈیو دستیاب نہیں</string>
+    <string name="widget_show_translation">ترجمہ دکھائیں</string>
+    <string name="widget_show_transliteration">رومن تلفظ دکھائیں</string>
+    <string name="widget_day_done">مکمل</string>
+    <string name="widget_day_missed">چھوٹ گیا</string>
+    <string name="widget_day_today">ابھی مکمل نہیں</string>
+    <string name="widget_day_upcoming">آنے والا</string>
+    <string name="widget_sunrise">طلوعِ آفتاب</string>
+    <string name="widget_jumua">جمعہ</string>
+    <string name="widget_sample_fajr">فجر</string>
+    <string name="widget_sample_dhuhr">ظہر</string>
+    <string name="widget_sample_asr">عصر</string>
+    <string name="widget_sample_maghrib">مغرب</string>
+    <string name="widget_sample_isha">عشاء</string>
+    <string name="widget_sample_of_33">/ 33</string>
+    <string name="widget_sample_streak">مسلسل دن</string>
+    <string name="widget_sample_ayah_reference">Ash-Sharh · 94:6</string>
+    <string name="widget_sample_ayah_text">بے شک تنگی کے ساتھ فراخی بھی ہے</string>
+    <string name="widget_sample_dhikr_1">سبحان اللہ</string>
+    <string name="widget_sample_dhikr_2">الحمد للہ</string>
+    <string name="widget_sample_dhikr_3">اللہ اکبر</string>
+    <string name="widget_ayah_description">ہر روز قرآن کی ایک آیت۔</string>
+    <string name="widget_tasbih_description">ہوم اسکرین سے اپنا ذکر گنیں۔</string>
+    <string name="widget_streak_description">آپ کا تسلسل اور ہفتے کے دن۔</string>
+</resources>

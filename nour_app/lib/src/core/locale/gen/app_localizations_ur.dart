@@ -450,6 +450,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get auth_or_sign_up_with => 'یا اس کے ذریعے';
 
   @override
+  String get auth_sign_in_with_apple => 'Apple کے ساتھ سائن ان کریں';
+
+  @override
+  String get auth_sign_in_with_google => 'Google کے ساتھ سائن ان کریں';
+
+  @override
   String get auth_connect => 'منسلک کریں';
 
   @override
@@ -469,6 +475,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get profile_guest => 'مہمان';
+
+  @override
+  String get profile_my_account => 'میرا اکاؤنٹ';
 
   @override
   String get profile_connect_account => 'میرا اکاؤنٹ منسلک کریں';
@@ -698,6 +707,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get profile_delete_account_cancel => 'منسوخ کریں';
 
   @override
+  String get profile_delete_apple_notice =>
+      'Apple آپ سے تصدیق مانگے گا تاکہ ہم آپ کے Apple اکاؤنٹ تک Nour کی رسائی ختم کر سکیں۔ اگر آپ یہ مرحلہ چھوڑ دیں تب بھی آپ کا Nour اکاؤنٹ حذف ہو جائے گا۔';
+
+  @override
+  String get profile_delete_apple_manual =>
+      'اپنے Apple اکاؤنٹ سے Nour کو ہٹانے کے لیے account.apple.com پر جائیں اور ”Sign in with Apple“ کھولیں۔';
+
+  @override
   String get l10nDashboard =>
       '☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠ DASHBOARD ☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠☠';
 
@@ -713,7 +730,33 @@ class AppLocalizationsUr extends AppLocalizations {
   String get dashboard_start_dhikr => 'ذکر شروع کریں';
 
   @override
-  String get dashboard_quick_actions => 'فوری اقدامات';
+  String dashboard_streak_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آپ کا تسلسل: مسلسل $count دن!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashboard_quick_actions => 'روزانہ فوری اقدامات';
+
+  @override
+  String get dashboard_quick_ayah => 'آیت';
+
+  @override
+  String get dashboard_quick_dua => 'دعا';
+
+  @override
+  String get dashboard_quick_quiz => 'کوئز';
+
+  @override
+  String get dashboard_dua_wall_teaser =>
+      'اپنی دعائیں شیئر کریں اور کمیونٹی کی دعاؤں پر آمین کہیں';
+
+  @override
+  String get dashboard_dua_wall_teaser_empty => 'آج سب سے پہلے دعا شیئر کریں';
 
   @override
   String get dashboard_next_prayer => 'اگلی نماز';
@@ -1448,6 +1491,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get error_api_quiz_submit_failed => 'کوئز جمع نہیں ہو سکا۔';
+
+  @override
+  String get error_api_zakat_prices_unavailable =>
+      'سونے اور چاندی کی موجودہ قیمتیں حاصل نہیں ہو سکیں۔';
 
   @override
   String get error_api_favorites_ayahs_load_failed =>
@@ -2291,7 +2338,18 @@ class AppLocalizationsUr extends AppLocalizations {
   String get mosque_register_siren => 'SIREN';
 
   @override
-  String get mosque_register_siren_invalid => 'SIREN 9 ہندسوں کا ہونا چاہیے';
+  String get mosque_register_siren_invalid => 'درست SIREN درج کریں (9 ہندسے)';
+
+  @override
+  String get mosque_register_registration_number => 'سرکاری رجسٹریشن نمبر';
+
+  @override
+  String get mosque_register_registration_number_help =>
+      'وہ نمبر جو آپ کی مسجد یا تنظیم کو رجسٹر کرنے والے ادارے کے جاری کردہ رجسٹریشن سرٹیفکیٹ پر درج ہے۔';
+
+  @override
+  String get mosque_register_registration_number_invalid =>
+      'صرف لاطینی حروف، ہندسے، خالی جگہ اور . / - استعمال کریں (3 سے 50 حروف)';
 
   @override
   String get mosque_register_cta => 'تصدیق کریں';
@@ -2382,6 +2440,10 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get error_api_mosque_register_invalid_siren =>
       'SIREN نمبر درست نہیں ہے۔';
+
+  @override
+  String get error_api_mosque_register_invalid_registration_number =>
+      'سرکاری رجسٹریشن نمبر درست نہیں ہے۔';
 
   @override
   String get error_api_mosque_register_invalid_rna => 'RNA نمبر درست نہیں ہے۔';
@@ -2488,6 +2550,10 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get admin_mosque_duplicate_siren =>
       '⚠ ایک اور مسجد یہی SIREN استعمال کرتی ہے';
+
+  @override
+  String get admin_mosque_duplicate_registration =>
+      '⚠ اس ملک کی ایک اور مسجد یہی رجسٹریشن نمبر استعمال کرتی ہے';
 
   @override
   String get admin_mosque_empty => 'اس حالت میں کوئی مسجد نہیں۔';
@@ -4169,4 +4235,1593 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get error_api_mosque_donations_not_verified =>
       'عطیات سیٹ اپ کرنے سے پہلے آپ کی مسجد کی تصدیق ضروری ہے۔';
+
+  @override
+  String get auth_connect_subtitle_premium =>
+      'اپنا ٹرائل شروع کرنے کے لیے اپنا مفت اکاؤنٹ بنائیں۔ آپ کی پیش رفت آپ کے ساتھ محفوظ رہے گی۔';
+
+  @override
+  String get auth_connect_subtitle_family =>
+      'فیملی میں شامل ہونے کے لیے اپنا مفت اکاؤنٹ بنائیں۔ آپ کی پیش رفت آپ کے ساتھ محفوظ رہے گی۔';
+
+  @override
+  String get common_close => 'بند کریں';
+
+  @override
+  String get deeplink_invite_invalid => 'یہ دعوتی لنک درست نہیں ہے';
+
+  @override
+  String get error_api_purchase_pending =>
+      'ادائیگی منظوری کی منتظر ہے۔ تصدیق ہوتے ہی Premium کھل جائے گا۔';
+
+  @override
+  String get error_api_already_subscribed =>
+      'آپ کے پاس یہ سبسکرپشن پہلے سے موجود ہے۔ آپ کی خریداری بحال کی جا رہی ہے…';
+
+  @override
+  String get error_api_purchase_owned_by_other_account =>
+      'یہ خریداری کسی دوسرے Nour اکاؤنٹ سے منسلک ہے۔ اسی اکاؤنٹ سے سائن اِن کریں۔';
+
+  @override
+  String get error_api_store_unavailable =>
+      'اسٹور اس وقت دستیاب نہیں ہے۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get error_api_purchases_not_allowed =>
+      'اس ڈیوائس پر خریداریاں غیر فعال ہیں۔';
+
+  @override
+  String get error_api_purchase_failed =>
+      'خریداری مکمل نہیں ہو سکی۔ آپ سے کوئی رقم نہیں لی گئی۔';
+
+  @override
+  String get error_api_account_required => 'براہ کرم پہلے اکاؤنٹ بنائیں۔';
+
+  @override
+  String get error_api_store_sync_failed =>
+      'ہم آپ کی سبسکرپشن چیک نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get error_api_premium_status_load_failed =>
+      'ہم آپ کا Premium اسٹیٹس لوڈ نہیں کر سکے۔';
+
+  @override
+  String get error_api_offerings_load_failed => 'پلانز اس وقت دستیاب نہیں ہیں۔';
+
+  @override
+  String get error_api_invite_invalid =>
+      'یہ کوڈ درست نہیں ہے۔ اسے چیک کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get error_api_invite_expired =>
+      'اس دعوت کی میعاد ختم ہو چکی ہے۔ نیا کوڈ طلب کریں۔';
+
+  @override
+  String get error_api_family_full => 'یہ فیملی مکمل ہے (5 افراد)۔';
+
+  @override
+  String get error_api_family_inactive => 'یہ Family Pack اس وقت فعال نہیں ہے۔';
+
+  @override
+  String get error_api_already_in_family =>
+      'آپ پہلے سے ایک فیملی میں ہیں۔ دوسری فیملی میں شامل ہونے کے لیے پہلے اسے چھوڑیں۔';
+
+  @override
+  String get error_api_already_member => 'آپ پہلے سے اس فیملی کے رکن ہیں۔';
+
+  @override
+  String get error_api_cannot_join_own_family =>
+      'یہ آپ کی اپنی فیملی کا کوڈ ہے۔';
+
+  @override
+  String get error_api_family_join_limit =>
+      'یہ فیملی نئے اراکین کی سالانہ حد تک پہنچ چکی ہے۔';
+
+  @override
+  String get error_api_too_many_attempts =>
+      'بہت زیادہ کوششیں۔ براہ کرم چند منٹ انتظار کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get error_api_too_many_invites =>
+      'آج بہت زیادہ دعوتیں بھیجی گئیں۔ کل دوبارہ کوشش کریں۔';
+
+  @override
+  String get error_api_not_family_owner =>
+      'یہ کام صرف فیملی کا مالک کر سکتا ہے۔';
+
+  @override
+  String get error_api_not_family_member => 'آپ اس فیملی کے رکن نہیں ہیں۔';
+
+  @override
+  String get error_api_owner_cannot_leave =>
+      'مالک ہونے کی حیثیت سے آپ فیملی چھوڑنے کے بجائے اسے بند کر سکتے ہیں۔';
+
+  @override
+  String get error_api_family_goal_limit =>
+      'آپ کی فیملی کے پہلے سے 3 فعال اہداف ہیں۔';
+
+  @override
+  String get error_api_family_goal_duplicate => 'یہ ہدف پہلے سے جاری ہے۔';
+
+  @override
+  String get error_api_family_goal_invalid => 'یہ ہدف دستیاب نہیں ہے۔';
+
+  @override
+  String get error_api_ramadan_not_active =>
+      'رمضان کے اہداف رمضان کے دوران کھلتے ہیں۔';
+
+  @override
+  String get error_api_family_invalid_name =>
+      'فیملی کا نام 40 حروف یا اس سے کم ہونا چاہیے۔';
+
+  @override
+  String get error_api_family_load_failed => 'ہم آپ کی فیملی لوڈ نہیں کر سکے۔';
+
+  @override
+  String get error_api_family_action_failed =>
+      'کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get paywall_title_default => 'آپ کی عبادت، بغیر کسی حد کے۔';
+
+  @override
+  String get paywall_subtitle_default =>
+      'Nour کا مکمل تجربہ کھولیں اور ہر دن اپنے دین کو مزید گہرا کریں۔';
+
+  @override
+  String get paywall_title_dua_wall => 'اپنی دعا کمیونٹی کے ساتھ شیئر کریں';
+
+  @override
+  String get paywall_subtitle_dua_wall =>
+      'اپنی دعائیں پوسٹ کریں اور پوری کمیونٹی کی آمین پائیں۔';
+
+  @override
+  String get paywall_title_reciter => 'اپنے پسندیدہ قاری کھولیں';
+
+  @override
+  String get paywall_subtitle_reciter =>
+      'قرآن اس آواز میں سنیں جو آپ کے دل کو چھو لے۔';
+
+  @override
+  String get paywall_title_family => 'آپ کی پوری فیملی کے لیے Nour Premium';
+
+  @override
+  String get paywall_subtitle_family =>
+      '5 افراد تک، ایک سبسکرپشن، اور ساتھ مل کر آگے بڑھنے کے لیے ایک فیملی اسپیس۔';
+
+  @override
+  String get paywall_title_widget => 'آپ کی ہوم اسکرین پر Nour';
+
+  @override
+  String get paywall_subtitle_widget =>
+      'Premium ویجٹس کے ساتھ اذکار اور نماز کے اوقات ایک نظر میں۔';
+
+  @override
+  String get paywall_benefit_dua_wall => 'دعا وال';
+
+  @override
+  String get paywall_benefit_dua_wall_desc =>
+      'کمیونٹی کے ساتھ دعا مانگیں اور دعا کریں';
+
+  @override
+  String get paywall_benefit_reciters => 'Premium قاری';
+
+  @override
+  String get paywall_benefit_reciters_desc => 'آڈیو کی مکمل حسبِ ضرورت ترتیب';
+
+  @override
+  String get paywall_benefit_widgets => 'Premium ویجٹس';
+
+  @override
+  String get paywall_benefit_widgets_desc =>
+      'اذکار اور نمازیں آپ کی ہوم اسکرین پر';
+
+  @override
+  String get paywall_benefit_family => 'Family Pack';
+
+  @override
+  String get paywall_benefit_family_desc =>
+      'Premium اور پیش رفت 4 پیاروں تک کے ساتھ شیئر کریں';
+
+  @override
+  String get paywall_select_plan => 'اپنا پلان منتخب کریں';
+
+  @override
+  String get paywall_select_plan_trial =>
+      'اپنے مفت ٹرائل کے لیے پلان منتخب کریں';
+
+  @override
+  String get paywall_offer_annual => 'سالانہ';
+
+  @override
+  String get paywall_offer_monthly => 'ماہانہ';
+
+  @override
+  String get paywall_offer_family => 'فیملی';
+
+  @override
+  String get paywall_per_year => '/سال';
+
+  @override
+  String get paywall_per_month => '/ماہ';
+
+  @override
+  String get paywall_per_week => '/ہفتہ';
+
+  @override
+  String get paywall_badge_best_value => 'بہترین قیمت';
+
+  @override
+  String paywall_badge_save(int percent) {
+    return '$percent% بچائیں';
+  }
+
+  @override
+  String paywall_badge_family_people(int count) {
+    return '$count اراکین';
+  }
+
+  @override
+  String paywall_annual_per_month(String price) {
+    return 'صرف $price/ماہ، سالانہ بل';
+  }
+
+  @override
+  String paywall_trial_then(int days, String price) {
+    return '$days دن مفت، پھر $price';
+  }
+
+  @override
+  String paywall_intro_then(String introPrice, String price) {
+    return 'پہلے سال $introPrice، پھر $price';
+  }
+
+  @override
+  String paywall_billed(String price) {
+    return 'بل: $price';
+  }
+
+  @override
+  String paywall_cta_start_trial(int days) {
+    return 'میرا $days دن کا مفت ٹرائل شروع کریں';
+  }
+
+  @override
+  String get paywall_cta_continue => 'جاری رکھیں';
+
+  @override
+  String get paywall_cancel_anytime => 'کسی بھی وقت منسوخ کریں۔';
+
+  @override
+  String get paywall_trial_reminder =>
+      'ہم آپ کا ٹرائل ختم ہونے سے 2 دن پہلے آپ کو یاد دلائیں گے۔';
+
+  @override
+  String get paywall_restore => 'خریداریاں بحال کریں';
+
+  @override
+  String get paywall_terms => 'شرائطِ استعمال';
+
+  @override
+  String get paywall_privacy => 'رازداری کی پالیسی';
+
+  @override
+  String get paywall_close => 'بند کریں';
+
+  @override
+  String paywall_legal_autorenew(String name, String price, String store) {
+    return '$name: $price۔ ادائیگی آپ کے $store اکاؤنٹ سے وصول کی جاتی ہے۔ سبسکرپشن خودکار طور پر تجدید ہوتی ہے، جب تک کہ اسے موجودہ مدت کے اختتام سے کم از کم 24 گھنٹے پہلے منسوخ نہ کیا جائے۔ آپ اسے کسی بھی وقت اپنے اسٹور اکاؤنٹ کی ترتیبات میں منظم یا منسوخ کر سکتے ہیں۔';
+  }
+
+  @override
+  String get paywall_activating => 'آپ کا Premium فعال کیا جا رہا ہے…';
+
+  @override
+  String get paywall_activation_delayed =>
+      'خریداری موصول ہو گئی۔ فعال کرنے کا عمل جاری ہے، تیار ہوتے ہی ہم آپ کو مطلع کریں گے۔';
+
+  @override
+  String get paywall_offers_error =>
+      'پلانز لوڈ نہیں ہو سکے۔ اپنا کنکشن چیک کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String paywall_restore_none(String store) {
+    return 'اس $store اکاؤنٹ کے لیے کوئی فعال سبسکرپشن نہیں ملی۔';
+  }
+
+  @override
+  String paywall_leave_family_title(String owner) {
+    return 'پہلے $owner کی فیملی چھوڑیں؟';
+  }
+
+  @override
+  String get paywall_leave_family_desc =>
+      'آپ صرف ایک فیملی میں رہ سکتے ہیں۔ اپنا Family Pack شروع کرنے کے لیے اپنی موجودہ فیملی چھوڑیں۔';
+
+  @override
+  String get paywall_leave_family_cta => 'چھوڑیں اور جاری رکھیں';
+
+  @override
+  String get paywall_teaser_cta_trial => 'میرا مفت ٹرائل کھولیں';
+
+  @override
+  String get paywall_teaser_cta_plans => 'Premium پلانز دیکھیں';
+
+  @override
+  String get paywall_teaser_dua_title => 'اپنی دعا کمیونٹی کے ساتھ شیئر کریں';
+
+  @override
+  String get paywall_teaser_dua_1 => 'روزانہ ایک دعا پوسٹ کریں';
+
+  @override
+  String get paywall_teaser_dua_1_desc =>
+      'کمیونٹی کے ساتھ روزانہ کی ایک نیت شیئر کریں';
+
+  @override
+  String get paywall_teaser_dua_2 => 'آمین کی اطلاعات پائیں';
+
+  @override
+  String get paywall_teaser_dua_2_desc =>
+      'جب دوسرے آپ کے لیے دعا کریں تو اطلاع پائیں';
+
+  @override
+  String get paywall_teaser_dua_3 => 'اپنی دعاؤں کی ہسٹری دیکھیں';
+
+  @override
+  String get paywall_teaser_dua_3_desc =>
+      'اپنی شیئر کی گئی ہر دعا کا ریکارڈ رکھیں';
+
+  @override
+  String get paywall_teaser_reciter_title => 'اپنے پسندیدہ قاری کھولیں';
+
+  @override
+  String get paywall_teaser_reciter_1 => 'Premium آوازیں';
+
+  @override
+  String get paywall_teaser_reciter_1_desc =>
+      'قرآن کے قاریوں کا وسیع تر انتخاب دریافت کریں';
+
+  @override
+  String get paywall_teaser_reciter_2 => 'اپنا پسندیدہ انداز تلاش کریں';
+
+  @override
+  String get paywall_teaser_reciter_2_desc =>
+      'اپنی پسند کا لہجہ اور ردھم منتخب کریں';
+
+  @override
+  String get paywall_teaser_reciter_3 => 'منتخب کرنے سے پہلے سنیں';
+
+  @override
+  String get paywall_teaser_reciter_3_desc =>
+      'پہلے سنیں، پھر اپنا قاری منتخب کریں';
+
+  @override
+  String get premium_badge => 'Premium';
+
+  @override
+  String get premium_got_it => 'سمجھ گیا';
+
+  @override
+  String get premium_see_premium => 'Premium دیکھیں';
+
+  @override
+  String get premium_get_premium => 'Premium حاصل کریں';
+
+  @override
+  String get premium_coming_soon => 'جلد آ رہا ہے';
+
+  @override
+  String get premium_coming_soon_desc =>
+      'Nour Premium ان شاء اللہ بہت جلد دستیاب ہوگا۔';
+
+  @override
+  String get premium_banner_title => 'Nour Premium کھولیں';
+
+  @override
+  String get premium_banner_subtitle =>
+      'دعا وال، Premium قاری اور آپ کی روزانہ عبادت کے لیے ایک فیملی اسپیس۔';
+
+  @override
+  String get premium_banner_cta => 'Premium کھولیں';
+
+  @override
+  String get premium_banner_dismiss => 'ابھی چھپائیں';
+
+  @override
+  String get premium_billing_issue =>
+      'بلنگ کا مسئلہ: Premium برقرار رکھنے کے لیے اپنا ادائیگی کا طریقہ اپ ڈیٹ کریں۔';
+
+  @override
+  String premium_ended_title(String owner) {
+    return '$owner کا Family Pack ختم ہو گیا ہے';
+  }
+
+  @override
+  String get premium_ended_desc =>
+      'Premium فیچرز عارضی طور پر رکے ہوئے ہیں۔ آپ اپنا Premium لے سکتے ہیں یا فیملی چھوڑ سکتے ہیں۔';
+
+  @override
+  String premium_reciter_fallback(String reciter, String fallback) {
+    return '$reciter ایک Premium قاری ہیں۔ اس کے بجائے $fallback کی آواز میں چلایا جا رہا ہے۔';
+  }
+
+  @override
+  String get premium_welcome_title_solo => 'Nour Premium میں خوش آمدید';
+
+  @override
+  String get premium_welcome_subtitle_solo =>
+      'اللہ آپ کے سفر میں برکت دے اور آپ کا اجر کئی گنا بڑھائے۔';
+
+  @override
+  String get premium_welcome_subtitle_trial =>
+      'آپ کا مفت ٹرائل شروع ہو گیا ہے۔ اللہ آپ کے سفر میں برکت دے اور آپ کا اجر کئی گنا بڑھائے۔';
+
+  @override
+  String get premium_welcome_title_family =>
+      'الحمد للہ! آپ کا فیملی پلان فعال ہے';
+
+  @override
+  String get premium_welcome_subtitle_family =>
+      'اپنا Nour Premium شیئر کرنے کے لیے 4 افراد تک کو مدعو کریں۔';
+
+  @override
+  String get premium_welcome_cta_explore => 'الحمد للہ';
+
+  @override
+  String get premium_welcome_cta_invite => 'دعوتی لنک شیئر کریں';
+
+  @override
+  String get premium_trial_reminder_title =>
+      'آپ کا مفت ٹرائل 2 دن میں ختم ہو رہا ہے';
+
+  @override
+  String get premium_trial_reminder_body =>
+      'ٹرائل کے بعد آپ کی سبسکرپشن شروع ہو جائے گی۔ اسے کسی بھی وقت ترتیبات میں منظم کریں۔';
+
+  @override
+  String get settings_subscription_title => 'سبسکرپشن';
+
+  @override
+  String get settings_subscription_free => 'Nour مفت';
+
+  @override
+  String settings_subscription_renews_on(String date) {
+    return '$date کو تجدید ہوگی';
+  }
+
+  @override
+  String settings_subscription_ends_on(String date) {
+    return '$date کو ختم ہوگی';
+  }
+
+  @override
+  String settings_subscription_trial_ends(String date) {
+    return 'مفت ٹرائل $date کو ختم ہوگا';
+  }
+
+  @override
+  String settings_subscription_family_source(String owner) {
+    return '$owner کے Family Pack میں شامل';
+  }
+
+  @override
+  String get settings_subscription_offline =>
+      'آف لائن: آپ کا آخری معلوم اسٹیٹس دکھایا جا رہا ہے';
+
+  @override
+  String get settings_subscription_manage => 'سبسکرپشن منظم کریں';
+
+  @override
+  String get settings_subscription_update_payment => 'اپ ڈیٹ کریں';
+
+  @override
+  String get settings_subscription_see_plans => 'پلانز دیکھیں';
+
+  @override
+  String get settings_subscription_upgrade_family => 'فیملی پر اپ گریڈ کریں';
+
+  @override
+  String get settings_subscription_double_payment =>
+      'آپ اپنے ذاتی Premium کی ادائیگی بھی کر رہے ہیں۔ آپ اسے اپنے اسٹور کی ترتیبات میں منسوخ کر سکتے ہیں؛ ہم اسے کبھی آپ کی جگہ منسوخ نہیں کرتے۔';
+
+  @override
+  String settings_subscription_store_note(String store) {
+    return 'سبسکرپشنز کا بل اور انتظام آپ کے $store اکاؤنٹ کے ذریعے ہوتا ہے۔';
+  }
+
+  @override
+  String profile_delete_subscription_warning(String store) {
+    return 'اکاؤنٹ حذف کرنے پر آپ کی $store سبسکرپشن خودکار طور پر منسوخ نہیں ہوتی۔';
+  }
+
+  @override
+  String profile_delete_subscription_warning_family(String store) {
+    return 'آپ کی $store سبسکرپشن خودکار طور پر منسوخ نہیں ہوتی، اور آپ کی فیملی تمام اراکین کے لیے بند ہو جائے گی۔';
+  }
+
+  @override
+  String get push_kind_family_updates => 'فیملی اپ ڈیٹس';
+
+  @override
+  String get push_kind_family_updates_hint =>
+      'جب کوئی آپ کی فیملی میں شامل ہو یا اسے چھوڑے';
+
+  @override
+  String get push_kind_family_goals => 'فیملی اہداف';
+
+  @override
+  String get push_kind_family_goals_hint =>
+      'نئے اہداف اور مل کر حاصل کیے گئے سنگِ میل';
+
+  @override
+  String get family_my_family => 'میری فیملی';
+
+  @override
+  String get family_you => 'آپ';
+
+  @override
+  String get family_member_fallback => 'رکن';
+
+  @override
+  String get family_owner_fallback => 'مالک';
+
+  @override
+  String get family_former_member => 'سابق رکن';
+
+  @override
+  String get family_role_owner => 'مالک';
+
+  @override
+  String get family_seat_pending => 'زیرِ التوا';
+
+  @override
+  String get family_seat_invite => 'مدعو کریں';
+
+  @override
+  String family_seats_used(int used, int total) {
+    return '$used/$total اراکین';
+  }
+
+  @override
+  String get family_have_code => 'میرے پاس فیملی دعوتی کوڈ ہے';
+
+  @override
+  String get family_have_code_desc =>
+      'موصول شدہ کوڈ درج کریں۔ آپ کا اکاؤنٹ تیار ہوتے ہی ہم دعوت کھول دیں گے۔';
+
+  @override
+  String get family_join_with_code => 'کوڈ کے ذریعے فیملی میں شامل ہوں';
+
+  @override
+  String get family_join_title => 'فیملی میں شامل ہوں';
+
+  @override
+  String get family_join_subtitle =>
+      'آپ کے ساتھ شیئر کیا گیا 6 حروف کا کوڈ درج کریں۔';
+
+  @override
+  String get family_join_scan => 'QR کوڈ اسکین کریں';
+
+  @override
+  String family_join_invites_you(String owner) {
+    return '$owner آپ کو شامل ہونے کی دعوت دیتے ہیں';
+  }
+
+  @override
+  String get family_join_plan_name => 'Nour Premium فیملی پلان';
+
+  @override
+  String family_join_members_count(int count, int total) {
+    return '$count/$total اراکین';
+  }
+
+  @override
+  String get family_join_unlock => 'آپ کو کیا ملے گا';
+
+  @override
+  String get family_join_cta => 'پلان میں شامل ہوں';
+
+  @override
+  String get family_join_other_code => 'دوسرا کوڈ استعمال کریں';
+
+  @override
+  String get family_join_leave_current => 'میری موجودہ فیملی چھوڑیں';
+
+  @override
+  String get family_join_in_other_family =>
+      'آپ پہلے سے کسی اور فیملی میں ہیں۔ اس فیملی میں شامل ہونے کے لیے پہلے اسے چھوڑیں۔';
+
+  @override
+  String get family_join_already_member => 'آپ پہلے سے اس فیملی کا حصہ ہیں۔';
+
+  @override
+  String get family_join_own_premium_warning =>
+      'آپ پہلے سے Premium کی ادائیگی کر رہے ہیں۔ شامل ہونے کے بعد آپ اپنی سبسکرپشن اپنے اسٹور کی ترتیبات میں منسوخ کر سکتے ہیں۔';
+
+  @override
+  String family_joined_title(String owner) {
+    return '$owner کی فیملی میں خوش آمدید';
+  }
+
+  @override
+  String get family_joined_subtitle =>
+      'اب آپ کے لیے Premium کھل گیا ہے۔ ان شاء اللہ مل کر آگے بڑھیں۔';
+
+  @override
+  String get family_open_hub => 'میری فیملی کھولیں';
+
+  @override
+  String get family_scan_title => 'دعوت اسکین کریں';
+
+  @override
+  String get family_scan_hint => 'اپنا کیمرہ فیملی QR کوڈ کی طرف کریں۔';
+
+  @override
+  String get family_scan_invalid => 'یہ QR کوڈ Nour فیملی کی دعوت نہیں ہے۔';
+
+  @override
+  String get family_scan_permission_denied =>
+      'اسکین کرنے کے لیے کیمرے تک رسائی درکار ہے۔ آپ کوڈ ٹائپ بھی کر سکتے ہیں۔';
+
+  @override
+  String get family_scan_unavailable =>
+      'کیمرہ دستیاب نہیں ہے۔ اس کے بجائے آپ کوڈ ٹائپ کر سکتے ہیں۔';
+
+  @override
+  String get family_scan_open_settings => 'ترتیبات کھولیں';
+
+  @override
+  String get family_invite_title => 'اپنی فیملی میں مدعو کریں';
+
+  @override
+  String get family_invite_subtitle =>
+      'یہ کوڈ شیئر کریں۔ یہ ایک بار کام کرتا ہے اور 48 گھنٹے تک درست ہے۔';
+
+  @override
+  String get family_invite_code_label => 'دعوتی کوڈ';
+
+  @override
+  String family_invite_valid_hours(int hours) {
+    return '$hours گھنٹے تک درست';
+  }
+
+  @override
+  String family_invite_valid_minutes(int minutes) {
+    return '$minutes منٹ تک درست';
+  }
+
+  @override
+  String get family_invite_expired_label => 'میعاد ختم';
+
+  @override
+  String get family_invite_show_qr => 'QR کوڈ دکھائیں';
+
+  @override
+  String get family_invite_qr_label => 'دعوتی QR کوڈ';
+
+  @override
+  String get family_invite_share => 'دعوتی لنک شیئر کریں';
+
+  @override
+  String get family_invite_copy => 'کوڈ کاپی کریں';
+
+  @override
+  String get family_invite_copied => 'کوڈ کاپی ہو گیا';
+
+  @override
+  String get family_invite_new_code => 'نیا کوڈ';
+
+  @override
+  String get family_invite_revoke => 'منسوخ کریں';
+
+  @override
+  String get family_invite_cta => 'کسی کو مدعو کریں';
+
+  @override
+  String family_invite_share_message(String code, String link) {
+    return 'Nour پر میری فیملی میں شامل ہوں 🌙 کوڈ $code استعمال کریں (48 گھنٹے تک درست)۔ $link';
+  }
+
+  @override
+  String get family_full_label => 'فیملی مکمل ہے';
+
+  @override
+  String get family_pending_invites => 'زیرِ التوا دعوتیں';
+
+  @override
+  String get family_hub_owner_title => 'آپ کی فیملی';
+
+  @override
+  String family_hub_member_title(String owner) {
+    return '$owner کی فیملی';
+  }
+
+  @override
+  String get family_progress_title => 'آج کی پیش رفت';
+
+  @override
+  String family_streak_days(int days) {
+    return '$days دن';
+  }
+
+  @override
+  String get family_chip_dhikr => 'ذکر';
+
+  @override
+  String get family_chip_quick_action => 'روزانہ کا عمل';
+
+  @override
+  String get family_ajr_today => 'آج کا اجر';
+
+  @override
+  String get family_stats_ajr_today => 'آج خاندان کا اجر';
+
+  @override
+  String get family_stats_active_today => 'آج فعال';
+
+  @override
+  String family_ajr_points(int ajr) {
+    return '$ajr اجر';
+  }
+
+  @override
+  String get family_leaderboard_title => 'ٹاپ 5';
+
+  @override
+  String get family_period_week => 'ہفتہ';
+
+  @override
+  String get family_period_month => 'مہینہ';
+
+  @override
+  String get family_period_all => 'اب تک';
+
+  @override
+  String get family_leaderboard_all_hint =>
+      '«اب تک» میں اس فیملی میں شامل ہونے کے بعد سے کمایا گیا اجر شمار ہوتا ہے۔';
+
+  @override
+  String get family_leaderboard_empty =>
+      'اس مدت میں ابھی کوئی اجر نہیں۔ آج کے ذکر سے آغاز کریں۔';
+
+  @override
+  String get family_goals_title => 'فیملی اہداف';
+
+  @override
+  String get family_goals_empty_owner =>
+      'ایک ہدف شروع کریں اور مل کر آگے بڑھیں، ہر عمل شمار ہوتا ہے۔';
+
+  @override
+  String get family_goals_empty_member =>
+      'ابھی کوئی ہدف نہیں۔ آپ کی فیملی کا مالک ایک ہدف شروع کر سکتا ہے۔';
+
+  @override
+  String get family_goal_new => 'نیا ہدف';
+
+  @override
+  String get family_goal_create_title => 'فیملی ہدف منتخب کریں';
+
+  @override
+  String get family_goal_dhikr => 'فیملی ذکر';
+
+  @override
+  String get family_goal_dhikr_desc => 'ہر مکمل ذکر شمار ہوتا ہے';
+
+  @override
+  String get family_goal_quiz => 'فیملی کوئز';
+
+  @override
+  String get family_goal_quiz_desc => 'کھیلا گیا ہر کوئز شمار ہوتا ہے';
+
+  @override
+  String get family_goal_daily_dua => 'روزانہ ایک دعا';
+
+  @override
+  String get family_goal_daily_dua_desc => 'ہر رکن آج کی دعا پڑھے';
+
+  @override
+  String get family_goal_quran => 'قرآن کی تلاوت';
+
+  @override
+  String get family_goal_quran_desc => 'ہر رکن آج کی آیت پڑھے';
+
+  @override
+  String get family_goal_ramadan => 'رمضان ساتھ مل کر';
+
+  @override
+  String get family_goal_ramadan_desc => 'رمضان کے دوران سلسلے کا ہر دن';
+
+  @override
+  String family_goal_target(int target, int days) {
+    return 'ہدف: $days دن میں $target';
+  }
+
+  @override
+  String family_goal_target_ramadan(int target) {
+    return 'ہدف: رمضان کے دوران $target';
+  }
+
+  @override
+  String family_goal_progress(int progress, int target) {
+    return '$progress / $target';
+  }
+
+  @override
+  String family_goal_days_left(int days) {
+    return '$days دن باقی';
+  }
+
+  @override
+  String get family_goal_last_day => 'آخری دن';
+
+  @override
+  String get family_goal_completed => 'مکمل، الحمد للہ';
+
+  @override
+  String get family_goal_cancel => 'یہ ہدف روکیں';
+
+  @override
+  String get family_goal_cancel_confirm => 'پوری فیملی کے لیے یہ ہدف روکیں؟';
+
+  @override
+  String get family_leave => 'فیملی چھوڑیں';
+
+  @override
+  String family_leave_confirm_title(String owner) {
+    return '$owner کی فیملی چھوڑیں؟';
+  }
+
+  @override
+  String get family_leave_confirm_desc =>
+      'Family Pack میں شامل Premium آپ سے فوراً ختم ہو جائے گا۔';
+
+  @override
+  String get family_left_message => 'آپ نے فیملی چھوڑ دی۔';
+
+  @override
+  String get family_remove => 'ہٹائیں';
+
+  @override
+  String family_remove_confirm_title(String name) {
+    return '$name کو فیملی سے ہٹائیں؟';
+  }
+
+  @override
+  String get family_remove_confirm_desc =>
+      'ان کا Premium فوراً ختم ہو جائے گا۔ آپ کسی اور کو مدعو کر سکتے ہیں۔';
+
+  @override
+  String get family_dissolve => 'فیملی بند کریں';
+
+  @override
+  String get family_dissolve_confirm_title => 'اپنی فیملی بند کریں؟';
+
+  @override
+  String get family_dissolve_confirm_desc =>
+      'تمام اراکین کا Premium فوراً ختم ہو جائے گا۔ آپ کی اپنی سبسکرپشن منسوخ نہیں ہوگی۔';
+
+  @override
+  String get family_rename => 'فیملی کا نام تبدیل کریں';
+
+  @override
+  String get family_rename_hint => 'مثلاً رحمانی خاندان';
+
+  @override
+  String get family_renew => 'تجدید کریں';
+
+  @override
+  String get family_owner_inactive =>
+      'آپ کا Family Pack ختم ہو گیا ہے۔ اپنی فیملی کے لیے Premium بحال کرنے کے لیے تجدید کریں۔';
+
+  @override
+  String get family_offline_chip => 'آف لائن';
+
+  @override
+  String get family_discover_title => 'Nour Family Pack';
+
+  @override
+  String get family_discover_desc =>
+      '5 افراد تک کے لیے ایک سبسکرپشن، اور ایک دوسرے کی پیش رفت دیکھنے اور مل کر اہداف حاصل کرنے کے لیے ایک نجی اسپیس۔';
+
+  @override
+  String get family_discover_cta => 'Family Pack دریافت کریں';
+
+  @override
+  String get family_upgrade_note =>
+      'اپ گریڈ آپ کے موجودہ پلان کی جگہ لے لیتا ہے؛ اسٹور غیر استعمال شدہ حصہ واپس کر دیتا ہے۔';
+
+  @override
+  String get family_restart_title => 'اپنی فیملی سیٹ اپ کریں';
+
+  @override
+  String get family_restart_desc =>
+      'آپ کا Family Pack فعال ہے۔ اسے شیئر کرنے کے لیے 4 افراد تک کو مدعو کریں۔';
+
+  @override
+  String get dua_wall_title => 'دعا کی دیوار';
+
+  @override
+  String get dua_wall_my_duas => 'میری دعائیں';
+
+  @override
+  String get dua_wall_share_cta => 'دعا شیئر کریں';
+
+  @override
+  String get dua_wall_time_just_now => 'ابھی ابھی';
+
+  @override
+  String dua_wall_time_minutes(int n) {
+    return '$n منٹ پہلے';
+  }
+
+  @override
+  String dua_wall_time_hours(int n) {
+    return '$n گھنٹے پہلے';
+  }
+
+  @override
+  String dua_wall_time_days(int n) {
+    return '$n دن پہلے';
+  }
+
+  @override
+  String get dua_wall_anonymous => 'گمنام';
+
+  @override
+  String dua_wall_ameen_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نے آمین کہا',
+      one: '1 نے آمین کہا',
+      zero: 'ابھی کوئی آمین نہیں',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dua_wall_in_review => 'زیرِ جائزہ';
+
+  @override
+  String get dua_wall_edit => 'ترمیم';
+
+  @override
+  String get dua_wall_delete => 'حذف کریں';
+
+  @override
+  String get dua_wall_offline_title => 'آپ آف لائن ہیں';
+
+  @override
+  String get dua_wall_offline_subtitle =>
+      'آن لائن واپس آتے ہی آپ کی دعا کی دیوار اور آمین خود بخود اپ ڈیٹ ہو جائیں گے۔';
+
+  @override
+  String get dua_wall_empty_title => 'دیوار خاموش ہے';
+
+  @override
+  String get dua_wall_empty_subtitle =>
+      'آج سب سے پہلے دعا شیئر کریں۔ دوسرے آمین کہہ کر شامل ہو سکیں گے۔';
+
+  @override
+  String get dua_wall_delete_confirm_title => 'یہ دعا حذف کریں؟';
+
+  @override
+  String get dua_wall_delete_confirm_desc =>
+      'یہ اپنے آمین سمیت دیوار سے ہٹا دی جائے گی۔ آج کی آپ کی دعا استعمال شدہ رہے گی۔';
+
+  @override
+  String get dua_wall_daily_limit_title => 'آپ نے آج کی دعا شیئر کر دی';
+
+  @override
+  String get dua_wall_daily_limit_desc =>
+      'آپ روزانہ ایک دعا شیئر کر سکتے ہیں۔ کل دوبارہ آئیں، ان شاء اللہ۔';
+
+  @override
+  String get dua_wall_report_title => 'اس دعا کی رپورٹ کریں';
+
+  @override
+  String get dua_wall_report_desc =>
+      'ہمیں بتائیں کیا مسئلہ ہے۔ دو رپورٹس کے بعد دعا چھپا دی جاتی ہے جب تک ہماری ٹیم اس کا جائزہ نہ لے۔';
+
+  @override
+  String get dua_wall_report_reason_inappropriate => 'نامناسب مواد';
+
+  @override
+  String get dua_wall_report_reason_offensive => 'توہین آمیز یا نفرت انگیز';
+
+  @override
+  String get dua_wall_report_reason_spam => 'اسپام یا اشتہار';
+
+  @override
+  String get dua_wall_report_reason_other => 'کچھ اور';
+
+  @override
+  String get dua_wall_report_thanks =>
+      'شکریہ۔ یہ دعا اب آپ کو نہیں دکھائی جائے گی۔';
+
+  @override
+  String get dua_wall_say_ameen => 'آمین کہیں';
+
+  @override
+  String get dua_wall_ameen_done => 'آپ نے آمین کہا';
+
+  @override
+  String get dua_wall_end_title => 'آپ نے تمام دعائیں پڑھ لیں';
+
+  @override
+  String get dua_wall_end_subtitle => 'بعد میں آئیں، یا اپنی دعا شیئر کریں';
+
+  @override
+  String get dua_wall_swipe_hint => 'اگلی کے لیے سوائپ کریں';
+
+  @override
+  String get dua_wall_create_title => 'دعا بنائیں';
+
+  @override
+  String get dua_wall_edit_title => 'میری دعا میں ترمیم';
+
+  @override
+  String get dua_wall_create_label => 'دعا شیئر کریں تاکہ دوسرے آمین کہیں';
+
+  @override
+  String get dua_wall_prefix => 'یا اللہ';
+
+  @override
+  String get dua_wall_post_as => 'بطور شائع کریں';
+
+  @override
+  String get dua_wall_post_as_profile => 'میری پروفائل';
+
+  @override
+  String get dua_wall_post => 'شائع کریں';
+
+  @override
+  String get dua_wall_shared_title => 'آپ کی دعا شیئر ہو گئی';
+
+  @override
+  String get dua_wall_shared_subtitle =>
+      'یہ اب دیوار پر ہے۔ کمیونٹی آمین کہہ کر شامل ہو سکتی ہے۔';
+
+  @override
+  String get dua_wall_back_home => 'ہوم پر واپس جائیں';
+
+  @override
+  String get dua_wall_mine_empty_title => 'ابھی کوئی دعا شیئر نہیں کی';
+
+  @override
+  String get dua_wall_mine_empty_subtitle =>
+      'اپنی پہلی دعا شیئر کریں اور کمیونٹی آمین کہہ کر شامل ہو گی۔';
+
+  @override
+  String get push_kind_dua_ameen => 'میری دعاؤں پر آمین';
+
+  @override
+  String get push_kind_dua_ameen_hint =>
+      'جب کوئی آپ کی شیئر کی گئی دعا پر آمین کہے';
+
+  @override
+  String get admin_tab_dua_wall => 'دعا کی دیوار';
+
+  @override
+  String get admin_dua_wall_section_review => 'زیرِ جائزہ';
+
+  @override
+  String get admin_dua_wall_section_reported => 'رپورٹ شدہ';
+
+  @override
+  String get admin_dua_wall_section_removed => 'ہٹائی گئی';
+
+  @override
+  String get admin_dua_wall_empty => 'جائزے کے لیے کچھ نہیں';
+
+  @override
+  String admin_dua_wall_reports_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رپورٹس',
+      one: '1 رپورٹ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get admin_dua_wall_resolved => 'حل شدہ';
+
+  @override
+  String get admin_dua_wall_restore => 'دیوار پر واپس لائیں';
+
+  @override
+  String get admin_dua_wall_remove => 'ہٹائیں';
+
+  @override
+  String get admin_dua_wall_restored => 'دعا دیوار پر واپس آ گئی';
+
+  @override
+  String get admin_dua_wall_removed => 'دعا ہٹا دی گئی';
+
+  @override
+  String get error_api_premium_required => 'یہ فیچر پریمیم ممبرز کے لیے ہے۔';
+
+  @override
+  String get error_api_dua_daily_limit =>
+      'آپ آج پہلے ہی ایک دعا شیئر کر چکے ہیں۔ کل دوبارہ آئیں۔';
+
+  @override
+  String get error_api_dua_invalid_length =>
+      'دعا 3 سے 280 حروف کے درمیان ہونی چاہیے۔';
+
+  @override
+  String get error_api_dua_not_found => 'یہ دعا اب دستیاب نہیں ہے۔';
+
+  @override
+  String get error_api_cannot_ameen_own_dua =>
+      'آپ اپنی دعا پر آمین نہیں کہہ سکتے۔';
+
+  @override
+  String get error_api_cannot_report_own_dua =>
+      'آپ اپنی دعا کی رپورٹ نہیں کر سکتے۔';
+
+  @override
+  String get error_api_dua_wall_load_failed =>
+      'دعا کی دیوار لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get error_api_dua_wall_action_failed =>
+      'کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get nav_play => 'کھیلیں';
+
+  @override
+  String get qh_universes_title => 'کائناتیں';
+
+  @override
+  String get qh_universes_subtitle =>
+      'ایک کائنات منتخب کریں اور اپنا سفر شروع کریں';
+
+  @override
+  String get quiz_picker_title => 'اپنا کوئز منتخب کریں';
+
+  @override
+  String get quiz_picker_subtitle => 'آج اپنے انداز میں کچھ نیا سیکھیں';
+
+  @override
+  String get quiz_picker_daily_subtitle => 'ہر روز آپ کی سطح کے مطابق 5 سوالات';
+
+  @override
+  String get quiz_picker_universes_subtitle =>
+      'انبیاء کے قصوں میں سطح بہ سطح سفر کریں';
+
+  @override
+  String get quiz_picker_streak_hint =>
+      'دونوں کوئز آپ کی روزانہ اسٹریک میں شمار ہوتے ہیں';
+
+  @override
+  String qh_universe_levels(int passed, int total) {
+    return '$passed/$total لیولز';
+  }
+
+  @override
+  String qh_universe_chapters(int count) {
+    return '$count ابواب';
+  }
+
+  @override
+  String get qh_enter => 'داخل ہوں';
+
+  @override
+  String get qh_continue => 'جاری رکھیں';
+
+  @override
+  String get qh_coming_soon => 'مزید کائناتیں جلد آرہی ہیں';
+
+  @override
+  String get qh_offline =>
+      'آپ آف لائن ہیں۔ اپنا کنکشن چیک کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String qh_chapter(int number) {
+    return 'باب $number';
+  }
+
+  @override
+  String qh_level(int number) {
+    return 'لیول $number';
+  }
+
+  @override
+  String qh_question_of(int current, int total) {
+    return 'سوال $current/$total';
+  }
+
+  @override
+  String qh_begin_ajr(int ajr) {
+    return 'شروع کریں · +$ajr اجر';
+  }
+
+  @override
+  String qh_continue_ajr(int ajr) {
+    return 'جاری رکھیں · +$ajr اجر';
+  }
+
+  @override
+  String get qh_replay => 'دوبارہ کھیلیں';
+
+  @override
+  String qh_pass_hint(int ajr) {
+    return 'اگلا لیول کھولنے کے لیے $ajr اجر حاصل کریں';
+  }
+
+  @override
+  String get qh_locked_hint => 'اسے کھولنے کے لیے پچھلا لیول پاس کریں';
+
+  @override
+  String get qh_no_energy_title => 'توانائی ختم ہو گئی';
+
+  @override
+  String get qh_no_energy_body =>
+      'آپ کی توانائی خود بخود بھر جاتی ہے۔ کھیل جاری رکھنے کے لیے جلد واپس آئیں۔';
+
+  @override
+  String qh_no_energy_next(String time) {
+    return 'اگلی توانائی $time میں';
+  }
+
+  @override
+  String get qh_energy_full => 'توانائی مکمل';
+
+  @override
+  String get qh_got_it => 'سمجھ گیا';
+
+  @override
+  String get qh_quit_title => 'کیا یہ لیول چھوڑنا ہے؟';
+
+  @override
+  String get qh_quit_body =>
+      'آپ کے جوابات محفوظ ہیں۔ آپ بعد میں توانائی خرچ کیے بغیر جاری رکھ سکتے ہیں۔';
+
+  @override
+  String get qh_quit_confirm => 'چھوڑیں';
+
+  @override
+  String get qh_quit_cancel => 'کھیلتے رہیں';
+
+  @override
+  String get qh_listen => 'سنیں';
+
+  @override
+  String get qh_result_passed_title => 'لیول مکمل!';
+
+  @override
+  String get qh_result_failed_title => 'بس تھوڑا سا اور';
+
+  @override
+  String qh_result_failed_body(int ajr) {
+    return 'یہ لیول پاس کرنے کے لیے $ajr اجر درکار ہے۔ دوبارہ کوشش کریں!';
+  }
+
+  @override
+  String qh_result_correct(int correct, int total) {
+    return '$correct/$total درست جوابات';
+  }
+
+  @override
+  String get qh_result_score => 'اسکور';
+
+  @override
+  String get qh_result_ajr_label => 'حاصل اجر';
+
+  @override
+  String get qh_result_no_new_ajr =>
+      'اس لیول پر مزید اجر کے لیے اپنا بہترین اسکور بہتر کریں۔';
+
+  @override
+  String get qh_back_to_map => 'نقشے پر واپس';
+
+  @override
+  String get qh_chapter_completed => 'باب مکمل!';
+
+  @override
+  String get error_api_qh_disabled => 'Quiz History ابھی دستیاب نہیں ہے۔';
+
+  @override
+  String get error_api_qh_not_found => 'یہ لیول اب دستیاب نہیں ہے۔';
+
+  @override
+  String get error_api_qh_level_locked =>
+      'اسے کھولنے کے لیے پچھلا لیول پاس کریں۔';
+
+  @override
+  String get error_api_qh_no_energy =>
+      'آپ کی توانائی ختم ہو گئی ہے۔ یہ خود بخود بھر جائے گی۔';
+
+  @override
+  String get error_api_qh_attempt_closed =>
+      'یہ گیم ختم ہو چکی ہے۔ نقشے سے لیول دوبارہ شروع کریں۔';
+
+  @override
+  String get error_api_qh_load_failed =>
+      'نقشہ لوڈ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get error_api_qh_action_failed =>
+      'کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get paywall_title_quiz_history => 'انبیاء کی کہانیوں کو جیئیں';
+
+  @override
+  String get paywall_subtitle_quiz_history =>
+      'Quiz History کے تمام لیولز کھولیں اور اپنا سفر جاری رکھیں۔';
+
+  @override
+  String get paywall_benefit_quiz_history => 'Quiz History';
+
+  @override
+  String get paywall_benefit_quiz_history_desc =>
+      'انبیاء کی کہانیوں کے تمام ابواب، لیول بہ لیول';
+
+  @override
+  String onboarding_reciter_pick_title(String reciter) {
+    return '$reciter ایک پریمیم آواز ہے';
+  }
+
+  @override
+  String onboarding_reciter_pick_desc_trial(int days) {
+    return 'انہیں ابھی منتخب کریں۔ سیٹ اپ کے آخر میں آپ اپنا $days دن کا مفت ٹرائل شروع کر سکتے ہیں۔ آج کچھ ادا نہیں کرنا۔';
+  }
+
+  @override
+  String get onboarding_reciter_pick_desc =>
+      'انہیں ابھی منتخب کریں۔ سیٹ اپ کے آخر میں آپ انہیں ان لاک کر سکتے ہیں۔ آج کچھ ادا نہیں کرنا۔';
+
+  @override
+  String onboarding_reciter_pick_cta(String reciter) {
+    return '$reciter منتخب کریں';
+  }
+
+  @override
+  String get onboarding_reciter_pick_keep_free => 'مفت آواز رکھیں';
+
+  @override
+  String get reciter_your_pick => 'آپ کا انتخاب';
+
+  @override
+  String get paywall_title_onboarding => 'آپ کا نور تیار ہے';
+
+  @override
+  String paywall_title_onboarding_reciter(String reciter) {
+    return 'نور پریمیم کے ساتھ $reciter کو سنیں';
+  }
+
+  @override
+  String get paywall_subtitle_onboarding =>
+      'آپ کا سفر تیار ہے۔ پریمیم مفت آزمائیں اور آج سے پورے نور سے فائدہ اٹھائیں۔';
+
+  @override
+  String get paywall_plan_title => 'آپ کا سفر';
+
+  @override
+  String get paywall_plan_voice => 'آپ کے قاری';
+
+  @override
+  String get paywall_plan_goal => 'روزانہ ہدف';
+
+  @override
+  String paywall_plan_goal_value(int minutes) {
+    return 'روزانہ $minutes منٹ';
+  }
+
+  @override
+  String get paywall_plan_mosque => 'آپ کی مسجد';
+
+  @override
+  String get paywall_plan_in_trial => 'ٹرائل میں شامل';
+
+  @override
+  String get paywall_timeline_today => 'آج';
+
+  @override
+  String get paywall_timeline_today_desc => 'نور پریمیم تک مکمل رسائی';
+
+  @override
+  String paywall_timeline_day(int day) {
+    return 'دن $day';
+  }
+
+  @override
+  String get paywall_timeline_reminder_desc => 'ہم آپ کو یاد دہانی بھیجیں گے';
+
+  @override
+  String get paywall_timeline_billing_desc =>
+      'آپ کی رکنیت شروع ہوتی ہے۔ اس سے پہلے کسی بھی وقت منسوخ کریں۔';
+
+  @override
+  String legal_consent_terms_user(String terms, String privacy) {
+    return 'میری عمر کم از کم 15 سال ہے (یا مجھے والدین کی اجازت حاصل ہے)، میں $terms قبول کرتا/کرتی ہوں اور میں نے $privacy پڑھ لی ہے۔';
+  }
+
+  @override
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  ) {
+    return 'میں اس مسجد کی نمائندگی کا مجاز ہوں۔ میں $terms، $mosqueTerms اور $dpa قبول کرتا/کرتی ہوں، اور میں نے $privacy پڑھ لی ہے۔';
+  }
+
+  @override
+  String legal_consent_religious_data(String privacy) {
+    return 'میں واضح طور پر رضامندی دیتا/دیتی ہوں کہ Nour ایپ چلانے کے لیے میری دینی عبادات سے متعلق ڈیٹا (ذکر، قرآن کی تلاوت، فالو کی گئی مساجد، عطیات) پر کارروائی کرے، جیسا کہ $privacy میں بیان کیا گیا ہے۔ میں یہ رضامندی کسی بھی وقت واپس لے سکتا/سکتی ہوں۔';
+  }
+
+  @override
+  String get legal_consent_required =>
+      'جاری رکھنے کے لیے خانوں پر نشان لگائیں۔';
+
+  @override
+  String get legal_link_terms => 'شرائطِ استعمال';
+
+  @override
+  String get legal_link_privacy => 'رازداری کی پالیسی';
+
+  @override
+  String get legal_link_mosque_terms => 'مسجد پارٹنر کی شرائط';
+
+  @override
+  String get legal_link_dpa => 'ڈیٹا پروسیسنگ معاہدہ';
+
+  @override
+  String get error_api_legal_accept_failed =>
+      'آپ کی منظوری محفوظ نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get profile_section_nour => 'معلومات اور قانونی';
+
+  @override
+  String get profile_community_guidelines => 'کمیونٹی کے رہنما اصول';
+
+  @override
+  String get profile_subscription_terms => 'سبسکرپشن کی شرائط';
+
+  @override
+  String get profile_donation_terms => 'عطیات کی شرائط';
+
+  @override
+  String get profile_subprocessors => 'ڈیٹا پروسیسرز';
+
+  @override
+  String get profile_legal_notice => 'قانونی نوٹس';
+
+  @override
+  String get profile_mosque_terms => 'مسجد پارٹنر کی شرائط';
+
+  @override
+  String get profile_mosque_dpa => 'ڈیٹا پروسیسنگ معاہدہ';
+
+  @override
+  String get quran_player_play => 'چلائیں';
+
+  @override
+  String get quran_player_pause => 'روکیں';
+
+  @override
+  String get quran_player_next_ayah => 'اگلی آیت';
+
+  @override
+  String get quran_player_previous_ayah => 'پچھلی آیت';
+
+  @override
+  String get quran_player_close => 'پلیئر بند کریں';
+
+  @override
+  String get quran_player_choose_surah => 'سورت منتخب کریں';
+
+  @override
+  String get quran_player_choose_reciter => 'قاری منتخب کریں';
+
+  @override
+  String get quran_player_play_surah => 'سورت سنیں';
+
+  @override
+  String get quran_player_now_playing => 'ابھی چل رہا ہے';
+
+  @override
+  String get quran_player_basmala => 'بسم اللہ';
+
+  @override
+  String quran_player_ayah_of(int current, int total) {
+    return 'آیت $current از $total';
+  }
+
+  @override
+  String get quran_player_volume => 'آواز';
+
+  @override
+  String get home_widget_unlock_title => 'نماز کے اوقات ایک نظر میں';
+
+  @override
+  String get home_widget_unlock_cta => 'Premium سے کھولیں';
+
+  @override
+  String get home_widget_refresh_title => 'نماز کے اوقات تازہ کرنے ہیں';
+
+  @override
+  String get home_widget_refresh_cta => 'Nour کھولیں';
+
+  @override
+  String get home_widget_ayah_title => 'آج کی آیت';
+
+  @override
+  String get home_widget_read_ayah => 'آج کی آیت پڑھیں';
+
+  @override
+  String get home_widget_tasbih_title => 'آج کی تسبیح';
+
+  @override
+  String home_widget_of_target(int n) {
+    return '/ $n';
+  }
+
+  @override
+  String get home_widget_streak_title => 'آپ کا تسلسل';
+
+  @override
+  String get home_widget_week_title => 'اس ہفتے';
+
+  @override
+  String get home_widget_mashallah => 'ماشاء اللہ!';
+
+  @override
+  String get home_widget_relight => 'اپنا شعلہ پھر سے روشن کریں';
+
+  @override
+  String home_widget_streak_days(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مسلسل دن',
+      one: 'مسلسل دن',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get home_widget_refresh_other_title =>
+      'اس ویجیٹ کو تازہ کرنے کی ضرورت ہے';
+
+  @override
+  String get home_widget_add_one => 'ایک شامل کریں';
+
+  @override
+  String get home_widget_next_dhikr => 'اگلا ذکر';
+
+  @override
+  String get home_widget_play_ayah => 'آج کی آیت سنیں';
+
+  @override
+  String get home_widget_pause_ayah => 'آج کی آیت روکیں';
+
+  @override
+  String get home_widget_audio_unavailable => 'آف لائن آڈیو دستیاب نہیں';
+
+  @override
+  String get home_widget_show_translation => 'ترجمہ دکھائیں';
+
+  @override
+  String get home_widget_show_transliteration => 'رومن تلفظ دکھائیں';
+
+  @override
+  String get home_widget_day_done => 'مکمل';
+
+  @override
+  String get home_widget_day_missed => 'چھوٹ گیا';
+
+  @override
+  String get home_widget_day_today => 'ابھی مکمل نہیں';
+
+  @override
+  String get home_widget_day_upcoming => 'آنے والا';
 }

@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:nour/src/features/admin/ui/widgets/admin_dua_wall_tab.dart';
 import 'package:nour/src/features/admin/ui/widgets/admin_mosques_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -163,6 +164,10 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                           value: AdminTab.mosques,
                           label: l10n.admin_tab_mosques,
                         ),
+                        UITabItem(
+                          value: AdminTab.duaWall,
+                          label: l10n.admin_tab_dua_wall,
+                        ),
                       ],
                       onChanged: notifier.selectTab,
                     ),
@@ -188,6 +193,7 @@ class _AdminDashboardPageState extends ConsumerState<AdminDashboardPage> {
                           l10n: l10n,
                         ),
                       AdminTab.mosques => const AdminMosquesTab(),
+                      AdminTab.duaWall => const AdminDuaWallTab(),
                     },
                   ],
                 ),

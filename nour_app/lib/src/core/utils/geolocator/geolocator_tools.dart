@@ -57,8 +57,13 @@ class GeolocatorTools {
   /// and on any failure (services off, permission denied, timeout) falls back
   /// to the last persisted coordinate. Returns `null` only when no fix has ever
   /// been obtained or set manually — callers should skip scheduling in that case.
-  static Future<Position?> positionForScheduling() async {
+  ///
+  /// Pass [allowPrompt] `false` where the system location prompt must never
+  /// appear (home widgets sync): without permission only the persisted
+  /// coordinate is used.
+  static Future<Position?> positionForScheduling({bool allowPrompt = true}) async {
     try {
+      if (!allowPrompt && !await hasLocationPermission()) return await _lastPersisted();
       return await currentOrCachedPosition();
     } catch (_) {
       return _lastPersisted();

@@ -16,10 +16,10 @@ class RewardRepo {
 
   RewardRepo({required this.remoteDatasource});
 
-  /// Live today's `daily_activity` row (or null until it exists). Errors
-  /// surface via the stream's `onError`.
-  Stream<DailyActivityModel?> watchTodayActivity() =>
-      remoteDatasource.watchTodayActivity();
+  /// Live `daily_activity` rows of the user. Errors surface via the stream's
+  /// `onError`.
+  Stream<List<DailyActivityModel>> watchActivity() =>
+      remoteDatasource.watchActivity();
 
   /// Authoritative streak day to display at claim time.
   Future<SuccessOrError<int>> fetchCurrentStreak() async {

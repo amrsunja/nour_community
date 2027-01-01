@@ -10,6 +10,7 @@ import 'package:nour/src/core/providers/routing/navigation_services_provider.dar
 import 'package:nour/src/core/utils/enums/currency_type.dart';
 import 'package:nour/src/features/payments/ui/state_management/zakat_cart_provider.dart';
 import 'package:nour/src/features/payments/ui/widgets/zakat_allocation_sheet.dart';
+import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 
 import '../state_management/zakat_calculator_provider.dart';
 import '../state_management/zakat_calculator_state.dart';
@@ -32,6 +33,8 @@ class ZakatCalculatorPage extends HookConsumerWidget {
     final presenter = ref.read(zakatCalculatorProvider.notifier);
     final state = ref.watch(zakatCalculatorProvider);
     final currency = state.currency;
+    // Zakat is paid to impact projects, so it follows their donations flag.
+    final canGiveZakat = ref.watch(appConfigProvider.select((c) => c.impactDonationsEnabled));
 
     // One controller per editable field.
     final goldCtrl = useTextEditingController();
@@ -97,7 +100,7 @@ class ZakatCalculatorPage extends HookConsumerWidget {
                   currency: currency,
                   state: state,
                   onReset: onReset,
-                  onGive: onGiveZakat,
+                  onGive: canGiveZakat ? onGiveZakat : null,
                 ),
               ),
               const SizedBox(height: 16),
@@ -268,7 +271,9 @@ class _SummaryCard extends StatelessWidget {
   final CurrencyType currency;
   final ZakatCalculatorState state;
   final VoidCallback onReset;
-  final VoidCallback onGive;
+
+  /// Null hides the "Give zakat" button.
+  final VoidCallback? onGive;
 
   String _money(double v) => ZakatCalculatorPage.money(v, lang, currency);
 
@@ -309,8 +314,11 @@ class _SummaryCard extends StatelessWidget {
               _money(result.nisabThreshold),
             ),
           ],
-          const SizedBox(height: 16),
-          _NisabPill(l10n: l10n, isAbove: result.isAboveNisab),
+          // No Nisab known yet (first use offline): don't claim either way.
+          if (result.nisabThreshold > 0 || result.netAssets <= 0) ...[
+            const SizedBox(height: 16),
+            _NisabPill(l10n: l10n, isAbove: result.isAboveNisab),
+          ],
           const SizedBox(height: 20),
           Center(
             child: Text(
@@ -365,10 +373,11 @@ class _SummaryCard extends StatelessWidget {
                 contentColor: UIColorsToken.white,
                 onTap: onReset,
               ),
-              UIButton.primary(
-                label: l10n.zakat_give,
-                onTap: onGive,
-              ),
+              if (onGive != null)
+                UIButton.primary(
+                  label: l10n.zakat_give,
+                  onTap: onGive,
+                ),
             ],
           ),
         ],

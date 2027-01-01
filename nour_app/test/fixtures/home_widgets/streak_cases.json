@@ -1,0 +1,394 @@
+[
+  {
+    "name": "never started",
+    "days": 0,
+    "lastCounted": null,
+    "today": "2026-12-23",
+    "streak": 0,
+    "art": "embers",
+    "week": [
+      "missed",
+      "missed",
+      "actual",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "first day today",
+    "days": 1,
+    "lastCounted": "2026-12-23",
+    "today": "2026-12-23",
+    "streak": 1,
+    "art": "flame",
+    "week": [
+      "missed",
+      "missed",
+      "validated",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "completed until yesterday",
+    "days": 2,
+    "lastCounted": "2026-12-22",
+    "today": "2026-12-23",
+    "streak": 2,
+    "art": "flame",
+    "week": [
+      "validated",
+      "validated",
+      "actual",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "broken by a full day",
+    "days": 5,
+    "lastCounted": "2026-12-21",
+    "today": "2026-12-23",
+    "streak": 0,
+    "art": "embers",
+    "week": [
+      "interrupted",
+      "missed",
+      "actual",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "broken long ago",
+    "days": 104,
+    "lastCounted": "2026-11-01",
+    "today": "2026-12-23",
+    "streak": 0,
+    "art": "embers",
+    "week": [
+      "missed",
+      "missed",
+      "actual",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "monday, last counted sunday",
+    "days": 12,
+    "lastCounted": "2026-12-20",
+    "today": "2026-12-21",
+    "streak": 12,
+    "art": "flame",
+    "week": [
+      "actual",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "monday, done",
+    "days": 1,
+    "lastCounted": "2026-12-21",
+    "today": "2026-12-21",
+    "streak": 1,
+    "art": "flame",
+    "week": [
+      "validated",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "sunday, whole week",
+    "days": 22,
+    "lastCounted": "2026-12-27",
+    "today": "2026-12-27",
+    "streak": 22,
+    "art": "flame",
+    "week": [
+      "validated",
+      "validated",
+      "validated",
+      "validated",
+      "validated",
+      "validated",
+      "validated"
+    ]
+  },
+  {
+    "name": "sunday, today not done",
+    "days": 22,
+    "lastCounted": "2026-12-26",
+    "today": "2026-12-27",
+    "streak": 22,
+    "art": "flame",
+    "week": [
+      "validated",
+      "validated",
+      "validated",
+      "validated",
+      "validated",
+      "validated",
+      "actual"
+    ]
+  },
+  {
+    "name": "started mid week",
+    "days": 3,
+    "lastCounted": "2026-12-25",
+    "today": "2026-12-25",
+    "streak": 3,
+    "art": "flame",
+    "week": [
+      "missed",
+      "missed",
+      "validated",
+      "validated",
+      "validated",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "ahead of the device date",
+    "days": 3,
+    "lastCounted": "2026-12-24",
+    "today": "2026-12-23",
+    "streak": 3,
+    "art": "flame",
+    "week": [
+      "validated",
+      "validated",
+      "validated",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "one flame, last value",
+    "days": 29,
+    "lastCounted": "2026-12-23",
+    "today": "2026-12-23",
+    "streak": 29,
+    "art": "flame",
+    "week": [
+      "validated",
+      "validated",
+      "validated",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "flames, first value",
+    "days": 30,
+    "lastCounted": "2026-12-23",
+    "today": "2026-12-23",
+    "streak": 30,
+    "art": "flames",
+    "week": [
+      "validated",
+      "validated",
+      "validated",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "many flames",
+    "days": 104,
+    "lastCounted": "2026-12-23",
+    "today": "2026-12-23",
+    "streak": 104,
+    "art": "flames",
+    "week": [
+      "validated",
+      "validated",
+      "validated",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "over a year end",
+    "days": 10,
+    "lastCounted": "2026-12-31",
+    "today": "2027-01-01",
+    "streak": 10,
+    "art": "flame",
+    "week": [
+      "validated",
+      "validated",
+      "validated",
+      "validated",
+      "actual",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "spring daylight saving",
+    "days": 2,
+    "lastCounted": "2027-03-28",
+    "today": "2027-03-29",
+    "streak": 2,
+    "art": "flame",
+    "week": [
+      "actual",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "autumn daylight saving",
+    "days": 3,
+    "lastCounted": "2026-10-25",
+    "today": "2026-10-26",
+    "streak": 3,
+    "art": "flame",
+    "week": [
+      "actual",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "completed, skipped, completed today",
+    "days": 1,
+    "lastCounted": "2026-12-25",
+    "completed": [
+      "2026-12-23",
+      "2026-12-25"
+    ],
+    "today": "2026-12-25",
+    "streak": 1,
+    "art": "flame",
+    "week": [
+      "missed",
+      "missed",
+      "interrupted",
+      "missed",
+      "validated",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "completed, skipped, today not done",
+    "days": 1,
+    "lastCounted": "2026-12-23",
+    "completed": [
+      "2026-12-23"
+    ],
+    "today": "2026-12-25",
+    "streak": 0,
+    "art": "embers",
+    "week": [
+      "missed",
+      "missed",
+      "interrupted",
+      "missed",
+      "actual",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "yesterday completed, today not done",
+    "days": 1,
+    "lastCounted": "2026-12-23",
+    "completed": [
+      "2026-12-23"
+    ],
+    "today": "2026-12-24",
+    "streak": 1,
+    "art": "flame",
+    "week": [
+      "missed",
+      "missed",
+      "validated",
+      "actual",
+      "upcoming",
+      "upcoming",
+      "upcoming"
+    ]
+  },
+  {
+    "name": "only the last day before a skipped one",
+    "days": 2,
+    "lastCounted": "2026-12-27",
+    "completed": [
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "today": "2026-12-27",
+    "streak": 2,
+    "art": "flame",
+    "week": [
+      "validated",
+      "validated",
+      "interrupted",
+      "missed",
+      "missed",
+      "validated",
+      "validated"
+    ]
+  },
+  {
+    "name": "completed days not received yet",
+    "days": 2,
+    "lastCounted": "2026-12-25",
+    "completed": [],
+    "today": "2026-12-25",
+    "streak": 2,
+    "art": "flame",
+    "week": [
+      "missed",
+      "missed",
+      "missed",
+      "validated",
+      "validated",
+      "upcoming",
+      "upcoming"
+    ]
+  }
+]

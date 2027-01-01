@@ -31,6 +31,12 @@ abstract class UrlLauncherService {
   static Future<bool> openExternal(String rawUrl) =>
       _launch(Uri.parse(rawUrl), mode: LaunchMode.externalApplication);
 
+  /// Opens [rawUrl] in an in-app browser sheet (SFSafariViewController /
+  /// Custom Tabs). Needs no route, so it works before a session exists
+  /// (e.g. legal links on the profile-type screen).
+  static Future<bool> openInApp(String rawUrl) =>
+      _launch(Uri.parse(rawUrl), mode: LaunchMode.inAppBrowserView);
+
   static Future<bool> _launch(
     Uri uri, {
     LaunchMode mode = LaunchMode.platformDefault,

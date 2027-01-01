@@ -9,7 +9,8 @@
 //   { kind, title, body, data?, userIds? | segment?: { mosqueId }, collapseKey?,
 //     imageUrl?, mosqueId?, postId?, campaignId? }
 //
-// Algorithm: recipients → profiles.push_prefs[kind] !== false → device_tokens
+// Algorithm: recipients → profiles.push_prefs[prefKey(kind)] !== false
+//   (family transactional kinds are always on) → device_tokens
 //   → FCM v1 per token (concurrency 20) → notifications_log rows
 //   → delete invalid tokens. Returns { sent, failed, invalidated, recipients }.
 // =============================================================================
@@ -20,7 +21,30 @@ import { mapConcurrent, sendToToken } from "../_shared/push.ts";
 
 type PushKind =
   | "mosque_post" | "mosque_event" | "mosque_campaign" | "mosque_broadcast"
-  | "mosque_status" | "dua_ameen" | "family_milestone" | "system";
+  | "mosque_status" | "dua_ameen" | "family_milestone" | "system"
+  | "family_member_joined" | "family_member_left" | "family_removed"
+  | "family_dissolved" | "family_premium_ended" | "family_billing_issue"
+  | "family_goal_started";
+
+// Transactional family pushes: never muted by preferences (05 §10.3).
+const ALWAYS_ON: ReadonlySet<PushKind> = new Set<PushKind>([
+  "family_removed", "family_dissolved", "family_premium_ended", "family_billing_issue",
+]);
+
+// Kinds that share one user-facing toggle (profiles.push_prefs key).
+function prefKey(kind: PushKind): string | null {
+  if (ALWAYS_ON.has(kind)) return null;
+  switch (kind) {
+    case "family_member_joined":
+    case "family_member_left":
+      return "family_updates";
+    case "family_goal_started":
+    case "family_milestone":
+      return "family_milestone";
+    default:
+      return kind;
+  }
+}
 
 interface Payload {
   kind: PushKind;
@@ -75,9 +99,10 @@ Deno.serve(async (req) => {
     .from("profiles")
     .select("id, push_prefs")
     .in("id", userIds);
+  const key = prefKey(payload.kind);
   const allowed = new Set(
     (profiles ?? [])
-      .filter((p) => (p.push_prefs as Record<string, unknown> | null)?.[payload.kind] !== false)
+      .filter((p) => key === null || (p.push_prefs as Record<string, unknown> | null)?.[key] !== false)
       .map((p) => p.id as string),
   );
 

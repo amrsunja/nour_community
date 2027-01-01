@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
@@ -134,7 +135,7 @@ class _DhikrCard extends StatelessWidget {
           children: [
             Text(
               'سُبْحَانَ اللَّهِ',
-              style: theme.typo.inter.largeTitle,
+              style: theme.typo.inter.largeTitle.copyWith(fontFamily: FontFamily.amiriQuran),
             ),
             const SizedBox(height: 4),
             Text(

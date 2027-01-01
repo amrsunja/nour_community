@@ -14,6 +14,7 @@ import 'package:nour/src/features/impact/ui/widgets/project_cover_carousel.dart'
 import 'package:nour/src/features/impact/ui/widgets/project_tiers_section.dart';
 import 'package:nour/src/features/payments/ui/widgets/donation_amount_sheet.dart';
 import 'package:nour/src/features/payments/ui/widgets/project_transactions_section.dart';
+import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 
 import '../../data/datasources/impact_remote_datasource.dart';
 import '../../data/models/impact_project_model.dart';
@@ -26,7 +27,8 @@ import '../widgets/project_story_card_widget.dart';
 /// Impact project detail. Cover carousel, funding progress, about section,
 /// "Your donation provides" tiers, partner organization, field-stories timeline
 /// and the transparency section. The "Donate now" CTA (and a tier tap) opens the
-/// amount sheet → Checkout page → Donation reward page.
+/// amount sheet → Checkout page → Donation reward page. Both are hidden when
+/// `app_config.impact_donations_enabled` is off.
 @RoutePage()
 class ImpactProjectDetailPage extends HookConsumerWidget {
   const ImpactProjectDetailPage({
@@ -42,6 +44,7 @@ class ImpactProjectDetailPage extends HookConsumerWidget {
     final langCode = Localizations.localeOf(context).languageCode;
     final presenter = ref.read(impactProjectDetailProvider(projectId).notifier);
     final state = ref.watch(impactProjectDetailProvider(projectId));
+    final donationsEnabled = ref.watch(appConfigProvider.select((c) => c.impactDonationsEnabled));
 
     useEffect(() {
       WidgetsBinding.instance.addPostFrameCallback((_) => presenter.init());
@@ -97,7 +100,7 @@ class ImpactProjectDetailPage extends HookConsumerWidget {
           ),
         ],
       ),
-      bottomNavigationBar: project == null
+      bottomNavigationBar: project == null || !donationsEnabled
           ? null
           : SafeArea(
               minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
@@ -117,6 +120,7 @@ class ImpactProjectDetailPage extends HookConsumerWidget {
                 project: project,
                 langCode: langCode,
                 l10n: l10n,
+                showTiers: donationsEnabled,
                 onTierTap: (tier) => donate(initialAmount: tier.amount),
               ),
       ),
@@ -129,12 +133,14 @@ class _DetailBody extends HookWidget {
     required this.project,
     required this.langCode,
     required this.l10n,
+    required this.showTiers,
     required this.onTierTap,
   });
 
   final ImpactProjectModel project;
   final String langCode;
   final AppLocale l10n;
+  final bool showTiers;
   final ValueChanged<ImpactProjectTierModel> onTierTap;
 
   @override
@@ -216,7 +222,7 @@ class _DetailBody extends HookWidget {
           ],
 
           // "Your donation provides" — tiers (tap → amount sheet pre-filled).
-          if (project.tiers.isNotEmpty) ...[
+          if (showTiers && project.tiers.isNotEmpty) ...[
             _buildDivider(),
             ProjectTiersSection(
               title: l10n.impact_tiers_title,

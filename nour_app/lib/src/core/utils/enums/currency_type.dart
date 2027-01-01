@@ -3,10 +3,9 @@
 /// The user estimates every asset (gold, silver, other valuables, cash …) as a
 /// monetary amount in the [CurrencyType] selected at the top of the screen.
 ///
-/// Fiqh / API note: the EsakoAPI money engine derives the Nisab threshold from
-/// the **live silver price in USD**. The selected currency is therefore the
-/// user's working currency for entering estimates and for display — the 2.5%
-/// rate itself is currency-agnostic.
+/// The Nisab is converted into the selected currency by the `zakat-nisab`
+/// edge function (live silver price × exchange rate), so amounts and threshold
+/// are always compared in the same currency.
 enum CurrencyType {
   usd(code: 'USD', symbol: '\$'),
   eur(code: 'EUR', symbol: '€'),

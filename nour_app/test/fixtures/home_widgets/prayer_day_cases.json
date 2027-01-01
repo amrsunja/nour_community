@@ -1,0 +1,33 @@
+{
+  "snapshot": "{\"v\": 1, \"generatedAt\": 1798293600000, \"locale\": \"en\", \"rtl\": false, \"strings\": {}, \"prayers\": [{\"slot\": \"fajr\", \"name\": \"Fajr\", \"at\": 1798263000000, \"label\": \"06:30\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-26\"}, {\"slot\": \"dhuhr\", \"name\": \"Dhuhr\", \"at\": 1798285800000, \"label\": \"12:50\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-26\"}, {\"slot\": \"asr\", \"name\": \"Asr\", \"at\": 1798293600000, \"label\": \"15:00\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-26\"}, {\"slot\": \"maghrib\", \"name\": \"Maghrib\", \"at\": 1798300800000, \"label\": \"17:00\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-26\"}, {\"slot\": \"isha\", \"name\": \"Isha\", \"at\": 1798308600000, \"label\": \"19:10\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-26\"}, {\"slot\": \"fajr\", \"name\": \"Fajr\", \"at\": 1798349400000, \"label\": \"06:30\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-27\"}, {\"slot\": \"dhuhr\", \"name\": \"Dhuhr\", \"at\": 1798372200000, \"label\": \"12:50\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-27\"}, {\"slot\": \"asr\", \"name\": \"Asr\", \"at\": 1798380000000, \"label\": \"15:00\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-27\"}, {\"slot\": \"maghrib\", \"name\": \"Maghrib\", \"at\": 1798387200000, \"label\": \"17:00\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-27\"}, {\"slot\": \"isha\", \"name\": \"Isha\", \"at\": 1798395000000, \"label\": \"19:10\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-27\"}, {\"slot\": \"fajr\", \"name\": \"Fajr\", \"at\": 1798435800000, \"label\": \"06:30\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-28\"}, {\"slot\": \"dhuhr\", \"name\": \"Dhuhr\", \"at\": 1798458600000, \"label\": \"12:50\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-28\"}, {\"slot\": \"asr\", \"name\": \"Asr\", \"at\": 1798466400000, \"label\": \"15:00\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-28\"}, {\"slot\": \"maghrib\", \"name\": \"Maghrib\", \"at\": 1798473600000, \"label\": \"17:00\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-28\"}, {\"slot\": \"isha\", \"name\": \"Isha\", \"at\": 1798481400000, \"label\": \"19:10\", \"iqama\": 10, \"utcOffsetMin\": 60, \"source\": \"mosque\", \"date\": \"2026-12-28\"}], \"mosque\": {\"name\": \"Annour\", \"logoFile\": null}, \"days\": [{\"date\": \"2026-12-26\", \"dateLabel\": \"D26\", \"sunrise\": \"08:20\", \"jumua\": \"13:30\"}, {\"date\": \"2026-12-27\", \"dateLabel\": \"D27\", \"sunrise\": \"08:20\", \"jumua\": \"13:30\"}, {\"date\": \"2026-12-28\", \"dateLabel\": \"D28\", \"sunrise\": \"08:20\", \"jumua\": \"13:30\"}], \"ayahs\": [{\"day\": 20813, \"surah\": 94, \"ayah\": 6, \"reference\": \"Ash-Sharh · 94:6\", \"arabic\": \"x\", \"translation\": \"y\", \"transliteration\": null, \"audioUrl\": \"https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3\"}, {\"day\": 20814, \"surah\": 94, \"ayah\": 6, \"reference\": \"Ash-Sharh · 94:6\", \"arabic\": \"x\", \"translation\": \"y\", \"transliteration\": null, \"audioUrl\": \"https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3\"}, {\"day\": 20815, \"surah\": 94, \"ayah\": 6, \"reference\": \"Ash-Sharh · 94:6\", \"arabic\": \"x\", \"translation\": \"y\", \"transliteration\": null, \"audioUrl\": \"https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3\"}], \"tasbih\": {\"date\": \"2026-12-26\", \"session\": \"s1\", \"items\": [{\"id\": 1, \"arabic\": \"x\", \"name\": \"D1\", \"target\": 33, \"ofLabel\": \"of 33\", \"count\": 16}, {\"id\": 2, \"arabic\": \"x\", \"name\": \"D2\", \"target\": 33, \"ofLabel\": \"of 33\", \"count\": 0}, {\"id\": 3, \"arabic\": \"x\", \"name\": \"D3\", \"target\": 33, \"ofLabel\": \"of 33\", \"count\": 0}, {\"id\": 4, \"arabic\": \"x\", \"name\": \"D4\", \"target\": 33, \"ofLabel\": \"of 33\", \"count\": 0}], \"appliedBatches\": []}, \"streak\": {\"days\": 22, \"lastCounted\": \"2026-12-25\", \"label\": \"Streak days\", \"labelZero\": \"Streak days\"}, \"premium\": {\"active\": true, \"accessUntil\": null, \"onExpiry\": \"refresh\"}}",
+  "cases": [
+    {
+      "name": "afternoon",
+      "now": 1798297200000,
+      "date": "2026-12-26",
+      "next": "maghrib",
+      "dateLabel": "D26"
+    },
+    {
+      "name": "exactly at isha the next day is shown",
+      "now": 1798308600000,
+      "date": "2026-12-27",
+      "next": "fajr",
+      "dateLabel": "D27"
+    },
+    {
+      "name": "one second before isha",
+      "now": 1798308599000,
+      "date": "2026-12-26",
+      "next": "isha",
+      "dateLabel": "D26"
+    },
+    {
+      "name": "after midnight, before fajr",
+      "now": 1798329600000,
+      "date": "2026-12-27",
+      "next": "fajr",
+      "dateLabel": "D27"
+    }
+  ]
+}

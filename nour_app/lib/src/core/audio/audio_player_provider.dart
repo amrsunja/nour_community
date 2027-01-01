@@ -6,43 +6,82 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:nour/src/core/utils/state_management/presenter.dart';
 import 'package:nour/src/core/utils/talker/talker.dart';
 
+import 'app_audio_session.dart';
+import 'audio_owner.dart';
 import 'audio_player_state.dart';
 
-/// Global player instance. We intentionally keep a single, app-wide
-/// [AudioPlayer] so only one audio plays at a time — switching sources
-/// stops the previous one automatically.
+/// The single, app-wide [AudioPlayer] (`just_audio_background` allows only
+/// one). Shared by the clip player below and the Quran player
+/// (`QuranPlayerPresenter`); [AudioOwnerController] says who drives it.
 final AudioPlayer audioPlayer = AudioPlayer();
 
+/// The "ayah player": one-shot recitations (ayah, dua, hadith, reciter
+/// previews, quiz audio). Separate logic from the Quran player: starting a
+/// clip pauses the Quran player, which stays visible and can be resumed.
 final audioPlayerProvider =
     StateNotifierProvider<AudioPlayerPresenter, AudioPlayerState>(
-  (ref) => AudioPlayerPresenter(player: audioPlayer),
+  (ref) => AudioPlayerPresenter(
+    player: audioPlayer,
+    owner: ref.read(audioOwnerProvider),
+  ),
 );
 
 class AudioPlayerPresenter extends Presenter<AudioPlayerState> {
   final AudioPlayer player;
+  final AudioOwnerController owner;
 
   StreamSubscription<PlayerState>? _stateSub;
   StreamSubscription<Duration>? _positionSub;
   StreamSubscription<Duration?>? _durationSub;
+  StreamSubscription<AudioOwner>? _ownerSub;
 
-  AudioPlayerPresenter({required this.player})
+  AudioPlayerPresenter({required this.player, required this.owner})
       : super(AudioPlayerState.initial) {
     _bindStreams();
   }
 
+  bool get _isOwner => owner.isOwnedBy(AudioOwner.clip);
+
   void _bindStreams() {
+    // Player events only count while the clip player owns the engine: the
+    // Quran player drives the same AudioPlayer.
     _stateSub = player.playerStateStream.listen((s) {
+      if (!_isOwner) return;
+      final completed = s.processingState == ProcessingState.completed;
+      // Restarted from the lock screen / notification: playback mode again.
+      if (s.playing && !completed) unawaited(AppAudioSession.instance.enterPlayback());
       state = state.copyWith(
-        isPlaying: s.playing && s.processingState != ProcessingState.completed,
+        isPlaying: s.playing && !completed,
         processingState: s.processingState,
       );
-    });
+      // A finished clip gives the audio focus back (the user's music resumes).
+      if (completed) AppAudioSession.instance.leavePlayback();
+    }, onError: _onStreamError);
     _positionSub = player.positionStream.listen((p) {
-      state = state.copyWith(position: p);
-    });
+      if (_isOwner) state = state.copyWith(position: p);
+    }, onError: _onStreamError);
     _durationSub = player.durationStream.listen((d) {
-      state = state.copyWith(duration: d);
+      if (_isOwner) state = state.copyWith(duration: d);
+    }, onError: _onStreamError);
+    // Another controller took the engine: this clip is gone.
+    _ownerSub = owner.changes.listen((o) {
+      if (o != AudioOwner.clip && state != AudioPlayerState.initial) {
+        state = AudioPlayerState.initial;
+      }
     });
+  }
+
+  /// Playback errors (network loss, -11800 on iOS) arrive on the event
+  /// stream. Unhandled, they reach the zone handler and are reported to
+  /// Crashlytics as fatal crashes.
+  void _onStreamError(Object e, StackTrace st) {
+    if (!_isOwner) return;
+    talker.warning('AudioPlayer (clip) playback error: $e');
+    state = state.copyWith(
+      errorMessage: e.toString(),
+      processingState: ProcessingState.idle,
+      isPlaying: false,
+    );
   }
 
   // ── Controls ───────────────────────────────────────────────────────────────
@@ -59,14 +98,19 @@ class AudioPlayerPresenter extends Presenter<AudioPlayerState> {
     String? id,
   }) async {
     try {
-      if (state.currentUrl == url) {
+      if (_isOwner && state.currentUrl == url) {
         // Same source — restart from beginning if completed, else just play.
         if (state.isCompleted) {
           await player.seek(Duration.zero);
         }
+        await AppAudioSession.instance.enterPlayback();
         await player.play();
         return;
       }
+
+      // Takes the engine (pauses the Quran player, which keeps its place).
+      owner.claim(AudioOwner.clip);
+      await player.setVolume(1);
 
       state = state.copyWith(
         currentUrl: url,
@@ -88,9 +132,13 @@ class AudioPlayerPresenter extends Presenter<AudioPlayerState> {
       );
 
       await player.setAudioSource(source);
+      await AppAudioSession.instance.enterPlayback();
       await player.play();
+    } on PlayerInterruptedException {
+      // Superseded by a newer load (another clip or the Quran player).
     } catch (e, st) {
       talker.error('AudioPlayer.playFromUrl failed', e, st);
+      if (!_isOwner) return;
       state = state.copyWith(
         errorMessage: e.toString(),
         processingState: ProcessingState.idle,
@@ -99,9 +147,18 @@ class AudioPlayerPresenter extends Presenter<AudioPlayerState> {
     }
   }
 
-  Future<void> pause() => player.pause();
+  /// No-op when the Quran player owns the engine: pausing a clip must never
+  /// pause the Quran.
+  Future<void> pause() async {
+    if (!_isOwner) return;
+    await _guard(player.pause);
+  }
 
-  Future<void> resume() => player.play();
+  Future<void> resume() async {
+    if (!_isOwner) return;
+    await AppAudioSession.instance.enterPlayback();
+    await _guard(player.play);
+  }
 
   /// Toggle play/pause for the currently loaded source. If [url] is passed
   /// and differs from the current one, [playFromUrl] is invoked instead.
@@ -113,7 +170,7 @@ class AudioPlayerPresenter extends Presenter<AudioPlayerState> {
     String? artUri,
     String? id,
   }) async {
-    if (url != null && state.currentUrl != url) {
+    if (url != null && (!_isOwner || state.currentUrl != url)) {
       await playFromUrl(
         url,
         title: title ?? 'Audio',
@@ -124,29 +181,55 @@ class AudioPlayerPresenter extends Presenter<AudioPlayerState> {
       );
       return;
     }
+    if (!_isOwner) return;
     if (player.playing) {
-      await player.pause();
+      await _guard(player.pause);
     } else {
-      await player.play();
+      await AppAudioSession.instance.enterPlayback();
+      await _guard(player.play);
     }
   }
 
+  /// Stops the clip. Leaves the Quran player alone if it owns the engine.
   Future<void> stop() async {
-    await player.stop();
+    if (!_isOwner) {
+      state = AudioPlayerState.initial;
+      return;
+    }
+    await _guard(player.stop);
+    owner.release(AudioOwner.clip);
     state = AudioPlayerState.initial;
+    await AppAudioSession.instance.leavePlayback();
   }
 
-  Future<void> seek(Duration position) => player.seek(position);
+  Future<void> seek(Duration position) async {
+    if (_isOwner) await _guard(() => player.seek(position));
+  }
 
-  Future<void> setSpeed(double speed) => player.setSpeed(speed);
+  Future<void> setSpeed(double speed) async {
+    if (_isOwner) await _guard(() => player.setSpeed(speed));
+  }
 
-  Future<void> setVolume(double volume) => player.setVolume(volume);
+  Future<void> setVolume(double volume) async {
+    if (_isOwner) await _guard(() => player.setVolume(volume));
+  }
+
+  Future<void> _guard(Future<void> Function() action) async {
+    try {
+      await action();
+    } on PlayerInterruptedException {
+      // Expected when a newer load supersedes this one.
+    } catch (e, st) {
+      talker.handle(e, st, 'AudioPlayer (clip)');
+    }
+  }
 
   @override
   void dispose() {
     _stateSub?.cancel();
     _positionSub?.cancel();
     _durationSub?.cancel();
+    _ownerSub?.cancel();
     super.dispose();
   }
 }

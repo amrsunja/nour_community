@@ -2,7 +2,11 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/routing/app_router.gr.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
 import 'package:nour/src/core/routing/route_paths.dart';
+import 'package:nour/src/features/dua_wall/data/models/dua_wall_my_dua_model.dart';
+import 'package:nour/src/features/dua_wall/data/models/dua_wall_post_model.dart';
+import 'package:nour/src/features/quiz_history/data/models/quiz_history_models.dart';
 import 'package:nour/src/features/payments/data/models/tx_enums.dart';
+import 'package:nour/src/features/premium/domain/premium_features.dart';
 
 import 'app_router.dart';
 
@@ -10,6 +14,9 @@ abstract class NavigationServices {
 	void pop();
 
 	void toSignIn();
+	/// Pushes the sign-in page over the current stack (account link from an
+	/// anonymous session). Resolves `true` once an account is linked.
+	Future<bool> pushSignIn({SignInReason reason = SignInReason.generic});
 	void toRoot();
 	void toWelcome();
 	/// [resetStack] rebuilds the stack as Welcome → ProfileType (used when
@@ -89,6 +96,7 @@ abstract class NavigationServices {
 	void toSurahDetail({required int surahNumber});
 	void toAyahReader({required int surahNumber, int initialAyah, bool recordProgress});
 	void toDailyAyah();
+	void toQuranPlayer();
 
 	void toHadithCollectionDetail({required int collectionId});
 	void toHadithReader({required int collectionId, required int initialHadithId, bool recordProgress});
@@ -96,6 +104,26 @@ abstract class NavigationServices {
 	void toDuaLibrary();
 	void toDuaReader({required int initialDuaId, bool recordProgress});
 	void toDailyDua();
+
+	// Dua Wall
+	/// Opens the wall, on [initialDua] when given (e.g. a dua tapped on the
+	/// dashboard), otherwise on the first dua.
+	void toDuaWall({DuaWallPostModel? initialDua});
+	/// Create (or edit, with [editing]) a dua. Resolves with the saved dua.
+	Future<DuaWallMyDuaModel?> toDuaWallCreate({DuaWallMyDuaModel? editing});
+	/// "Your dua is shared" confirmation, replacing the create page.
+	void toDuaWallShared({required DuaWallMyDuaModel dua});
+	void toDuaWallMine();
+
+	// Quiz History
+	void toQuizHistory();
+	Future<void> toQuizHistoryMap({required String universeId});
+	/// Plays a started attempt. Resolves with the level result (null when the
+	/// player left before the end).
+	Future<QhFinishResult?> toQuizHistoryGame({required QhAttempt attempt});
+	/// Leaves the Dua Wall flow: pops the pages stacked over the navbar and
+	/// selects the Dashboard tab ("Go back to home").
+	void backToDashboard();
 
 	void toQuiz();
 
@@ -110,7 +138,24 @@ abstract class NavigationServices {
 	void toRemindersSettings();
 	void toFavoriteReciterSettings();
 	void toLanguageSettings();
+
+	// Premium (docs/v2_premium/04)
+	/// Opens the paywall for [ctx]. With [overHome] the stack is rebuilt as
+	/// Home → Paywall (end of onboarding). With [fromGate] the paywall pops
+	/// with its [PaywallResult] instead of replacing itself with the welcome
+	/// screen (the gate shows it, then continues the gated action).
+	Future<PaywallResult?> toPaywall({required PaywallContext ctx, bool overHome = false, bool fromGate = false});
+	Future<void> toPremiumWelcome({String? plan, bool replace = false});
+	void toManageSubscription();
+
+	// Family Pack (docs/v2_premium/05)
+	void toFamilyHub({bool openInvite = false, bool replace = false});
+	void toFamilyJoin({String? code, String entry = 'typed'});
+	Future<String?> toFamilyScan();
 }
+
+/// Why the sign-in page was opened (changes its subtitle only).
+enum SignInReason { generic, premium, family }
 
 class NavigationServicesImpl implements NavigationServices {
 	final AppRouter router;
@@ -127,6 +172,12 @@ class NavigationServicesImpl implements NavigationServices {
   @override
   void toSignIn() {
 		router.replaceAll([SignInRoute()]);
+  }
+
+  @override
+  Future<bool> pushSignIn({SignInReason reason = SignInReason.generic}) async {
+		final res = await router.push<bool>(SignInRoute(reason: reason));
+		return res ?? false;
   }
 
   @override
@@ -395,6 +446,11 @@ class NavigationServicesImpl implements NavigationServices {
   }
 
   @override
+  void toQuranPlayer() {
+		router.push(const QuranPlayerRoute());
+  }
+
+  @override
   void toHadithCollectionDetail({required int collectionId}) {
 		router.push(HadithCollectionDetailRoute(collectionId: collectionId));
   }
@@ -411,6 +467,50 @@ class NavigationServicesImpl implements NavigationServices {
   @override
   void toDuaLibrary() {
 		router.push(DuaListRoute());
+  }
+
+  @override
+  void toDuaWall({DuaWallPostModel? initialDua}) {
+		router.push(DuaWallRoute(initialDua: initialDua));
+  }
+
+  @override
+  Future<DuaWallMyDuaModel?> toDuaWallCreate({DuaWallMyDuaModel? editing}) {
+		return router.push<DuaWallMyDuaModel>(DuaWallCreateRoute(editing: editing));
+  }
+
+  @override
+  void toDuaWallShared({required DuaWallMyDuaModel dua}) {
+		router.replace(DuaWallSharedRoute(dua: dua));
+  }
+
+  @override
+  void toDuaWallMine() {
+		router.push(const DuaWallMineRoute());
+  }
+
+  @override
+  void toQuizHistory() {
+		router.push(const QuizHistoryUniversesRoute());
+  }
+
+  @override
+  Future<void> toQuizHistoryMap({required String universeId}) async {
+		await router.push(QuizHistoryMapRoute(universeId: universeId));
+  }
+
+  @override
+  Future<QhFinishResult?> toQuizHistoryGame({required QhAttempt attempt}) {
+		return router.push<QhFinishResult>(QuizHistoryGameRoute(attempt: attempt));
+  }
+
+  @override
+  void backToDashboard() {
+		// `navigate` pops each stack back to the matching route (here HomeRoute,
+		// under the full-screen pages) and activates the Dashboard tab.
+		router.navigate(const HomeRouterRoute(children: [
+			HomeRoute(children: [DashboardRouterRoute()]),
+		]));
   }
 
   @override
@@ -477,5 +577,42 @@ class NavigationServicesImpl implements NavigationServices {
   @override
   void toLanguageSettings() {
 		router.push(LanguageRoute());
+  }
+
+  @override
+  Future<PaywallResult?> toPaywall({required PaywallContext ctx, bool overHome = false, bool fromGate = false}) async {
+		final route = PaywallRoute(ctx: ctx.value, fromGate: fromGate);
+		if (overHome) {
+			await router.replaceAll([HomeRouterRoute(), route]);
+			return null;
+		}
+		return router.push<PaywallResult>(route);
+  }
+
+  @override
+  Future<void> toPremiumWelcome({String? plan, bool replace = false}) async {
+		final route = PremiumWelcomeRoute(plan: plan);
+		replace ? await router.replace(route) : await router.push(route);
+  }
+
+  @override
+  void toManageSubscription() {
+		router.push(const ManageSubscriptionRoute());
+  }
+
+  @override
+  void toFamilyHub({bool openInvite = false, bool replace = false}) {
+		final route = FamilyHubRoute(openInvite: openInvite);
+		replace ? router.replace(route) : router.push(route);
+  }
+
+  @override
+  void toFamilyJoin({String? code, String entry = 'typed'}) {
+		router.push(FamilyJoinRoute(code: code, entry: entry));
+  }
+
+  @override
+  Future<String?> toFamilyScan() {
+		return router.push<String>(const FamilyScanRoute());
   }
 }

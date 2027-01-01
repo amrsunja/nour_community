@@ -58,17 +58,24 @@ class MosqueOnboardingPresenter extends Presenter<MosqueOnboardingState> {
 
   Future<void> setLanguage(String code) => _save(state.draft.copyWith(language: code));
 
+  /// France: [legalStatus], [rna] and [siren]. Abroad: [registrationNumber]
+  /// only (the French fields are left untouched so going back to France
+  /// restores them).
   Future<void> setRegistration({
     required String legalName,
-    required MosqueLegalStatus legalStatus,
-    required String? rna,
-    required String siren,
+    MosqueLegalStatus? legalStatus,
+    String? rna,
+    String? siren,
+    String? registrationNumber,
   }) =>
       _save(state.draft.copyWith(
         legalName: legalName.trim(),
         legalStatus: legalStatus,
         rna: rna?.trim().toUpperCase(),
-        siren: siren.trim(),
+        siren: siren?.trim(),
+        registrationNumber: registrationNumber == null
+            ? null
+            : MosqueOnboardingDraft.normalizeRegistrationNumber(registrationNumber),
       ));
 
   /// "Start over": wipe the draft and go back to the first step.

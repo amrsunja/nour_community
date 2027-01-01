@@ -3,10 +3,10 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
-import 'package:nour/src/core/network/supabase_client.dart';
-import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/core/utils/enums/gender_type.dart';
+import 'package:nour/src/features/auth/ui/state_management/auth_provider.dart';
+import 'package:nour/src/features/premium/ui/state_management/onboarding_paywall_provider.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 
 class OnboardingScreen9 extends HookConsumerWidget {
@@ -15,13 +15,24 @@ class OnboardingScreen9 extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = UITheme.of(context);
-    final navigationServices = ref.read(navigationServicesProvider);
     final l10n = ref.watch(l10nProvider);
     final profilePresenter = ref.read(profileProvider.notifier);
     final profile = ref.watch(profileProvider).profile;
     final isLoading = ref.watch(
       profileProvider.select((s) => s.isLoading),
     );
+
+    // Never ask for what the connected account already gave us. With Sign in
+    // with Apple the name is never asked, even when Apple did not return it
+    // (it does so only once): App Review guideline 4. It stays editable in
+    // the account information page. Read once so the field can't vanish while
+    // the user is on the screen.
+    final askName = useMemoized(() {
+      final session = ref.read(authSessionProvider);
+      if (session.isAppleAccount) return false;
+      final hasName = profile?.name?.trim().isNotEmpty ?? false;
+      return session.isAnonymous || !hasName;
+    });
 
     final nameController = useTextEditingController(text: profile?.name ?? '');
     final selectedGender = useState<GenderType?>(profile?.gender);
@@ -44,10 +55,8 @@ class OnboardingScreen9 extends HookConsumerWidget {
 
       if (!completed) return ;
 
-      final currentUserEmail = supabaseClient.auth.currentUser?.email;
-      final needToSignIn = currentUserEmail == null || currentUserEmail.isEmpty;
-
-      navigationServices.toHome(openSignIn: needToSignIn);
+      // Pending family invite / once-in-a-lifetime paywall / Home (04 §4).
+      await ref.read(onboardingCompletionProvider).finish();
     }
 
     return Padding(
@@ -82,18 +91,20 @@ class OnboardingScreen9 extends HookConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 36),
-                  UIAppearAnimation(
-                    delay: const Duration(milliseconds: 320),
-                    offsetY: 18,
-                    child: UIInputField(
-                      controller: nameController,
-                      labelText: l10n.onboarding_screen_9_name_label,
-                      hintText: l10n.onboarding_screen_9_name_hint,
-                      keyboardType: TextInputType.name,
-                      textInputAction: TextInputAction.done,
+                  if (askName) ...[
+                    UIAppearAnimation(
+                      delay: const Duration(milliseconds: 320),
+                      offsetY: 18,
+                      child: UIInputField(
+                        controller: nameController,
+                        labelText: '${l10n.onboarding_screen_9_name_label} · ${l10n.common_optional}',
+                        hintText: l10n.onboarding_screen_9_name_hint,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.done,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 28),
+                    const SizedBox(height: 28),
+                  ],
                   UIAppearAnimation(
                     delay: const Duration(milliseconds: 460),
                     offsetY: 18,

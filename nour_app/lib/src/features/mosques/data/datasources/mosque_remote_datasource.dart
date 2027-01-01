@@ -34,13 +34,17 @@ class MosqueRemoteDatasource {
   Future<int> registerMosque(MosqueOnboardingDraft draft) async {
     _requireUserId();
     try {
+      // France: SIREN / RNA / legal status. Abroad: the official registration
+      // number only; the server ignores the French fields there anyway.
+      final french = draft.usesFrenchRegistry;
       final result = await supabaseClient.rpc('fn_register_mosque', params: {
         'p_legal_name': draft.legalName,
-        'p_legal_status': (draft.legalStatus ?? MosqueLegalStatus.other).dbValue,
-        'p_rna': draft.rna?.trim().toUpperCase(),
-        'p_siren': draft.siren?.trim(),
-        'p_country_code': draft.countryCode ?? 'FR',
+        'p_legal_status': (french ? draft.legalStatus ?? MosqueLegalStatus.other : MosqueLegalStatus.other).dbValue,
+        'p_rna': french ? draft.rna?.trim().toUpperCase() : null,
+        'p_siren': french ? draft.siren?.trim() : null,
+        'p_country_code': draft.countryCode ?? MosqueOnboardingDraft.frenchRegistryCountry,
         'p_language': draft.language ?? 'fr',
+        'p_registration_number': french ? null : draft.registrationNumber?.trim(),
       });
       return (result as num).toInt();
     } on PostgrestException catch (e) {
@@ -50,6 +54,7 @@ class MosqueRemoteDatasource {
         final m when m.contains('anonymous_not_allowed') => ApiErrorKey.mosqueRegisterAnonymous,
         final m when m.contains('invalid_siren') => ApiErrorKey.mosqueRegisterInvalidSiren,
         final m when m.contains('invalid_rna') => ApiErrorKey.mosqueRegisterInvalidRna,
+        final m when m.contains('invalid_registration_number') => ApiErrorKey.mosqueRegisterInvalidRegistrationNumber,
         final m when m.contains('mosques_siren_uniq') || m.contains('duplicate key') => ApiErrorKey.mosqueRegisterDuplicate,
         _ => ApiErrorKey.mosqueRegisterFailed,
       };

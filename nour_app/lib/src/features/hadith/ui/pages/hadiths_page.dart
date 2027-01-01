@@ -5,6 +5,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
+import 'package:nour/src/features/quran_player/ui/state_management/quran_player_provider.dart';
 
 import '../state_management/hadith_provider.dart';
 import '../widgets/hadith_collection_card_widget.dart';
@@ -20,6 +21,8 @@ class HadithsPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Room for the Quran mini-player above the nav bar.
+    final miniPlayerInset = ref.watch(quranMiniPlayerInsetProvider);
     final nav = ref.read(navigationServicesProvider);
     final presenter = ref.read(hadithProvider.notifier);
     final state = ref.watch(hadithProvider);
@@ -42,7 +45,7 @@ class HadithsPage extends HookConsumerWidget {
     }
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 104),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, 104 + miniPlayerInset),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

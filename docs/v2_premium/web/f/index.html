@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Invite codes must never be indexed or leaked (docs/v2_premium/06 §2.5, R5.5). -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0B0F1A">
+  <title>Nour Family Pack</title>
+  <style>
+    :root {
+      --bg: #0B0F1A;
+      --card: #141A2A;
+      --border: #232B40;
+      --text: #FFFFFF;
+      --muted: #A7AEC2;
+      --accent: #E7C873;
+      --accent-ink: #1A1405;
+      --error: #FF8A80;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(120% 60% at 50% 0%, #1B2440 0%, var(--bg) 60%) fixed, var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Naskh Arabic", Tahoma, Arial, sans-serif;
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px 48px;
+    }
+    main { width: 100%; max-width: 440px; text-align: center; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+    .logo span { font-size: 26px; font-weight: 700; letter-spacing: .5px; }
+    h1 { font-size: 24px; line-height: 1.3; margin: 0 0 24px; font-weight: 700; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .label { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin: 0 0 16px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      user-select: all;
+    }
+    button, .store {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+      font: inherit; font-weight: 600; font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button { background: var(--accent); color: var(--accent-ink); border: 0; }
+    button:focus-visible, .store:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .note { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+    .stores { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .store { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .store:hover { border-color: var(--muted); }
+    ol { text-align: start; margin: 0; padding-inline-start: 22px; }
+    ol li { margin: 8px 0; }
+    h2 { font-size: 17px; margin: 0 0 8px; text-align: start; }
+    bdi { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+    .error { color: var(--error); font-size: 18px; font-weight: 600; margin: 0 0 8px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 34 34" role="img">
+        <path d="M21.5 3.5a14 14 0 1 0 9 22.7A12 12 0 0 1 21.5 3.5Z" fill="#E7C873"/>
+      </svg>
+      <span>Nour</span>
+    </div>
+
+    <section id="valid" hidden>
+      <h1 data-i18n="title"></h1>
+      <div class="card">
+        <p class="label" data-i18n="yourCode"></p>
+        <p class="code" id="code"></p>
+        <button type="button" id="copy" data-i18n="copy"></button>
+        <p class="note" data-i18n="validity"></p>
+      </div>
+    </section>
+
+    <section id="invalid" class="card" hidden>
+      <p class="error" data-i18n="invalid"></p>
+      <p class="note" data-i18n="invalidHint"></p>
+    </section>
+
+    <div class="stores" id="stores">
+      <a class="store" id="appStore" rel="noopener noreferrer" data-i18n="appStore"
+         href="https://apps.apple.com/app/id<APP_STORE_ID>"></a>
+      <a class="store" id="playStore" rel="noopener noreferrer" data-i18n="playStore"
+         href="https://play.google.com/store/apps/details?id=com.nourcommunity.nour"></a>
+    </div>
+
+    <section id="steps" class="card" hidden>
+      <h2 data-i18n="howTo"></h2>
+      <ol>
+        <li data-i18n="step1"></li>
+        <li data-i18n="step2"></li>
+        <li id="step3"></li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // Same alphabet / regex as the app (FamilyCode) and SQL (fn_family_code_is_valid).
+    var CODE_RE = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
+    var PLAY_BASE = 'https://play.google.com/store/apps/details?id=com.nourcommunity.nour';
+
+    // Keep step2's quoted label in sync with the app's onboarding link text.
+    var STRINGS = {
+      en: {
+        title: "You've been invited to a Nour Family Pack",
+        yourCode: 'Your invite code',
+        copy: 'Copy',
+        copied: 'Copied',
+        validity: 'Invite codes are valid for 48 hours.',
+        invalid: 'This invite link is not valid',
+        invalidHint: 'Ask the person who invited you for a new link or code.',
+        appStore: 'Download on the App Store',
+        playStore: 'Get it on Google Play',
+        howTo: 'How to join',
+        step1: 'Install Nour',
+        step2: 'Open it and tap “I have a family invite code”',
+        step3: 'Enter {code}'
+      },
+      fr: {
+        title: 'Vous êtes invité(e) à rejoindre un Pack Famille Nour',
+        yourCode: "Votre code d'invitation",
+        copy: 'Copier',
+        copied: 'Copié',
+        validity: "Les codes d'invitation sont valables 48 heures.",
+        invalid: "Ce lien d'invitation n'est pas valide",
+        invalidHint: 'Demandez un nouveau lien ou un nouveau code à la personne qui vous a invité(e).',
+        appStore: "Télécharger dans l'App Store",
+        playStore: 'Disponible sur Google Play',
+        howTo: 'Comment rejoindre',
+        step1: 'Installez Nour',
+        step2: "Ouvrez l'application et touchez « J'ai un code d'invitation famille »",
+        step3: 'Saisissez {code}'
+      },
+      ar: {
+        title: 'تمت دعوتك للانضمام إلى باقة نور العائلية',
+        yourCode: 'رمز الدعوة الخاص بك',
+        copy: 'نسخ',
+        copied: 'تم النسخ',
+        validity: 'رموز الدعوة صالحة لمدة 48 ساعة.',
+        invalid: 'رابط الدعوة هذا غير صالح',
+        invalidHint: 'اطلب رابطًا أو رمزًا جديدًا من الشخص الذي دعاك.',
+        appStore: 'حمّله من App Store',
+        playStore: 'احصل عليه من Google Play',
+        howTo: 'طريقة الانضمام',
+        step1: 'ثبّت تطبيق نور',
+        step2: 'افتحه واضغط على «لدي رمز دعوة عائلية»',
+        step3: 'أدخل {code}'
+      }
+    };
+
+    function pickLang() {
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+      for (var i = 0; i < langs.length; i++) {
+        var l = String(langs[i] || '').toLowerCase().split('-')[0];
+        if (STRINGS[l]) return l;
+      }
+      return 'en';
+    }
+
+    // /f/{code} (served for /f/* by the website). Only the path is read: no
+    // API call, no storage, no analytics.
+    function readCode() {
+      var segs = location.pathname.split('/').filter(function (s) { return s; });
+      for (var i = 0; i < segs.length - 1; i++) {
+        if (segs[i].toLowerCase() === 'f') {
+          var raw;
+          try { raw = decodeURIComponent(segs[i + 1]); } catch (e) { return null; }
+          if (raw.length > 12) return null;
+          var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+          return CODE_RE.test(code) ? code : null;
+        }
+      }
+      return null;
+    }
+
+    function format(code) { return code.slice(0, 3) + '-' + code.slice(3); }
+
+    var lang = pickLang();
+    var t = STRINGS[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = t[nodes[i].getAttribute('data-i18n')];
+    }
+
+    var code = readCode();
+    var appStore = document.getElementById('appStore');
+    var playStore = document.getElementById('playStore');
+
+    // Matching store first.
+    var ua = navigator.userAgent || '';
+    var isAndroid = /android/i.test(ua);
+    if (isAndroid) appStore.parentNode.insertBefore(playStore, appStore);
+
+    if (!code) {
+      document.getElementById('invalid').hidden = false;
+      return;
+    }
+
+    var display = format(code);
+    document.getElementById('valid').hidden = false;
+    document.getElementById('steps').hidden = false;
+    document.getElementById('code').textContent = display;
+
+    // Step 3 with the code isolated (correct order in RTL).
+    var step3 = document.getElementById('step3');
+    var parts = t.step3.split('{code}');
+    step3.textContent = '';
+    step3.appendChild(document.createTextNode(parts[0]));
+    var bdi = document.createElement('bdi');
+    bdi.textContent = display;
+    step3.appendChild(bdi);
+    step3.appendChild(document.createTextNode(parts[1] || ''));
+
+    // Optional (Android): Play Install Referrer carries the code so the app
+    // can pre-fill PendingFamilyInvite on first launch.
+    playStore.href = PLAY_BASE + '&referrer=' + encodeURIComponent('family_code=' + code);
+
+    var copyBtn = document.getElementById('copy');
+    var resetTimer = null;
+    function copied() {
+      copyBtn.textContent = t.copied;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () { copyBtn.textContent = t.copy; }, 2000);
+    }
+    function fallbackCopy() {
+      var el = document.getElementById('code');
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { if (document.execCommand('copy')) copied(); } catch (e) { /* selection stays for manual copy */ }
+    }
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(display).then(copied, fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

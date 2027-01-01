@@ -10,9 +10,13 @@ import '../../data/models/mosque_onboarding_draft.dart';
 import '../state_management/mosque_onboarding_provider.dart';
 import 'mosque_onboarding_scaffold.dart';
 
-/// "Let's register your mosque" (Figma Onboarding 31): legal name, legal
-/// status, RNA, SIREN. Values are kept in the local draft until the account
-/// exists (§3.3).
+/// "Let's register your mosque" (Figma Onboarding 31). Values are kept in the
+/// local draft until the account exists (§3.3).
+///
+/// The fields depend on the country picked on the previous step:
+/// - France: legal name, legal status (association 1901 / 1905 / other), RNA, SIREN;
+/// - elsewhere: legal name and the official registration number only (SIREN,
+///   RNA and the 1901 / 1905 statuses are French).
 class MosqueOnboardingRegisterScreen extends HookConsumerWidget {
   const MosqueOnboardingRegisterScreen({super.key});
 
@@ -27,7 +31,9 @@ class MosqueOnboardingRegisterScreen extends HookConsumerWidget {
     final nameController = useTextEditingController(text: draft.legalName ?? '');
     final rnaController = useTextEditingController(text: draft.rna ?? '');
     final sirenController = useTextEditingController(text: draft.siren ?? '');
+    final registrationNumberController = useTextEditingController(text: draft.registrationNumber ?? '');
     final legalStatus = useState<MosqueLegalStatus?>(draft.legalStatus);
+    final french = draft.usesFrenchRegistry;
 
     String statusLabel(MosqueLegalStatus s) => switch (s) {
           MosqueLegalStatus.association1901 => l10n.mosque_legal_status_1901,
@@ -85,14 +91,21 @@ class MosqueOnboardingRegisterScreen extends HookConsumerWidget {
 
     Future<void> onRegister() async {
       if (!(formKey.currentState?.validate() ?? false)) return;
-      if (legalStatus.value == null) return;
+      if (french && legalStatus.value == null) return;
       FocusScope.of(context).unfocus();
-      await presenter.setRegistration(
-        legalName: nameController.text,
-        legalStatus: legalStatus.value!,
-        rna: rnaController.text,
-        siren: sirenController.text,
-      );
+      if (french) {
+        await presenter.setRegistration(
+          legalName: nameController.text,
+          legalStatus: legalStatus.value!,
+          rna: rnaController.text,
+          siren: sirenController.text,
+        );
+      } else {
+        await presenter.setRegistration(
+          legalName: nameController.text,
+          registrationNumber: registrationNumberController.text,
+        );
+      }
       await presenter.next();
     }
 
@@ -131,60 +144,121 @@ class MosqueOnboardingRegisterScreen extends HookConsumerWidget {
                   validator: (v) => (v ?? '').trim().length < 2 ? l10n.common_required_field : null,
                 ),
               ),
-              const SizedBox(height: 20),
-              UIAppearAnimation(
-                delay: const Duration(milliseconds: 350),
-                offsetY: 16,
-                child: _SelectField(
-                  label: l10n.mosque_register_legal_status,
-                  value: legalStatus.value == null ? null : statusLabel(legalStatus.value!),
-                  placeholder: l10n.mosque_register_legal_status_hint,
-                  onTap: pickStatus,
+              if (french) ...[
+                const SizedBox(height: 20),
+                UIAppearAnimation(
+                  delay: const Duration(milliseconds: 350),
+                  offsetY: 16,
+                  child: _SelectField(
+                    label: l10n.mosque_register_legal_status,
+                    value: legalStatus.value == null ? null : statusLabel(legalStatus.value!),
+                    placeholder: l10n.mosque_register_legal_status_hint,
+                    onTap: pickStatus,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 20),
-              UIAppearAnimation(
-                delay: const Duration(milliseconds: 450),
-                offsetY: 16,
-                child: UIInputField(
-                  controller: rnaController,
-                  labelText: rnaRequired ? l10n.mosque_register_rna : '${l10n.mosque_register_rna} · ${l10n.common_optional}',
-                  hintText: 'W751123456',
-                  keyboardType: TextInputType.text,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'[wW0-9]')),
-                    LengthLimitingTextInputFormatter(10),
-                  ],
-                  validator: (v) {
-                    final t = (v ?? '').trim();
-                    if (t.isEmpty) return rnaRequired ? l10n.common_required_field : null;
-                    return MosqueOnboardingDraft.isValidRna(t) ? null : l10n.mosque_register_rna_invalid;
-                  },
+                const SizedBox(height: 20),
+                UIAppearAnimation(
+                  delay: const Duration(milliseconds: 450),
+                  offsetY: 16,
+                  child: UIInputField(
+                    controller: rnaController,
+                    labelText: rnaRequired ? l10n.mosque_register_rna : '${l10n.mosque_register_rna} · ${l10n.common_optional}',
+                    hintText: 'W751123456',
+                    keyboardType: TextInputType.text,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(RegExp(r'[wW0-9]')),
+                      LengthLimitingTextInputFormatter(10),
+                    ],
+                    validator: (v) {
+                      final t = (v ?? '').trim();
+                      if (t.isEmpty) return rnaRequired ? l10n.common_required_field : null;
+                      return MosqueOnboardingDraft.isValidRna(t) ? null : l10n.mosque_register_rna_invalid;
+                    },
+                  ),
                 ),
-              ),
-              const SizedBox(height: 20),
-              UIAppearAnimation(
-                delay: const Duration(milliseconds: 550),
-                offsetY: 16,
-                child: UIInputField(
-                  controller: sirenController,
-                  labelText: l10n.mosque_register_siren,
-                  hintText: '384 719 288',
-                  keyboardType: TextInputType.number,
-                  textInputAction: TextInputAction.done,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(9),
-                  ],
-                  validator: (v) =>
-                      MosqueOnboardingDraft.isValidSiren(v ?? '') ? null : l10n.mosque_register_siren_invalid,
+                const SizedBox(height: 20),
+                UIAppearAnimation(
+                  delay: const Duration(milliseconds: 550),
+                  offsetY: 16,
+                  child: UIInputField(
+                    controller: sirenController,
+                    labelText: l10n.mosque_register_siren,
+                    hintText: '123 456 782',
+                    keyboardType: TextInputType.number,
+                    textInputAction: TextInputAction.done,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(9),
+                    ],
+                    validator: (v) =>
+                        MosqueOnboardingDraft.isValidSiren(v ?? '') ? null : l10n.mosque_register_siren_invalid,
+                  ),
                 ),
-              ),
+              ] else ...[
+                const SizedBox(height: 20),
+                UIAppearAnimation(
+                  delay: const Duration(milliseconds: 350),
+                  offsetY: 16,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      UIInputField(
+                        controller: registrationNumberController,
+                        labelText: l10n.mosque_register_registration_number,
+                        hintText: 'RC-2019-B-123',
+                        keyboardType: TextInputType.text,
+                        textInputAction: TextInputAction.done,
+                        inputFormatters: [
+                          const _LatinDigitsFormatter(),
+                          FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9 ./-]')),
+                          LengthLimitingTextInputFormatter(MosqueOnboardingDraft.registrationNumberMaxLength),
+                        ],
+                        validator: (v) {
+                          final t = (v ?? '').trim();
+                          if (t.isEmpty) return l10n.common_required_field;
+                          return MosqueOnboardingDraft.isValidRegistrationNumber(t)
+                              ? null
+                              : l10n.mosque_register_registration_number_invalid;
+                        },
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.mosque_register_registration_number_help,
+                        style: theme.typo.inter.caption.copyWith(color: UIColorsToken.textParagraph),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ],
           ),
         ),
       ],
     );
+  }
+}
+
+/// Arabic-Indic (ar), Extended Arabic-Indic (ur) and Bengali digits typed on
+/// a local keyboard become 0-9 instead of being silently dropped: official
+/// registration numbers use Western digits.
+class _LatinDigitsFormatter extends TextInputFormatter {
+  const _LatinDigitsFormatter();
+
+  static const _zeros = [0x0660, 0x06F0, 0x09E6];
+
+  static String _convert(String text) => String.fromCharCodes(text.runes.map((r) {
+        for (final zero in _zeros) {
+          if (r >= zero && r <= zero + 9) return 0x30 + r - zero;
+        }
+        return r;
+      }));
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    final text = _convert(newValue.text);
+    if (text == newValue.text) return newValue;
+    // One code unit in, one code unit out: selection offsets stay valid.
+    return newValue.copyWith(text: text);
   }
 }
 

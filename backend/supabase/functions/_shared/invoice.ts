@@ -27,6 +27,7 @@
 // =============================================================================
 
 import type Stripe from "npm:stripe@16.12.0";
+import { cancelOrphanSubscription } from "./orphan_subscriptions.ts";
 import { round2 } from "./stripe.ts";
 
 // deno-lint-ignore no-explicit-any
@@ -276,6 +277,7 @@ export async function recordInvoiceTransaction(
   }
 
   await markSubscriptionActive(admin, sub.id, invoicePeriodEnd(inv));
+  if (sub.user_id === null) await stopOrphan(admin, stripe, sub, stripeSubId);
   return "recorded";
 }
 
@@ -311,6 +313,24 @@ export async function recordPaidInvoicesForSubscription(
 }
 
 // ── internals ────────────────────────────────────────────────────────────────
+
+/**
+ * The donor deleted their account and was still charged: the queue did not run
+ * in time. The money is booked; make sure it is the last charge. Best effort,
+ * the row stays in the queue when this fails.
+ */
+async function stopOrphan(admin: Any, stripe: Stripe, sub: Any, stripeSubId: string): Promise<void> {
+  try {
+    await cancelOrphanSubscription(admin, stripe, {
+      id: sub.id,
+      stripe_subscription_id: stripeSubId,
+      stripe_account_id: sub.stripe_account_id ?? null,
+    });
+    console.warn("[invoice] charged after account deletion, subscription stopped:", sub.id);
+  } catch (e) {
+    console.error("[invoice] orphan subscription still active:", sub.id, (e as Error)?.message);
+  }
+}
 
 function isUniqueViolation(error: Any): boolean {
   return error?.code === "23505";

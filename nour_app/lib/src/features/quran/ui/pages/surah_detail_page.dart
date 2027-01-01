@@ -1,11 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/core/utils/islamic_tools/quran_tool.dart';
+import 'package:nour/src/features/quran_player/ui/state_management/quran_player_provider.dart';
+import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 
 import '../state_management/quran_provider.dart';
 import '../widgets/quran_ayah_card_widget.dart';
@@ -30,6 +33,20 @@ class SurahDetailPage extends HookConsumerWidget {
     final nav = ref.read(navigationServicesProvider);
     final presenter = ref.read(quranProvider.notifier);
     final state = ref.watch(quranProvider);
+    final player = ref.read(quranPlayerProvider.notifier);
+    // Ayah the Quran player is reciting in this surah (null otherwise).
+    final recitingAyah = ref.watch(quranPlayerProvider.select(
+      (s) => s.isActive && s.surahNumber == surahNumber ? s.ayahNumber : null,
+    ));
+
+    /// Plays this surah from [ayah] (whole surah from the basmala when null)
+    /// and opens the full-screen player.
+    void playFrom({int? ayah}) {
+      ref.read(analyticsRepoProvider).trackFeatureOpen('quran_player', source: 'surah_detail');
+      final first = (surahNumber == 1 || surahNumber == 9) ? 1 : 0;
+      player.playSurah(surahNumber, fromAyah: ayah ?? first);
+      nav.toQuranPlayer();
+    }
 
     final surah = useMemoized(() => presenter.getSurah(surahNumber), [surahNumber]);
     final ayahs = useMemoized(
@@ -72,7 +89,7 @@ class SurahDetailPage extends HookConsumerWidget {
                     Text(
                       surah.nameArabic,
                       textDirection: TextDirection.rtl,
-                      style: typo.inter.hero.copyWith(color: UIColorsToken.textYellow),
+                      style: typo.inter.hero.copyWith(fontFamily: FontFamily.amiriQuran, color: UIColorsToken.textYellow),
                     ),
                     const UISpace.vert(8),
                     Text(
@@ -82,6 +99,11 @@ class SurahDetailPage extends HookConsumerWidget {
                       ),
                     ),
                     const UISpace.vert(8),
+                    UIButton.primary(
+                      label: l10n.quran_player_play_surah,
+                      isSmall: true,
+                      onTap: () => playFrom(),
+                    ),
                   ],
                 ),
               ),
@@ -96,6 +118,8 @@ class SurahDetailPage extends HookConsumerWidget {
                   return QuranAyahCardWidget(
                     ayah: ayah,
                     isLiked: state.isAyahLiked(surahNumber, ayah.ayahNumber),
+                    isReciting: recitingAyah == ayah.ayahNumber,
+                    onPlay: () => playFrom(ayah: ayah.ayahNumber),
                     onTap: () => nav.toAyahReader(
                       surahNumber: surahNumber,
                       initialAyah: ayah.ayahNumber,

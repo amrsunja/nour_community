@@ -58,7 +58,7 @@ class QuizRewardView extends HookConsumerWidget {
             const Spacer(flex: 3),
 
             UiRepeatingStarsAnimation(
-              child: _Halo(
+              child: QuizRewardHalo(
                 child: const QuizRewardBadge()
                   .animate()
                   .scaleXY(
@@ -116,14 +116,14 @@ class QuizRewardView extends HookConsumerWidget {
             Row(
               children: [
                 Expanded(
-                  child: _StatBox(
+                  child: QuizRewardStatBox(
                     value: '$correctCount/$total',
                     label: l10n.quiz_reward_score,
                   ),
                 ),
                 const UISpace.horz(12),
                 Expanded(
-                  child: _StatBox(
+                  child: QuizRewardStatBox(
                     value: '+$ajrEarned',
                     label: l10n.reward_ajr_earned,
                     highlight: true,
@@ -163,8 +163,8 @@ class QuizRewardView extends HookConsumerWidget {
 }
 
 /// Breathing radial glow behind the badge.
-class _Halo extends StatelessWidget {
-  const _Halo({required this.child});
+class QuizRewardHalo extends StatelessWidget {
+  const QuizRewardHalo({super.key, required this.child});
 
   final Widget child;
 
@@ -225,8 +225,9 @@ class _BonusChip extends StatelessWidget {
   }
 }
 
-class _StatBox extends StatelessWidget {
-  const _StatBox({
+class QuizRewardStatBox extends StatelessWidget {
+  const QuizRewardStatBox({
+    super.key,
     required this.value,
     required this.label,
     this.highlight = false,

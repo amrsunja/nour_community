@@ -86,9 +86,9 @@ class MosqueHeader extends StatelessWidget {
               ),
             ),
             Positioned(
-              top: MediaQuery.of(context).padding.top + 8,
-              left: 12,
-              right: 12,
+              top: MediaQuery.of(context).padding.top,
+              left: 0,
+              right: 0,
               child: UIAppearAnimation(
                 delay: const Duration(milliseconds: 180),
                 duration: const Duration(milliseconds: 500),
@@ -96,17 +96,21 @@ class MosqueHeader extends StatelessWidget {
                 beginScale: 1,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (onBack != null)
-                      UIIcon(
-                        Assets.icons.chevronLeft,
-                        onTap: onBack!,
+                      UIBackButton(
+                        onTap: onBack,
                         color: UIColorsToken.textYellow,
+                        padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 20, 24),
                       ),
                     if (onShare != null)
-                      UIIcon(
-                        Assets.icons.share,
-                        onTap: onShare!,
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                        child: UIIcon(
+                          Assets.icons.share,
+                          onTap: onShare!,
+                        ),
                       ),
                   ],
                 ),

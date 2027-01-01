@@ -33,7 +33,11 @@ class OnboardingScreenMosque extends HookConsumerWidget {
     // Lazy init: only when the page becomes visible-ish (first build is fine).
     useEffect(() {
       if (!enabled) {
-        WidgetsBinding.instance.addPostFrameCallback((_) => onboarding.changePage(_nextPage));
+        // Normally skipped by the presenter; only move on if we really are
+        // the current step (never because a transition built this page).
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (onboarding.step == OnboardingStep.mosque) onboarding.changePage(_nextPage);
+        });
         return null;
       }
       WidgetsBinding.instance.addPostFrameCallback((_) {

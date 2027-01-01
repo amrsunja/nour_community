@@ -11,14 +11,23 @@ import 'package:nour/src/core/utils/state_management/single_events.dart';
 import 'package:nour/src/core/utils/talker/talker.dart';
 import 'package:nour/src/core/utils/typedefs.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
+import 'package:nour/src/core/routing/deep_links_services.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/mosque_onboarding/data/datasources/mosque_onboarding_local_datasource.dart';
 import 'package:nour/src/features/mosque_onboarding/data/models/mosque_onboarding_draft.dart';
 import 'package:nour/src/features/mosques/data/mosque_repo.dart';
+import 'package:nour/src/features/family/ui/state_management/family_provider.dart';
+import 'package:nour/src/features/home_widgets/ui/state_management/home_widgets_provider.dart';
+import 'package:nour/src/features/legal/data/legal_repo.dart';
+import 'package:nour/src/features/legal/domain/legal_context.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
+import 'package:nour/src/features/mosques/ui/state_management/my_mosques_provider.dart';
 import 'package:nour/src/features/notifications/ui/state_management/push_provider.dart';
 import 'package:nour/src/features/onboarding/domain/onboarding_step.dart';
+import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
+import 'package:nour/src/features/premium/ui/state_management/reciter_wish_provider.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
+import 'package:nour/src/features/profile/ui/state_management/reward_provider.dart';
 import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 
 import '../../data/auth_repo.dart';
@@ -47,6 +56,7 @@ final authSessionProvider = Provider<AuthSession>((ref) {
   return AuthSession(
     isAnonymous: repo.isAnonymousSession(),
     email: repo.currentEmail(),
+    isAppleAccount: repo.isAppleAccount(),
   );
 });
 
@@ -54,7 +64,15 @@ class AuthSession {
   final bool isAnonymous;
   final String? email;
 
-  const AuthSession({required this.isAnonymous, this.email});
+  /// Sign in with Apple is linked: the app must not ask for the name or email
+  /// again, even when Apple did not return them (App Review guideline 4).
+  final bool isAppleAccount;
+
+  const AuthSession({
+    required this.isAnonymous,
+    this.email,
+    this.isAppleAccount = false,
+  });
 }
 
 class AuthPresenter extends Presenter<AuthState> {
@@ -123,6 +141,7 @@ class AuthPresenter extends Presenter<AuthState> {
           return;
         }
 
+        await _fillNameFromAccount();
         await _loadMyMosqueIfNeeded();
         state = state.copyWith(isAuthenticated: true);
         _identify();
@@ -160,6 +179,15 @@ class AuthPresenter extends Presenter<AuthState> {
         state = state.copyWith(isLoading: false, isAuthenticated: false);
         return false;
       }
+    }
+
+    // Proof of acceptance (terms, privacy, art. 9 consent) given on the
+    // profile-type screen. Required: a brand-new anonymous session is
+    // dropped on failure so no account exists without it.
+    if (!await _acceptLegalTerms(LegalContext.worshipper)) {
+      if (!hadSession) await _endSession(delete: true);
+      state = state.copyWith(isLoading: false);
+      return false;
     }
 
     await ref.read(mosqueOnboardingLocalDataProvider).clear();
@@ -215,7 +243,11 @@ class AuthPresenter extends Presenter<AuthState> {
   /// Shared tail of [logout] / [deleteUser] / [startAsMosqueManager].
   /// Does NOT touch [AuthState.isLoading].
   Future<bool> _endSession({required bool delete}) async {
+    // Only their owner can send the tasbih taps made in the home-screen widget.
+    await ref.read(homeWidgetsProvider.notifier).flushBeforeSignOut();
     await ref.read(pushProvider.notifier).revoke();
+    // Premium: clear the previous user's cached status + RevenueCat logOut (R4.2).
+    await ref.read(premiumProvider.notifier).reset();
     final response = delete ? await repo.deleteUser() : await repo.logout();
 
     return response.when(
@@ -223,7 +255,16 @@ class AuthPresenter extends Presenter<AuthState> {
         ref.read(analyticsRepoProvider).trackLogout();
         ref.read(analyticsRepoProvider).identifyUser(userId: null);
         ref.read(myMosqueProvider.notifier).clear();
+        // Nothing of the previous user may survive the session: guards and
+        // the onboarding would otherwise act on a profile that no longer
+        // has a session behind it ("not connected" on every save).
+        ref.read(profileProvider.notifier).clear();
+        ref.read(rewardProvider.notifier).clear();
+        ref.read(myMosquesProvider.notifier).clear();
+        ref.read(familyProvider.notifier).clear();
+        ref.invalidate(reciterWishProvider);
         state = state.copyWith(isAuthenticated: false);
+        unawaited(ref.read(homeWidgetsProvider.notifier).clear());
         return true;
       },
       (error) {
@@ -231,6 +272,27 @@ class AuthPresenter extends Presenter<AuthState> {
         return false;
       },
     );
+  }
+
+  /// Records on the server that the current user accepted the legal texts
+  /// for [context]. Shows the error and returns false on failure.
+  Future<bool> _acceptLegalTerms(LegalContext context) async {
+    final res = await ref.read(legalRepoProvider).acceptTerms(
+          context: context,
+          locale: ref.read(l10nProvider).localeName,
+        );
+    return res.when((_) => true, (error) {
+      appEvents.send(ShowErrorEvent(error));
+      return false;
+    });
+  }
+
+  /// Uses the name of the connected Google / Apple account when the profile
+  /// has none. A name typed by the user is never replaced.
+  Future<void> _fillNameFromAccount() async {
+    final name = await repo.resolveAccountName();
+    if (name == null) return;
+    await ref.read(profileProvider.notifier).fillMissingName(name);
   }
 
   Future<void> _loadMyMosqueIfNeeded() async {
@@ -244,6 +306,9 @@ class AuthPresenter extends Presenter<AuthState> {
 
   void _identify() {
     unawaited(ref.read(appConfigProvider.notifier).load());
+    // RevenueCat is configured only now that the Supabase session exists,
+    // with appUserID = auth.uid() (D3 / R4.2). Mosque accounts never buy.
+    _startPremium();
     final isAnon = repo.isAnonymousSession();
     ref.read(analyticsRepoProvider).identifyUser(
           userId: supabaseClient.auth.currentUser?.id,
@@ -252,6 +317,15 @@ class AuthPresenter extends Presenter<AuthState> {
     ref.read(analyticsRepoProvider).trackLogin(
           method: isAnon ? 'anonymous' : 'email',
         );
+  }
+
+  void _startPremium() {
+    final profile = ref.read(profileProvider).profile;
+    if (profile?.isMosqueAccount ?? false) return;
+    unawaited(ref.read(premiumProvider.notifier).start());
+    // Alive for the session: applies an onboarding reciter pick as soon as
+    // the server confirms Premium, from any paywall.
+    ref.read(reciterWishProvider);
   }
 
   /// Post-login routing (§3.1). Called after every successful sign-in / link.
@@ -263,13 +337,25 @@ class AuthPresenter extends Presenter<AuthState> {
   Future<bool> _afterLogin() async {
     final ok = await ref.read(profileProvider.notifier).initProfile();
     if (!ok) return false;
+    await _fillNameFromAccount();
     unawaited(ref.read(pushProvider.notifier).syncToken());
     unawaited(ref.read(appConfigProvider.notifier).load());
+    // Same uid after an anonymous → linked upgrade; a different uid after an
+    // OTP sign-in into an existing account → RevenueCat logIn + fresh status.
+    _startPremium();
 
     final profile = ref.read(profileProvider).profile!;
     final draftStore = ref.read(mosqueOnboardingLocalDataProvider);
     final nav = ref.read(navigationServicesProvider);
     final draft = _pendingMosqueDraft;
+
+    // A draft only exists after the profile-type screen, where the mosque
+    // manager accepted the terms, the Mosque Partner Terms and the DPA:
+    // record it now that the account exists, before anything else.
+    if (draft != null && !await _acceptLegalTerms(LegalContext.mosque)) {
+      state = state.copyWith(isAuthenticated: false);
+      return false;
+    }
 
     if (profile.isMosqueAccount) {
       // Existing mosque account (from either onboarding flow).
@@ -315,6 +401,9 @@ class AuthPresenter extends Presenter<AuthState> {
     }
 
     state = state.copyWith(isAuthenticated: true);
+    // Links queued while anonymous / before the session existed (06 §2.3).
+    // The pending family invite is resumed by the join page itself.
+    unawaited(ref.read(deepLinksServicesProvider).flushPending());
     return true;
   }
 
@@ -402,9 +491,9 @@ class AuthPresenter extends Presenter<AuthState> {
     throw UnimplementedError();
   }
 
-  /// Signs the user out of their permanent account and bounces back to
-  /// [RootRoute], whose bootstrap re-runs [authorization] and provisions a
-  /// fresh anonymous session.
+  /// Signs the user out and clears every per-user state. No session is
+  /// created: the caller sends the user to Welcome, where picking
+  /// "worshipper" starts a fresh anonymous session ([startAsWorshipper]).
   Future<bool> logout() async {
     if (state.isLoading) return false;
     state = state.copyWith(isLoading: true);
@@ -414,13 +503,20 @@ class AuthPresenter extends Presenter<AuthState> {
   }
 
   /// Permanently deletes the user's account (all owned data is cascade-deleted
-  /// server-side) and clears the local session. Mirrors [logout]: the caller is
-  /// expected to re-run [authorization] and bounce to [RootRoute], which
-  /// provisions a fresh anonymous session and routes to onboarding.
+  /// server-side) and clears the local session and per-user state. Mirrors
+  /// [logout]: the caller sends the user to Welcome.
+  ///
+  /// Sign in with Apple is revoked first, because it needs the session. A
+  /// failed revocation never blocks the deletion: the user is told how to
+  /// remove Nour from their Apple Account instead.
   Future<bool> deleteUser() async {
     if (state.isLoading) return false;
     state = state.copyWith(isLoading: true);
+    final appleRevoked = await repo.revokeAppleAccess();
     final ok = await _endSession(delete: true);
+    if (ok && !appleRevoked) {
+      appEvents.send(ShowInfoMessageEvent(ref.read(l10nProvider).profile_delete_apple_manual));
+    }
     state = state.copyWith(isLoading: false);
     return ok;
   }

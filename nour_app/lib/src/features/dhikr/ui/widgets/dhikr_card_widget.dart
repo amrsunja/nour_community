@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nour/gen/fonts.gen.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 
@@ -77,6 +78,7 @@ class DhikrCardWidget extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: typo.inter.title.copyWith(
+                        fontFamily: FontFamily.amiriQuran,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

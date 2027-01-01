@@ -1,5 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:nour/src/features/premium/ui/state_management/premium_provider.dart';
+import 'package:nour/src/features/premium/ui/widgets/premium_avatar_ring.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nour/config/app_config.dart';
 import 'package:nour/src/core/design_system/design_system.dart';
@@ -10,6 +13,7 @@ import 'package:nour/src/core/utils/constants/constants.dart';
 import 'package:nour/src/core/utils/url_launcher_service.dart';
 import 'package:nour/src/features/auth/ui/state_management/auth_provider.dart';
 import 'package:nour/src/features/mosques/ui/widgets/my_mosques_sheet.dart';
+import 'package:nour/src/features/profile/domain/profile_display_name.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 import 'package:nour/src/features/settings/ui/state_management/app_config_provider.dart';
 import 'package:nour/src/features/profile/ui/widgets/delete_account_sheet.dart';
@@ -32,23 +36,28 @@ class ProfilePage extends HookConsumerWidget {
     final isLoading = ref.watch(authProvider.select((s) => s.isLoading));
     final isMosqueAccount = profile?.isMosqueAccount ?? false;
     final mosquesEnabled = ref.watch(appConfigProvider.select((c) => c.mosquesEnabled));
+    // Covers the whole logout bounce (sign-out + re-authorization), not just
+    // authProvider.isLoading, which drops before authorization() finishes.
+    final isLoggingOut = useState(false);
 
-    final name = (profile?.name?.trim().isNotEmpty ?? false)
-        ? profile!.name!.trim()
-        : l10n.profile_guest;
-    final handle = _handle(profile?.name, session.email);
+    final name = profileDisplayName(l10n, name: profile?.name, isAnonymous: session.isAnonymous);
+    // Apple may share neither name nor email: still show the user is connected.
+    final handle = _handle(profile?.name, session.email) ??
+        (session.isAnonymous ? null : l10n.auth_link_success);
 
-    Future<void> onConnect() => context.router.push(const SignInRoute());
+    Future<void> onConnect() => context.router.push(SignInRoute());
 
     Future<void> onLogout() async {
-      final auth = ref.read(authProvider.notifier);
+      if (isLoggingOut.value) return;
+      isLoggingOut.value = true;
+      try {
+        final auth = ref.read(authProvider.notifier);
+        if (!await auth.logout()) return;
 
-      await auth.logout().then((value) async {
-        if (!value) return ;
-
-        await auth.authorization();
-        ref.read(navigationServicesProvider).toRoot();
-      });
+        ref.read(navigationServicesProvider).toWelcome();
+      } finally {
+        if (context.mounted) isLoggingOut.value = false;
+      }
     }
 
     Future<void> onDeleteAccount() async {
@@ -59,10 +68,9 @@ class ProfilePage extends HookConsumerWidget {
       final ok = await auth.deleteUser();
       if (!ok) return;
 
-      // Same re-auth bounce as logout: provisions a fresh anonymous session and
-      // RootRoute routes the (incomplete) profile to onboarding.
-      await auth.authorization();
-      ref.read(navigationServicesProvider).toRoot();
+      // No session any more: start over from Welcome (a fresh anonymous
+      // session is created only when "worshipper" is picked again).
+      ref.read(navigationServicesProvider).toWelcome();
     }
 
     return Scaffold(
@@ -85,9 +93,17 @@ class ProfilePage extends HookConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   // ---------- Identity ----------
-                  Center(
-                    child: ProfileAvatar(
-                      initial: name.isNotEmpty ? name[0] : '?',
+                  // Extra top room so the Premium ring's glow isn't
+                  // clipped by the scroll view.
+                  Padding(
+                    padding: const EdgeInsets.only(top: 20),
+                    child: Center(
+                      child: PremiumAvatarRing(
+                        avatarSize: 100,
+                        child: ProfileAvatar(
+                          initial: name.isNotEmpty ? name[0] : '?',
+                        ),
+                      ),
                     ),
                   ),
                   const UISpace.vert(16),
@@ -166,6 +182,20 @@ class ProfilePage extends HookConsumerWidget {
                             label: l10n.profile_my_mosques,
                             onTap: () => MyMosquesSheet.show(context),
                           ),
+                        // Family Pack (05 §6.2): "My family".
+                        if (ref.watch(familyEnabledProvider))
+                          ProfileMenuRow(
+                            icon: Icons.groups_2_outlined,
+                            label: l10n.family_my_family,
+                            onTap: () => nav.toFamilyHub(),
+                          ),
+                        // Hidden until Premium is sold, unless already Premium.
+                        if (ref.watch(canSellPremiumProvider) || ref.watch(isPremiumProvider))
+                          ProfileMenuRow(
+                            icon: Icons.workspace_premium_outlined,
+                            label: l10n.settings_subscription_title,
+                            onTap: () => nav.toManageSubscription(),
+                          ),
                       ],
                     ],
                   ),
@@ -200,14 +230,14 @@ class ProfilePage extends HookConsumerWidget {
                   ),
                   const UISpace.vert(24),
 
-                  // ---------- Account ----------
+                  // ---------- Nour: info, support, legal (nour-community.com) ----------
                   ProfileSection(
-                    title: l10n.profile_account,
+                    title: l10n.profile_section_nour,
                     children: [
                       ProfileMenuRow(
-                        icon: Icons.person_outline,
-                        label: l10n.profile_account_information,
-                        onTap: () => nav.toAccountInformation(),
+                        icon: Icons.info_outline,
+                        label: l10n.profile_about,
+                        onTap: () => nav.toWebView(url: kAboutSawmUrl, title: l10n.profile_about),
                       ),
                       ProfileMenuRow(
                         icon: Icons.help_outline,
@@ -217,35 +247,39 @@ class ProfilePage extends HookConsumerWidget {
                           subject: kSupportSubject,
                         ),
                       ),
-                      ProfileMenuRow(
-                        icon: Icons.info_outline,
-                        label: l10n.profile_about,
-                        onTap: () => nav.toWebView(
-                          url: kAboutSawmUrl,
-                          title: l10n.profile_about,
+                      for (final (icon, label, url) in [
+                        (Icons.groups_outlined, l10n.profile_community_guidelines, kCommunityGuidelinesUrl),
+                        (Icons.privacy_tip_outlined, l10n.profile_privacy_policy, kPrivacyPolicyUrl),
+                        (Icons.description_outlined, l10n.profile_terms_of_use, kTermsOfUseUrl),
+                        (Icons.receipt_long_outlined, l10n.profile_subscription_terms, kSubscriptionTermsUrl),
+                        (Icons.volunteer_activism_outlined, l10n.profile_donation_terms, kDonationTermsUrl),
+                        (Icons.dns_outlined, l10n.profile_subprocessors, kSubprocessorsUrl),
+                        (Icons.gavel_outlined, l10n.profile_legal_notice, kLegalNoticeUrl),
+                      ])
+                        ProfileMenuRow(
+                          icon: icon,
+                          label: label,
+                          onTap: () => nav.toWebView(url: url, title: label),
                         ),
-                      ),
+                    ],
+                  ),
+                  const UISpace.vert(24),
+
+                  // ---------- Account ----------
+                  ProfileSection(
+                    title: l10n.profile_account,
+                    children: [
                       ProfileMenuRow(
-                        icon: Icons.privacy_tip_outlined,
-                        label: l10n.profile_privacy_policy,
-                        onTap: () => nav.toWebView(
-                          url: kPrivacyPolicyUrl,
-                          title: l10n.profile_privacy_policy,
-                        ),
-                      ),
-                      ProfileMenuRow(
-                        icon: Icons.description_outlined,
-                        label: l10n.profile_terms_of_use,
-                        onTap: () => nav.toWebView(
-                          url: kTermsOfUseUrl,
-                          title: l10n.profile_terms_of_use,
-                        ),
+                        icon: Icons.person_outline,
+                        label: l10n.profile_account_information,
+                        onTap: () => nav.toAccountInformation(),
                       ),
                       // Logout only applies to a permanent (connected) account.
                       if (!session.isAnonymous)
                         ProfileMenuRow(
                           icon: Icons.logout,
                           label: l10n.profile_logout,
+                          isBusy: isLoggingOut.value,
                           onTap: onLogout,
                         ),
                       // Delete is offered for BOTH anonymous and permanent

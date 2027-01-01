@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:nour/src/core/routing/navigation_services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -11,7 +11,6 @@ import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 import 'package:nour/src/core/providers/widgets/snackbar_provider.dart';
 import 'package:nour/src/core/utils/constants/constants.dart';
-import 'package:nour/gen/assets.gen.dart';
 import 'package:nour/src/features/analytics/data/analytics_repo.dart';
 import 'package:nour/src/features/mosque_onboarding/data/datasources/mosque_onboarding_local_datasource.dart';
 
@@ -22,7 +21,11 @@ const _kResendCooldown = 60;
 
 @RoutePage()
 class SignInPage extends HookConsumerWidget {
-  const SignInPage({super.key});
+  const SignInPage({super.key, this.reason = SignInReason.generic});
+
+  /// Changes the subtitle only (premium: "to start your free trial", family:
+  /// "to join the family"). The flow is identical.
+  final SignInReason reason;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -50,7 +53,7 @@ class SignInPage extends HookConsumerWidget {
 
     Future<void> close() async {
       if (context.router.canPop()) {
-        await context.router.maybePop();
+        await context.router.maybePop(true);
       }
     }
 
@@ -168,7 +171,11 @@ class SignInPage extends HookConsumerWidget {
                             ),
                             const UISpace.vert(8),
                             Text(
-                              l10n.auth_connect_subtitle,
+                              switch (reason) {
+                                SignInReason.premium => l10n.auth_connect_subtitle_premium,
+                                SignInReason.family => l10n.auth_connect_subtitle_family,
+                                SignInReason.generic => l10n.auth_connect_subtitle,
+                              },
                               textAlign: TextAlign.center,
                               style: theme.typo.inter.bodyLarge.copyWith(
                                 color: UIColorsToken.textParagraph,
@@ -216,26 +223,10 @@ class SignInPage extends HookConsumerWidget {
                             const UISpace.vert(28),
                             _OrDivider(label: l10n.auth_or_sign_up_with),
                             const UISpace.vert(20),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: SocialAuthButton(
-                                    image: Assets.images.google,
-                                    enabled: !isLoading,
-                                    onTap: onGoogle,
-                                  ),
-                                ),
-                                if (Platform.isIOS) ...[
-                                  const UISpace.horz(16),
-                                  Expanded(
-                                    child: SocialAuthButton(
-                                      image: Assets.images.apple,
-                                      enabled: !isLoading,
-                                      onTap: onApple,
-                                    ),
-                                  ),
-                                ]
-                              ],
+                            SocialAuthButtons(
+                              enabled: !isLoading,
+                              onApple: onApple,
+                              onGoogle: onGoogle,
                             ),
                           ],
                         ),

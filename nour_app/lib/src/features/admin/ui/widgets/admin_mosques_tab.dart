@@ -161,6 +161,8 @@ class _MosqueRegistrations extends HookConsumerWidget {
                         if (m.legalStatus != null) m.legalStatus!.dbValue,
                         if (m.rna != null) 'RNA ${m.rna}',
                         if (m.siren != null) 'SIREN ${m.siren}',
+                        if (m.registrationNumber != null)
+                          '${l10n.mosque_register_registration_number}: ${m.registrationNumber}',
                         m.countryCode,
                       ].join(' · '),
                       style: theme.typo.inter.caption.copyWith(color: UIColorsToken.textParagraph),
@@ -171,6 +173,11 @@ class _MosqueRegistrations extends HookConsumerWidget {
                       Padding(
                         padding: const EdgeInsets.only(top: 6),
                         child: Text(l10n.admin_mosque_duplicate_siren, style: theme.typo.inter.caption.copyWith(color: UIColorsToken.red)),
+                      ),
+                    if (m.duplicateRegistration)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(l10n.admin_mosque_duplicate_registration, style: theme.typo.inter.caption.copyWith(color: UIColorsToken.red)),
                       ),
                     if ((m.reviewNote ?? '').isNotEmpty)
                       Padding(

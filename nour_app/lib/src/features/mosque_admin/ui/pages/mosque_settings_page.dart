@@ -11,6 +11,7 @@ import 'package:nour/src/features/auth/ui/state_management/auth_provider.dart';
 import 'package:nour/src/features/mosque_admin/ui/widgets/mosque_settings_avatar.dart';
 import 'package:nour/src/features/mosques/data/models/mosque_enums.dart';
 import 'package:nour/src/features/mosques/ui/state_management/my_mosque_provider.dart';
+import 'package:nour/src/features/profile/domain/profile_display_name.dart';
 import 'package:nour/src/features/profile/ui/state_management/profile_provider.dart';
 import 'package:nour/src/features/profile/ui/widgets/delete_account_sheet.dart';
 import 'package:nour/src/features/profile/ui/widgets/profile_menu_row.dart';
@@ -37,9 +38,7 @@ class MosqueSettingsPage extends HookConsumerWidget {
 
     final name = (mosque?.name.trim().isNotEmpty ?? false)
         ? mosque!.name.trim()
-        : ((profile?.name?.trim().isNotEmpty ?? false)
-            ? profile!.name!.trim()
-            : l10n.profile_guest);
+        : profileDisplayName(l10n, name: profile?.name, isAnonymous: session.isAnonymous);
     final handle = _handle(mosque?.city ?? profile?.name, session.email);
 
     Future<void> onLogout() async {
@@ -48,8 +47,7 @@ class MosqueSettingsPage extends HookConsumerWidget {
       await auth.logout().then((value) async {
         if (!value) return;
 
-        await auth.authorization();
-        ref.read(navigationServicesProvider).toRoot();
+        ref.read(navigationServicesProvider).toWelcome();
       });
     }
 
@@ -61,8 +59,7 @@ class MosqueSettingsPage extends HookConsumerWidget {
       final ok = await auth.deleteUser();
       if (!ok) return;
 
-      await auth.authorization();
-      ref.read(navigationServicesProvider).toRoot();
+      ref.read(navigationServicesProvider).toWelcome();
     }
 
     return Scaffold(
@@ -123,16 +120,25 @@ class MosqueSettingsPage extends HookConsumerWidget {
                           label: l10n.mosque_register_legal_status,
                           value: _legalStatusLabel(l10n, mosque.legalStatus),
                         ),
-                        _ReadOnlyRow(
-                          icon: Icons.numbers_outlined,
-                          label: l10n.mosque_register_rna,
-                          value: mosque.rna,
-                        ),
-                        _ReadOnlyRow(
-                          icon: Icons.confirmation_number_outlined,
-                          label: l10n.mosque_register_siren,
-                          value: mosque.siren,
-                        ),
+                        // SIREN / RNA exist only in France; elsewhere the
+                        // official registration number from onboarding.
+                        if (mosque.usesFrenchRegistry) ...[
+                          _ReadOnlyRow(
+                            icon: Icons.numbers_outlined,
+                            label: l10n.mosque_register_rna,
+                            value: mosque.rna,
+                          ),
+                          _ReadOnlyRow(
+                            icon: Icons.confirmation_number_outlined,
+                            label: l10n.mosque_register_siren,
+                            value: mosque.siren,
+                          ),
+                        ] else
+                          _ReadOnlyRow(
+                            icon: Icons.confirmation_number_outlined,
+                            label: l10n.mosque_register_registration_number,
+                            value: mosque.registrationNumber,
+                          ),
                       ],
                     ),
                     const UISpace.vert(24),
@@ -192,6 +198,19 @@ class MosqueSettingsPage extends HookConsumerWidget {
                           title: l10n.profile_terms_of_use,
                         ),
                       ),
+                      for (final (icon, label, url) in [
+                        (Icons.handshake_outlined, l10n.profile_mosque_terms, kMosqueTermsUrl),
+                        (Icons.shield_outlined, l10n.profile_mosque_dpa, kMosqueDpaUrl),
+                        (Icons.volunteer_activism_outlined, l10n.profile_donation_terms, kDonationTermsUrl),
+                        (Icons.groups_outlined, l10n.profile_community_guidelines, kCommunityGuidelinesUrl),
+                        (Icons.dns_outlined, l10n.profile_subprocessors, kSubprocessorsUrl),
+                        (Icons.gavel_outlined, l10n.profile_legal_notice, kLegalNoticeUrl),
+                      ])
+                        ProfileMenuRow(
+                          icon: icon,
+                          label: label,
+                          onTap: () => nav.toWebView(url: url, title: label),
+                        ),
                       // A mosque account is never anonymous (§3.1), but keep
                       // the same guard as ProfilePage.
                       if (!session.isAnonymous)

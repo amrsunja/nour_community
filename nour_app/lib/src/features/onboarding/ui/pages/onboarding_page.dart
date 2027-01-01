@@ -33,11 +33,15 @@ class OnboardingPage extends HookConsumerWidget {
     final nav = ref.read(navigationServicesProvider);
     final profile = ref.watch(profileProvider).profile;
 
-    // Persisted step. Anything below [OnboardingStep.first] means the profile
-    // type was never chosen (fresh account, or a profile written by an older
-    // app version) → send the user back to the profile-type screen.
-    final step = profile?.lastOnboardingScreen ?? 0;
-    final needsProfileType = step < OnboardingStep.first;
+    // Persisted step, read once to resume. Anything below
+    // [OnboardingStep.first] means the profile type was never chosen (fresh
+    // account, or a profile written by an older app version) → send the user
+    // back to the profile-type screen. After that the page only follows its
+    // own local step: no network round-trip, no stale profile can move it.
+    final persisted = profile?.lastOnboardingScreen ?? 0;
+    final needsProfileType = profile == null || persisted < OnboardingStep.first;
+    final step = ref.watch(onboardingProvider.select((s) => s.step)) ??
+        persisted.clamp(OnboardingStep.first, OnboardingStep.last);
     final currentPage = OnboardingStep.pageIndex(step);
     final pageController = usePageController(initialPage: currentPage);
 
@@ -47,16 +51,30 @@ class OnboardingPage extends HookConsumerWidget {
           nav.toProfileType(resetStack: true);
           return;
         }
-        if (!pageController.hasClients) return;
-        pageController.animateToPage(
-          currentPage,
-          duration: Durations.medium2,
-          curve: Curves.fastOutSlowIn
-        );
+        provider.start(persisted);
       });
-
       return null;
-    }, [profile?.lastOnboardingScreen]);
+    }, const []);
+
+    useEffect(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!pageController.hasClients) return;
+        final from = pageController.page?.round() ?? currentPage;
+        if (from == currentPage) return;
+        // Adjacent step → animate. A jump (skip, resume) → no animation, so
+        // the screens in between are never built and never run their effects.
+        if ((from - currentPage).abs() == 1) {
+          pageController.animateToPage(
+            currentPage,
+            duration: Durations.medium2,
+            curve: Curves.fastOutSlowIn
+          );
+        } else {
+          pageController.jumpToPage(currentPage);
+        }
+      });
+      return null;
+    }, [currentPage]);
 
     final isFirst = step <= OnboardingStep.first;
     final canSkip = step < OnboardingStep.last;
@@ -73,59 +91,61 @@ class OnboardingPage extends HookConsumerWidget {
 
     return UIGradientLinedScaffold(
       resizeToAvoidBottomInset: false,
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: kPageHorzPadding, vertical: 4),
-            child: Row(
-                mainAxisAlignment: .spaceBetween,
-                children: [
-                  UIIcon(
-                    UIIconsToken.icons.chevronLeft,
-                    color: UIColorsToken.yellow,
-                    onTap: onBack,
-                  ),
+      body: UIBackButtonOverlay(
+        onBack: onBack,
+        start: kPageHorzPadding,
+        top: 4,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: kPageHorzPadding, vertical: 4),
+              child: Row(
+                  mainAxisAlignment: .spaceBetween,
+                  children: [
+                    // Room for the back button.
+                    const SizedBox(width: 24, height: 24),
 
-                  AnimatedOpacity(
-                    opacity: canSkip ? 1 : 0,
-                    duration: Durations.medium2,
-                    child: UITap(
-                      onTap: () async {
-                        if (!canSkip) return ;
+                    AnimatedOpacity(
+                      opacity: canSkip ? 1 : 0,
+                      duration: Durations.medium2,
+                      child: UITap(
+                        onTap: () async {
+                          if (!canSkip) return ;
 
-                        provider.changePage(OnboardingStep.last);
-                      },
-                      child: Text(
-                        l10n.onboarding_skip,
-                        style: theme.typo.inter.bodyMedium,
+                          provider.changePage(OnboardingStep.last);
+                        },
+                        child: Text(
+                          l10n.onboarding_skip,
+                          style: theme.typo.inter.bodyMedium,
+                        ),
                       ),
-                    ),
-                  )
+                    )
+                  ],
+                ),
+            ).animate(effects: [FadeEffect()]),
+            Expanded(
+              child: PageView(
+                controller: pageController,
+                physics: NeverScrollableScrollPhysics(),
+                children: [
+                  OnboardingScreen2(),
+                  OnboardingScreen3(),
+                  OnboardingScreen4(),
+                  OnboardingScreen5(),
+                  OnboardingScreenMosque(),
+                  OnboardingScreen6(),
+                  OnboardingScreen7(),
+                  OnboardingScreen8(),
+                  OnboardingScreen9(),
                 ],
               ),
-          ).animate(effects: [FadeEffect()]),
-          Expanded(
-            child: PageView(
-              controller: pageController,
-              physics: NeverScrollableScrollPhysics(),
-              children: [
-                OnboardingScreen2(),
-                OnboardingScreen3(),
-                OnboardingScreen4(),
-                OnboardingScreen5(),
-                OnboardingScreenMosque(),
-                OnboardingScreen6(),
-                OnboardingScreen7(),
-                OnboardingScreen8(),
-                OnboardingScreen9(),
-              ],
             ),
-          ),
-          UISliderProgressBar(
-            totalCount: OnboardingStep.pageCount,
-            currentIndex: currentPage
-          ),
-        ],
+            UISliderProgressBar(
+              totalCount: OnboardingStep.pageCount,
+              currentIndex: currentPage
+            ),
+          ],
+        ),
       ),
     ).animate(effects: [FadeEffect(duration: Duration(milliseconds: 600))]);
   }

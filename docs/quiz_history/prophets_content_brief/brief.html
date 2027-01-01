@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nour · Prophets Universe · Content brief</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#1f2a1c; --green:#272E22; --olive:#87936B; --sand:#f4f1e8; --line:#d9d4c3; --muted:#5d6656; --gold:#b08a3e; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, "Geeza Pro", "Kohinoor Bangla", sans-serif; color: var(--ink); font-size: 9.1pt; line-height: 1.38; margin: 0; }
+  h1 { font-size: 24pt; margin: 0 0 4pt; color: var(--green); letter-spacing: -0.3pt; }
+  h2 { font-size: 14pt; color: var(--green); margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--olive); }
+  h3 { font-size: 10.5pt; margin: 9pt 0 3pt; color: var(--green); }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  .page { break-before: page; }
+  .page:first-child, .flow { break-before: auto; }
+  .keep { break-inside: avoid; }
+  .cover { background: var(--green); color: #fff; border-radius: 10pt; padding: 16pt 20pt; margin-bottom: 10pt; }
+  .cover h1 { color: #fff; }
+  .cover .kicker { text-transform: uppercase; letter-spacing: 1.5pt; font-size: 8pt; color: #cdd5b4; margin-bottom: 6pt; }
+  .cover .sub { font-size: 11.5pt; color: #e8ecdc; margin: 0; }
+  .cover .meta { font-size: 8.5pt; color: #b8c19c; margin-top: 10pt; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 8pt 0 8pt; }
+  .stat { background: var(--sand); border-radius: 7pt; padding: 6pt 9pt; }
+  .stat b { display: block; font-size: 17pt; color: var(--green); line-height: 1.1; }
+  .stat span { font-size: 8pt; color: var(--muted); }
+  .note { background: #fbf6e9; border-left: 3px solid var(--gold); padding: 7pt 10pt; border-radius: 0 6pt 6pt 0; margin: 8pt 0; }
+  .note b { color: #7a5c1e; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; }
+  th, td { border-bottom: 1px solid var(--line); padding: 2.6pt 5pt; text-align: left; vertical-align: top; }
+  th { background: var(--green); color: #fff; font-weight: 600; font-size: 8.4pt; }
+  td { font-size: 8.7pt; }
+  tr:nth-child(even) td { background: #faf9f4; }
+  .ar { font-family: "Geeza Pro", "Al Nile", sans-serif; direction: rtl; font-size: 10pt; white-space: nowrap; }
+  .num { color: var(--muted); font-variant-numeric: tabular-nums; width: 18pt; }
+  .tag { display: inline-block; font-size: 7.5pt; padding: 1pt 5pt; border-radius: 8pt; background: #e7ebdc; color: #3d4a2f; white-space: nowrap; }
+  .tag.re { background: #f6e6c6; color: #7a5c1e; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7pt 10pt; }
+  .card { break-inside: avoid; border: 1px solid var(--line); border-radius: 7pt; padding: 6pt 9pt; }
+  .card h4 { margin: 0 0 3pt; font-size: 9.8pt; color: var(--green); display: flex; justify-content: space-between; gap: 6pt; }
+  .card h4 small { font-weight: 500; color: var(--muted); font-size: 8pt; white-space: nowrap; }
+  .card .t { font-size: 8.2pt; color: var(--muted); margin-bottom: 3pt; font-style: italic; }
+  .card ol { margin: 0; padding-left: 14pt; font-size: 8.5pt; }
+  .card ol li { margin-bottom: 1pt; }
+  .card.wide { grid-column: 1 / -1; }
+  .card.wide ol { column-count: 2; column-gap: 16pt; }
+  code, .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.2pt; }
+  code { background: #eef0e6; padding: 0 3pt; border-radius: 3pt; }
+  pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 7.8pt; background: #f3f4ee; border: 1px solid var(--line); border-radius: 6pt; padding: 7pt 9pt; white-space: pre-wrap; word-break: break-word; margin: 4pt 0 8pt; }
+  .kv td:first-child { font-family: "SF Mono", Menlo, monospace; font-size: 7.9pt; color: #3d4a2f; width: 34%; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  .prompt { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 8.4pt; line-height: 1.42; background: #f3f4ee; border: 1px solid var(--olive); border-radius: 8pt; padding: 10pt 12pt; white-space: pre-wrap; }
+  .check li { list-style: none; position: relative; }
+  .check li::before { content: "☐"; position: absolute; left: -13pt; color: var(--olive); }
+  .small { font-size: 8.3pt; color: var(--muted); }
+  .footer-note { margin-top: 10pt; font-size: 8pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ========================= PAGE 1 ========================= -->
+<section class="page">
+  <div class="cover">
+    <div class="kicker">Nour · Quiz History · Content brief</div>
+    <h1>The Prophets Universe</h1>
+    <p class="sub">The 25 prophets of the Qur'an, from Adam to Muhammad ﷺ.<br>Quiz content for every chapter and level, in the 11 languages of Nour.</p>
+    <div class="meta">Version 1 · 17 December 2026 · To be produced with Claude Code, then loaded into Supabase by the Nour team</div>
+  </div>
+
+  <h2>1. What we need</h2>
+  <p>The Quiz History game shows a map that the user climbs from Adam to Muhammad ﷺ. Each <b>chapter</b> is one prophet, each chapter has several <b>levels</b>, and each level is a short quiz of <b>8 to 10 multiple-choice questions</b>. Chapters 1 (Adam) and 2 (Nuh) exist today as a first draft in English, French and Arabic only. We now need the complete, final content for all 25 prophets.</p>
+
+  <div class="stats">
+    <div class="stat"><b>25</b><span>chapters, one per prophet</span></div>
+    <div class="stat"><b>≈165</b><span>levels (guide, see section 3)</span></div>
+    <div class="stat"><b>≈1,500</b><span>questions, 8–10 per level</span></div>
+    <div class="stat"><b>11</b><span>languages for every text</span></div>
+  </div>
+
+  <h3>The standard</h3>
+  <p>This is not a copy-paste job. The questions must be <b>original, accurate and educational</b>: the best possible questions to help a Muslim learn their religion through the lives of the prophets and the Sirah of the Prophet ﷺ. Each question should teach something; together, the 25 chapters should feel like a real course on the prophets, built from the Qur'an and authentic Sunnah, not a list of trivia.</p>
+
+  <h3>What to deliver</h3>
+  <table>
+    <tr><th style="width:28%">File</th><th>Content</th></tr>
+    <tr><td><code>universe.json</code></td><td>The universe and its 25 chapters: number, title and subtitle in 11 languages (section 4).</td></tr>
+    <tr><td><code>levels.csv</code></td><td>One row per level: chapter, level number, title in 11 languages.</td></tr>
+    <tr><td><code>questions.csv</code></td><td>One row per question: text, options A–D, correct letter, explanation, all in 11 languages, plus the source.</td></tr>
+    <tr><td><code>glossary.csv</code></td><td>Names of prophets, people, places and key terms in the 11 languages, used everywhere.</td></tr>
+    <tr><td><code>report.md</code></td><td>Counts per chapter, A/B/C/D split, items needing review, importer output.</td></tr>
+  </table>
+  <p>Deliver in <b>5 batches of 5 chapters</b> (1–5, 6–10, 11–15, 16–20, 21–25), so we can review the first batch and correct the direction early.</p>
+
+  <div class="note"><b>Review by a scholar.</b> Claude can make mistakes, and religious content needs care. Before publishing, every batch should be read by a qualified teacher of Islamic studies, starting with the questions listed in the <code>review_note</code> column.</div>
+
+  <h3>The 11 languages</h3>
+  <table>
+    <tr><th>Code</th><th>Language</th><th>Qur'an translation to follow for quotes</th><th>Code</th><th>Language</th><th>Qur'an translation to follow</th></tr>
+    <tr><td>en</td><td>English</td><td>Saheeh International</td><td>id</td><td>Indonesian</td><td>Kementerian Agama RI</td></tr>
+    <tr><td>fr</td><td>French</td><td>Muhammad Hamidullah</td><td>ur</td><td>Urdu (RTL)</td><td>Muhammad Junagarhi</td></tr>
+    <tr><td>ar</td><td>Arabic (RTL)</td><td>Uthmani text, exact</td><td>bn</td><td>Bengali</td><td>Muhiuddin Khan</td></tr>
+    <tr><td>de</td><td>German</td><td>Bubenheim &amp; Elyas</td><td>ms</td><td>Malay</td><td>Abdullah Muhammad Basmeih</td></tr>
+    <tr><td>nl</td><td>Dutch</td><td>Sofian S. Siregar</td><td>ru</td><td>Russian</td><td>Elmir Kuliev</td></tr>
+    <tr><td>tr</td><td>Turkish</td><td>Diyanet İşleri</td><td></td><td></td><td></td></tr>
+  </table>
+</section>
+
+<!-- ========================= PAGE 2 ========================= -->
+<section class="page">
+  <h2>2. The 25 prophets</h2>
+  <p>In this order, which is the chapter order on the map. <b>Idris becomes chapter 2, so Nuh moves to chapter 3.</b> Level counts are a guide: prophets with a lot of material get more levels; for those the sources say little about, fewer levels are better than weak material.</p>
+  <table>
+    <tr><th class="num">#</th><th>Prophet</th><th>Arabic</th><th>Main Qur'an passages</th><th>Levels</th><th>Status</th></tr>
+    <tr><td class="num">1</td><td>Adam</td><td class="ar">آدم</td><td>2:30–39 · 7:11–27 · 20:115–123 · 5:27–31</td><td>9</td><td><span class="tag re">rework</span></td></tr>
+    <tr><td class="num">2</td><td>Idris</td><td class="ar">إدريس</td><td>19:56–57 · 21:85–86</td><td>2</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">3</td><td>Nuh</td><td class="ar">نوح</td><td>11:25–49 · 23:23–30 · 26:105–122 · Surah 71</td><td>9</td><td><span class="tag re">rework</span></td></tr>
+    <tr><td class="num">4</td><td>Hud</td><td class="ar">هود</td><td>7:65–72 · 11:50–60 · 26:123–140 · 46:21–25</td><td>5</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">5</td><td>Salih</td><td class="ar">صالح</td><td>7:73–79 · 11:61–68 · 26:141–159 · 91:11–15</td><td>5</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">6</td><td>Ibrahim</td><td class="ar">إبراهيم</td><td>2:124–133, 258–260 · 6:74–83 · 14:35–41 · 19:41–50 · 21:51–73 · 37:83–113</td><td>12</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">7</td><td>Lut</td><td class="ar">لوط</td><td>11:77–83 · 15:57–77 · 26:160–175 · 29:26–35</td><td>5</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">8</td><td>Isma'il</td><td class="ar">إسماعيل</td><td>2:125–129 · 14:37 · 19:54–55 · 37:100–107</td><td>6</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">9</td><td>Ishaq</td><td class="ar">إسحاق</td><td>11:69–73 · 37:112–113 · 51:24–30</td><td>3</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">10</td><td>Ya'qub</td><td class="ar">يعقوب</td><td>2:132–133 · Surah 12 · 21:72</td><td>4</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">11</td><td>Yusuf</td><td class="ar">يوسف</td><td>Surah 12 (all) · 40:34</td><td>12</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">12</td><td>Ayyub</td><td class="ar">أيوب</td><td>21:83–84 · 38:41–44</td><td>4</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">13</td><td>Shu'ayb</td><td class="ar">شعيب</td><td>7:85–93 · 11:84–95 · 26:176–191</td><td>5</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">14</td><td>Musa</td><td class="ar">موسى</td><td>Surahs 20, 28 · 2:49–74 · 7:103–162 · 26:10–68 · 18:60–82</td><td>15</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">15</td><td>Harun</td><td class="ar">هارون</td><td>19:53 · 20:29–36, 90–94 · 28:34–35</td><td>4</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">16</td><td>Dhul-Kifl</td><td class="ar">ذو الكفل</td><td>21:85–86 · 38:48</td><td>1–2</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">17</td><td>Dawud</td><td class="ar">داود</td><td>2:249–251 · 21:78–80 · 34:10–11 · 38:17–26</td><td>6</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">18</td><td>Sulayman</td><td class="ar">سليمان</td><td>21:78–82 · 27:15–44 · 34:12–14 · 38:30–40</td><td>8</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">19</td><td>Ilyas</td><td class="ar">إلياس</td><td>6:85 · 37:123–132</td><td>2</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">20</td><td>Al-Yasa'</td><td class="ar">اليسع</td><td>6:86 · 38:48</td><td>1–2</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">21</td><td>Yunus</td><td class="ar">يونس</td><td>10:98 · 21:87–88 · 37:139–148 · 68:48–50</td><td>5</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">22</td><td>Zakariyya</td><td class="ar">زكريا</td><td>3:37–41 · 19:2–11 · 21:89–90</td><td>4</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">23</td><td>Yahya</td><td class="ar">يحيى</td><td>3:39 · 19:7, 12–15</td><td>4</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">24</td><td>'Isa</td><td class="ar">عيسى</td><td>3:33–60 · 4:157–159 · 5:110–118 · 19:16–36 · 61:6</td><td>10</td><td><span class="tag">new</span></td></tr>
+    <tr><td class="num">25</td><td>Muhammad ﷺ</td><td class="ar">محمد ﷺ</td><td>The whole Qur'an · Sirah · Sahih al-Bukhari &amp; Muslim</td><td>22</td><td><span class="tag">new</span></td></tr>
+  </table>
+  <p class="small">References are surah:verse. "Rework": the chapter exists as a draft (9 levels, 8 questions each, en/fr/ar only, a third without explanation, the right answer is never D); rewrite it to the full standard in 11 languages, keeping what is good.</p>
+</section>
+
+<!-- ========================= PAGES 3-4 ========================= -->
+<section class="page">
+  <h2>3. Suggested chapters and levels</h2>
+  <p>A starting point for the outline (phase 1 of the prompt). Claude Code should check each level against the sources, improve it, and propose the final outline for approval before writing questions. Titles in italics are suggested chapter titles; the subtitle of each chapter is the prophet's name.</p>
+
+  <div class="grid2">
+    <div class="card wide"><h4>1 · Adam <small>9 levels</small></h4><div class="t">The origins: Adam &amp; Hawwa</div>
+      <ol><li>The creation of Adam</li><li>The angels bow</li><li>Iblis refuses</li><li>Life in Paradise</li><li>The forbidden tree</li><li>Descent to Earth</li><li>Repentance (7:23)</li><li>Habil and Qabil</li><li>The legacy of Adam</li></ol></div>
+
+    <div class="card"><h4>2 · Idris <small>2 levels</small></h4><div class="t">Raised to a high station</div>
+      <ol><li>A truthful prophet raised high (19:56–57)</li><li>Among the patient; met in the Mi'raj, and lessons</li></ol></div>
+
+    <div class="card"><h4>3 · Nuh <small>9 levels</small></h4><div class="t">The flood</div>
+      <ol><li>A messenger to his people</li><li>950 years of calling</li><li>The chiefs refuse</li><li>Building the ark</li><li>The flood begins</li><li>Nuh's son</li><li>The waters recede</li><li>Landing on al-Judi</li><li>Lessons of Nuh</li></ol></div>
+
+    <div class="card"><h4>4 · Hud <small>5 levels</small></h4><div class="t">The wind of 'Ad</div>
+      <ol><li>'Ad, the people of Iram and its pillars</li><li>Hud calls to tawhid</li><li>"Who is stronger than us?" (41:15)</li><li>The cloud and the furious wind (46:24–25)</li><li>Lessons of Hud</li></ol></div>
+
+    <div class="card"><h4>5 · Salih <small>5 levels</small></h4><div class="t">The she-camel of Allah</div>
+      <ol><li>Thamud, who carved homes in the rock</li><li>Salih calls his people</li><li>The she-camel and her day of water</li><li>They hamstring the camel: three days</li><li>The blast, al-Hijr and lessons</li></ol></div>
+
+    <div class="card wide"><h4>6 · Ibrahim <small>12 levels</small></h4><div class="t">The friend of Allah (Khalil Allah)</div>
+      <ol><li>Searching for the truth: star, moon, sun</li><li>Calling his father Azar with gentleness</li><li>Breaking the idols</li><li>The fire becomes cool and safe</li><li>The debate with the king (2:258); "show me how You give life" (2:260)</li><li>Emigration with Sarah and Lut</li><li>Hajar and Isma'il in the valley; Zamzam; Safa and Marwa</li><li>The guests and the glad tidings</li><li>The dream and the sacrifice (37:99–111)</li><li>Building the Ka'bah and the du'a (2:127–129)</li><li>The call to Hajj (22:26–27)</li><li>Millat Ibrahim: his legacy in our prayer and Hajj</li></ol></div>
+
+    <div class="card"><h4>7 · Lut <small>5 levels</small></h4><div class="t">The warning</div>
+      <ol><li>Lut emigrates with Ibrahim (29:26)</li><li>A people who refused to change</li><li>The guests: angels in human form</li><li>Lut's wife stays behind (66:10)</li><li>The punishment and lessons</li></ol></div>
+
+    <div class="card"><h4>8 · Isma'il <small>6 levels</small></h4><div class="t">The sacrifice</div>
+      <ol><li>A baby in the valley of Makkah</li><li>"Father, do as you are commanded" (37:102)</li><li>Raising the Ka'bah with his father</li><li>True to his promise (19:54–55)</li><li>Prayer and zakat in his family</li><li>Ancestor of the Prophet ﷺ</li></ol></div>
+
+    <div class="card"><h4>9 · Ishaq <small>3 levels</small></h4><div class="t">Glad tidings</div>
+      <ol><li>The glad tidings to Ibrahim and Sarah</li><li>Ishaq, a righteous prophet (37:112–113)</li><li>His descendants: Ya'qub and the prophets of Bani Isra'il</li></ol></div>
+
+    <div class="card"><h4>10 · Ya'qub <small>4 levels</small></h4><div class="t">Beautiful patience</div>
+      <ol><li>Ya'qub, who is Isra'il</li><li>His last advice to his sons (2:132–133)</li><li>Sabrun jamil: patience without complaint</li><li>Sight restored and reunion</li></ol></div>
+
+    <div class="card wide"><h4>11 · Yusuf <small>12 levels</small></h4><div class="t">The best of stories (12:3)</div>
+      <ol><li>The dream of eleven stars</li><li>The brothers' jealousy</li><li>Thrown in the well</li><li>Sold, in the house of al-'Aziz</li><li>The test and "prison is dearer to me"</li><li>Calling to tawhid in prison</li><li>The king's dream: seven cows</li><li>His innocence proven</li><li>In charge of the storehouses of Egypt</li><li>The brothers come for grain</li><li>Binyamin and the king's cup</li><li>"No blame on you today": reunion and forgiveness</li></ol></div>
+
+    <div class="card"><h4>12 · Ayyub <small>4 levels</small></h4><div class="t">The patient servant</div>
+      <ol><li>A grateful servant, richly blessed</li><li>The trial of wealth, family and health</li><li>His du'a (21:83) and the spring (38:42)</li><li>"An excellent servant" (38:44) and lessons</li></ol></div>
+
+    <div class="card"><h4>13 · Shu'ayb <small>5 levels</small></h4><div class="t">Fair measure</div>
+      <ol><li>Madyan and its people</li><li>Cheating in the measure and the scale</li><li>"I only want reform, as much as I can" (11:88)</li><li>The threat to expel the believers</li><li>The punishment and lessons</li></ol></div>
+
+    <div class="card wide"><h4>14 · Musa <small>15 levels</small></h4><div class="t">The one Allah spoke to (Kalim Allah)</div>
+      <ol><li>Pharaoh's oppression and Musa's birth</li><li>The basket on the river</li><li>Raised in the palace; the incident</li><li>Flight to Madyan; his du'a (28:24)</li><li>The fire and the call at Tuwa</li><li>"Expand my chest" and Harun as helper</li><li>Facing Pharaoh with a gentle word</li><li>The magicians believe</li><li>The signs and the plagues</li><li>The sea parts; 'Ashura</li><li>In the desert: manna, quails, twelve springs</li><li>The tablets and the golden calf</li><li>The cow (2:67–73)</li><li>Musa and al-Khidr (18:60–82)</li><li>Qarun, and lessons of Musa</li></ol></div>
+
+    <div class="card"><h4>15 · Harun <small>4 levels</small></h4><div class="t">The brother and helper</div>
+      <ol><li>Given to Musa as a helper (20:29–36)</li><li>The more eloquent brother, facing Pharaoh</li><li>Harun and the golden calf (20:90–94)</li><li>His rank and lessons</li></ol></div>
+
+    <div class="card"><h4>16 · Dhul-Kifl <small>1–2 levels</small></h4><div class="t">Among the patient</div>
+      <ol><li>Among the patient and the best (21:85–86, 38:48)</li><li>Optional: lessons, and honesty about what we do not know</li></ol></div>
+
+    <div class="card wide"><h4>17 · Dawud <small>6 levels</small></h4><div class="t">Iron and psalms</div>
+      <ol><li>Dawud and Jalut (2:249–251)</li><li>Kingship and wisdom</li><li>Iron made soft: the coats of mail</li><li>Mountains and birds glorify with him; the Zabur</li><li>The fast and prayer of Dawud; eating from his own work</li><li>Judging between people (38:21–26, 21:78)</li></ol></div>
+
+    <div class="card"><h4>18 · Sulayman <small>8 levels</small></h4><div class="t">The kingdom</div>
+      <ol><li>Heir of Dawud; the case of the field</li><li>The language of birds; a kingdom like no other</li><li>The wind and the jinn at his service</li><li>The valley of the ants and his gratitude (27:19)</li><li>The hoopoe's news of Saba'</li><li>The letter to the queen</li><li>The throne and the palace of glass</li><li>His death and the staff (34:14)</li></ol></div>
+
+    <div class="card"><h4>19 · Ilyas <small>2 levels</small></h4><div class="t">Against Ba'l</div>
+      <ol><li>A messenger against the worship of Ba'l (37:123–126)</li><li>"Peace be upon Ilyasin" and lessons</li></ol></div>
+
+    <div class="card"><h4>20 · Al-Yasa' <small>1–2 levels</small></h4><div class="t">Among the best</div>
+      <ol><li>Al-Yasa' among the chosen (6:86, 38:48)</li><li>Optional: lessons</li></ol></div>
+
+    <div class="card"><h4>21 · Yunus <small>5 levels</small></h4><div class="t">Inside the whale</div>
+      <ol><li>Sent to a people of 100,000 or more</li><li>Leaving in anger; the loaded ship</li><li>The lots and the whale</li><li>His du'a in the darkness (21:87–88)</li><li>Saved; the only town whose faith benefited it (10:98)</li></ol></div>
+
+    <div class="card"><h4>22 · Zakariyya <small>4 levels</small></h4><div class="t">A secret prayer</div>
+      <ol><li>Guardian of Maryam; provision from Allah</li><li>A quiet du'a for a child (19:3–6)</li><li>The glad tidings and the sign of silence</li><li>"They hastened to good deeds" (21:90)</li></ol></div>
+
+    <div class="card"><h4>23 · Yahya <small>4 levels</small></h4><div class="t">Wisdom as a child</div>
+      <ol><li>A name given to no one before (19:7)</li><li>Wisdom as a child; kind to his parents</li><li>Confirming a word from Allah (3:39)</li><li>"Peace be upon him" (19:15); lessons</li></ol></div>
+
+    <div class="card wide"><h4>24 · 'Isa <small>10 levels</small></h4><div class="t">Son of Maryam</div>
+      <ol><li>The family of 'Imran; Maryam's birth</li><li>Maryam chosen above the women of the worlds</li><li>The angel's news</li><li>The birth under the palm tree</li><li>Speaking in the cradle (19:30–33)</li><li>Miracles by Allah's permission</li><li>The Injil, tawhid and glad tidings of Ahmad (61:6)</li><li>The disciples and the table (5:112–115)</li><li>Neither killed nor crucified: raised up (4:157–158)</li><li>His return, and lessons</li></ol></div>
+
+    <div class="card wide"><h4>25 · Muhammad ﷺ <small>22 levels</small></h4><div class="t">The seal of the prophets</div>
+      <ol><li>Arabia before Islam; the Year of the Elephant</li><li>Birth, lineage and childhood</li><li>Youth: al-Amin, Hilf al-Fudul, the Black Stone</li><li>Marriage to Khadijah</li><li>The cave of Hira and the first revelation</li><li>The first Muslims; the secret call</li><li>The public call and persecution</li><li>Emigration to Abyssinia</li><li>The boycott and the Year of Sorrow</li><li>Ta'if</li><li>Al-Isra' and al-Mi'raj</li><li>The pledges of 'Aqabah</li><li>The Hijrah and the cave of Thawr</li><li>Building Madinah: the mosque and brotherhood</li><li>Badr</li><li>Uhud</li><li>The Trench</li><li>Hudaybiyah</li><li>The conquest of Makkah</li><li>Hunayn, Tabuk and the delegations</li><li>The Farewell Hajj and his passing</li><li>His character and family (Shama'il)</li></ol></div>
+  </div>
+</section>
+
+<!-- ========================= PAGE 5 ========================= -->
+<section class="page">
+  <h2>4. Data format</h2>
+  <p>The files go in one folder, the same layout as <code>backend/supabase/seeds/quiz_history/prophets/</code>, and are loaded with <code>backend/supabase/tools/quiz_history_import.py</code>. Encoding UTF-8, comma-separated, standard CSV quoting (a field with a comma, a quote or a line break is wrapped in double quotes). No line breaks inside a field. Language codes: <code>en fr ar de nl tr id ur bn ms ru</code>, in that order.</p>
+
+  <h3>universe.json</h3>
+  <p>Keep the existing <code>id</code>, <code>title</code>, <code>subtitle</code>, <code>theme</code> and <code>map</code>. Replace <code>chapters</code> with the 25 chapters, title and subtitle in all 11 languages. Chapter 1 keeps <code>"map": "maps/ch01_adam.json"</code>, Nuh (now chapter 3) keeps <code>"map": "maps/ch02_nuh.json"</code>; leave <code>map</code> out of the other chapters, because the Nour team designs the map scenes.</p>
+<pre>{ "number": 21,
+  "title":    { "en": "Inside the whale: Yunus", "fr": "…", "ar": "…", "de": "…", … all 11 },
+  "subtitle": { "en": "Yunus", "fr": "Younous", "ar": "يونس", "tr": "Hz. Yûnus", … all 11 } }</pre>
+
+  <h3>levels.csv</h3>
+<pre>chapter,level,title_en,title_fr,title_ar,title_de,title_nl,title_tr,title_id,title_ur,title_bn,title_ms,title_ru,pass_ajr,energy_cost
+21,4,His du'a in the darkness,Son invocation dans les ténèbres,&lt;ar&gt;,&lt;de&gt;,…,&lt;ru&gt;,,1</pre>
+  <p class="small"><code>level</code> starts at 1 in each chapter. Leave <code>pass_ajr</code> empty and <code>energy_cost</code> at 1: game balance is set by the Nour team.</p>
+
+  <h3>questions.csv: columns</h3>
+  <table>
+    <tr><th style="width:34%">Column</th><th>Content</th></tr>
+    <tr><td class="mono">chapter, level, position</td><td>Which level, and the order of the question in it (1, 2, 3…).</td></tr>
+    <tr><td class="mono">question_&lt;lang&gt; ×11</td><td>The question. Required in all 11 languages.</td></tr>
+    <tr><td class="mono">question_after_&lt;lang&gt; ×11</td><td>Only for the Arabic-word form: the text shown <i>after</i> <code>arabic_text</code> ("mean?"). Empty otherwise.</td></tr>
+    <tr><td class="mono">arabic_text, transliteration</td><td>Only for the Arabic-word form: a Qur'an word or phrase in exact Uthmani script, and its transliteration.</td></tr>
+    <tr><td class="mono">audio_url</td><td>Leave empty.</td></tr>
+    <tr><td class="mono">option_a_&lt;lang&gt; … option_d_&lt;lang&gt; ×44</td><td>4 options (or A and B only for true/false). Same order in every language.</td></tr>
+    <tr><td class="mono">correct</td><td>A, B, C or D: one letter for all languages.</td></tr>
+    <tr><td class="mono">explanation_&lt;lang&gt; ×11</td><td>1–2 sentences shown after answering, ending with the reference.</td></tr>
+    <tr><td class="mono">ajr</td><td>5 for every question.</td></tr>
+    <tr><td class="mono">source, difficulty, review_note</td><td>For review only, ignored by the importer: exact reference(s), 1–3, and anything a scholar should check.</td></tr>
+  </table>
+
+  <div class="keep">
+  <h3>Two example questions (en / fr / ar shown; the 8 other languages follow the same pattern)</h3>
+  <div class="two">
+    <div class="keep"><table class="kv">
+      <tr><th colspan="2">Standard question · chapter 21, level 4, position 3</th></tr>
+      <tr><td>question_en</td><td>Where was Yunus when he called out: "There is no god but You, glory be to You"?</td></tr>
+      <tr><td>question_fr</td><td>Où se trouvait Younous lorsqu'il s'écria : « Pas de divinité à part Toi, gloire à Toi » ?</td></tr>
+      <tr><td>question_ar</td><td dir="rtl">أين كان يونس عليه السلام حين نادى: «لا إله إلا أنت سبحانك»؟</td></tr>
+      <tr><td>option_a_en</td><td>On the deck of the ship</td></tr>
+      <tr><td>option_b_en</td><td>At the gates of his town</td></tr>
+      <tr><td>option_c_en</td><td>In the darkness inside the whale</td></tr>
+      <tr><td>option_d_en</td><td>Under the gourd plant</td></tr>
+      <tr><td>correct</td><td>C</td></tr>
+      <tr><td>explanation_en</td><td>In the darkness of the night, the sea and the whale, Yunus admitted his fault and glorified Allah, and Allah saved him (Al-Anbiya 21:87–88).</td></tr>
+      <tr><td>source · difficulty</td><td>Qur'an 21:87–88; Ibn Kathir · 1</td></tr>
+    </table></div>
+    <div class="keep"><table class="kv">
+      <tr><th colspan="2">Arabic-word form · chapter 10, level 3, position 5</th></tr>
+      <tr><td>question_en / _after_en</td><td>What does … mean?</td></tr>
+      <tr><td>question_fr / _after_fr</td><td>Que signifie … ?</td></tr>
+      <tr><td>question_ar / _after_ar</td><td dir="rtl">ما معنى … ؟</td></tr>
+      <tr><td>arabic_text</td><td class="ar" style="font-size:12pt">فَصَبْرٌ جَمِيلٌ</td></tr>
+      <tr><td>transliteration</td><td>fa-ṣabrun jamīl</td></tr>
+      <tr><td>option_a_en</td><td>A gentle word</td></tr>
+      <tr><td>option_b_en</td><td>A clear victory</td></tr>
+      <tr><td>option_c_en</td><td>A near relief</td></tr>
+      <tr><td>option_d_en</td><td>Beautiful patience</td></tr>
+      <tr><td>correct</td><td>D</td></tr>
+      <tr><td>explanation_en</td><td>Ya'qub said it when his sons brought Yusuf's shirt: patience without complaining to people, trusting in Allah alone (Yusuf 12:18).</td></tr>
+    </table></div>
+  </div>
+  </div>
+  <p class="small">In Arabic, the options of an Arabic-word question explain the meaning in other words (for example «صبر لا شكوى فيه إلى الخلق»), they do not repeat the phrase.</p>
+</section>
+
+<!-- ========================= PAGE 6 ========================= -->
+<section class="flow">
+  <h2 style="margin-top:12pt">5. Content standard</h2>
+  <div class="two">
+    <div>
+      <h3>Sources, in this order</h3>
+      <ol>
+        <li>The Qur'an.</li>
+        <li>Sahih al-Bukhari and Sahih Muslim; other hadith only if graded sahih or hasan.</li>
+        <li>Classical tafsir (Ibn Kathir, al-Tabari, al-Sa'di) and Qasas al-Anbiya of Ibn Kathir.</li>
+        <li>Sirah: Ibn Hisham, Ar-Rahiq al-Makhtum, Zad al-Ma'ad.</li>
+      </ol>
+      <p>Mainstream Ahl al-Sunnah positions. Every question has a source; a reference that could not be verified is never invented: it goes in <code>review_note</code>.</p>
+
+      <h3>Do not ask about</h3>
+      <ul>
+        <li>Isra'iliyyat and details with no sound source: names of the wives of Nuh and Lut, the story of Dawud and the soldier's wife, Ayyub's illness "with worms", the jinn on Sulayman's throne, how many days Yunus was in the whale.</li>
+        <li>Points where scholars differ: whether Shu'ayb was Musa's father-in-law, whether al-Khidr was a prophet, whether Aykah and Madyan are the same people, the exact place of al-Judi.</li>
+        <li>Sectarian, fiqh or political debates.</li>
+      </ul>
+
+      <h3>Respect</h3>
+      <ul>
+        <li>Prophets are protected from major sins ('isma). Their trials are told as the Qur'an tells them, with respect.</li>
+        <li>ﷺ after the name of the Prophet Muhammad, in every language.</li>
+        <li>A statement of shirk or disbelief is never a selectable option. Wrong options are factual mistakes, not wrong beliefs.</li>
+        <li>The story of Lut's people is told modestly, suitable for children from 10.</li>
+        <li>'Isa: the Islamic belief stated clearly and kindly, without polemics.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>A good question</h3>
+      <ul>
+        <li>Teaches something true and useful; no empty trivia.</li>
+        <li>Makes sense on its own and has one clearly right answer.</li>
+        <li>Wrong options are plausible, from the same story world, similar in length and form. No "all/none of the above", no jokes; at most one "Which is NOT…" per level.</li>
+        <li>The right answer is spread over A–D (20–30% each per chapter, never the same letter more than twice in a row) and is not the longest option by habit.</li>
+      </ul>
+
+      <h3>Mix in every level</h3>
+      <ul>
+        <li>Story facts: who, what, where, when.</li>
+        <li>Understanding: why, what happened next.</li>
+        <li>Qur'an words and verses (Arabic-word form), and "Who said…?".</li>
+        <li>At least one question on the lesson for our life today.</li>
+        <li>True/false: at most one per level.</li>
+      </ul>
+
+      <h3>Difficulty</h3>
+      <p>Inside a chapter: first levels easy, middle levels medium, last level = lessons and review. Early chapters must work for new Muslims and children from 10.</p>
+
+      <h3>Lengths (English)</h3>
+      <table>
+        <tr><td>Question</td><td>≤ 110 characters</td></tr>
+        <tr><td>Option</td><td>≤ 40 characters</td></tr>
+        <tr><td>Explanation</td><td>≤ 240 characters, 1–2 sentences, ends with the reference</td></tr>
+        <tr><td>Level title</td><td>≤ 28 characters</td></tr>
+      </table>
+      <p class="small">German, Russian and French run about 30% longer: keep the English short.</p>
+    </div>
+  </div>
+
+  <h3>Translation</h3>
+  <ul>
+    <li>Translate the meaning, not the words: each language reads as if written by a native speaker for Muslims of that language, with its usual Islamic vocabulary (for example <i>Hz. İbrahim</i> in Turkish, <i>Nabi Ibrahim</i> in Indonesian and Malay).</li>
+    <li>Islamic forms of the names in every language (Ibrahim, Musa, 'Isa, Yusuf), never the biblical forms (Abraham, Moses, Jesus, Joseph). <code>glossary.csv</code> is built first and used everywhere.</li>
+    <li>Qur'an quotes: exact Uthmani text in Arabic; in other languages, the meaning from the translation in the table of section 1.</li>
+    <li>Arabic and Urdu are right to left: ؟ and ، in them, no Latin punctuation. No empty language column anywhere.</li>
+  </ul>
+</section>
+
+<!-- ========================= PAGE 7 ========================= -->
+<section class="flow">
+  <h2 style="margin-top:12pt">6. Checks before each delivery</h2>
+  <div class="two">
+    <ul class="check">
+      <li>Every fact is in the Qur'an or an authentic source, with a correct reference.</li>
+      <li>No Isra'iliyyat, disputed point or invented detail.</li>
+      <li>Every question has one clearly right answer and plausible wrong options.</li>
+      <li>A/B/C/D split is even; no letter more than twice in a row.</li>
+      <li>Every level has a lesson question; every chapter has Qur'an-word questions.</li>
+    </ul>
+    <ul class="check">
+      <li>Every question has an explanation with a reference, in 11 languages.</li>
+      <li>No duplicate or near-duplicate question in the whole universe.</li>
+      <li>11 languages complete; names from the glossary; Arabic Qur'an text exact.</li>
+      <li>Lengths within the limits.</li>
+      <li>The importer ends with 0 errors and no warning about question counts.</li>
+    </ul>
+  </div>
+<pre>python3 backend/supabase/tools/quiz_history_import.py path/to/prophets -o /tmp/prophets.sql</pre>
+  <p class="small">The importer validates the files and writes the SQL. If you don't have the Nour repository, ask us for this script. The Nour team runs the SQL on Supabase.</p>
+
+</section>
+
+<section class="page">
+  <h2>7. The prompt for Claude Code</h2>
+  <p>Give Claude Code this prompt together with this PDF. It is also attached as <code>claude_code_prompt.md</code> to copy easily. Claude Code stops for your approval after the outline and after the first 3 chapters.</p>
+  <div class="prompt">{{PROMPT}}</div>
+</section>
+
+</body>
+</html>

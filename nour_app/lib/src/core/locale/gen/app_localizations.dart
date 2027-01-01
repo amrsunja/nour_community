@@ -938,6 +938,18 @@ abstract class AppLocalizations {
   /// **'or with'**
   String get auth_or_sign_up_with;
 
+  /// No description provided for @auth_sign_in_with_apple.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Apple'**
+  String get auth_sign_in_with_apple;
+
+  /// No description provided for @auth_sign_in_with_google.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get auth_sign_in_with_google;
+
   /// No description provided for @auth_connect.
   ///
   /// In en, this message translates to:
@@ -979,6 +991,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Guest'**
   String get profile_guest;
+
+  /// No description provided for @profile_my_account.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get profile_my_account;
 
   /// No description provided for @profile_connect_account.
   ///
@@ -1406,6 +1424,18 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get profile_delete_account_cancel;
 
+  /// No description provided for @profile_delete_apple_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple will ask you to confirm, so we can remove Nour\'s access to your Apple Account. Your Nour account is deleted even if you skip this step.'**
+  String get profile_delete_apple_notice;
+
+  /// No description provided for @profile_delete_apple_manual.
+  ///
+  /// In en, this message translates to:
+  /// **'To remove Nour from your Apple Account, go to account.apple.com and open “Sign in with Apple”.'**
+  String get profile_delete_apple_manual;
+
   /// No description provided for @l10nDashboard.
   ///
   /// In en, this message translates to:
@@ -1430,11 +1460,47 @@ abstract class AppLocalizations {
   /// **'Start dhikr'**
   String get dashboard_start_dhikr;
 
+  /// Dashboard week row, shown when it is tapped. One short line between two icons.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You\'re on a 1-day streak!} other{You\'re on a {count}-day streak!}}'**
+  String dashboard_streak_message(int count);
+
   /// No description provided for @dashboard_quick_actions.
   ///
   /// In en, this message translates to:
-  /// **'Quick actions'**
+  /// **'Daily quick actions'**
   String get dashboard_quick_actions;
+
+  /// No description provided for @dashboard_quick_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah'**
+  String get dashboard_quick_ayah;
+
+  /// No description provided for @dashboard_quick_dua.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua'**
+  String get dashboard_quick_dua;
+
+  /// No description provided for @dashboard_quick_quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get dashboard_quick_quiz;
+
+  /// No description provided for @dashboard_dua_wall_teaser.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your duas and join the community\'s with an Ameen'**
+  String get dashboard_dua_wall_teaser;
+
+  /// No description provided for @dashboard_dua_wall_teaser_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to share a dua today'**
+  String get dashboard_dua_wall_teaser_empty;
 
   /// No description provided for @dashboard_next_prayer.
   ///
@@ -2737,6 +2803,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t submit the quiz.'**
   String get error_api_quiz_submit_failed;
+
+  /// No description provided for @error_api_zakat_prices_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get live gold and silver prices.'**
+  String get error_api_zakat_prices_unavailable;
 
   /// No description provided for @error_api_favorites_ayahs_load_failed.
   ///
@@ -4217,8 +4289,26 @@ abstract class AppLocalizations {
   /// No description provided for @mosque_register_siren_invalid.
   ///
   /// In en, this message translates to:
-  /// **'SIREN must have 9 digits'**
+  /// **'Enter a valid SIREN (9 digits)'**
   String get mosque_register_siren_invalid;
+
+  /// No description provided for @mosque_register_registration_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Official registration number'**
+  String get mosque_register_registration_number;
+
+  /// No description provided for @mosque_register_registration_number_help.
+  ///
+  /// In en, this message translates to:
+  /// **'The number on the registration certificate issued by the authority that registered your mosque or association.'**
+  String get mosque_register_registration_number_help;
+
+  /// No description provided for @mosque_register_registration_number_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Latin letters, digits, spaces and . / - only (3 to 50 characters)'**
+  String get mosque_register_registration_number_invalid;
 
   /// No description provided for @mosque_register_cta.
   ///
@@ -4381,6 +4471,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The SIREN number is invalid.'**
   String get error_api_mosque_register_invalid_siren;
+
+  /// No description provided for @error_api_mosque_register_invalid_registration_number.
+  ///
+  /// In en, this message translates to:
+  /// **'The official registration number is invalid.'**
+  String get error_api_mosque_register_invalid_registration_number;
 
   /// No description provided for @error_api_mosque_register_invalid_rna.
   ///
@@ -4573,6 +4669,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'⚠ Another mosque uses this SIREN'**
   String get admin_mosque_duplicate_siren;
+
+  /// No description provided for @admin_mosque_duplicate_registration.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠ Another mosque in this country uses this registration number'**
+  String get admin_mosque_duplicate_registration;
 
   /// No description provided for @admin_mosque_empty.
   ///
@@ -7517,6 +7619,2669 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your mosque must be verified before it can set up donations.'**
   String get error_api_mosque_donations_not_verified;
+
+  /// No description provided for @auth_connect_subtitle_premium.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your free account to start your trial. Your progress stays with you.'**
+  String get auth_connect_subtitle_premium;
+
+  /// No description provided for @auth_connect_subtitle_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your free account to join the family. Your progress stays with you.'**
+  String get auth_connect_subtitle_family;
+
+  /// No description provided for @common_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get common_close;
+
+  /// No description provided for @deeplink_invite_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite link is not valid'**
+  String get deeplink_invite_invalid;
+
+  /// No description provided for @error_api_purchase_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment pending approval. Premium will unlock as soon as it is confirmed.'**
+  String get error_api_purchase_pending;
+
+  /// No description provided for @error_api_already_subscribed.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have this subscription. Restoring your purchase…'**
+  String get error_api_already_subscribed;
+
+  /// No description provided for @error_api_purchase_owned_by_other_account.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase belongs to another Nour account. Sign in with that account.'**
+  String get error_api_purchase_owned_by_other_account;
+
+  /// No description provided for @error_api_store_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The store is unavailable right now. Please try again.'**
+  String get error_api_store_unavailable;
+
+  /// No description provided for @error_api_purchases_not_allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases are disabled on this device.'**
+  String get error_api_purchases_not_allowed;
+
+  /// No description provided for @error_api_purchase_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase could not be completed. You were not charged.'**
+  String get error_api_purchase_failed;
+
+  /// No description provided for @error_api_account_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Please create an account first.'**
+  String get error_api_account_required;
+
+  /// No description provided for @error_api_store_sync_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t check your subscription. Please try again.'**
+  String get error_api_store_sync_failed;
+
+  /// No description provided for @error_api_premium_status_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your Premium status.'**
+  String get error_api_premium_status_load_failed;
+
+  /// No description provided for @error_api_offerings_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans are unavailable right now.'**
+  String get error_api_offerings_load_failed;
+
+  /// No description provided for @error_api_invite_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is not valid. Check it and try again.'**
+  String get error_api_invite_invalid;
+
+  /// No description provided for @error_api_invite_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation has expired. Ask for a new code.'**
+  String get error_api_invite_expired;
+
+  /// No description provided for @error_api_family_full.
+  ///
+  /// In en, this message translates to:
+  /// **'This family is full (5 people).'**
+  String get error_api_family_full;
+
+  /// No description provided for @error_api_family_inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This Family Pack is not active right now.'**
+  String get error_api_family_inactive;
+
+  /// No description provided for @error_api_already_in_family.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already in a family. Leave it first to join another one.'**
+  String get error_api_already_in_family;
+
+  /// No description provided for @error_api_already_member.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already a member of this family.'**
+  String get error_api_already_member;
+
+  /// No description provided for @error_api_cannot_join_own_family.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own family code.'**
+  String get error_api_cannot_join_own_family;
+
+  /// No description provided for @error_api_family_join_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'This family has reached its yearly limit of new members.'**
+  String get error_api_family_join_limit;
+
+  /// No description provided for @error_api_too_many_attempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a few minutes and try again.'**
+  String get error_api_too_many_attempts;
+
+  /// No description provided for @error_api_too_many_invites.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many invitations today. Try again tomorrow.'**
+  String get error_api_too_many_invites;
+
+  /// No description provided for @error_api_not_family_owner.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the family owner can do this.'**
+  String get error_api_not_family_owner;
+
+  /// No description provided for @error_api_not_family_member.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not a member of this family.'**
+  String get error_api_not_family_member;
+
+  /// No description provided for @error_api_owner_cannot_leave.
+  ///
+  /// In en, this message translates to:
+  /// **'As the owner, you can close the family instead of leaving it.'**
+  String get error_api_owner_cannot_leave;
+
+  /// No description provided for @error_api_family_goal_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family already has 3 active goals.'**
+  String get error_api_family_goal_limit;
+
+  /// No description provided for @error_api_family_goal_duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This goal is already running.'**
+  String get error_api_family_goal_duplicate;
+
+  /// No description provided for @error_api_family_goal_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This goal is not available.'**
+  String get error_api_family_goal_invalid;
+
+  /// No description provided for @error_api_ramadan_not_active.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan goals open during Ramadan.'**
+  String get error_api_ramadan_not_active;
+
+  /// No description provided for @error_api_family_invalid_name.
+  ///
+  /// In en, this message translates to:
+  /// **'The family name must be 40 characters or fewer.'**
+  String get error_api_family_invalid_name;
+
+  /// No description provided for @error_api_family_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your family.'**
+  String get error_api_family_load_failed;
+
+  /// No description provided for @error_api_family_action_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get error_api_family_action_failed;
+
+  /// No description provided for @paywall_title_default.
+  ///
+  /// In en, this message translates to:
+  /// **'Your practice, without limits.'**
+  String get paywall_title_default;
+
+  /// No description provided for @paywall_subtitle_default.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the complete Nour experience and deepen your deen every day.'**
+  String get paywall_subtitle_default;
+
+  /// No description provided for @paywall_title_dua_wall.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your dua with the community'**
+  String get paywall_title_dua_wall;
+
+  /// No description provided for @paywall_subtitle_dua_wall.
+  ///
+  /// In en, this message translates to:
+  /// **'Post your duas and receive the Ameen of the whole community.'**
+  String get paywall_subtitle_dua_wall;
+
+  /// No description provided for @paywall_title_reciter.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your favorite reciters'**
+  String get paywall_title_reciter;
+
+  /// No description provided for @paywall_subtitle_reciter.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the Qur\'an with the voice that touches your heart.'**
+  String get paywall_subtitle_reciter;
+
+  /// No description provided for @paywall_title_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Nour Premium for your whole family'**
+  String get paywall_title_family;
+
+  /// No description provided for @paywall_subtitle_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 5 people, one subscription, and a family space to grow together.'**
+  String get paywall_subtitle_family;
+
+  /// No description provided for @paywall_title_widget.
+  ///
+  /// In en, this message translates to:
+  /// **'Nour on your home screen'**
+  String get paywall_title_widget;
+
+  /// No description provided for @paywall_subtitle_widget.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar and prayer times at a glance with Premium widgets.'**
+  String get paywall_subtitle_widget;
+
+  /// No description provided for @paywall_benefit_dua_wall.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua Wall'**
+  String get paywall_benefit_dua_wall;
+
+  /// No description provided for @paywall_benefit_dua_wall_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask and make duas with the community'**
+  String get paywall_benefit_dua_wall_desc;
+
+  /// No description provided for @paywall_benefit_reciters.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium reciters'**
+  String get paywall_benefit_reciters;
+
+  /// No description provided for @paywall_benefit_reciters_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Full audio personalisation'**
+  String get paywall_benefit_reciters_desc;
+
+  /// No description provided for @paywall_benefit_widgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium widgets'**
+  String get paywall_benefit_widgets;
+
+  /// No description provided for @paywall_benefit_widgets_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar and prayers on your home screen'**
+  String get paywall_benefit_widgets_desc;
+
+  /// No description provided for @paywall_benefit_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Pack'**
+  String get paywall_benefit_family;
+
+  /// No description provided for @paywall_benefit_family_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Premium and progress with up to 4 loved ones'**
+  String get paywall_benefit_family_desc;
+
+  /// No description provided for @paywall_select_plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your plan'**
+  String get paywall_select_plan;
+
+  /// No description provided for @paywall_select_plan_trial.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a plan for your free trial'**
+  String get paywall_select_plan_trial;
+
+  /// No description provided for @paywall_offer_annual.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get paywall_offer_annual;
+
+  /// No description provided for @paywall_offer_monthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get paywall_offer_monthly;
+
+  /// No description provided for @paywall_offer_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get paywall_offer_family;
+
+  /// No description provided for @paywall_per_year.
+  ///
+  /// In en, this message translates to:
+  /// **'/year'**
+  String get paywall_per_year;
+
+  /// No description provided for @paywall_per_month.
+  ///
+  /// In en, this message translates to:
+  /// **'/month'**
+  String get paywall_per_month;
+
+  /// No description provided for @paywall_per_week.
+  ///
+  /// In en, this message translates to:
+  /// **'/week'**
+  String get paywall_per_week;
+
+  /// No description provided for @paywall_badge_best_value.
+  ///
+  /// In en, this message translates to:
+  /// **'Best value'**
+  String get paywall_badge_best_value;
+
+  /// No description provided for @paywall_badge_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String paywall_badge_save(int percent);
+
+  /// No description provided for @paywall_badge_family_people.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String paywall_badge_family_people(int count);
+
+  /// No description provided for @paywall_annual_per_month.
+  ///
+  /// In en, this message translates to:
+  /// **'Just {price}/month, billed yearly'**
+  String paywall_annual_per_month(String price);
+
+  /// No description provided for @paywall_trial_then.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days free, then {price}'**
+  String paywall_trial_then(int days, String price);
+
+  /// No description provided for @paywall_intro_then.
+  ///
+  /// In en, this message translates to:
+  /// **'{introPrice} the first year, then {price}'**
+  String paywall_intro_then(String introPrice, String price);
+
+  /// No description provided for @paywall_billed.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed {price}'**
+  String paywall_billed(String price);
+
+  /// No description provided for @paywall_cta_start_trial.
+  ///
+  /// In en, this message translates to:
+  /// **'Start my {days}-day free trial'**
+  String paywall_cta_start_trial(int days);
+
+  /// No description provided for @paywall_cta_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get paywall_cta_continue;
+
+  /// No description provided for @paywall_cancel_anytime.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel anytime.'**
+  String get paywall_cancel_anytime;
+
+  /// No description provided for @paywall_trial_reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll remind you 2 days before your trial ends.'**
+  String get paywall_trial_reminder;
+
+  /// No description provided for @paywall_restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get paywall_restore;
+
+  /// No description provided for @paywall_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get paywall_terms;
+
+  /// No description provided for @paywall_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get paywall_privacy;
+
+  /// No description provided for @paywall_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get paywall_close;
+
+  /// No description provided for @paywall_legal_autorenew.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {price}. Payment is charged to your {store} account. The subscription renews automatically unless it is cancelled at least 24 hours before the end of the current period. Manage or cancel it anytime in your store account settings.'**
+  String paywall_legal_autorenew(String name, String price, String store);
+
+  /// No description provided for @paywall_activating.
+  ///
+  /// In en, this message translates to:
+  /// **'Activating your Premium…'**
+  String get paywall_activating;
+
+  /// No description provided for @paywall_activation_delayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase received. Activation is in progress, we\'ll let you know as soon as it\'s ready.'**
+  String get paywall_activation_delayed;
+
+  /// No description provided for @paywall_offers_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans couldn\'t be loaded. Check your connection and try again.'**
+  String get paywall_offers_error;
+
+  /// No description provided for @paywall_restore_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No active subscription was found for this {store} account.'**
+  String paywall_restore_none(String store);
+
+  /// No description provided for @paywall_leave_family_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {owner}\'s family first?'**
+  String paywall_leave_family_title(String owner);
+
+  /// No description provided for @paywall_leave_family_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only be in one family. Leave your current family to start your own Family Pack.'**
+  String get paywall_leave_family_desc;
+
+  /// No description provided for @paywall_leave_family_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave and continue'**
+  String get paywall_leave_family_cta;
+
+  /// No description provided for @paywall_teaser_cta_trial.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock my free trial'**
+  String get paywall_teaser_cta_trial;
+
+  /// No description provided for @paywall_teaser_cta_plans.
+  ///
+  /// In en, this message translates to:
+  /// **'See Premium plans'**
+  String get paywall_teaser_cta_plans;
+
+  /// No description provided for @paywall_teaser_dua_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your dua with the community'**
+  String get paywall_teaser_dua_title;
+
+  /// No description provided for @paywall_teaser_dua_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Post one dua per day'**
+  String get paywall_teaser_dua_1;
+
+  /// No description provided for @paywall_teaser_dua_1_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a daily intention with the community'**
+  String get paywall_teaser_dua_1_desc;
+
+  /// No description provided for @paywall_teaser_dua_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive Ameen notifications'**
+  String get paywall_teaser_dua_2;
+
+  /// No description provided for @paywall_teaser_dua_2_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Get notified when others pray for you'**
+  String get paywall_teaser_dua_2_desc;
+
+  /// No description provided for @paywall_teaser_dua_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Access your dua history'**
+  String get paywall_teaser_dua_3;
+
+  /// No description provided for @paywall_teaser_dua_3_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep track of every dua you\'ve shared'**
+  String get paywall_teaser_dua_3_desc;
+
+  /// No description provided for @paywall_teaser_reciter_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your favorite reciters'**
+  String get paywall_teaser_reciter_title;
+
+  /// No description provided for @paywall_teaser_reciter_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium voices'**
+  String get paywall_teaser_reciter_1;
+
+  /// No description provided for @paywall_teaser_reciter_1_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore a wider selection of Qur\'an reciters'**
+  String get paywall_teaser_reciter_1_desc;
+
+  /// No description provided for @paywall_teaser_reciter_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your favorite style'**
+  String get paywall_teaser_reciter_2;
+
+  /// No description provided for @paywall_teaser_reciter_2_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the tone and rhythm you prefer'**
+  String get paywall_teaser_reciter_2_desc;
+
+  /// No description provided for @paywall_teaser_reciter_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview before choosing'**
+  String get paywall_teaser_reciter_3;
+
+  /// No description provided for @paywall_teaser_reciter_3_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen first, then select your reciter'**
+  String get paywall_teaser_reciter_3_desc;
+
+  /// No description provided for @premium_badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premium_badge;
+
+  /// No description provided for @premium_got_it.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get premium_got_it;
+
+  /// No description provided for @premium_see_premium.
+  ///
+  /// In en, this message translates to:
+  /// **'See Premium'**
+  String get premium_see_premium;
+
+  /// No description provided for @premium_get_premium.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Premium'**
+  String get premium_get_premium;
+
+  /// No description provided for @premium_coming_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get premium_coming_soon;
+
+  /// No description provided for @premium_coming_soon_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Nour Premium will be available very soon, in sha Allah.'**
+  String get premium_coming_soon_desc;
+
+  /// No description provided for @premium_banner_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Nour Premium'**
+  String get premium_banner_title;
+
+  /// No description provided for @premium_banner_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua Wall, premium reciters and a family space for your daily practice.'**
+  String get premium_banner_subtitle;
+
+  /// No description provided for @premium_banner_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock premium'**
+  String get premium_banner_cta;
+
+  /// No description provided for @premium_banner_dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide for now'**
+  String get premium_banner_dismiss;
+
+  /// No description provided for @premium_billing_issue.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing problem: update your payment method to keep Premium.'**
+  String get premium_billing_issue;
+
+  /// No description provided for @premium_ended_title.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner}\'s Family Pack has ended'**
+  String premium_ended_title(String owner);
+
+  /// No description provided for @premium_ended_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium features are paused. You can get your own Premium or leave the family.'**
+  String get premium_ended_desc;
+
+  /// No description provided for @premium_reciter_fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'{reciter} is a Premium reciter. Playing with {fallback} instead.'**
+  String premium_reciter_fallback(String reciter, String fallback);
+
+  /// No description provided for @premium_welcome_title_solo.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Nour Premium'**
+  String get premium_welcome_title_solo;
+
+  /// No description provided for @premium_welcome_subtitle_solo.
+  ///
+  /// In en, this message translates to:
+  /// **'May Allah bless your journey and multiply your ajr.'**
+  String get premium_welcome_subtitle_solo;
+
+  /// No description provided for @premium_welcome_subtitle_trial.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free trial has started. May Allah bless your journey and multiply your ajr.'**
+  String get premium_welcome_subtitle_trial;
+
+  /// No description provided for @premium_welcome_title_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Alhamdulillah! Your family plan is active'**
+  String get premium_welcome_title_family;
+
+  /// No description provided for @premium_welcome_subtitle_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite up to 4 people to share your Nour Premium.'**
+  String get premium_welcome_subtitle_family;
+
+  /// No description provided for @premium_welcome_cta_explore.
+  ///
+  /// In en, this message translates to:
+  /// **'Alhamdulillah'**
+  String get premium_welcome_cta_explore;
+
+  /// No description provided for @premium_welcome_cta_invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Share invite link'**
+  String get premium_welcome_cta_invite;
+
+  /// No description provided for @premium_trial_reminder_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free trial ends in 2 days'**
+  String get premium_trial_reminder_title;
+
+  /// No description provided for @premium_trial_reminder_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription starts after the trial. Manage it anytime in Settings.'**
+  String get premium_trial_reminder_body;
+
+  /// No description provided for @settings_subscription_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get settings_subscription_title;
+
+  /// No description provided for @settings_subscription_free.
+  ///
+  /// In en, this message translates to:
+  /// **'Nour Free'**
+  String get settings_subscription_free;
+
+  /// No description provided for @settings_subscription_renews_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on {date}'**
+  String settings_subscription_renews_on(String date);
+
+  /// No description provided for @settings_subscription_ends_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {date}'**
+  String settings_subscription_ends_on(String date);
+
+  /// No description provided for @settings_subscription_trial_ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial ends on {date}'**
+  String settings_subscription_trial_ends(String date);
+
+  /// No description provided for @settings_subscription_family_source.
+  ///
+  /// In en, this message translates to:
+  /// **'Included in {owner}\'s Family Pack'**
+  String settings_subscription_family_source(String owner);
+
+  /// No description provided for @settings_subscription_offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: showing your last known status'**
+  String get settings_subscription_offline;
+
+  /// No description provided for @settings_subscription_manage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get settings_subscription_manage;
+
+  /// No description provided for @settings_subscription_update_payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get settings_subscription_update_payment;
+
+  /// No description provided for @settings_subscription_see_plans.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get settings_subscription_see_plans;
+
+  /// No description provided for @settings_subscription_upgrade_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Family'**
+  String get settings_subscription_upgrade_family;
+
+  /// No description provided for @settings_subscription_double_payment.
+  ///
+  /// In en, this message translates to:
+  /// **'You also pay for your own Premium. You can cancel it in your store settings; we never cancel it for you.'**
+  String get settings_subscription_double_payment;
+
+  /// No description provided for @settings_subscription_store_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions are billed and managed through your {store} account.'**
+  String settings_subscription_store_note(String store);
+
+  /// No description provided for @profile_delete_subscription_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {store} subscription is not cancelled automatically when you delete your account.'**
+  String profile_delete_subscription_warning(String store);
+
+  /// No description provided for @profile_delete_subscription_warning_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {store} subscription is not cancelled automatically, and your family will be closed for all members.'**
+  String profile_delete_subscription_warning_family(String store);
+
+  /// No description provided for @push_kind_family_updates.
+  ///
+  /// In en, this message translates to:
+  /// **'Family updates'**
+  String get push_kind_family_updates;
+
+  /// No description provided for @push_kind_family_updates_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone joins or leaves your family'**
+  String get push_kind_family_updates_hint;
+
+  /// No description provided for @push_kind_family_goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Family goals'**
+  String get push_kind_family_goals;
+
+  /// No description provided for @push_kind_family_goals_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'New goals and milestones reached together'**
+  String get push_kind_family_goals_hint;
+
+  /// No description provided for @family_my_family.
+  ///
+  /// In en, this message translates to:
+  /// **'My family'**
+  String get family_my_family;
+
+  /// No description provided for @family_you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get family_you;
+
+  /// No description provided for @family_member_fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get family_member_fallback;
+
+  /// No description provided for @family_owner_fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'the owner'**
+  String get family_owner_fallback;
+
+  /// No description provided for @family_former_member.
+  ///
+  /// In en, this message translates to:
+  /// **'Former member'**
+  String get family_former_member;
+
+  /// No description provided for @family_role_owner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get family_role_owner;
+
+  /// No description provided for @family_seat_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get family_seat_pending;
+
+  /// No description provided for @family_seat_invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get family_seat_invite;
+
+  /// No description provided for @family_seats_used.
+  ///
+  /// In en, this message translates to:
+  /// **'{used}/{total} members'**
+  String family_seats_used(int used, int total);
+
+  /// No description provided for @family_have_code.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a family invite code'**
+  String get family_have_code;
+
+  /// No description provided for @family_have_code_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code you received. We\'ll open the invitation once your account is ready.'**
+  String get family_have_code_desc;
+
+  /// No description provided for @family_join_with_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a family with a code'**
+  String get family_join_with_code;
+
+  /// No description provided for @family_join_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a family'**
+  String get family_join_title;
+
+  /// No description provided for @family_join_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-character code shared with you.'**
+  String get family_join_subtitle;
+
+  /// No description provided for @family_join_scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a QR code'**
+  String get family_join_scan;
+
+  /// No description provided for @family_join_invites_you.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner} invites you to join'**
+  String family_join_invites_you(String owner);
+
+  /// No description provided for @family_join_plan_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Nour Premium Family plan'**
+  String get family_join_plan_name;
+
+  /// No description provided for @family_join_members_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}/{total} members'**
+  String family_join_members_count(int count, int total);
+
+  /// No description provided for @family_join_unlock.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'ll unlock'**
+  String get family_join_unlock;
+
+  /// No description provided for @family_join_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the plan'**
+  String get family_join_cta;
+
+  /// No description provided for @family_join_other_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another code'**
+  String get family_join_other_code;
+
+  /// No description provided for @family_join_leave_current.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave my current family'**
+  String get family_join_leave_current;
+
+  /// No description provided for @family_join_in_other_family.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already in another family. Leave it first to join this one.'**
+  String get family_join_in_other_family;
+
+  /// No description provided for @family_join_already_member.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already part of this family.'**
+  String get family_join_already_member;
+
+  /// No description provided for @family_join_own_premium_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'You already pay for Premium. After joining, you can cancel your own subscription in your store settings.'**
+  String get family_join_own_premium_warning;
+
+  /// No description provided for @family_joined_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to {owner}\'s family'**
+  String family_joined_title(String owner);
+
+  /// No description provided for @family_joined_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is now unlocked for you. Grow together, in sha Allah.'**
+  String get family_joined_subtitle;
+
+  /// No description provided for @family_open_hub.
+  ///
+  /// In en, this message translates to:
+  /// **'Open my family'**
+  String get family_open_hub;
+
+  /// No description provided for @family_scan_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan invitation'**
+  String get family_scan_title;
+
+  /// No description provided for @family_scan_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point your camera at the family QR code.'**
+  String get family_scan_hint;
+
+  /// No description provided for @family_scan_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR code is not a Nour family invitation.'**
+  String get family_scan_invalid;
+
+  /// No description provided for @family_scan_permission_denied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is needed to scan. You can also type the code.'**
+  String get family_scan_permission_denied;
+
+  /// No description provided for @family_scan_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is unavailable. You can type the code instead.'**
+  String get family_scan_unavailable;
+
+  /// No description provided for @family_scan_open_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get family_scan_open_settings;
+
+  /// No description provided for @family_invite_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite to your family'**
+  String get family_invite_title;
+
+  /// No description provided for @family_invite_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this code. It works once and is valid for 48 hours.'**
+  String get family_invite_subtitle;
+
+  /// No description provided for @family_invite_code_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get family_invite_code_label;
+
+  /// No description provided for @family_invite_valid_hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for {hours} h'**
+  String family_invite_valid_hours(int hours);
+
+  /// No description provided for @family_invite_valid_minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for {minutes} min'**
+  String family_invite_valid_minutes(int minutes);
+
+  /// No description provided for @family_invite_expired_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get family_invite_expired_label;
+
+  /// No description provided for @family_invite_show_qr.
+  ///
+  /// In en, this message translates to:
+  /// **'Show QR code'**
+  String get family_invite_show_qr;
+
+  /// No description provided for @family_invite_qr_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation QR code'**
+  String get family_invite_qr_label;
+
+  /// No description provided for @family_invite_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share invite link'**
+  String get family_invite_share;
+
+  /// No description provided for @family_invite_copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get family_invite_copy;
+
+  /// No description provided for @family_invite_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get family_invite_copied;
+
+  /// No description provided for @family_invite_new_code.
+  ///
+  /// In en, this message translates to:
+  /// **'New code'**
+  String get family_invite_new_code;
+
+  /// No description provided for @family_invite_revoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get family_invite_revoke;
+
+  /// No description provided for @family_invite_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone'**
+  String get family_invite_cta;
+
+  /// No description provided for @family_invite_share_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Join my family on Nour 🌙 Use code {code} (valid 48 h). {link}'**
+  String family_invite_share_message(String code, String link);
+
+  /// No description provided for @family_full_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Family is full'**
+  String get family_full_label;
+
+  /// No description provided for @family_pending_invites.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending invitations'**
+  String get family_pending_invites;
+
+  /// No description provided for @family_hub_owner_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family'**
+  String get family_hub_owner_title;
+
+  /// No description provided for @family_hub_member_title.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner}\'s family'**
+  String family_hub_member_title(String owner);
+
+  /// No description provided for @family_progress_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s progress'**
+  String get family_progress_title;
+
+  /// No description provided for @family_streak_days.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} d'**
+  String family_streak_days(int days);
+
+  /// No description provided for @family_chip_dhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr'**
+  String get family_chip_dhikr;
+
+  /// No description provided for @family_chip_quick_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily action'**
+  String get family_chip_quick_action;
+
+  /// No description provided for @family_ajr_today.
+  ///
+  /// In en, this message translates to:
+  /// **'ajr today'**
+  String get family_ajr_today;
+
+  /// No description provided for @family_stats_ajr_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Family ajr today'**
+  String get family_stats_ajr_today;
+
+  /// No description provided for @family_stats_active_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Active today'**
+  String get family_stats_active_today;
+
+  /// No description provided for @family_ajr_points.
+  ///
+  /// In en, this message translates to:
+  /// **'{ajr} ajr'**
+  String family_ajr_points(int ajr);
+
+  /// No description provided for @family_leaderboard_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 5'**
+  String get family_leaderboard_title;
+
+  /// No description provided for @family_period_week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get family_period_week;
+
+  /// No description provided for @family_period_month.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get family_period_month;
+
+  /// No description provided for @family_period_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get family_period_all;
+
+  /// No description provided for @family_leaderboard_all_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'All time counts ajr earned since joining this family.'**
+  String get family_leaderboard_all_hint;
+
+  /// No description provided for @family_leaderboard_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No ajr yet this period. Start with today\'s dhikr.'**
+  String get family_leaderboard_empty;
+
+  /// No description provided for @family_goals_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Family goals'**
+  String get family_goals_title;
+
+  /// No description provided for @family_goals_empty_owner.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a goal and progress together, every activity counts.'**
+  String get family_goals_empty_owner;
+
+  /// No description provided for @family_goals_empty_member.
+  ///
+  /// In en, this message translates to:
+  /// **'No goal yet. Your family owner can start one.'**
+  String get family_goals_empty_member;
+
+  /// No description provided for @family_goal_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get family_goal_new;
+
+  /// No description provided for @family_goal_create_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a family goal'**
+  String get family_goal_create_title;
+
+  /// No description provided for @family_goal_dhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Family dhikr'**
+  String get family_goal_dhikr;
+
+  /// No description provided for @family_goal_dhikr_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Every completed dhikr counts'**
+  String get family_goal_dhikr_desc;
+
+  /// No description provided for @family_goal_quiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Family quiz'**
+  String get family_goal_quiz;
+
+  /// No description provided for @family_goal_quiz_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Every quiz played counts'**
+  String get family_goal_quiz_desc;
+
+  /// No description provided for @family_goal_daily_dua.
+  ///
+  /// In en, this message translates to:
+  /// **'One dua a day'**
+  String get family_goal_daily_dua;
+
+  /// No description provided for @family_goal_daily_dua_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Each member reads the daily dua'**
+  String get family_goal_daily_dua_desc;
+
+  /// No description provided for @family_goal_quran.
+  ///
+  /// In en, this message translates to:
+  /// **'Qur\'an reading'**
+  String get family_goal_quran;
+
+  /// No description provided for @family_goal_quran_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Each member reads the daily ayah'**
+  String get family_goal_quran_desc;
+
+  /// No description provided for @family_goal_ramadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan together'**
+  String get family_goal_ramadan;
+
+  /// No description provided for @family_goal_ramadan_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day of streak during Ramadan'**
+  String get family_goal_ramadan_desc;
+
+  /// No description provided for @family_goal_target.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: {target} in {days} days'**
+  String family_goal_target(int target, int days);
+
+  /// No description provided for @family_goal_target_ramadan.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: {target} during Ramadan'**
+  String family_goal_target_ramadan(int target);
+
+  /// No description provided for @family_goal_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{progress} / {target}'**
+  String family_goal_progress(int progress, int target);
+
+  /// No description provided for @family_goal_days_left.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days left'**
+  String family_goal_days_left(int days);
+
+  /// No description provided for @family_goal_last_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day'**
+  String get family_goal_last_day;
+
+  /// No description provided for @family_goal_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed, Alhamdulillah'**
+  String get family_goal_completed;
+
+  /// No description provided for @family_goal_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this goal'**
+  String get family_goal_cancel;
+
+  /// No description provided for @family_goal_cancel_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this goal for the whole family?'**
+  String get family_goal_cancel_confirm;
+
+  /// No description provided for @family_leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave family'**
+  String get family_leave;
+
+  /// No description provided for @family_leave_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {owner}\'s family?'**
+  String family_leave_confirm_title(String owner);
+
+  /// No description provided for @family_leave_confirm_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'You will lose the Premium included in the Family Pack right away.'**
+  String get family_leave_confirm_desc;
+
+  /// No description provided for @family_left_message.
+  ///
+  /// In en, this message translates to:
+  /// **'You left the family.'**
+  String get family_left_message;
+
+  /// No description provided for @family_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get family_remove;
+
+  /// No description provided for @family_remove_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from the family?'**
+  String family_remove_confirm_title(String name);
+
+  /// No description provided for @family_remove_confirm_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'They will lose Premium right away. You can invite someone else.'**
+  String get family_remove_confirm_desc;
+
+  /// No description provided for @family_dissolve.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the family'**
+  String get family_dissolve;
+
+  /// No description provided for @family_dissolve_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Close your family?'**
+  String get family_dissolve_confirm_title;
+
+  /// No description provided for @family_dissolve_confirm_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'All members lose Premium right away. Your own subscription is not cancelled.'**
+  String get family_dissolve_confirm_desc;
+
+  /// No description provided for @family_rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename the family'**
+  String get family_rename;
+
+  /// No description provided for @family_rename_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. The Rahmanis'**
+  String get family_rename_hint;
+
+  /// No description provided for @family_renew.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew'**
+  String get family_renew;
+
+  /// No description provided for @family_owner_inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Family Pack has ended. Renew to restore Premium for your family.'**
+  String get family_owner_inactive;
+
+  /// No description provided for @family_offline_chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get family_offline_chip;
+
+  /// No description provided for @family_discover_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Nour Family Pack'**
+  String get family_discover_title;
+
+  /// No description provided for @family_discover_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'One subscription for up to 5 people, and a private space to see each other\'s progress and reach goals together.'**
+  String get family_discover_desc;
+
+  /// No description provided for @family_discover_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover the Family Pack'**
+  String get family_discover_cta;
+
+  /// No description provided for @family_upgrade_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrading replaces your current plan; the store refunds the unused part.'**
+  String get family_upgrade_note;
+
+  /// No description provided for @family_restart_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your family'**
+  String get family_restart_title;
+
+  /// No description provided for @family_restart_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Family Pack is active. Invite up to 4 people to share it.'**
+  String get family_restart_desc;
+
+  /// No description provided for @dua_wall_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua wall'**
+  String get dua_wall_title;
+
+  /// No description provided for @dua_wall_my_duas.
+  ///
+  /// In en, this message translates to:
+  /// **'My duas'**
+  String get dua_wall_my_duas;
+
+  /// No description provided for @dua_wall_share_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a dua'**
+  String get dua_wall_share_cta;
+
+  /// No description provided for @dua_wall_time_just_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get dua_wall_time_just_now;
+
+  /// No description provided for @dua_wall_time_minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}m ago'**
+  String dua_wall_time_minutes(int n);
+
+  /// No description provided for @dua_wall_time_hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}h ago'**
+  String dua_wall_time_hours(int n);
+
+  /// No description provided for @dua_wall_time_days.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}d ago'**
+  String dua_wall_time_days(int n);
+
+  /// No description provided for @dua_wall_anonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous'**
+  String get dua_wall_anonymous;
+
+  /// No description provided for @dua_wall_ameen_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No Ameen yet} =1{1 said Ameen} other{{count} said Ameen}}'**
+  String dua_wall_ameen_count(int count);
+
+  /// No description provided for @dua_wall_in_review.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get dua_wall_in_review;
+
+  /// No description provided for @dua_wall_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get dua_wall_edit;
+
+  /// No description provided for @dua_wall_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get dua_wall_delete;
+
+  /// No description provided for @dua_wall_offline_title.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get dua_wall_offline_title;
+
+  /// No description provided for @dua_wall_offline_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dua wall and ameens will update automatically once you\'re back online.'**
+  String get dua_wall_offline_subtitle;
+
+  /// No description provided for @dua_wall_empty_title.
+  ///
+  /// In en, this message translates to:
+  /// **'The wall is quiet'**
+  String get dua_wall_empty_title;
+
+  /// No description provided for @dua_wall_empty_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Be the first to share an invocation today. Others will be able to join with an Ameen.'**
+  String get dua_wall_empty_subtitle;
+
+  /// No description provided for @dua_wall_delete_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this dua?'**
+  String get dua_wall_delete_confirm_title;
+
+  /// No description provided for @dua_wall_delete_confirm_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from the wall with its Ameens. Your dua for today stays used.'**
+  String get dua_wall_delete_confirm_desc;
+
+  /// No description provided for @dua_wall_daily_limit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve shared today\'s dua'**
+  String get dua_wall_daily_limit_title;
+
+  /// No description provided for @dua_wall_daily_limit_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'You can share one dua per day. Come back tomorrow, in shaa Allah.'**
+  String get dua_wall_daily_limit_desc;
+
+  /// No description provided for @dua_wall_report_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this dua'**
+  String get dua_wall_report_title;
+
+  /// No description provided for @dua_wall_report_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what\'s wrong. After two reports, the dua is hidden until our team reviews it.'**
+  String get dua_wall_report_desc;
+
+  /// No description provided for @dua_wall_report_reason_inappropriate.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate content'**
+  String get dua_wall_report_reason_inappropriate;
+
+  /// No description provided for @dua_wall_report_reason_offensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive or hateful'**
+  String get dua_wall_report_reason_offensive;
+
+  /// No description provided for @dua_wall_report_reason_spam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or advertising'**
+  String get dua_wall_report_reason_spam;
+
+  /// No description provided for @dua_wall_report_reason_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get dua_wall_report_reason_other;
+
+  /// No description provided for @dua_wall_report_thanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. You won\'t see this dua anymore.'**
+  String get dua_wall_report_thanks;
+
+  /// No description provided for @dua_wall_say_ameen.
+  ///
+  /// In en, this message translates to:
+  /// **'Say Ameen'**
+  String get dua_wall_say_ameen;
+
+  /// No description provided for @dua_wall_ameen_done.
+  ///
+  /// In en, this message translates to:
+  /// **'You said Ameen'**
+  String get dua_wall_ameen_done;
+
+  /// No description provided for @dua_wall_end_title.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve read every dua'**
+  String get dua_wall_end_title;
+
+  /// No description provided for @dua_wall_end_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back later, or share your own'**
+  String get dua_wall_end_subtitle;
+
+  /// No description provided for @dua_wall_swipe_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe for the next'**
+  String get dua_wall_swipe_hint;
+
+  /// No description provided for @dua_wall_create_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a dua'**
+  String get dua_wall_create_title;
+
+  /// No description provided for @dua_wall_edit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit my dua'**
+  String get dua_wall_edit_title;
+
+  /// No description provided for @dua_wall_create_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a dua for others to say Ameen'**
+  String get dua_wall_create_label;
+
+  /// No description provided for @dua_wall_prefix.
+  ///
+  /// In en, this message translates to:
+  /// **'May Allah'**
+  String get dua_wall_prefix;
+
+  /// No description provided for @dua_wall_post_as.
+  ///
+  /// In en, this message translates to:
+  /// **'Post as'**
+  String get dua_wall_post_as;
+
+  /// No description provided for @dua_wall_post_as_profile.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get dua_wall_post_as_profile;
+
+  /// No description provided for @dua_wall_post.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get dua_wall_post;
+
+  /// No description provided for @dua_wall_shared_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your dua is shared'**
+  String get dua_wall_shared_title;
+
+  /// No description provided for @dua_wall_shared_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s now on the wall. The community can join it with an Ameen.'**
+  String get dua_wall_shared_subtitle;
+
+  /// No description provided for @dua_wall_back_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to home'**
+  String get dua_wall_back_home;
+
+  /// No description provided for @dua_wall_mine_empty_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No dua shared yet'**
+  String get dua_wall_mine_empty_title;
+
+  /// No description provided for @dua_wall_mine_empty_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your first dua and the community will join you with an Ameen.'**
+  String get dua_wall_mine_empty_subtitle;
+
+  /// No description provided for @push_kind_dua_ameen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ameen on my duas'**
+  String get push_kind_dua_ameen;
+
+  /// No description provided for @push_kind_dua_ameen_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone says Ameen to a dua you shared'**
+  String get push_kind_dua_ameen_hint;
+
+  /// No description provided for @admin_tab_dua_wall.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua wall'**
+  String get admin_tab_dua_wall;
+
+  /// No description provided for @admin_dua_wall_section_review.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get admin_dua_wall_section_review;
+
+  /// No description provided for @admin_dua_wall_section_reported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported'**
+  String get admin_dua_wall_section_reported;
+
+  /// No description provided for @admin_dua_wall_section_removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed'**
+  String get admin_dua_wall_section_removed;
+
+  /// No description provided for @admin_dua_wall_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review'**
+  String get admin_dua_wall_empty;
+
+  /// No description provided for @admin_dua_wall_reports_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 report} other{{count} reports}}'**
+  String admin_dua_wall_reports_count(int count);
+
+  /// No description provided for @admin_dua_wall_resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'resolved'**
+  String get admin_dua_wall_resolved;
+
+  /// No description provided for @admin_dua_wall_restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back on the wall'**
+  String get admin_dua_wall_restore;
+
+  /// No description provided for @admin_dua_wall_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get admin_dua_wall_remove;
+
+  /// No description provided for @admin_dua_wall_restored.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua put back on the wall'**
+  String get admin_dua_wall_restored;
+
+  /// No description provided for @admin_dua_wall_removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua removed'**
+  String get admin_dua_wall_removed;
+
+  /// No description provided for @error_api_premium_required.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is for Premium members.'**
+  String get error_api_premium_required;
+
+  /// No description provided for @error_api_dua_daily_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already shared a dua today. Come back tomorrow.'**
+  String get error_api_dua_daily_limit;
+
+  /// No description provided for @error_api_dua_invalid_length.
+  ///
+  /// In en, this message translates to:
+  /// **'A dua must be between 3 and 280 characters.'**
+  String get error_api_dua_invalid_length;
+
+  /// No description provided for @error_api_dua_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This dua is no longer available.'**
+  String get error_api_dua_not_found;
+
+  /// No description provided for @error_api_cannot_ameen_own_dua.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t say Ameen to your own dua.'**
+  String get error_api_cannot_ameen_own_dua;
+
+  /// No description provided for @error_api_cannot_report_own_dua.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t report your own dua.'**
+  String get error_api_cannot_report_own_dua;
+
+  /// No description provided for @error_api_dua_wall_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the Dua wall. Please try again.'**
+  String get error_api_dua_wall_load_failed;
+
+  /// No description provided for @error_api_dua_wall_action_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get error_api_dua_wall_action_failed;
+
+  /// No description provided for @nav_play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get nav_play;
+
+  /// No description provided for @qh_universes_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Universes'**
+  String get qh_universes_title;
+
+  /// No description provided for @qh_universes_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a universe and start your journey'**
+  String get qh_universes_subtitle;
+
+  /// No description provided for @quiz_picker_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your quiz'**
+  String get quiz_picker_title;
+
+  /// No description provided for @quiz_picker_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn something new today, your way'**
+  String get quiz_picker_subtitle;
+
+  /// No description provided for @quiz_picker_daily_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'5 questions matched to your level, every day'**
+  String get quiz_picker_daily_subtitle;
+
+  /// No description provided for @quiz_picker_universes_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey through the stories of the prophets, level by level'**
+  String get quiz_picker_universes_subtitle;
+
+  /// No description provided for @quiz_picker_streak_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Both quizzes count for your daily streak'**
+  String get quiz_picker_streak_hint;
+
+  /// No description provided for @qh_universe_levels.
+  ///
+  /// In en, this message translates to:
+  /// **'{passed}/{total} levels'**
+  String qh_universe_levels(int passed, int total);
+
+  /// No description provided for @qh_universe_chapters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} chapters'**
+  String qh_universe_chapters(int count);
+
+  /// No description provided for @qh_enter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get qh_enter;
+
+  /// No description provided for @qh_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get qh_continue;
+
+  /// No description provided for @qh_coming_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'More universes coming soon'**
+  String get qh_coming_soon;
+
+  /// No description provided for @qh_offline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and try again.'**
+  String get qh_offline;
+
+  /// No description provided for @qh_chapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}'**
+  String qh_chapter(int number);
+
+  /// No description provided for @qh_level.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {number}'**
+  String qh_level(int number);
+
+  /// No description provided for @qh_question_of.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current}/{total}'**
+  String qh_question_of(int current, int total);
+
+  /// No description provided for @qh_begin_ajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin · +{ajr} Ajr'**
+  String qh_begin_ajr(int ajr);
+
+  /// No description provided for @qh_continue_ajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue · +{ajr} Ajr'**
+  String qh_continue_ajr(int ajr);
+
+  /// No description provided for @qh_replay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get qh_replay;
+
+  /// No description provided for @qh_pass_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn {ajr} Ajr to unlock the next level'**
+  String qh_pass_hint(int ajr);
+
+  /// No description provided for @qh_locked_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass the previous level to unlock this one'**
+  String get qh_locked_hint;
+
+  /// No description provided for @qh_no_energy_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of energy'**
+  String get qh_no_energy_title;
+
+  /// No description provided for @qh_no_energy_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your energy refills on its own. Come back soon to keep playing.'**
+  String get qh_no_energy_body;
+
+  /// No description provided for @qh_no_energy_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next energy in {time}'**
+  String qh_no_energy_next(String time);
+
+  /// No description provided for @qh_energy_full.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy full'**
+  String get qh_energy_full;
+
+  /// No description provided for @qh_got_it.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get qh_got_it;
+
+  /// No description provided for @qh_quit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this level?'**
+  String get qh_quit_title;
+
+  /// No description provided for @qh_quit_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are saved. You can continue later without spending energy.'**
+  String get qh_quit_body;
+
+  /// No description provided for @qh_quit_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get qh_quit_confirm;
+
+  /// No description provided for @qh_quit_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get qh_quit_cancel;
+
+  /// No description provided for @qh_listen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get qh_listen;
+
+  /// No description provided for @qh_result_passed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Level complete!'**
+  String get qh_result_passed_title;
+
+  /// No description provided for @qh_result_failed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there'**
+  String get qh_result_failed_title;
+
+  /// No description provided for @qh_result_failed_body.
+  ///
+  /// In en, this message translates to:
+  /// **'You need {ajr} Ajr to pass this level. Try again!'**
+  String qh_result_failed_body(int ajr);
+
+  /// No description provided for @qh_result_correct.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct}/{total} correct answers'**
+  String qh_result_correct(int correct, int total);
+
+  /// No description provided for @qh_result_score.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get qh_result_score;
+
+  /// No description provided for @qh_result_ajr_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Ajr earned'**
+  String get qh_result_ajr_label;
+
+  /// No description provided for @qh_result_no_new_ajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Beat your best score to earn more Ajr on this level.'**
+  String get qh_result_no_new_ajr;
+
+  /// No description provided for @qh_back_to_map.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the map'**
+  String get qh_back_to_map;
+
+  /// No description provided for @qh_chapter_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter complete!'**
+  String get qh_chapter_completed;
+
+  /// No description provided for @error_api_qh_disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz History is not available right now.'**
+  String get error_api_qh_disabled;
+
+  /// No description provided for @error_api_qh_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This level is no longer available.'**
+  String get error_api_qh_not_found;
+
+  /// No description provided for @error_api_qh_level_locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass the previous level to unlock this one.'**
+  String get error_api_qh_level_locked;
+
+  /// No description provided for @error_api_qh_no_energy.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re out of energy. It refills on its own.'**
+  String get error_api_qh_no_energy;
+
+  /// No description provided for @error_api_qh_attempt_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'This game is over. Start the level again from the map.'**
+  String get error_api_qh_attempt_closed;
+
+  /// No description provided for @error_api_qh_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the map. Please try again.'**
+  String get error_api_qh_load_failed;
+
+  /// No description provided for @error_api_qh_action_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get error_api_qh_action_failed;
+
+  /// No description provided for @paywall_title_quiz_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Live the stories of the Prophets'**
+  String get paywall_title_quiz_history;
+
+  /// No description provided for @paywall_subtitle_quiz_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock every level of Quiz History and keep your journey going.'**
+  String get paywall_subtitle_quiz_history;
+
+  /// No description provided for @paywall_benefit_quiz_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz History'**
+  String get paywall_benefit_quiz_history;
+
+  /// No description provided for @paywall_benefit_quiz_history_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Every chapter of the Prophets\' stories, level by level'**
+  String get paywall_benefit_quiz_history_desc;
+
+  /// No description provided for @onboarding_reciter_pick_title.
+  ///
+  /// In en, this message translates to:
+  /// **'{reciter} is a Premium voice'**
+  String onboarding_reciter_pick_title(String reciter);
+
+  /// No description provided for @onboarding_reciter_pick_desc_trial.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose him now. At the end of setup you can start your {days}-day free trial. Nothing to pay today.'**
+  String onboarding_reciter_pick_desc_trial(int days);
+
+  /// No description provided for @onboarding_reciter_pick_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose him now. You can unlock him at the end of setup. Nothing to pay today.'**
+  String get onboarding_reciter_pick_desc;
+
+  /// No description provided for @onboarding_reciter_pick_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {reciter}'**
+  String onboarding_reciter_pick_cta(String reciter);
+
+  /// No description provided for @onboarding_reciter_pick_keep_free.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a free voice'**
+  String get onboarding_reciter_pick_keep_free;
+
+  /// No description provided for @reciter_your_pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pick'**
+  String get reciter_your_pick;
+
+  /// No description provided for @paywall_title_onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Nour is ready'**
+  String get paywall_title_onboarding;
+
+  /// No description provided for @paywall_title_onboarding_reciter.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen with {reciter} on Nour Premium'**
+  String paywall_title_onboarding_reciter(String reciter);
+
+  /// No description provided for @paywall_subtitle_onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey is set up. Try Premium for free and enjoy all of Nour from today.'**
+  String get paywall_subtitle_onboarding;
+
+  /// No description provided for @paywall_plan_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey'**
+  String get paywall_plan_title;
+
+  /// No description provided for @paywall_plan_voice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reciter'**
+  String get paywall_plan_voice;
+
+  /// No description provided for @paywall_plan_goal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get paywall_plan_goal;
+
+  /// No description provided for @paywall_plan_goal_value.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min a day'**
+  String paywall_plan_goal_value(int minutes);
+
+  /// No description provided for @paywall_plan_mosque.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mosque'**
+  String get paywall_plan_mosque;
+
+  /// No description provided for @paywall_plan_in_trial.
+  ///
+  /// In en, this message translates to:
+  /// **'In your trial'**
+  String get paywall_plan_in_trial;
+
+  /// No description provided for @paywall_timeline_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get paywall_timeline_today;
+
+  /// No description provided for @paywall_timeline_today_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Full access to Nour Premium'**
+  String get paywall_timeline_today_desc;
+
+  /// No description provided for @paywall_timeline_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String paywall_timeline_day(int day);
+
+  /// No description provided for @paywall_timeline_reminder_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'We send you a reminder'**
+  String get paywall_timeline_reminder_desc;
+
+  /// No description provided for @paywall_timeline_billing_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription starts. Cancel anytime before.'**
+  String get paywall_timeline_billing_desc;
+
+  /// No description provided for @legal_consent_terms_user.
+  ///
+  /// In en, this message translates to:
+  /// **'I am at least 15 years old (or have my parents\' permission), I accept the {terms} and I have read the {privacy}.'**
+  String legal_consent_terms_user(String terms, String privacy);
+
+  /// No description provided for @legal_consent_terms_mosque.
+  ///
+  /// In en, this message translates to:
+  /// **'I am authorised to represent this mosque. I accept the {terms}, the {mosqueTerms} and the {dpa}, and I have read the {privacy}.'**
+  String legal_consent_terms_mosque(
+    String terms,
+    String privacy,
+    String mosqueTerms,
+    String dpa,
+  );
+
+  /// No description provided for @legal_consent_religious_data.
+  ///
+  /// In en, this message translates to:
+  /// **'I explicitly consent to Nour processing data about my religious practice (dhikr, Quran reading, mosques followed, donations) to run the app, as described in the {privacy}. I can withdraw this consent at any time.'**
+  String legal_consent_religious_data(String privacy);
+
+  /// No description provided for @legal_consent_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Please tick the boxes to continue.'**
+  String get legal_consent_required;
+
+  /// No description provided for @legal_link_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get legal_link_terms;
+
+  /// No description provided for @legal_link_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get legal_link_privacy;
+
+  /// No description provided for @legal_link_mosque_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosque Partner Terms'**
+  String get legal_link_mosque_terms;
+
+  /// No description provided for @legal_link_dpa.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Processing Agreement'**
+  String get legal_link_dpa;
+
+  /// No description provided for @error_api_legal_accept_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t save your acceptance. Check your connection and try again.'**
+  String get error_api_legal_accept_failed;
+
+  /// No description provided for @profile_section_nour.
+  ///
+  /// In en, this message translates to:
+  /// **'Information & legal'**
+  String get profile_section_nour;
+
+  /// No description provided for @profile_community_guidelines.
+  ///
+  /// In en, this message translates to:
+  /// **'Community guidelines'**
+  String get profile_community_guidelines;
+
+  /// No description provided for @profile_subscription_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription terms'**
+  String get profile_subscription_terms;
+
+  /// No description provided for @profile_donation_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation terms'**
+  String get profile_donation_terms;
+
+  /// No description provided for @profile_subprocessors.
+  ///
+  /// In en, this message translates to:
+  /// **'Data processors'**
+  String get profile_subprocessors;
+
+  /// No description provided for @profile_legal_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal notice'**
+  String get profile_legal_notice;
+
+  /// No description provided for @profile_mosque_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosque partner terms'**
+  String get profile_mosque_terms;
+
+  /// No description provided for @profile_mosque_dpa.
+  ///
+  /// In en, this message translates to:
+  /// **'Data processing agreement'**
+  String get profile_mosque_dpa;
+
+  /// No description provided for @quran_player_play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get quran_player_play;
+
+  /// No description provided for @quran_player_pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get quran_player_pause;
+
+  /// No description provided for @quran_player_next_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Next ayah'**
+  String get quran_player_next_ayah;
+
+  /// No description provided for @quran_player_previous_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous ayah'**
+  String get quran_player_previous_ayah;
+
+  /// No description provided for @quran_player_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the player'**
+  String get quran_player_close;
+
+  /// No description provided for @quran_player_choose_surah.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a surah'**
+  String get quran_player_choose_surah;
+
+  /// No description provided for @quran_player_choose_reciter.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reciter'**
+  String get quran_player_choose_reciter;
+
+  /// No description provided for @quran_player_play_surah.
+  ///
+  /// In en, this message translates to:
+  /// **'Play the surah'**
+  String get quran_player_play_surah;
+
+  /// No description provided for @quran_player_now_playing.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing'**
+  String get quran_player_now_playing;
+
+  /// No description provided for @quran_player_basmala.
+  ///
+  /// In en, this message translates to:
+  /// **'Basmala'**
+  String get quran_player_basmala;
+
+  /// No description provided for @quran_player_ayah_of.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {current} of {total}'**
+  String quran_player_ayah_of(int current, int total);
+
+  /// No description provided for @quran_player_volume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get quran_player_volume;
+
+  /// No description provided for @home_widget_unlock_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times at a glance'**
+  String get home_widget_unlock_title;
+
+  /// No description provided for @home_widget_unlock_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with Premium'**
+  String get home_widget_unlock_cta;
+
+  /// No description provided for @home_widget_refresh_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your prayer times need a refresh'**
+  String get home_widget_refresh_title;
+
+  /// No description provided for @home_widget_refresh_cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Nour'**
+  String get home_widget_refresh_cta;
+
+  /// No description provided for @home_widget_ayah_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah of the day'**
+  String get home_widget_ayah_title;
+
+  /// No description provided for @home_widget_read_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Read today\'s ayah'**
+  String get home_widget_read_ayah;
+
+  /// No description provided for @home_widget_tasbih_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih of the day'**
+  String get home_widget_tasbih_title;
+
+  /// Tasbih widget, right after the count: 16 'of 33'. Use '/ {n}' where the word order differs.
+  ///
+  /// In en, this message translates to:
+  /// **'of {n}'**
+  String home_widget_of_target(int n);
+
+  /// No description provided for @home_widget_streak_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak'**
+  String get home_widget_streak_title;
+
+  /// No description provided for @home_widget_week_title.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get home_widget_week_title;
+
+  /// No description provided for @home_widget_mashallah.
+  ///
+  /// In en, this message translates to:
+  /// **'Mashallah!'**
+  String get home_widget_mashallah;
+
+  /// No description provided for @home_widget_relight.
+  ///
+  /// In en, this message translates to:
+  /// **'Relight your flame'**
+  String get home_widget_relight;
+
+  /// Streak widget, under the number (which is drawn separately, do not repeat it).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Streak day} other{Streak days}}'**
+  String home_widget_streak_days(int count);
+
+  /// No description provided for @home_widget_refresh_other_title.
+  ///
+  /// In en, this message translates to:
+  /// **'This widget needs a refresh'**
+  String get home_widget_refresh_other_title;
+
+  /// No description provided for @home_widget_add_one.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one'**
+  String get home_widget_add_one;
+
+  /// No description provided for @home_widget_next_dhikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Next dhikr'**
+  String get home_widget_next_dhikr;
+
+  /// No description provided for @home_widget_play_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Play today\'s ayah'**
+  String get home_widget_play_ayah;
+
+  /// No description provided for @home_widget_pause_ayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause today\'s ayah'**
+  String get home_widget_pause_ayah;
+
+  /// No description provided for @home_widget_audio_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio unavailable offline'**
+  String get home_widget_audio_unavailable;
+
+  /// No description provided for @home_widget_show_translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Show translation'**
+  String get home_widget_show_translation;
+
+  /// No description provided for @home_widget_show_transliteration.
+  ///
+  /// In en, this message translates to:
+  /// **'Show transliteration'**
+  String get home_widget_show_transliteration;
+
+  /// No description provided for @home_widget_day_done.
+  ///
+  /// In en, this message translates to:
+  /// **'completed'**
+  String get home_widget_day_done;
+
+  /// No description provided for @home_widget_day_missed.
+  ///
+  /// In en, this message translates to:
+  /// **'missed'**
+  String get home_widget_day_missed;
+
+  /// No description provided for @home_widget_day_today.
+  ///
+  /// In en, this message translates to:
+  /// **'not completed yet'**
+  String get home_widget_day_today;
+
+  /// No description provided for @home_widget_day_upcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'upcoming'**
+  String get home_widget_day_upcoming;
 }
 
 class _AppLocalizationsDelegate

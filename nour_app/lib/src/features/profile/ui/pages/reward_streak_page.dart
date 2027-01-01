@@ -6,6 +6,8 @@ import 'package:nour/src/core/design_system/design_system.dart';
 import 'package:nour/src/core/locale/l10n.dart';
 import 'package:nour/src/core/providers/routing/navigation_services_provider.dart';
 
+import '../../domain/streak_week.dart';
+import '../state_management/reward_provider.dart';
 import '../widgets/reward_scaffold.dart';
 import '../widgets/reward_streak_flame.dart';
 import '../widgets/reward_week_row.dart';
@@ -21,28 +23,22 @@ class RewardStreakPage extends ConsumerWidget {
 
   final int streakDay;
 
-  /// Mon→Sun states. Past days inside the streak (and today, just banked) are
-  /// validated; earlier ones missed; future ones upcoming. A completed 7-day
-  /// streak fills the whole week. Mirrors the dashboard logic.
-  List<UIStreakDayState> _weekStates() {
+  /// Mon→Sun states, same as the dashboard's with today just banked. A
+  /// completed 7-day streak fills the whole week.
+  List<UIStreakDayState> _weekStates(List<DateTime> completedDays) {
     if (streakDay >= 7) {
       return List.filled(7, UIStreakDayState.validated);
     }
-    final todayIdx = DateTime.now().weekday - 1; // 0 = Monday
-    return List.generate(7, (i) {
-      if (i > todayIdx) return UIStreakDayState.upcoming;
-      if (i == todayIdx) return UIStreakDayState.validated; // today: done
-      final daysAgo = todayIdx - i;
-      return daysAgo < streakDay
-          ? UIStreakDayState.validated
-          : UIStreakDayState.missed;
-    });
+    final now = DateTime.now();
+    return streakWeek(now, days: streakDay, lastCounted: now, completedDays: completedDays);
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = ref.watch(l10nProvider);
     final nav = ref.read(navigationServicesProvider);
+    final completedDays =
+        ref.watch(rewardProvider.select((s) => s.completedDays)) ?? const [];
 
     return RewardScaffold(
       // A completed 7-day streak is a significant milestone (achievement_2);
@@ -52,7 +48,7 @@ class RewardStreakPage extends ConsumerWidget {
       badge: RewardStreakFlame(streakDay: streakDay),
       title: l10n.reward_streak_day_title(streakDay),
       subtitle: l10n.reward_streak_congrats(streakDay),
-      content: RewardWeekRow(states: _weekStates()),
+      content: RewardWeekRow(states: _weekStates(completedDays)),
       primaryLabel: l10n.reward_alhamdulilah,
       secondaryLabel: l10n.reward_go_further,
       onPrimary: context.pop,

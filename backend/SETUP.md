@@ -101,3 +101,93 @@ final res = await supabase.functions.invoke('getQuiz');
 final res = await supabase.functions.invoke('submitQuiz',
     body: {'answers': [{'question_id': 1, 'selected_option_index': 3}]});
 ```
+
+## 8. Premium & Family (docs/v2_premium)
+
+Deploy in this order (07 §5). Flags `premium_enabled` / `family_enabled` stay **false** until testers have the new build.
+
+1. Secrets (never in git or the app):
+   ```bash
+   supabase secrets set REVENUECAT_SECRET_API_KEY=sk_xxx REVENUECAT_WEBHOOK_AUTH=$(openssl rand -hex 32)
+   # INTERNAL_FUNCTIONS_KEY and FCM_* already exist (send-push).
+   ```
+2. Migrations (P0 first, they are timestamp-ordered): `supabase db push`
+3. Functions:
+   ```bash
+   supabase functions deploy revenuecat-webhook --no-verify-jwt
+   supabase functions deploy subscription-sync
+   supabase functions deploy process-push-outbox --no-verify-jwt
+   supabase functions deploy send-push --no-verify-jwt   # new family kinds + preferences
+   ```
+4. Vault secrets used by the `push-outbox-dispatch` cron (SQL editor, per environment):
+   ```sql
+   select vault.create_secret('https://<project-ref>.supabase.co/functions/v1', 'project_functions_url');
+   select vault.create_secret('<INTERNAL_FUNCTIONS_KEY value>', 'internal_functions_key');
+   ```
+   Enable `pg_cron` and `pg_net` (Dashboard → Database → Extensions) before pushing the migrations,
+   otherwise schedule the jobs manually (see the notices printed by the migrations):
+   `push-outbox-dispatch` (every minute), `push-outbox-cleanup`, `premium-refresh-expired` (*/15),
+   `revenuecat-events-retention`, `family-goals-expire` (*/30).
+5. RevenueCat dashboard → Integrations → Webhooks: URL `https://<ref>.supabase.co/functions/v1/revenuecat-webhook`,
+   Authorization header = the `REVENUECAT_WEBHOOK_AUTH` value, sandbox + production events.
+   "Send test event" must return 200. Restore behavior: **Keep with original App User ID**.
+6. Before go-live, log ONE sandbox `GET /v1/subscribers/{uid}` response (no PII) and compare it with
+   `functions/_shared/revenuecat.ts` `normalize()` (03 §4).
+
+Tests: `supabase test db` (pgTAP files in `supabase/tests/`), `deno test supabase/functions/_shared/`,
+and the concurrency script `supabase/tests/concurrency/family_join_race.ts` (usage in its header).
+Monitoring queries: `docs/v2_premium/ops_queries.sql`.
+
+## 9. Sign in with Apple revocation (account deletion)
+
+Apple asks apps with Sign in with Apple to revoke the user's tokens when the account is deleted.
+On iOS the app asks Apple for a fresh single-use code right before `delete_account()` and sends it to
+`revoke-apple-token`, which exchanges and revokes it. No Apple token is ever stored. If this fails
+(sheet dismissed, Android, Apple unreachable, secrets missing), the account is **still deleted** and the
+app tells the user to remove Nour on account.apple.com.
+
+1. Apple Developer → Certificates, IDs & Profiles → Keys: use the existing key with "Sign in with Apple"
+   enabled for the app's bundle id, or create one. The `.p8` file can be downloaded only once.
+2. Secrets (the key is read from the file, so it never appears in the shell history):
+   ```bash
+   supabase secrets set APPLE_SIGN_IN_CLIENT_ID=<ios bundle id> APPLE_SIGN_IN_TEAM_ID=<team id> APPLE_SIGN_IN_KEY_ID=<key id>
+   supabase secrets set APPLE_SIGN_IN_PRIVATE_KEY="$(cat /path/to/AuthKey_<key id>.p8)"
+   ```
+3. `supabase functions deploy revoke-apple-token` (before releasing the app version that calls it).
+4. Test on a **real iPhone** (Apple's credential state is not reliable on the simulator): sign in with Apple,
+   delete the account, confirm the Apple sheet. Nour must disappear from iPhone Settings → your name →
+   Sign in with Apple, and the next sign in must offer to share the name and email again.
+   Then repeat and dismiss the Apple sheet: the account must still be deleted, with the account.apple.com hint.
+
+Logs: `[revoke-apple-token] <uid prefix> failed: <key>`. `apple_not_configured` names the missing secret;
+`apple_code_rejected (400 invalid_client)` means a wrong team id, key id, key or client id.
+
+## 10. Account deletion for users with donations
+
+`delete_account()` keeps the accounting rows (`transactions`, `donation_subscriptions`, `payouts`) and the issued
+mosque receipts, with `user_id` / `created_by` set to null. A recurring donation left without a user is cancelled
+**immediately** in Stripe by `cancel-orphan-subscriptions`, called every 5 minutes by the
+`orphan-subscriptions-cancel` cron job while there is something to cancel. A failure is retried without limit.
+
+Deploy in this order. Once the migration is live, donors can delete their account, so the job must be ready to stop
+their recurring donations:
+
+1. The cancelling function (nothing calls it before the migration):
+   ```bash
+   supabase functions deploy cancel-orphan-subscriptions --no-verify-jwt
+   ```
+2. Check that `pg_cron` and `pg_net` are enabled and that the Vault secrets of §8.4 exist.
+3. `supabase db push`
+4. The functions that use the new columns or the shared invoice code:
+   ```bash
+   supabase functions deploy generate-mosque-receipt confirm-payment confirm-mosque-payment
+   supabase functions deploy stripe-webhook stripe-connect-webhook --no-verify-jwt
+   ```
+
+Monitoring: recurring donations of deleted accounts that are still running in Stripe. Rows disappear within about
+5 minutes. `orphan_cancel_attempts` above 1, or a row that stays with 0, needs a look (function logs, cron job):
+
+```sql
+select id, status, orphan_cancel_attempts, orphan_cancel_tried_at from public.donation_subscriptions
+ where user_id is null and status <> 'canceled' and stripe_subscription_id is not null;
+```
